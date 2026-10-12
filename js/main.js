@@ -299,4 +299,23 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     renderContent(0);
     startAutoplay();
   }
+
+  // Animation reveal pour les cartes spots
+const spotCards = document.querySelectorAll('.spot-card.reveal');
+const spotObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+      spotObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+spotCards.forEach((card, i) => {
+  card.style.opacity = '0';
+  card.style.transform = 'translateY(30px)';
+  card.style.transition = `opacity 0.6s ease ${i * 0.1}s, transform 0.6s ease ${i * 0.1}s`;
+  spotObserver.observe(card);
+});
 })();

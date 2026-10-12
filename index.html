@@ -227,6 +227,340 @@
       background: var(--color-orange);
       width: 40px;
     }
+
+        /* ===== PARTICULES FLOTTANTES ===== */
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    
+    .hero-particles span {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: var(--color-orange);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--color-orange), 0 0 20px rgba(245, 163, 21, 0.5);
+      opacity: 0;
+      animation: particleFloat 8s infinite ease-in-out;
+    }
+    
+    /* Positions et délais variés */
+    .hero-particles span:nth-child(1)  { left: 10%; bottom: -10px; animation-delay: 0s;    animation-duration: 9s; }
+    .hero-particles span:nth-child(2)  { left: 20%; bottom: -10px; animation-delay: 1.2s;  animation-duration: 11s; }
+    .hero-particles span:nth-child(3)  { left: 30%; bottom: -10px; animation-delay: 2.5s;  animation-duration: 8s; }
+    .hero-particles span:nth-child(4)  { left: 42%; bottom: -10px; animation-delay: 0.8s;  animation-duration: 10s; }
+    .hero-particles span:nth-child(5)  { left: 55%; bottom: -10px; animation-delay: 3s;    animation-duration: 12s; }
+    .hero-particles span:nth-child(6)  { left: 65%; bottom: -10px; animation-delay: 1.8s;  animation-duration: 9s; }
+    .hero-particles span:nth-child(7)  { left: 75%; bottom: -10px; animation-delay: 2.2s;  animation-duration: 11s; }
+    .hero-particles span:nth-child(8)  { left: 85%; bottom: -10px; animation-delay: 0.5s;  animation-duration: 10s; }
+    .hero-particles span:nth-child(9)  { left: 92%; bottom: -10px; animation-delay: 3.5s;  animation-duration: 13s; }
+    .hero-particles span:nth-child(10) { left: 15%; bottom: -10px; animation-delay: 4s;    animation-duration: 9.5s; }
+    .hero-particles span:nth-child(11) { left: 48%; bottom: -10px; animation-delay: 2.8s;  animation-duration: 10.5s; }
+    .hero-particles span:nth-child(12) { left: 70%; bottom: -10px; animation-delay: 1.5s;  animation-duration: 8.5s; }
+    .hero-particles span:nth-child(13) { left: 5%;  bottom: -10px; animation-delay: 3.8s;  animation-duration: 11.5s; }
+    .hero-particles span:nth-child(14) { left: 58%; bottom: -10px; animation-delay: 5s;    animation-duration: 9s; }
+    .hero-particles span:nth-child(15) { left: 88%; bottom: -10px; animation-delay: 0.3s;  animation-duration: 12.5s; }
+    .hero-particles span:nth-child(16) { left: 25%; bottom: -10px; animation-delay: 4.5s;  animation-duration: 10s; }
+    .hero-particles span:nth-child(17) { left: 38%; bottom: -10px; animation-delay: 1s;    animation-duration: 11s; }
+    .hero-particles span:nth-child(18) { left: 62%; bottom: -10px; animation-delay: 2.7s;  animation-duration: 9.5s; }
+    .hero-particles span:nth-child(19) { left: 78%; bottom: -10px; animation-delay: 3.2s;  animation-duration: 12s; }
+    .hero-particles span:nth-child(20) { left: 95%; bottom: -10px; animation-delay: 1.7s;  animation-duration: 8.8s; }
+    
+    @keyframes particleFloat {
+      0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) translateX(30px);
+        opacity: 0;
+      }
+    }
+    
+    /* Réduire le nombre de particules sur mobile */
+    @media (max-width: 768px) {
+      .hero-particles span:nth-child(n+11) {
+        display: none;
+      }
+    }
+
+        /* ===== SECTION SPOTS PUBLICITAIRES (PAGE ACCUEIL) ===== */
+    .spots-section {
+      background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 90px 0;
+    }
+    
+    .spots-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #f5a315, transparent);
+    }
+    
+    .spots-section .eyebrow {
+      color: #f5a315;
+    }
+    
+    .spots-section .section-title {
+      color: #ffffff;
+    }
+    
+    /* Carte spot */
+    .spot-card {
+      background: #1a1a1a;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .spot-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(245, 163, 21, 0.4);
+      box-shadow: 0 20px 40px rgba(245, 163, 21, 0.15);
+    }
+    
+    /* Miniature vidéo */
+    .spot-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #000;
+      cursor: pointer;
+    }
+    
+    .spot-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .spot-card:hover .spot-thumb img {
+      transform: scale(1.08);
+    }
+    
+    /* Overlay sombre */
+    .spot-thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    
+    /* Bouton play centré */
+    .spot-thumb::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: rgba(245, 163, 21, 0.95);
+      z-index: 2;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 25px rgba(245, 163, 21, 0.4);
+    }
+    
+    .spot-card:hover .spot-thumb::before {
+      transform: translate(-50%, -50%) scale(1.15);
+      background: #f5a315;
+      box-shadow: 0 12px 35px rgba(245, 163, 21, 0.6);
+    }
+    
+    /* Triangle du bouton play */
+    .spot-play-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      color: #0a0a0a;
+      font-size: 1.2rem;
+      pointer-events: none;
+      display: none;
+    }
+    
+    /* Durée */
+    .spot-duration {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(0, 0, 0, 0.85);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      z-index: 2;
+      backdrop-filter: blur(4px);
+    }
+    
+    /* Badge type de spot */
+    .spot-type-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(245, 163, 21, 0.95);
+      color: #000;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      z-index: 2;
+    }
+    
+    /* Badge "Nouveau" */
+    .spot-new-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #e63946;
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      z-index: 2;
+      animation: pulseNew 2s infinite;
+    }
+    
+    @keyframes pulseNew {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    
+    /* Corps de la carte */
+    .spot-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .spot-client {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #f5a315;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    
+    .spot-client::before {
+      content: '●';
+      font-size: 0.5rem;
+    }
+    
+    .spot-body h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.6rem;
+      transition: color 0.3s ease;
+    }
+    
+    .spot-card:hover .spot-body h3 {
+      color: #f5a315;
+    }
+    
+    .spot-body p {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      flex: 1;
+      margin-bottom: 1rem;
+    }
+    
+    .spot-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .spot-views {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.82rem;
+    }
+    
+    /* Bouton CTA vers réalisations */
+    .btn-spots-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 2.25rem;
+      background: linear-gradient(135deg, #f5a315, #ffb52e);
+      color: #0a0a0a;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 10px 40px rgba(245, 163, 21, 0.3);
+      border: none;
+      cursor: pointer;
+    }
+    
+    .btn-spots-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 50px rgba(245, 163, 21, 0.5);
+      gap: 1.1rem;
+      color: #0a0a0a;
+    }
+    
+    .btn-spots-cta svg {
+      transition: transform 0.3s ease;
+    }
+    
+    .btn-spots-cta:hover svg {
+      transform: translateX(4px);
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .spots-section {
+        padding: 60px 0;
+      }
+      
+      .spot-thumb::before {
+        width: 55px;
+        height: 55px;
+      }
+      
+      .btn-spots-cta {
+        padding: 0.85rem 1.75rem;
+        font-size: 0.92rem;
+      }
+    }
     
     .scroll-hint {
       position: absolute;
@@ -530,6 +864,14 @@
       <div class="hero-slide" style="background-image:url('assets/hero/hero-data.svg')"></div>
       <div class="hero-slide" style="background-image:url('assets/hero/hero-growth.svg')"></div>
     </div>
+
+    <div class="hero-particles" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
     <div class="hero-overlay" aria-hidden="true"></div>
     <div class="hero-grid" aria-hidden="true"></div>
     <div class="container">
@@ -982,6 +1324,98 @@
         </div>
         
       </div>
+    </div>
+  </section>
+
+    <!-- ===== SECTION SPOTS PUBLICITAIRES ===== -->
+  <section id="spots-publicitaires" class="spots-section py-5">
+    <div class="container">
+      
+      <!-- En-tête -->
+      <div class="text-center mb-5">
+        <span class="eyebrow">Spots publicitaires</span>
+        <h2 class="section-title text-white">Des campagnes qui marquent les esprits</h2>
+        <p class="section-sub" style="color:rgba(255,255,255,0.65)">Découvrez les spots publicitaires que nous avons réalisés pour nos clients à travers le Mali et l'Afrique de l'Ouest.</p>
+      </div>
+
+      <!-- Grille des spots (aperçu - 3 premiers) -->
+      <div class="row g-4">
+        
+        <!-- Spot 1 : Maria Shop -->
+        <div class="col-md-6 col-lg-4">
+          <article class="spot-card reveal">
+            <div class="spot-thumb">
+              <img src="assets/videos/spots/maria-shop-thumb.jpg" alt="Spot publicitaire Maria Shop" loading="lazy">
+              <span class="spot-type-badge">Réseaux sociaux</span>
+              <span class="spot-new-badge">Nouveau</span>
+              <span class="spot-duration">00:45</span>
+            </div>
+            <div class="spot-body">
+              <span class="spot-client">Maria Shop</span>
+              <h3>Collection "Élégance Africaine"</h3>
+              <p>Spot publicitaire pour le lancement de la nouvelle collection de vêtements africains modernes.</p>
+              <div class="spot-meta">
+                <span class="spot-views">👁 12 500 vues</span>
+                <span class="spot-play-icon">▶</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Spot 2 : ADASERVICE -->
+        <div class="col-md-6 col-lg-4">
+          <article class="spot-card reveal">
+            <div class="spot-thumb">
+              <img src="assets/videos/spots/adaservice-thumb.jpg" alt="Spot publicitaire ADASERVICE" loading="lazy">
+              <span class="spot-type-badge">Spot TV</span>
+              <span class="spot-duration">01:00</span>
+            </div>
+            <div class="spot-body">
+              <span class="spot-client">ADASERVICE</span>
+              <h3>Le grossiste de confiance</h3>
+              <p>Spot TV de 60 secondes diffusé sur les chaînes nationales pour promouvoir les services du grossiste.</p>
+              <div class="spot-meta">
+                <span class="spot-views">👁 25 800 vues</span>
+                <span class="spot-play-icon">▶</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Spot 3 : Royal Boubou -->
+        <div class="col-md-6 col-lg-4">
+          <article class="spot-card reveal">
+            <div class="spot-thumb">
+              <img src="assets/videos/spots/royal-boubou-thumb.jpg" alt="Spot publicitaire Royal Boubou" loading="lazy">
+              <span class="spot-type-badge">YouTube</span>
+              <span class="spot-new-badge">Nouveau</span>
+              <span class="spot-duration">00:30</span>
+            </div>
+            <div class="spot-body">
+              <span class="spot-client">Royal Boubou</span>
+              <h3>L'élégance à la malienne</h3>
+              <p>Spot publicitaire YouTube pour le lancement de la nouvelle boutique en ligne de vêtements traditionnels.</p>
+              <div class="spot-meta">
+                <span class="spot-views">👁 8 200 vues</span>
+                <span class="spot-play-icon">▶</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+
+      <!-- Bouton vers la page réalisations -->
+      <div class="text-center mt-5">
+        <a href="pages/realisations.html#spots-publicitaires" class="btn btn-spots-cta">
+          Voir tous les spots publicitaires
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+      
     </div>
   </section>
 

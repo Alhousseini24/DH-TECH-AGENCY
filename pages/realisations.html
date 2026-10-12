@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nos Réalisations | DH TECH AGENCY</title>
-  <meta name="description" content="Découvrez nos réalisations : sites web, applications, campagnes marketing et projets réussis par DH TECH AGENCY." />
+  <meta name="description" content="Découvrez nos réalisations : sites web, applications, campagnes marketing, spots publicitaires et projets réussis par DH TECH AGENCY." />
   
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="../favicon.ico" />
@@ -22,6 +22,407 @@
   <link rel="stylesheet" href="../css/main.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
   <link rel="stylesheet" href="../css/variables.css" />
+  
+  <!-- ===== STYLES SPÉCIFIQUES SPOTS PUBLICITAIRES ===== -->
+  <style>
+    /* ===== SECTION SPOTS PUBLICITAIRES ===== */
+    .spots-section {
+      background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .spots-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #f5a315, transparent);
+    }
+    
+    .spots-section .eyebrow {
+      color: #f5a315;
+    }
+    
+    .spots-section .section-title {
+      color: #ffffff;
+    }
+    
+    .spots-section .section-sub {
+      color: rgba(255, 255, 255, 0.6);
+    }
+    
+    /* Carte spot */
+    .spot-card {
+      background: #1a1a1a;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .spot-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(245, 163, 21, 0.4);
+      box-shadow: 0 20px 40px rgba(245, 163, 21, 0.15);
+    }
+    
+    /* Miniature vidéo */
+    .spot-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #000;
+      cursor: pointer;
+    }
+    
+    .spot-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .spot-card:hover .spot-thumb img {
+      transform: scale(1.08);
+    }
+    
+    /* Overlay sombre */
+    .spot-thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    
+    /* Bouton play */
+    .spot-play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: rgba(245, 163, 21, 0.95);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 2;
+      box-shadow: 0 8px 25px rgba(245, 163, 21, 0.4);
+    }
+    
+    .spot-play-btn::before {
+      content: '';
+      width: 0;
+      height: 0;
+      border-left: 18px solid #fff;
+      border-top: 12px solid transparent;
+      border-bottom: 12px solid transparent;
+      margin-left: 5px;
+    }
+    
+    .spot-card:hover .spot-play-btn {
+      transform: translate(-50%, -50%) scale(1.15);
+      background: #f5a315;
+      box-shadow: 0 12px 35px rgba(245, 163, 21, 0.6);
+    }
+    
+    /* Durée */
+    .spot-duration {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(0, 0, 0, 0.85);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      z-index: 2;
+      backdrop-filter: blur(4px);
+    }
+    
+    /* Badge type de spot */
+    .spot-type-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(245, 163, 21, 0.95);
+      color: #000;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      z-index: 2;
+    }
+    
+    /* Badge "Nouveau" */
+    .spot-new-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #e63946;
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      z-index: 2;
+      animation: pulseNew 2s infinite;
+    }
+    
+    @keyframes pulseNew {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    
+    /* Corps de la carte */
+    .spot-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .spot-client {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #f5a315;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    
+    .spot-client::before {
+      content: '●';
+      font-size: 0.5rem;
+    }
+    
+    .spot-body h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.6rem;
+      transition: color 0.3s ease;
+    }
+    
+    .spot-card:hover .spot-body h3 {
+      color: #f5a315;
+    }
+    
+    .spot-body p {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      flex: 1;
+      margin-bottom: 1rem;
+    }
+    
+    .spot-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .spot-views {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    
+    .spot-watch-btn {
+      color: #f5a315;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: gap 0.3s ease;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+    
+    .spot-watch-btn:hover {
+      gap: 10px;
+      color: #ffb52e;
+    }
+    
+    /* ===== MODAL VIDÉO ===== */
+    .video-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .video-modal.show {
+      display: flex;
+      opacity: 1;
+    }
+    
+    .video-modal-content {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+      animation: modalZoomIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    
+    @keyframes modalZoomIn {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+    
+    .video-modal video {
+      width: 100%;
+      display: block;
+      max-height: 80vh;
+    }
+    
+    .video-modal-close {
+      position: absolute;
+      top: -50px;
+      right: 0;
+      width: 40px;
+      height: 40px;
+      background: rgba(245, 163, 21, 0.95);
+      border: none;
+      border-radius: 50%;
+      color: #000;
+      font-size: 1.5rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      line-height: 1;
+    }
+    
+    .video-modal-close:hover {
+      background: #fff;
+      transform: rotate(90deg);
+    }
+    
+    .video-modal-info {
+      padding: 1.25rem 1.5rem;
+      background: #1a1a1a;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .video-modal-info h4 {
+      color: #fff;
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+    
+    .video-modal-info p {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.85rem;
+      margin: 0;
+    }
+    
+    /* Filtres spots */
+    .spots-filter {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 2.5rem;
+    }
+    
+    .spots-filter-btn {
+      padding: 0.5rem 1.25rem;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.03);
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .spots-filter-btn:hover {
+      border-color: #f5a315;
+      color: #f5a315;
+    }
+    
+    .spots-filter-btn.active {
+      background: #f5a315;
+      border-color: #f5a315;
+      color: #000;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .spots-section {
+        padding: 60px 0;
+      }
+      
+      .spot-play-btn {
+        width: 55px;
+        height: 55px;
+      }
+      
+      .spot-play-btn::before {
+        border-left-width: 14px;
+        border-top-width: 9px;
+        border-bottom-width: 9px;
+      }
+      
+      .video-modal-close {
+        top: 10px;
+        right: 10px;
+        background: rgba(0, 0, 0, 0.8);
+        color: #fff;
+      }
+    }
+    
+    /* Section spots dans le filtrage global */
+    .spots-grid-item.hidden {
+      display: none !important;
+    }
+  </style>
 </head>
 <body>
 
@@ -31,7 +432,7 @@
       <nav class="navbar" aria-label="Navigation principale">
         <a href="../index.html" class="brand" aria-label="DH TECH AGENCY - Accueil">
           <img src="../assets/logos/Logo .png" alt="DH TECH AGENCY">
-          <span>DH TECH AGENC'Y<small>Le digital au service de votre croissance</small></span>
+          <span>DH TECH AGENCY<small>Le digital au service de votre croissance</small></span>
         </a>
         
         <!-- Menu desktop -->
@@ -132,7 +533,7 @@
                 <span class="badge bg-dark position-absolute top-0 end-0 m-3">Marketing</span>
               </div>
               <div class="card-body">
-                <h3 class="card-title h5"> Oui Grossiste : ADASERVICE</h3>
+                <h3 class="card-title h5">Oui Grossiste : ADASERVICE</h3>
                 <p class="card-text text-muted">Campagne social media complète : Facebook, Instagram et TikTok. +50K abonnés en 6 mois.</p>
                 <div class="d-flex justify-content-between align-items-center">
                   <span class="text-primary fw-bold">+50K abonnés</span>
@@ -187,7 +588,7 @@
               </div>
               <div class="card-body">
                 <h3 class="card-title h5">Site web pour Association</h3>
-                <p class="card-text text-muted">Site web vitrine pour une association des jeunes femmes pour la préservation de l'Envirinnement et lutte contre la déforestation.</p>
+                <p class="card-text text-muted">Site web vitrine pour une association des jeunes femmes pour la préservation de l'Environnement et lutte contre la déforestation.</p>
                 <div class="d-flex justify-content-between align-items-center">
                   <span class="text-primary fw-bold">+120% de dons</span>
                   <a href="https://www.ajftpe.org" class="btn btn-sm btn-outline-dark">Voir le projet</a>
@@ -266,6 +667,196 @@
                 </div>
               </div>
             </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION SPOTS PUBLICITAIRES ===== -->
+    <section id="spots-publicitaires" class="spots-section">
+      <div class="container">
+        
+        <!-- En-tête -->
+        <div class="text-center mb-5">
+          <span class="eyebrow">Spots publicitaires</span>
+          <h2 class="section-title">Des campagnes qui marquent les esprits</h2>
+          <p class="section-sub">Découvrez les spots publicitaires que nous avons réalisés pour nos clients à travers le Mali et l'Afrique de l'Ouest.</p>
+        </div>
+
+        <!-- Filtres spots -->
+        <div class="spots-filter">
+          <button class="spots-filter-btn active" data-spot-filter="all">Tous les spots</button>
+          <button class="spots-filter-btn" data-spot-filter="tv">Spots TV</button>
+          <button class="spots-filter-btn" data-spot-filter="social">Réseaux sociaux</button>
+          <button class="spots-filter-btn" data-spot-filter="radio">Spots Radio</button>
+          <button class="spots-filter-btn" data-spot-filter="youtube">YouTube</button>
+        </div>
+
+        <!-- Grille des spots -->
+        <div class="row g-4" id="spots-grid">
+
+          <!-- Spot 1 : Maria Shop -->
+          <div class="col-md-6 col-lg-4 spots-grid-item" data-spot-type="social">
+            <article class="spot-card">
+              <div class="spot-thumb" data-video="../assets/videos/facçasy">
+                <img src="../assets/videos/spots/maria-shop-thumb.jpg" alt="Spot publicitaire Maria Shop" loading="lazy">
+                <span class="spot-type-badge">Réseaux sociaux</span>
+                <span class="spot-new-badge">Nouveau</span>
+                <button class="spot-play-btn" aria-label="Lire le spot Maria Shop"></button>
+                <span class="spot-duration">00:45</span>
+              </div>
+              <div class="spot-body">
+                <span class="spot-client">Maria Shop</span>
+                <h3>Collection "Élégance Africaine"</h3>
+                <p>Spot publicitaire pour le lancement de la nouvelle collection de vêtements africains modernes.</p>
+                <div class="spot-meta">
+                  <span class="spot-views">👁 12 500 vues</span>
+                  <button class="spot-watch-btn" data-video="../assets/videos/spots/maria-shop.mp4" data-title="Collection Élégance Africaine - Maria Shop">
+                    Regarder →
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Spot 2 : ADASERVICE -->
+          <div class="col-md-6 col-lg-4 spots-grid-item" data-spot-type="tv">
+            <article class="spot-card">
+              <div class="spot-thumb" data-video="../assets/videos/spots/adaservice.mp4">
+                <img src="../assets/videos/spots/adaservice-thumb.jpg" alt="Spot publicitaire ADASERVICE" loading="lazy">
+                <span class="spot-type-badge">Spot TV</span>
+                <button class="spot-play-btn" aria-label="Lire le spot ADASERVICE"></button>
+                <span class="spot-duration">01:00</span>
+              </div>
+              <div class="spot-body">
+                <span class="spot-client">ADASERVICE</span>
+                <h3>Le grossiste de confiance</h3>
+                <p>Spot TV de 60 secondes diffusé sur les chaînes nationales pour promouvoir les services du grossiste.</p>
+                <div class="spot-meta">
+                  <span class="spot-views">👁 25 800 vues</span>
+                  <button class="spot-watch-btn" data-video="../assets/videos/spots/adaservice.mp4" data-title="Le grossiste de confiance - ADASERVICE">
+                    Regarder →
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Spot 3 : Royal Boubou -->
+          <div class="col-md-6 col-lg-4 spots-grid-item" data-spot-type="youtube">
+            <article class="spot-card">
+              <div class="spot-thumb" data-video="../assets/videos/spots/royal-boubou.mp4">
+                <img src="../assets/videos/spots/royal-boubou-thumb.jpg" alt="Spot publicitaire Royal Boubou" loading="lazy">
+                <span class="spot-type-badge">YouTube</span>
+                <span class="spot-new-badge">Nouveau</span>
+                <button class="spot-play-btn" aria-label="Lire le spot Royal Boubou"></button>
+                <span class="spot-duration">00:30</span>
+              </div>
+              <div class="spot-body">
+                <span class="spot-client">Royal Boubou</span>
+                <h3>L'élégance à la malienne</h3>
+                <p>Spot publicitaire YouTube pour le lancement de la nouvelle boutique en ligne de vêtements traditionnels.</p>
+                <div class="spot-meta">
+                  <span class="spot-views">👁 8 200 vues</span>
+                  <button class="spot-watch-btn" data-video="../assets/videos/spots/royal-boubou.mp4" data-title="L'élégance à la malienne - Royal Boubou">
+                    Regarder →
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Spot 4 : Garage Moderne -->
+          <div class="col-md-6 col-lg-4 spots-grid-item" data-spot-type="tv">
+            <article class="spot-card">
+              <div class="spot-thumb" data-video="../assets/videos/spots/garage-moderne.mp4">
+                <img src="../assets/videos/spots/garage-moderne-thumb.jpg" alt="Spot publicitaire Garage Moderne" loading="lazy">
+                <span class="spot-type-badge">Spot TV</span>
+                <button class="spot-play-btn" aria-label="Lire le spot Garage Moderne"></button>
+                <span class="spot-duration">00:40</span>
+              </div>
+              <div class="spot-body">
+                <span class="spot-client">Garage Moderne</span>
+                <h3>Votre voiture entre de bonnes mains</h3>
+                <p>Spot TV présentant les services de mécanique moderne et de diagnostic électronique du garage.</p>
+                <div class="spot-meta">
+                  <span class="spot-views">👁 15 300 vues</span>
+                  <button class="spot-watch-btn" data-video="../assets/videos/spots/garage-moderne.mp4" data-title="Votre voiture entre de bonnes mains - Garage Moderne">
+                    Regarder →
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Spot 5 : Sarova Hotel -->
+          <div class="col-md-6 col-lg-4 spots-grid-item" data-spot-type="social">
+            <article class="spot-card">
+              <div class="spot-thumb" data-video="../assets/videos/spots/sarova-hotel.mp4">
+                <img src="../assets/videos/spots/sarova-hotel-thumb.jpg" alt="Spot publicitaire Sarova Hotel" loading="lazy">
+                <span class="spot-type-badge">Réseaux sociaux</span>
+                <button class="spot-play-btn" aria-label="Lire le spot Sarova Hotel"></button>
+                <span class="spot-duration">00:35</span>
+              </div>
+              <div class="spot-body">
+                <span class="spot-client">Sarova Hotels</span>
+                <h3>L'hospitalité kényane d'exception</h3>
+                <p>Spot pour les réseaux sociaux mettant en valeur les complexes hôteliers du groupe au Kenya.</p>
+                <div class="spot-meta">
+                  <span class="spot-views">👁 22 100 vues</span>
+                  <button class="spot-watch-btn" data-video="../assets/videos/spots/sarova-hotel.mp4" data-title="L'hospitalité kényane d'exception - Sarova Hotels">
+                    Regarder →
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Spot 6 : Somdia -->
+          <div class="col-md-6 col-lg-4 spots-grid-item" data-spot-type="tv">
+            <article class="spot-card">
+              <div class="spot-thumb" data-video="../assets/videos/spots/somdia.mp4">
+                <img src="../assets/videos/spots/somdia-thumb.jpg" alt="Spot publicitaire Somdia" loading="lazy">
+                <span class="spot-type-badge">Spot TV</span>
+                <button class="spot-play-btn" aria-label="Lire le spot Somdia"></button>
+                <span class="spot-duration">00:50</span>
+              </div>
+              <div class="spot-body">
+                <span class="spot-client">Groupe Somdia</span>
+                <h3>Le sucre et la farine du Mali</h3>
+                <p>Spot institutionnel présentant les activités du groupe dans la production sucrière et céréalière.</p>
+                <div class="spot-meta">
+                  <span class="spot-views">👁 18 700 vues</span>
+                  <button class="spot-watch-btn" data-video="../assets/videos/spots/somdia.mp4" data-title="Le sucre et la farine du Mali - Groupe Somdia">
+                    Regarder →
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Spot 7 : AJFTPE (Association) -->
+          <div class="col-md-6 col-lg-4 spots-grid-item" data-spot-type="radio">
+            <article class="spot-card">
+              <div class="spot-thumb" data-video="../assets/videos/spots/ajftpe-radio.mp3" data-audio="true">
+                <img src="../assets/videos/spots/ajftpe-thumb.jpg" alt="Spot radio AJFTPE" loading="lazy">
+                <span class="spot-type-badge">Spot Radio</span>
+                <button class="spot-play-btn" aria-label="Écouter le spot AJFTPE"></button>
+                <span class="spot-duration">00:30</span>
+              </div>
+              <div class="spot-body">
+                <span class="spot-client">AJFTPE</span>
+                <h3>Ensemble pour l'environnement</h3>
+                <p>Spot radio de sensibilisation pour la préservation de l'environnement et la lutte contre la déforestation.</p>
+                <div class="spot-meta">
+                  <span class="spot-views">👁 6 400 écoutes</span>
+                  <button class="spot-watch-btn" data-video="../assets/videos/spots/ajftpe-radio.mp3" data-audio="true" data-title="Ensemble pour l'environnement - AJFTPE">
+                    Écouter →
+                  </button>
+                </div>
+              </div>
+            </article>
           </div>
 
         </div>
@@ -365,6 +956,21 @@
     </section>
   </main>
 
+  <!-- ===== MODAL VIDÉO ===== -->
+  <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Lecteur vidéo">
+    <div class="video-modal-content">
+      <button class="video-modal-close" id="videoModalClose" aria-label="Fermer la vidéo">×</button>
+      <video id="videoPlayer" controls playsinline preload="metadata">
+        <source src="" type="video/mp4">
+        Votre navigateur ne supporte pas la lecture vidéo.
+      </video>
+      <div class="video-modal-info">
+        <h4 id="videoTitle">Titre du spot</h4>
+        <p id="videoDescription">Description du spot publicitaire</p>
+      </div>
+    </div>
+  </div>
+
   <!-- ===== FOOTER AVEC LOGO ===== -->
   <footer class="site-footer">
     <div class="container">
@@ -438,14 +1044,13 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/main.js"></script>
   <script>
-    // Script de filtrage des réalisations
+    // ===== SCRIPT DE FILTRAGE DES RÉALISATIONS =====
     document.addEventListener('DOMContentLoaded', function() {
       const filterButtons = document.querySelectorAll('[data-filter]');
       const realisationItems = document.querySelectorAll('.realisation-item');
 
       filterButtons.forEach(button => {
         button.addEventListener('click', function() {
-          // Retirer la classe active de tous les boutons
           filterButtons.forEach(btn => btn.classList.remove('active'));
           btn.classList.add('active');
 
@@ -461,7 +1066,7 @@
         });
       });
 
-      // Script pour les compteurs
+      // ===== SCRIPT POUR LES COMPTEURS =====
       const counters = document.querySelectorAll('[data-counter]');
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -487,6 +1092,93 @@
       }, { threshold: 0.5 });
 
       counters.forEach(counter => observer.observe(counter));
+
+      // ===== SCRIPT SPOTS PUBLICITAIRES - FILTRAGE =====
+      const spotFilterButtons = document.querySelectorAll('[data-spot-filter]');
+      const spotItems = document.querySelectorAll('.spots-grid-item');
+
+      spotFilterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          spotFilterButtons.forEach(btn => btn.classList.remove('active'));
+          btn.classList.add('active');
+
+          const filter = this.getAttribute('data-spot-filter');
+
+          spotItems.forEach(item => {
+            if (filter === 'all' || item.getAttribute('data-spot-type') === filter) {
+              item.classList.remove('hidden');
+            } else {
+              item.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // ===== SCRIPT SPOTS PUBLICITAIRES - MODAL VIDÉO =====
+      const videoModal = document.getElementById('videoModal');
+      const videoPlayer = document.getElementById('videoPlayer');
+      const videoTitle = document.getElementById('videoTitle');
+      const videoDescription = document.getElementById('videoDescription');
+      const videoModalClose = document.getElementById('videoModalClose');
+
+      // Ouvrir la modal au clic sur le thumbnail ou le bouton play
+      document.querySelectorAll('.spot-thumb, .spot-watch-btn').forEach(element => {
+        element.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          const videoSrc = this.getAttribute('data-video') || this.closest('.spot-card').querySelector('.spot-thumb').getAttribute('data-video');
+          const title = this.getAttribute('data-title') || this.closest('.spot-card').querySelector('.spot-body h3').textContent;
+          const description = this.closest('.spot-card').querySelector('.spot-body p').textContent;
+          const isAudio = this.getAttribute('data-audio') === 'true' || 
+                         this.closest('.spot-card').querySelector('.spot-thumb').getAttribute('data-audio') === 'true';
+
+          if (videoSrc) {
+            videoPlayer.src = videoSrc;
+            videoTitle.textContent = title;
+            videoDescription.textContent = description;
+            
+            // Adapter pour les fichiers audio
+            if (isAudio) {
+              videoPlayer.style.background = 'linear-gradient(135deg, #f5a315 0%, #ffb52e 100%)';
+              videoPlayer.style.minHeight = '200px';
+            } else {
+              videoPlayer.style.background = '#000';
+              videoPlayer.style.minHeight = 'auto';
+            }
+            
+            videoModal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+            
+            // Lancer la lecture automatiquement
+            videoPlayer.play().catch(err => console.log('Lecture automatique bloquée:', err));
+          }
+        });
+      });
+
+      // Fermer la modal
+      function closeVideoModal() {
+        videoModal.classList.remove('show');
+        videoPlayer.pause();
+        videoPlayer.currentTime = 0;
+        videoPlayer.src = '';
+        document.body.style.overflow = '';
+      }
+
+      videoModalClose.addEventListener('click', closeVideoModal);
+
+      // Fermer en cliquant en dehors de la vidéo
+      videoModal.addEventListener('click', function(e) {
+        if (e.target === videoModal) {
+          closeVideoModal();
+        }
+      });
+
+      // Fermer avec la touche Échap
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && videoModal.classList.contains('show')) {
+          closeVideoModal();
+        }
+      });
     });
   </script>
 </body>
