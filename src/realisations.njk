@@ -1,0 +1,28 @@
+---
+layout: base.njk
+titre: Réalisations et spots publicitaires
+description: Sites web, boutiques en ligne, campagnes, identités visuelles et spots publicitaires réalisés par DH TECH.
+---
+{% import "macros.njk" as m with context %}
+{{ m.entetePage("Nos réalisations", "Des sites, des campagnes, des identités et des spots pour des entreprises et des associations.") }}
+<section class="cadre bloc">
+  <h2>Projets</h2>
+  <div class="filtres" role="group" aria-label="Filtrer les projets" hidden>
+    <button type="button" data-filtre="" aria-pressed="true">Tous</button><button type="button" data-filtre="web" aria-pressed="false">Sites web</button><button type="button" data-filtre="marketing" aria-pressed="false">Communication</button><button type="button" data-filtre="design" aria-pressed="false">Identité visuelle</button>
+  </div>
+  <div class="projets">{% for p in projets %}{{ m.projet(p, "h3") }}{% endfor %}</div>
+</section>
+<section class="bloc sombre" id="spots">
+  <div class="cadre">
+    <h2>Spots publicitaires</h2>
+    <ul class="spots">{% for s in spots %}<li>
+      <p class="genre">{{ s.support }}, {{ s.duree }}</p><h3>{{ s.client }}</h3><p>{{ s.titre }}</p>
+      {% if s.lien %}<a class="btn" href="{{ s.lien }}" target="_blank" rel="noopener">{% if s.support == "Radio" %}Écouter{% else %}Regarder{% endif %}<span class="sr"> le spot {{ s.client }} (nouvel onglet)</span></a>{% else %}<p class="attente">{% if s.support == "Radio" %}Audio{% else %}Vidéo{% endif %} bientôt disponible</p>{% endif %}
+    </li>{% endfor %}</ul>
+  </div>
+</section>
+<section class="cadre bloc">
+  <h2>Ce que disent nos clients</h2>
+  <div class="temoignages">{% for t in temoignages %}{{ m.temoignage(t) }}{% endfor %}</div>
+</section>
+{{ m.appel("Votre projet, ensuite ?", "Racontez-nous ce que vous préparez.") }}

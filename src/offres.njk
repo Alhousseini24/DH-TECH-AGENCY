@@ -1,0 +1,11 @@
+---
+layout: base.njk
+titre: Offres intégrées à composer
+description: Présence numérique, développement et suivi, communication et vidéo, accompagnement IA. Des offres DH TECH à composer selon votre besoin.
+---
+{% import "macros.njk" as m with context %}
+{{ m.entetePage("Des offres à composer", "Chaque offre réunit des prestations qui se complètent. Rien n'est imposé : retirez, ajoutez, ou commandez une seule prestation.") }}
+<div class="cadre bloc offres">
+{% for o in offres %}<section id="{{ o.slug }}"><div><h2>{{ o.nom }}</h2><p>{{ o.pour }}</p></div><div><h3>Vous pouvez y mettre</h3><ul class="coches">{% for x in o.options %}<li>{{ x }}</li>{% endfor %}</ul></div><p><a class="btn" href="{{ '/devis/' | url }}?offre={{ o.slug }}">Demander un devis<span class="sr"> pour {{ o.nom }}</span></a></p></section>{% endfor %}
+</div>
+{{ m.appel("Une seule prestation vous suffit ?", "C'est possible. Consultez les expertises ou écrivez-nous directement.") }}

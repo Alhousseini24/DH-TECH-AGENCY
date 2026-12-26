@@ -1,0 +1,20 @@
+---
+layout: base.njk
+titre: Demander un devis gratuit
+description: Décrivez votre projet à DH TECH et recevez un devis gratuit et sans engagement. Sites, logiciels, communication, vidéo et IA.
+---
+{% import "macros.njk" as m with context %}
+{{ m.entetePage("Demander un devis", "Gratuit et sans engagement. Remplissez ce que vous savez déjà, nous compléterons ensemble.") }}
+<section class="cadre bloc etroit">
+<form class="formulaire" data-whatsapp="{{ site.whatsapp }}" data-objet="Demande de devis" action="https://wa.me/{{ site.whatsapp }}" method="get">
+  <p class="large note">Les champs sont obligatoires, sauf mention « facultatif ».</p>
+  <p><label for="nom">Votre nom</label><input id="nom" data-libelle="Nom" autocomplete="name" required></p>
+  <p><label for="organisation">Entreprise ou organisation (facultatif)</label><input id="organisation" data-libelle="Organisation" autocomplete="organization"></p>
+  <p><label for="service">Service recherché</label><select id="service" data-libelle="Service" required>{{ m.choixService(poles) }}</select></p>
+  <p><label for="offre">Offre intégrée (facultatif)</label><select id="offre" data-libelle="Offre"><option value="">Aucune</option>{% for o in offres %}<option value="{{ o.slug }}">{{ o.nom }}</option>{% endfor %}</select></p>
+  <p><label for="budget">Budget (facultatif)</label><select id="budget" data-libelle="Budget"><option value="">À définir</option><option>Moins de 250 000 FCFA</option><option>250 000 à 500 000 FCFA</option><option>500 000 à 1 000 000 FCFA</option><option>1 000 000 à 5 000 000 FCFA</option><option>Plus de 5 000 000 FCFA</option></select></p>
+  <p><label for="delai">Délai souhaité (facultatif)</label><input id="delai" data-libelle="Délai"></p>
+  <p class="large"><label for="message">Votre projet</label><textarea id="message" name="text" data-libelle="Projet" rows="7" required></textarea></p>
+  <p class="large"><button class="btn" type="submit">Continuer sur WhatsApp</button></p>
+  <p class="large note" role="status">Votre demande s'ouvre dans WhatsApp, prête à envoyer. Rien n'est enregistré sur ce site.</p>
+</form></section>

@@ -1,0 +1,28 @@
+{% macro photo(nom, alt, tailles, prioritaire) %}<img src="{{ ('/assets/img/' + nom + '-640.webp') | url }}" srcset="{{ ('/assets/img/' + nom + '-640.webp') | url }} 640w, {{ ('/assets/img/' + nom + '-1280.webp') | url }} 1280w" sizes="{{ tailles }}" width="1280" height="853" alt="{{ alt }}"{% if prioritaire %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>{% endmacro %}
+
+{% macro entetePage(titre, intro) %}<section class="tete sombre"><div class="cadre"><h1>{{ titre }}</h1><p class="chapo">{{ intro }}</p></div></section>{% endmacro %}
+
+{% macro appel(titre, texte, service) %}<section class="appel"><div class="cadre"><div><h2>{{ titre }}</h2><p>{{ texte }}</p></div><p class="actions"><a class="btn clair" href="{{ '/devis/' | url }}{% if service %}?service={{ service }}{% endif %}">Demander un devis</a> <a class="btn contour" href="{{ '/contact/' | url }}">Nous contacter</a></p></div></section>{% endmacro %}
+
+{% macro projet(p, h) %}<article class="projet" data-type="{{ p.type }}">
+  {% if p.image %}{{ photo(p.image, "Aperçu du projet " + p.nom, "(min-width: 900px) 33vw, 100vw") }}{% else %}<div class="vignette"><img src="{{ ('/assets/logos/' + p.logo + '.webp') | url }}" width="320" height="200" alt="Logo {{ p.nom }}" loading="lazy"></div>{% endif %}
+  <p class="genre">{{ p.genre }}</p>
+  <{{ h }}>{{ p.nom }}</{{ h }}>
+  <p>{{ p.texte }}</p>
+  {% if p.resultat %}<p class="resultat">{{ p.resultat }}</p>{% endif %}
+  {% if p.lien %}<a href="{{ p.lien }}" target="_blank" rel="noopener">Voir le site<span class="sr"> {{ p.nom }} (nouvel onglet)</span></a>{% endif %}
+</article>{% endmacro %}
+
+{% macro temoignage(t) %}<figure class="temoignage"><blockquote><p>«&nbsp;{{ t.texte }}&nbsp;»</p></blockquote><figcaption><strong>{{ t.nom }}</strong><br>{{ t.role }}</figcaption></figure>{% endmacro %}
+
+{% macro choixService(poles) %}<option value="">Choisir</option>
+{% for p in poles %}{% if not p.preparation %}<option value="{{ p.slug }}">{{ p.court }}</option>{% endif %}{% endfor %}
+<option value="ia">Intelligence artificielle</option><option value="formation">Formation</option><option value="documents">Rédaction de documents</option><option value="plusieurs">Plusieurs besoins, ou je ne sais pas encore</option>{% endmacro %}
+
+{% macro formCourt(whatsapp, poles) %}<form class="formulaire" data-whatsapp="{{ whatsapp }}" action="https://wa.me/{{ whatsapp }}" method="get">
+  <p><label for="nom">Votre nom</label><input id="nom" data-libelle="Nom" autocomplete="name" required></p>
+  <p><label for="service">Votre besoin</label><select id="service" data-libelle="Besoin" required>{{ choixService(poles) }}</select></p>
+  <p class="large"><label for="message">Votre message</label><textarea id="message" name="text" data-libelle="Message" rows="5" required></textarea></p>
+  <p class="large"><button class="btn" type="submit">Continuer sur WhatsApp</button></p>
+  <p class="large note" role="status">Votre message s'ouvre dans WhatsApp, prêt à envoyer. Rien n'est enregistré sur ce site.</p>
+</form>{% endmacro %}

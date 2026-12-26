@@ -1,0 +1,14 @@
+---
+layout: base.njk
+titre: Mentions légales
+description: Éditeur, directeur de la publication, hébergement et conditions d'utilisation du site de DH TECH.
+---
+{% import "macros.njk" as m with context %}
+{{ m.entetePage("Mentions légales", "Informations sur l'éditeur et l'utilisation de ce site.") }}
+<div class="cadre bloc etroit prose">
+<h2>Éditeur</h2><p>DH TECH, {{ site.adresse }}.<br>Téléphone : <a href="tel:{{ site.tel.lien }}">{{ site.tel.affiche }}</a></p>
+<h2>Directeur de la publication</h2><p>Alhousseini Aboubacrine DICKO, fondateur de DH TECH.</p>
+<h2>Hébergement</h2><p>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+<h2>Propriété intellectuelle</h2><p>Les contenus de DH TECH ne peuvent pas être reproduits sans accord écrit. Les noms et logos des clients appartiennent à leurs propriétaires.</p>
+<h2>Utilisation du site</h2><p>Les informations sont données à titre indicatif. Seul un devis accepté engage DH TECH.</p>
+</div>

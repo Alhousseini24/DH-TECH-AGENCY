@@ -1,0 +1,16 @@
+---
+layout: base.njk
+titre: À propos et équipe
+description: DH TECH réunit développeurs, communicants et créatifs à Bamako. Découvrez l'équipe fondée par Alhousseini Aboubacrine DICKO.
+---
+{% import "macros.njk" as m with context %}
+{{ m.entetePage("Une équipe, de l'outil à l'image", "DH TECH réunit à Bamako des personnes qui développent, qui communiquent et qui créent. Vous n'avez pas à coordonner plusieurs prestataires.") }}
+<section class="cadre bloc deux">
+  <div><h2>Notre mission</h2><p class="chapo">Aider les entreprises, les associations et les institutions à mieux travailler avec le numérique, et à mieux se faire connaître.</p></div>
+  <dl class="engagements"><div><dt>Partir du besoin réel</dt><dd>Une solution adaptée, sans superflu.</dd></div><div><dt>Rester simple</dt><dd>Des outils que vos équipes peuvent prendre en main.</dd></div><div><dt>Écrire les engagements</dt><dd>Périmètre, livrables et délais sont fixés avant de commencer.</dd></div><div><dt>Rester présent</dt><dd>La livraison n'est pas la fin de la relation.</dd></div></dl>
+</section>
+<section class="bloc teinte" id="equipe"><div class="cadre">
+  <h2>L'équipe</h2>
+  <ul class="equipe">{% for e in equipe %}<li><img src="{{ ('/assets/equipe/' + e.photo + '.webp') | url }}" width="480" height="600" alt="Portrait de {{ e.nom }}" loading="lazy"><h3>{{ e.nom }}</h3><p>{{ e.role }}</p></li>{% endfor %}</ul>
+</div></section>
+{{ m.appel("Faisons connaissance", "Un appel ou un message suffit pour commencer.") }}

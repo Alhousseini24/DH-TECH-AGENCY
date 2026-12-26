@@ -1,70 +1,33 @@
-# DH TECH AGENCY — Site Officiel
+# Site DH TECH
 
-**Le digital au service de votre croissance**
+Site vitrine statique, construit avec [Eleventy](https://www.11ty.dev/) à partir du dossier `src/`.
 
-Site institutionnel et commercial de DH TECH AGENCY (Mali). Conçu **SEO-first** selon l'architecture HTML5 + CSS3 + JavaScript + Bootstrap recommandée par le cahier des charges.
+## Commandes
 
-## 🎨 Identité visuelle
-- **Noir** `#050505` — sophistication, autorité, technologie
-- **Blanc** `#ffffff` — lisibilité, clarté
-- **Orange** `#f5a315` — action, énergie, innovation
-
-## 📁 Structure
-
-```
-dh-tech-agency/
-├── index.html
-├── 404.html
-├── robots.txt
-├── sitemap.xml
-├── manifest.webmanifest
-├── favicon.ico
-├── css/          (variables, main, responsive)
-├── js/           (main, forms, analytics)
-├── assets/       (images, logos, icons, fonts)
-└── pages/
-    ├── a-propos.html
-    ├── services.html
-    ├── realisations.html
-    ├── etudes-de-cas.html
-    ├── blog.html
-    ├── equipe.html
-    ├── faq.html
-    ├── contact.html
-    ├── devis.html
-    ├── documents.html
-    ├── rendez-vous.htmlb
-    ├── mentions-legales.html
-    ├── politique-confidentialite.html
-    ├── cgu.html
-    └── services/  (10 pages service)
-```
-
-## 🚀 Lancer le site
-Ouvrez simplement `index.html` dans un navigateur, ou lancez un serveur local :
 ```bash
-# Python
-python -m http.server 8080
-
-# Ou Node
-npx serve .
+npm install     # une seule fois
+npm run dev     # aperçu local : http://localhost:8080/DH-TECH-AGENCY/
+npm run build   # génère le site dans _site/
 ```
 
-## 🔍 SEO inclus
-- Meta descriptions uniques par page
-- URL propres et courtes
-- Données structurées JSON-LD (Organization, LocalBusiness, WebSite, FAQ)
-- Robots.txt + sitemap.xml
-- Open Graph / X Cards
-- Structure sémantique HTML5
+## Où modifier les contenus
 
-## ⚙️ Configuration
-- **WhatsApp / Téléphone** : `+223 70-19-16-24`
-- **Email** : `contact@dhtechagency.com`
-- **Localisation** : Tombouctou, Mali
-- **Analytics** : renseignez votre ID GA4 dans `js/analytics.js`
+| Contenu | Fichier |
+|---|---|
+| Téléphones, email, adresse, réseaux sociaux, menu | `src/_data/site.js` |
+| Liens des spots publicitaires | `src/_data/spots.js` |
+| Projets | `src/_data/projets.js` |
+| Témoignages, clients, équipe | `src/_data/temoignages.js`, `clients.js`, `equipe.js` |
+| Pôles et prestations | `src/_data/poles.js` |
+| Offres et questions fréquentes | `src/_data/offres.js`, `faq.js` |
 
-## 📌 À personnaliser
-- Remplacer les contenus de démonstration (portfolio, équipe, blog) par les données réelles
-- Ajouter les liens réels des réseaux sociaux
-- Valider le nom de domaine final
+Pour ouvrir le pôle cybersécurité : retirer `preparation: true` dans `poles.js`, ajouter une image et des livrables, puis revoir ses textes et la question correspondante dans `faq.js`.
+
+## Mise en ligne
+
+Le workflow `.github/workflows/deploy.yml` publie le site à chaque envoi sur `main`.
+Réglage à faire une fois : GitHub, Settings, Pages, Source : **GitHub Actions**.
+
+## Ancien site
+
+`index.html`, `404.html`, `pages/`, `css/`, `js/` et `assets/` à la racine sont l'ancien site. Ils ne sont pas publiés par Eleventy et pourront être supprimés après la mise en ligne.

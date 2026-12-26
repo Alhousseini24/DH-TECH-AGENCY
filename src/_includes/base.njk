@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ titre }} | {{ site.nom }}</title>
+  <meta name="description" content="{{ description }}">
+  {% if nonIndexe %}<meta name="robots" content="noindex">{% else %}<link rel="canonical" href="{{ site.url }}{{ page.url }}">{% endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="{{ site.nom }}">
+  <meta property="og:title" content="{{ titre }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:image" content="{{ site.url }}/assets/partage.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1C1412">
+  <link rel="icon" type="image/png" href="{{ '/assets/favicon.png' | url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/icone-180.png' | url }}">
+  <link rel="preload" href="{{ '/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/css/style.css' | url }}">
+  {% if page.url == "/" %}<script type="application/ld+json">{{ {
+    "@context": "https://schema.org", "@type": "ProfessionalService", "name": site.nom, "url": site.url + "/",
+    "image": site.url + "/assets/partage.jpg", "logo": site.url + "/assets/icone-512.png", "telephone": site.tel.lien,
+    "founder": { "@type": "Person", "name": "Alhousseini Aboubacrine DICKO" },
+    "address": { "@type": "PostalAddress", "streetAddress": "Hippodrome", "addressLocality": "Bamako", "addressCountry": "ML" }
+  } | json | safe }}</script>{% endif %}
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <header class="entete">
+    <div class="cadre">
+      <a class="marque" href="{{ '/' | url }}"><img src="{{ '/assets/logo-dh.webp' | url }}" alt="" width="61" height="40"> {{ site.nom }}</a>
+      <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" aria-label="Menu principal">
+        {% for m in site.menu %}<a href="{{ m.lien | url }}"{% if m.lien == page.url %} aria-current="page"{% elif m.lien in page.url %} class="actif"{% endif %}>{{ m.nom }}</a>
+        {% endfor %}<a class="btn" href="{{ '/devis/' | url }}">Demander un devis</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenu">
+{{ content | safe }}
+  </main>
+  <footer class="pied sombre">
+    <div class="cadre">
+      <div>
+        <p class="marque"><img src="{{ '/assets/logo-dh.webp' | url }}" alt="" width="61" height="40"> {{ site.nom }}</p>
+        <p>Outils numériques, communication et production audiovisuelle à Bamako.</p>
+      </div>
+      <nav aria-label="Expertises">
+        <h2>Expertises</h2>
+        {% for p in poles %}<a href="{{ ('/expertises/' + p.slug + '/') | url }}">{{ p.court }}</a>{% endfor %}
+        <a href="{{ '/expertises/intelligence-artificielle/' | url }}">Intelligence artificielle</a>
+      </nav>
+      <nav aria-label="Autres pages">
+        <h2>{{ site.nom }}</h2>
+        <a href="{{ '/realisations/' | url }}">Réalisations</a>
+        <a href="{{ '/a-propos/' | url }}">À propos</a>
+        <a href="{{ '/formation/' | url }}">Formation</a>
+        <a href="{{ '/documents/' | url }}">Rédaction de documents</a>
+        <a href="{{ '/mentions-legales/' | url }}">Mentions légales</a>
+        <a href="{{ '/confidentialite/' | url }}">Confidentialité</a>
+      </nav>
+      <div>
+        <h2>Contact</h2>
+        <a href="tel:{{ site.tel.lien }}">{{ site.tel.affiche }}</a>
+        <a href="tel:{{ site.tel2.lien }}">{{ site.tel2.affiche }}</a>
+        <a href="https://wa.me/{{ site.whatsapp }}">WhatsApp</a>
+        {% if site.email %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}
+        {% for r in site.reseaux %}<a href="{{ r.lien }}">{{ r.nom }}</a>{% endfor %}
+        <p>{{ site.adresse }}</p>
+      </div>
+    </div>
+    <p class="cadre copie">© {{ site.annee }} {{ site.nom }}</p>
+  </footer>
+  <script src="{{ '/js/site.js' | url }}" defer></script>
+</body>
+</html>

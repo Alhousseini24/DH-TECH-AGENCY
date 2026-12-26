@@ -1,0 +1,9 @@
+---
+layout: base.njk
+titre: Formations au numérique
+description: Formations pratiques en développement web, IA, bureautique, création de contenus et réseaux sociaux. DH TECH, à Bamako.
+---
+{% import "macros.njk" as m with context %}
+{{ m.entetePage("Formations au numérique", "En complément de nos services, nous formons des équipes et des particuliers, par la pratique.") }}
+<section class="cadre bloc deux"><div><h2>Thèmes proposés</h2><ul class="coches"><li>Développement web</li><li>Intelligence artificielle au quotidien</li><li>Outils numériques et bureautique</li><li>Création de contenus, graphisme et montage</li><li>Gestion des réseaux sociaux</li></ul><p>Le programme, la durée et le nombre de participants sont définis selon votre niveau et vos objectifs.</p></div>{{ m.photo("formation", "", "(min-width: 900px) 50vw, 100vw") }}</section>
+{{ m.appel("Former votre équipe ?", "Indiquez-nous le thème et le nombre de participants.", "formation") }}

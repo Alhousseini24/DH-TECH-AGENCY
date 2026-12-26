@@ -1,0 +1,6 @@
+---
+pagination: { data: redirections, size: 1, alias: r }
+permalink: "/pages/{{ r.de }}.html"
+eleventyExcludeFromCollections: true
+---
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Page déplacée | DH TECH</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={{ r.vers | url }}"></head><body><p>Cette page a été déplacée : <a href="{{ r.vers | url }}">continuer</a>.</p></body></html>

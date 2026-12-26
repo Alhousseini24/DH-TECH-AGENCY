@@ -1,0 +1,18 @@
+---
+layout: base.njk
+titre: Contact
+description: Contactez DH TECH à Bamako par téléphone ou WhatsApp. Hippodrome, Bamako, Mali.
+---
+{% import "macros.njk" as m with context %}
+{{ m.entetePage("Parlons-en", "Le plus rapide est de nous écrire sur WhatsApp ou de nous appeler.") }}
+<section class="cadre bloc deux">
+  <div class="coordonnees">
+    <h2>Nos coordonnées</h2>
+    <p>Téléphone principal et WhatsApp<br><a class="numero" href="tel:{{ site.tel.lien }}">{{ site.tel.affiche }}</a></p>
+    <p>Second numéro<br><a class="numero" href="tel:{{ site.tel2.lien }}">{{ site.tel2.affiche }}</a></p>
+    {% if site.email %}<p>Email<br><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>{% endif %}
+    <p>Adresse<br>{{ site.adresse }}</p>
+    <p>Horaires<br>{% for h in site.horaires %}{{ h }}<br>{% endfor %}</p>
+  </div>
+  <div><h2>Écrire un message</h2>{{ m.formCourt(site.whatsapp, poles) }}</div>
+</section>

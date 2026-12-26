@@ -1,0 +1,83 @@
+---
+layout: base.njk
+titre: Sites, logiciels, communication et vidéo à Bamako
+description: DH TECH crée des sites et des logiciels, anime votre communication et produit vos vidéos, à Bamako. Une seule prestation ou un accompagnement complet.
+---
+{% import "macros.njk" as m with context %}
+<section class="accroche sombre">
+  <div class="texte">
+    <h1><span>Vos outils numériques. </span><span>Votre image. </span><span>Une seule équipe.</span></h1>
+    <p class="chapo">DH TECH crée des sites et des logiciels, anime votre communication et produit vos vidéos, à Bamako.</p>
+    <p class="actions"><a class="btn" href="{{ '/devis/' | url }}">Demander un devis</a> <a class="btn contour" href="https://wa.me/{{ site.whatsapp }}">Écrire sur WhatsApp</a></p>
+  </div>
+  <figure>{{ m.photo("maria-shop", "Boutique en ligne Maria Shop affichée sur un ordinateur et un téléphone", "(min-width: 900px) 52vw, 100vw", true) }}<figcaption>Maria Shop, boutique en ligne réalisée par DH TECH</figcaption></figure>
+</section>
+
+<section class="cadre bloc">
+  <h2>Vous reconnaissez l'une de ces situations ?</h2>
+  <ul class="situations">
+    <li><strong>«&nbsp;Tout est dans des cahiers et des fichiers.&nbsp;»</strong> Le suivi des clients, des ventes ou des stocks prend trop de temps.</li>
+    <li><strong>«&nbsp;Notre site ne nous ressemble plus.&nbsp;»</strong> Il est lent, ancien, difficile à lire sur téléphone, ou il n'existe pas.</li>
+    <li><strong>«&nbsp;On publie quand on y pense.&nbsp;»</strong> Vos pages sont irrégulières et les messages restent sans réponse.</li>
+    <li><strong>«&nbsp;Nos visuels ne sont pas à la hauteur.&nbsp;»</strong> Votre travail est bon, mais vos photos et vos vidéos ne le montrent pas.</li>
+  </ul>
+</section>
+
+<section class="cadre bloc">
+  <h2>Quatre pôles, à choisir séparément ou ensemble</h2>
+  <div class="poles">
+    {% for p in poles %}<a class="pole{% if p.preparation %} preparation{% endif %}" href="{{ ('/expertises/' + p.slug + '/') | url }}">
+      {% if p.image %}{{ m.photo(p.image, "", "(min-width: 900px) 33vw, 100vw") }}{% endif %}
+      <span class="corps">{% if p.preparation %}<span class="etat">En préparation</span>{% endif %}<strong>{{ p.court }}</strong> <span>{{ p.resume }}</span></span>
+    </a>{% endfor %}
+  </div>
+</section>
+
+<section class="ia">
+  <div class="cadre">
+    <h2>L'intelligence artificielle, au service de chaque pôle</h2>
+    <div>
+      <p>Un assistant qui répond aux questions fréquentes, un outil qui résume vos documents, un agent intégré à votre logiciel : l'IA est utile quand elle règle un problème précis. Nous vous aidons à choisir, à intégrer et à prendre en main.</p>
+      <p><a class="btn sombre-btn" href="{{ '/expertises/intelligence-artificielle/' | url }}">Voir ce que l'IA peut faire</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="cadre bloc">
+  <h2>Des offres à composer</h2>
+  <p class="chapo">Quatre points de départ. Vous gardez ce qui vous sert, vous retirez le reste.</p>
+  <div class="liste-offres">
+    {% for o in offres %}<a href="{{ '/offres/' | url }}#{{ o.slug }}"><strong>{{ o.nom }}</strong><span>{{ o.pour }}</span></a>{% endfor %}
+  </div>
+</section>
+
+<section class="bloc teinte">
+  <div class="cadre">
+    <h2>Quelques réalisations</h2>
+    <div class="projets">{% for p in projets.slice(1, 4) %}{{ m.projet(p, "h3") }}{% endfor %}</div>
+    <p><a class="suite" href="{{ '/realisations/' | url }}">Voir toutes les réalisations</a></p>
+    <div class="temoignages">{% for t in temoignages.slice(0, 3) %}{{ m.temoignage(t) }}{% endfor %}</div>
+  </div>
+</section>
+
+<section class="cadre bloc">
+  <h2>Ils nous font confiance</h2>
+  <ul class="logos">{% for c in clients %}<li><img src="{{ ('/assets/logos/' + c.logo + '.webp') | url }}" alt="{{ c.nom }}" width="320" height="200" loading="lazy"></li>{% endfor %}</ul>
+</section>
+
+<section class="cadre bloc">
+  <h2>Comment nous travaillons</h2>
+  <ol class="methode">{% for e in methode %}<li><h3>{{ e.nom }}</h3><p>{{ e.texte }}</p></li>{% endfor %}</ol>
+</section>
+
+<section class="bloc teinte">
+  <div class="cadre deux">
+    <div>
+      <h2>Parlons de votre projet</h2>
+      <p class="chapo">Quelques lignes suffisent pour commencer.</p>
+      <p>Vous préférez appeler ? <a href="tel:{{ site.tel.lien }}">{{ site.tel.affiche }}</a></p>
+      <p>Nous proposons aussi des <a href="{{ '/formation/' | url }}">formations au numérique</a>.</p>
+    </div>
+    {{ m.formCourt(site.whatsapp, poles) }}
+  </div>
+</section>

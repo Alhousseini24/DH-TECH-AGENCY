@@ -1,0 +1,11 @@
+---
+layout: base.njk
+permalink: /404.html
+titre: Page introuvable
+description: Cette page n'existe pas ou a changé d'adresse.
+nonIndexe: true
+eleventyExcludeFromCollections: true
+---
+{% import "macros.njk" as m with context %}
+{{ m.entetePage("Cette page est introuvable", "Elle a peut-être changé d'adresse.") }}
+<p class="cadre bloc actions"><a class="btn" href="{{ '/' | url }}">Retour à l'accueil</a> <a class="btn contour" href="{{ '/expertises/' | url }}">Voir nos expertises</a></p>

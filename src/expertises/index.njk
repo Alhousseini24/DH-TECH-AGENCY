@@ -1,0 +1,18 @@
+---
+layout: base.njk
+titre: Expertises numériques et audiovisuelles
+description: Logiciels et sites web, communication et marketing, vidéo et création, intelligence artificielle. Les expertises de DH TECH à Bamako.
+---
+{% import "macros.njk" as m with context %}
+{{ m.entetePage("Nos expertises", "Chaque prestation peut être commandée seule. Choisissez le pôle qui correspond à votre besoin.") }}
+<div class="cadre bloc expertises">
+{% for p in poles %}<section{% if p.preparation %} class="preparation"{% endif %}>
+  <div><h2><a href="{{ ('/expertises/' + p.slug + '/') | url }}">{{ p.nom }}</a></h2>{% if p.preparation %}<p class="etat">En préparation</p>{% endif %}<p>{{ p.resume }}</p></div>
+  <ul>{% for s in p.prestations %}<li>{{ s.nom }}</li>{% endfor %}</ul>
+</section>{% endfor %}
+<section>
+  <div><h2><a href="{{ '/expertises/intelligence-artificielle/' | url }}">Intelligence artificielle</a></h2><p>Une expertise transversale, qui complète les autres pôles.</p></div>
+  <ul><li>Conseil en adoption</li><li>Intégration d'outils</li><li>Assistants et chatbots</li><li>Agents IA</li></ul>
+</section>
+</div>
+{{ m.appel("Vous hésitez entre plusieurs services ?", "Décrivez votre situation : nous vous dirons par où commencer.", "plusieurs") }}

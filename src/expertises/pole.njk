@@ -1,0 +1,27 @@
+---
+layout: base.njk
+pagination: { data: poles, size: 1, alias: pole }
+permalink: "/expertises/{{ pole.slug }}/"
+eleventyComputed:
+  titre: "{{ pole.nom }}"
+  description: "{{ pole.resume }} DH TECH, à Bamako."
+---
+{% import "macros.njk" as m with context %}
+{{ m.entetePage(pole.titre, pole.intro) }}
+<section class="cadre bloc">
+  <h2>{% if pole.preparation %}Ce que nous préparons{% else %}Ce que nous pouvons faire pour vous{% endif %}</h2>
+  <dl class="prestations">{% for s in pole.prestations %}<div><dt>{{ s.nom }}</dt><dd>{{ s.texte }}</dd></div>{% endfor %}</dl>
+</section>
+{% if pole.preparation %}
+<section class="bloc teinte"><div class="cadre etroit">
+  <h2>Pourquoi l'annoncer dès maintenant ?</h2>
+  <p>Ces prestations ne sont pas disponibles aujourd'hui, et nous préférons le dire clairement. Aucun test ne sera mené sans autorisation écrite, et personne ne peut garantir une sécurité absolue.</p>
+  <p>Vous voulez être informé de l'ouverture du pôle ? <a href="https://wa.me/{{ site.whatsapp }}?text=Bonjour%20DH%20TECH%2C%20informez-moi%20de%20l%27ouverture%20du%20p%C3%B4le%20cybers%C3%A9curit%C3%A9.">Écrivez-nous sur WhatsApp</a>.</p>
+</div></section>
+{% else %}
+<section class="bloc teinte"><div class="cadre deux">
+  <div><h2>Ce que vous recevez</h2><ul class="coches">{% for l in pole.livrables %}<li>{{ l }}</li>{% endfor %}</ul><p>Le contenu exact est fixé dans le devis.</p></div>
+  {{ m.photo(pole.image, "", "(min-width: 900px) 50vw, 100vw") }}
+</div></section>
+{{ m.appel("Un projet en tête ?", "Dites-nous ce que vous voulez obtenir, nous vous répondons avec une proposition.", pole.slug) }}
+{% endif %}

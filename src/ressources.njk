@@ -1,0 +1,11 @@
+---
+layout: base.njk
+titre: Ressources et questions fréquentes
+description: Prix, délais, maintenance, intelligence artificielle. Les réponses de DH TECH aux questions fréquentes avant de lancer un projet numérique.
+---
+{% import "macros.njk" as m with context %}
+{{ m.entetePage("Avant de lancer votre projet", "Des réponses directes aux questions que l'on nous pose le plus souvent.") }}
+<section class="cadre bloc etroit faq"><h2>Questions fréquentes</h2>
+{% for f in faq %}<details><summary>{{ f.q }}</summary><p>{{ f.r }}</p></details>{% endfor %}</section>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for f in faq %}{"@type":"Question","name":{{ f.q | json | safe }},"acceptedAnswer":{"@type":"Answer","text":{{ f.r | json | safe }}}}{% if not loop.last %},{% endif %}{% endfor %}]}</script>
+{{ m.appel("Votre question n'est pas là ?", "Posez-la nous directement.") }}
