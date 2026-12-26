@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DH TECH AGENCY | Transformation Digitale, IA, Web &amp; Marketing</title>
+  <title>DH TECH AGENCY | Transformation Digitale, IA, Web & Marketing</title>
   <meta name="description" content="DH TECH AGENCY accompagne les entreprises, startups, institutions, ONG et entrepreneurs dans leur transformation digitale : marketing, développement web, IA, automatisation, communication et formation." />
   <meta name="keywords" content="agence digitale Mali, agence marketing digital Mali, création site web Mali, intelligence artificielle Mali, automatisation entreprise Mali, transformation digitale, DH TECH AGENCY" />
   <meta name="robots" content="index, follow" />
@@ -15,18 +15,18 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:site_name" content="DH TECH AGENCY" />
-  <meta property="og:title" content="DH TECH AGENCY | Transformation Digitale, IA, Web &amp; Marketing" />
+  <meta property="og:title" content="DH TECH AGENCY | Transformation Digitale, IA, Web & Marketing" />
   <meta property="og:description" content="Le digital au service de votre croissance. Marketing, développement web, IA, automatisation, communication et formation." />
   <meta property="og:url" content="https://www.dhtechagency.com/" />
   <meta property="og:image" content="https://www.dhtechagency.com/assets/og-image.jpg" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="DH TECH AGENCY | Transformation Digitale, IA, Web &amp; Marketing" />
+  <meta name="twitter:title" content="DH TECH AGENCY | Transformation Digitale, IA, Web & Marketing" />
   <meta name="twitter:description" content="Le digital au service de votre croissance." />
 
   <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/x-icon" href="assets/logos/Logo .png" />
   <link rel="apple-touch-icon" href="assets/icons/Logo .png" />
   <link rel="manifest" href="manifest.webmanifest" />
 
@@ -53,7 +53,6 @@
 
   <style>
     /* ===== STYLES SPÉCIFIQUES À L'ACCUEIL ===== */
-    
     
     /* Hero - version améliorée */
     .hero {
@@ -228,7 +227,7 @@
       width: 40px;
     }
 
-        /* ===== PARTICULES FLOTTANTES ===== */
+    /* Particules flottantes */
     .hero-particles {
       position: absolute;
       inset: 0;
@@ -236,7 +235,6 @@
       overflow: hidden;
       pointer-events: none;
     }
-    
     .hero-particles span {
       position: absolute;
       width: 3px;
@@ -247,8 +245,6 @@
       opacity: 0;
       animation: particleFloat 8s infinite ease-in-out;
     }
-    
-    /* Positions et délais variés */
     .hero-particles span:nth-child(1)  { left: 10%; bottom: -10px; animation-delay: 0s;    animation-duration: 9s; }
     .hero-particles span:nth-child(2)  { left: 20%; bottom: -10px; animation-delay: 1.2s;  animation-duration: 11s; }
     .hero-particles span:nth-child(3)  { left: 30%; bottom: -10px; animation-delay: 2.5s;  animation-duration: 8s; }
@@ -259,309 +255,13 @@
     .hero-particles span:nth-child(8)  { left: 85%; bottom: -10px; animation-delay: 0.5s;  animation-duration: 10s; }
     .hero-particles span:nth-child(9)  { left: 92%; bottom: -10px; animation-delay: 3.5s;  animation-duration: 13s; }
     .hero-particles span:nth-child(10) { left: 15%; bottom: -10px; animation-delay: 4s;    animation-duration: 9.5s; }
-    .hero-particles span:nth-child(11) { left: 48%; bottom: -10px; animation-delay: 2.8s;  animation-duration: 10.5s; }
-    .hero-particles span:nth-child(12) { left: 70%; bottom: -10px; animation-delay: 1.5s;  animation-duration: 8.5s; }
-    .hero-particles span:nth-child(13) { left: 5%;  bottom: -10px; animation-delay: 3.8s;  animation-duration: 11.5s; }
-    .hero-particles span:nth-child(14) { left: 58%; bottom: -10px; animation-delay: 5s;    animation-duration: 9s; }
-    .hero-particles span:nth-child(15) { left: 88%; bottom: -10px; animation-delay: 0.3s;  animation-duration: 12.5s; }
-    .hero-particles span:nth-child(16) { left: 25%; bottom: -10px; animation-delay: 4.5s;  animation-duration: 10s; }
-    .hero-particles span:nth-child(17) { left: 38%; bottom: -10px; animation-delay: 1s;    animation-duration: 11s; }
-    .hero-particles span:nth-child(18) { left: 62%; bottom: -10px; animation-delay: 2.7s;  animation-duration: 9.5s; }
-    .hero-particles span:nth-child(19) { left: 78%; bottom: -10px; animation-delay: 3.2s;  animation-duration: 12s; }
-    .hero-particles span:nth-child(20) { left: 95%; bottom: -10px; animation-delay: 1.7s;  animation-duration: 8.8s; }
-    
     @keyframes particleFloat {
-      0% {
-        transform: translateY(0) translateX(0);
-        opacity: 0;
-      }
-      10% {
-        opacity: 1;
-      }
-      90% {
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(-100vh) translateX(30px);
-        opacity: 0;
-      }
-    }
-    
-    /* Réduire le nombre de particules sur mobile */
-    @media (max-width: 768px) {
-      .hero-particles span:nth-child(n+11) {
-        display: none;
-      }
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100vh) translateX(30px); opacity: 0; }
     }
 
-        /* ===== SECTION SPOTS PUBLICITAIRES (PAGE ACCUEIL) ===== */
-    .spots-section {
-      background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
-      position: relative;
-      overflow: hidden;
-      padding: 90px 0;
-    }
-    
-    .spots-section::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, #f5a315, transparent);
-    }
-    
-    .spots-section .eyebrow {
-      color: #f5a315;
-    }
-    
-    .spots-section .section-title {
-      color: #ffffff;
-    }
-    
-    /* Carte spot */
-    .spot-card {
-      background: #1a1a1a;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      overflow: hidden;
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-    }
-    
-    .spot-card:hover {
-      transform: translateY(-8px);
-      border-color: rgba(245, 163, 21, 0.4);
-      box-shadow: 0 20px 40px rgba(245, 163, 21, 0.15);
-    }
-    
-    /* Miniature vidéo */
-    .spot-thumb {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      background: #000;
-      cursor: pointer;
-    }
-    
-    .spot-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-    
-    .spot-card:hover .spot-thumb img {
-      transform: scale(1.08);
-    }
-    
-    /* Overlay sombre */
-    .spot-thumb::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 50%);
-      pointer-events: none;
-    }
-    
-    /* Bouton play centré */
-    .spot-thumb::before {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 70px;
-      height: 70px;
-      border-radius: 50%;
-      background: rgba(245, 163, 21, 0.95);
-      z-index: 2;
-      transition: all 0.3s ease;
-      box-shadow: 0 8px 25px rgba(245, 163, 21, 0.4);
-    }
-    
-    .spot-card:hover .spot-thumb::before {
-      transform: translate(-50%, -50%) scale(1.15);
-      background: #f5a315;
-      box-shadow: 0 12px 35px rgba(245, 163, 21, 0.6);
-    }
-    
-    /* Triangle du bouton play */
-    .spot-play-icon {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 3;
-      color: #0a0a0a;
-      font-size: 1.2rem;
-      pointer-events: none;
-      display: none;
-    }
-    
-    /* Durée */
-    .spot-duration {
-      position: absolute;
-      bottom: 12px;
-      right: 12px;
-      background: rgba(0, 0, 0, 0.85);
-      color: #fff;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      z-index: 2;
-      backdrop-filter: blur(4px);
-    }
-    
-    /* Badge type de spot */
-    .spot-type-badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(245, 163, 21, 0.95);
-      color: #000;
-      padding: 4px 12px;
-      border-radius: 50px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      z-index: 2;
-    }
-    
-    /* Badge "Nouveau" */
-    .spot-new-badge {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: #e63946;
-      color: #fff;
-      padding: 4px 10px;
-      border-radius: 50px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      z-index: 2;
-      animation: pulseNew 2s infinite;
-    }
-    
-    @keyframes pulseNew {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.08); }
-    }
-    
-    /* Corps de la carte */
-    .spot-body {
-      padding: 1.5rem;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-    
-    .spot-client {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: #f5a315;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-    }
-    
-    .spot-client::before {
-      content: '●';
-      font-size: 0.5rem;
-    }
-    
-    .spot-body h3 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 0.6rem;
-      transition: color 0.3s ease;
-    }
-    
-    .spot-card:hover .spot-body h3 {
-      color: #f5a315;
-    }
-    
-    .spot-body p {
-      color: rgba(255, 255, 255, 0.6);
-      font-size: 0.9rem;
-      line-height: 1.6;
-      flex: 1;
-      margin-bottom: 1rem;
-    }
-    
-    .spot-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 1rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    
-    .spot-views {
-      color: rgba(255, 255, 255, 0.5);
-      font-size: 0.82rem;
-    }
-    
-    /* Bouton CTA vers réalisations */
-    .btn-spots-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 1rem 2.25rem;
-      background: linear-gradient(135deg, #f5a315, #ffb52e);
-      color: #0a0a0a;
-      border-radius: 50px;
-      font-weight: 700;
-      font-size: 1rem;
-      text-decoration: none;
-      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: 0 10px 40px rgba(245, 163, 21, 0.3);
-      border: none;
-      cursor: pointer;
-    }
-    
-    .btn-spots-cta:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 20px 50px rgba(245, 163, 21, 0.5);
-      gap: 1.1rem;
-      color: #0a0a0a;
-    }
-    
-    .btn-spots-cta svg {
-      transition: transform 0.3s ease;
-    }
-    
-    .btn-spots-cta:hover svg {
-      transform: translateX(4px);
-    }
-    
-    /* Responsive */
-    @media (max-width: 768px) {
-      .spots-section {
-        padding: 60px 0;
-      }
-      
-      .spot-thumb::before {
-        width: 55px;
-        height: 55px;
-      }
-      
-      .btn-spots-cta {
-        padding: 0.85rem 1.75rem;
-        font-size: 0.92rem;
-      }
-    }
-    
     .scroll-hint {
       position: absolute;
       bottom: 2rem;
@@ -610,199 +310,83 @@
       margin-top: 0.5rem;
     }
 
-    /* Services Cards - AVEC IMAGES */
-    .service-card {
+    /* Cartes des Solutions Intégrées (Accueil) */
+    .solution-home-card {
       background: var(--color-white);
       border: 1px solid var(--color-gray-200);
-      border-radius: var(--radius-md);
-      padding: 2rem 1.75rem;
-      transition: var(--transition);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2rem;
       height: 100%;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
     }
-    .service-card:hover {
-      transform: translateY(-6px);
+    .solution-home-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--color-orange);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .solution-home-card:hover::before { transform: scaleX(1); }
+    .solution-home-card:hover {
+      transform: translateY(-8px);
       box-shadow: var(--shadow-lg);
       border-color: transparent;
-      background: var(--color-black);
     }
-
-  /* ... vos styles existants ... */
-
-  /* AGRANDISSEMENT IMAGES SERVICES */
-  .service-card .icon-wrap {
-    width: 140px;
-    height: 140px;
-    border-radius: 16px;
-    overflow: hidden;
-    margin-bottom: 1.5rem;
-    flex-shrink: 0;
-    background: rgba(245, 163, 21, 0.10);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s ease;
-  }
-
-  .service-card .icon-wrap img {
-    width: 140px;
-    height: 140px;
-    object-fit: contain; /* changez par "cover" si vous voulez remplir */
-    transition: all 0.3s ease;
-  }
-
-  @media (max-width: 992px) {
-    .service-card .icon-wrap {
-      width: 120px;
-      height: 120px;
+    .solution-home-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      color: var(--color-black);
     }
-    .service-card .icon-wrap img {
-      width: 120px;
-      height: 120px;
-    }
-  }
-
-  @media (max-width: 576px) {
-    .service-card .icon-wrap {
-      width: 100px;
-      height: 100px;
-      border-radius: 12px;
-    }
-    .service-card .icon-wrap img {
-      width: 100px;
-      height: 100px;
-    }
-  }
-
-/* ===== SERVICES - IMAGES 190x190 CENTRÉES ===== */
-
-/* Centrer tout le contenu de la carte */
-.service-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-/* Conteneur de l'image */
-.service-card .icon-wrap {
-  width: 190px;
-  height: 190px;
-  margin: 0 auto 1.5rem; /* Centré horizontalement + marge basse */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background: rgba(245, 163, 21, 0.10);
-  border-radius: var(--radius-md);
-}
-
-/* Image elle-même */
-.service-card .icon-wrap img {
-  width: 190px;
-  height: 190px;
-  object-fit: contain;
-  object-position: center;
-}
-
-/* Adaptation mobile */
-@media (max-width: 768px) {
-  .service-card .icon-wrap,
-  .service-card .icon-wrap img {
-    width: 140px;
-    height: 140px;
-  }
-}
-
-@media (max-width: 480px) {
-  .service-card .icon-wrap,
-  .service-card .icon-wrap img {
-    width: 120px;
-    height: 120px;
-  }
-}
-
-    .service-card:hover .icon-wrap {
-      background: var(--color-orange);
-    }
-    .service-card:hover .icon-wrap img {
-      filter: brightness(0) invert(1);
-    }
-    .service-card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 0.6rem;
-      transition: var(--transition);
-    }
-    .service-card p {
+    .solution-home-card p {
       color: var(--color-gray-500);
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       flex: 1;
-      transition: var(--transition);
-    }
-    .service-card:hover h3 { color: var(--color-white); }
-    .service-card:hover p { color: rgba(255, 255, 255, 0.7); }
-    .service-card .card-link {
-      margin-top: 1rem;
-      font-weight: 600;
-      color: var(--color-orange);
-      font-size: 0.9rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      transition: var(--transition);
-    }
-    .service-card .card-link:hover {
-      color: var(--color-orange-hover);
-      gap: 0.6rem;
+      margin-bottom: 1.5rem;
     }
 
-    /* Footer avec logo */
-    .footer-brand-logo {
+    /* Cartes d'aperçu des 7 pôles (Accueil) */
+    .pole-preview-card {
+      background: var(--color-white);
+      border: 1px solid var(--color-gray-200);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      transition: var(--transition);
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
+      gap: 1rem;
+      text-decoration: none;
+      color: inherit;
     }
-    .footer-brand-logo img {
-      height: 40px;
-      width: auto;
+    .pole-preview-card:hover {
+      border-color: var(--color-orange);
+      box-shadow: 0 5px 15px rgba(245, 163, 21, 0.1);
+      transform: translateX(5px);
     }
-    .footer-brand-logo .brand-text {
+    .pole-preview-num {
       font-family: var(--font-heading);
-      font-weight: 700;
-      color: var(--color-white);
-      font-size: 1.1rem;
-      letter-spacing: 0.02em;
-    }
-    .footer-brand-logo .brand-text small {
-      display: block;
-      font-size: 0.6rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+      font-size: 1.5rem;
+      font-weight: 800;
       color: var(--color-orange);
+      opacity: 0.5;
+      min-width: 40px;
     }
-
-    /* Responsive footer */
-    @media (max-width: 576px) {
-      .footer-brand-logo img {
-        height: 32px;
-      }
-      .footer-brand-logo .brand-text {
-        font-size: 0.95rem;
-      }
-      .footer-brand-logo .brand-text small {
-        font-size: 0.55rem;
-      }
-      .service-card .icon-wrap {
-        width: 52px;
-        height: 52px;
-      }
-      .service-card .icon-wrap img {
-        width: 32px;
-        height: 32px;
-      }
+    .pole-preview-text h4 {
+      font-size: 1rem;
+      margin: 0 0 0.25rem;
+      color: var(--color-black);
+    }
+    .pole-preview-text span {
+      font-size: 0.82rem;
+      color: var(--color-gray-500);
     }
   </style>
 </head>
@@ -868,15 +452,13 @@
     <div class="hero-particles" aria-hidden="true">
       <span></span><span></span><span></span><span></span><span></span>
       <span></span><span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span><span></span>
     </div>
 
     <div class="hero-overlay" aria-hidden="true"></div>
     <div class="hero-grid" aria-hidden="true"></div>
     <div class="container">
       <div class="hero-content">
-        <span class="hero-badge">🇲🇱 Agence digitale basée au Mali</span>
+        <span class="hero-badge">Agence digitale basée au Mali</span>
         <h1 id="hero-title"></h1>
         <p id="hero-desc"></p>
         <div class="hero-actions" id="hero-actions"></div>
@@ -920,7 +502,7 @@
     </div>
   </section>
 
-  <!-- ===== PROBLEMS ===== -->
+  <!-- ===== PROBLÈMES ===== -->
   <section id="problemes">
     <div class="container">
       <div class="row align-items-center g-5">
@@ -946,7 +528,7 @@
               <li>Stratégie digitale claire et orientée résultats</li>
               <li>Développement web performant et SEO-first</li>
               <li>Intelligence artificielle et automatisation</li>
-              <li>Marketing et communication digitaux</li>
+              <li>Marketing et communication digitale</li>
               <li>Accompagnement et formation continue</li>
             </ul>
             <a href="pages/devis.html" class="btn btn-primary">Obtenir un audit gratuit</a>
@@ -956,262 +538,159 @@
     </div>
   </section>
 
-  <!-- ===== SERVICES AVEC IMAGES ===== -->
-  <section id="services" class="bg-light">
+  <!-- ===== SECTION 3 SOLUTIONS INTÉGRÉES (NOUVEAU) ===== -->
+  <section id="solutions" class="bg-light py-5">
     <div class="container">
       <div class="text-center mb-5">
-        <span class="eyebrow">Nos services</span>
-        <h2 class="section-title">Des solutions digitales complètes</h2>
-        <p class="section-sub">De la stratégie à la réalisation, nous couvrons l'ensemble de vos besoins numériques.</p>
+        <span class="eyebrow">Offres clés en main</span>
+        <h2 class="section-title">Nos Solutions Intégrées</h2>
+        <p class="section-sub">Pour répondre à vos enjeux, nous avons structuré nos expertises en 3 solutions globales et évolutives.</p>
       </div>
+      
       <div class="row g-4">
-         <!-- ===== CONTENU PRINCIPAL ===== -->
-  <main>
-
-    <!-- ===== SECTION MARKETING DIGITAL ===== -->
-    <section class="py-5">
-      <div class="container">
-        <div class="row g-5 align-items-center">
-          <div class="col-lg-6">
-            <img src="assets/images/Marketing.png" alt="Marketing Digital" class="img-fluid rounded-4 shadow" style="width: 100%; height: 400px; object-fit: cover;" />
-          </div>
-          <div class="col-lg-6">
-            <span class="eyebrow">Service 01</span>
-            <h2 class="section-title">Marketing Digital</h2>
-            <p class="text-muted">Nous concevons et déployons des stratégies marketing complètes pour accroître votre visibilité, engager votre audience et convertir vos prospects en clients.</p>
-            <ul class="check-list mt-4">
-              <li>Stratégie social media (Facebook, Instagram, LinkedIn, TikTok)</li>
-              <li>Campagnes publicitaires (Google Ads, Meta Ads, TikTok Ads)</li>
-              <li>SEO / Référencement naturel</li>
-              <li>Email marketing &amp; newsletters</li>
-              <li>Gestion de communauté</li>
-              <li>Content marketing &amp; storytelling</li>
+        <!-- Solution A -->
+        <div class="col-md-6 col-lg-4">
+          <div class="solution-home-card">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h3>Business Digitalisation</h3>
+              <span class="badge bg-primary" style="background-color: rgba(245, 163, 21, 0.1) !important; color: var(--color-orange) !important; padding: 0.4rem 0.8rem; border-radius: 50px; font-weight: 700;">Solution A</span>
+            </div>
+            <p><strong>Objectif :</strong> Moderniser l'organisation et les processus internes.</p>
+            <ul class="check-list mb-4" style="font-size: 0.9rem;">
+              <li>Conseil en transformation</li>
+              <li>Digital Office (Processus)</li>
+              <li>AI & Workflow (Automatisation)</li>
+              <li>Logiciels métiers (ERP/CRM)</li>
             </ul>
-            <div class="mt-4">
-              <a href="pages/devis.html" class="btn btn-dark">Demander un devis</a>
-              <a href="pages/services/marketing-digital.html" class="btn btn-outline-dark ms-2">En savoir plus</a>
-            </div>
+            <a href="pages/services.html" class="btn btn-outline-dark mt-auto">Découvrir</a>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ===== SECTION COMMUNICATION DIGITALE ===== -->
-    <section class="py-5 bg-light">
-      <div class="container">
-        <div class="row g-5 align-items-center">
-          <div class="col-lg-6 order-lg-2">
-            <img src="assets/images/Com.png" alt="Communication Digitale" class="img-fluid rounded-4 shadow" style="width: 100%; height: 400px; object-fit: cover;" />
-          </div>
-          <div class="col-lg-6 order-lg-1">
-            <span class="eyebrow">Service 02</span>
-            <h2 class="section-title">Communication Digitale</h2>
-            <p class="text-muted">Nous élaborons des stratégies de communication digitale percutantes pour renforcer votre image de marque et toucher efficacement votre audience cible.</p>
-            <ul class="check-list mt-4">
-              <li>Stratégie de communication digitale</li>
-              <li>Relations presse en ligne</li>
-              <li>Gestion de l'e-réputation</li>
-              <li>Création de contenus engageants</li>
-              <li>Campagnes d'influence</li>
-              <li>Communication de crise digitale</li>
+        <!-- Solution B -->
+        <div class="col-md-6 col-lg-4">
+          <div class="solution-home-card" style="--color-orange: #e63946;">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h3>Business Growth</h3>
+              <span class="badge" style="background-color: rgba(230, 57, 70, 0.1) !important; color: #e63946 !important; padding: 0.4rem 0.8rem; border-radius: 50px; font-weight: 700;">Solution B</span>
+            </div>
+            <p><strong>Objectif :</strong> Développer la visibilité et améliorer la relation client.</p>
+            <ul class="check-list mb-4" style="font-size: 0.9rem;">
+              <li>Stratégie & Marketing digital</li>
+              <li>Community Management</li>
+              <li>Site web & E-commerce</li>
+              <li>Business Connect (CRM)</li>
             </ul>
-            <div class="mt-4">
-              <a href="pages/devis.html" class="btn btn-dark">Demander un devis</a>
-              <a href="pages/services/communication-digitale.html" class="btn btn-outline-dark ms-2">En savoir plus</a>
-            </div>
+            <a href="pages/services.html" class="btn btn-outline-dark mt-auto">Découvrir</a>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ===== SECTION GESTION DES RÉSEAUX SOCIAUX ===== -->
-    <section class="py-5">
-      <div class="container">
-        <div class="row g-5 align-items-center">
-          <div class="col-lg-6">
-            <img src="assets/images/Gestion.png" alt="Gestion des réseaux sociaux" class="img-fluid rounded-4 shadow" style="width: 100%; height: 400px; object-fit: cover;" />
-          </div>
-          <div class="col-lg-6">
-            <span class="eyebrow">Service 03</span>
-            <h2 class="section-title">Gestion des Réseaux Sociaux</h2>
-            <p class="text-muted">Nous gérons vos réseaux sociaux de A à Z pour développer votre communauté, animer vos pages et créer un engagement durable avec votre audience.</p>
-            <ul class="check-list mt-4">
-              <li>Création et optimisation des profils</li>
-              <li>Calendrier éditorial &amp; planification</li>
-              <li>Création de contenus visuels et rédactionnels</li>
-              <li>Animation et modération des communautés</li>
-              <li>Veille concurrentielle &amp; tendances</li>
-              <li>Reporting &amp; analyse des performances</li>
+        <!-- Solution C -->
+        <div class="col-md-6 col-lg-4">
+          <div class="solution-home-card" style="--color-orange: #28a745;">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h3>Digital Continuity</h3>
+              <span class="badge" style="background-color: rgba(40, 167, 69, 0.1) !important; color: #28a745 !important; padding: 0.4rem 0.8rem; border-radius: 50px; font-weight: 700;">Solution C</span>
+            </div>
+            <p><strong>Objectif :</strong> Maintenir, accompagner et faire évoluer vos outils.</p>
+            <ul class="check-list mb-4" style="font-size: 0.9rem;">
+              <li>Digital Care (Maintenance)</li>
+              <li>Assistance technique</li>
+              <li>Optimisation des performances</li>
+              <li>Formation complémentaire</li>
             </ul>
-            <div class="mt-4">
-              <a href="pages/devis.html" class="btn btn-dark">Demander un devis</a>
-              <a href="pages/services/reseaux-sociaux.html" class="btn btn-outline-dark ms-2">En savoir plus</a>
-            </div>
+            <a href="pages/services.html" class="btn btn-outline-dark mt-auto">Découvrir</a>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ===== SECTION BRANDING & IDENTITÉ VISUELLE ===== -->
-    <section class="py-5 bg-light">
-      <div class="container">
-        <div class="row g-5 align-items-center">
-          <div class="col-lg-6 order-lg-2">
-            <img src="assets/images/Identité visuelle.png" alt="Branding et Identité Visuelle" class="img-fluid rounded-4 shadow" style="width: 100%; height: 400px; object-fit: cover;" />
-          </div>
-          <div class="col-lg-6 order-lg-1">
-            <span class="eyebrow">Service 04</span>
-            <h2 class="section-title">Branding &amp; Identité Visuelle</h2>
-            <p class="text-muted">Nous créons des identités visuelles fortes et mémorables qui reflètent vos valeurs, renforcent votre image de marque et vous démarquent de la concurrence.</p>
-            <ul class="check-list mt-4">
-              <li>Création de logos &amp; identité visuelle</li>
-              <li>Charte graphique complète</li>
-              <li>Design de supports print &amp; digitaux</li>
-              <li>Packaging &amp; merchandising</li>
-              <li>Refonte d'image de marque</li>
-              <li>Branding personnel &amp; corporate</li>
-            </ul>
-            <div class="mt-4">
-              <a href="pages/devis.html" class="btn btn-dark">Demander un devis</a>
-              <a href="pages/services/graphisme-video.html" class="btn btn-outline-dark ms-2">En savoir plus</a>
+  <!-- ===== SECTION APERÇU DES 7 PÔLES (NOUVEAU) ===== -->
+  <section id="expertises" class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="eyebrow">Nos domaines d'expertise</span>
+        <h2 class="section-title">7 Pôles de compétences à votre service</h2>
+        <p class="section-sub">De la stratégie à la formation, en passant par l'IA, nous couvrons l'ensemble de vos besoins numériques.</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Pôle 1 -->
+        <div class="col-md-6 col-lg-4">
+          <a href="pages/services.html" class="pole-preview-card">
+            <div class="pole-preview-num">01</div>
+            <div class="pole-preview-text">
+              <h4>Stratégie & Communication</h4>
+              <span>Marketing, SEO, Community Management</span>
             </div>
-          </div>
+          </a>
+        </div>
+        <!-- Pôle 2 -->
+        <div class="col-md-6 col-lg-4">
+          <a href="pages/services.html" class="pole-preview-card">
+            <div class="pole-preview-num">02</div>
+            <div class="pole-preview-text">
+              <h4>Création Graphique & Vidéo</h4>
+              <span>Logos, Identité visuelle, Motion Design</span>
+            </div>
+          </a>
+        </div>
+        <!-- Pôle 3 -->
+        <div class="col-md-6 col-lg-4">
+          <a href="pages/services.html" class="pole-preview-card">
+            <div class="pole-preview-num">03</div>
+            <div class="pole-preview-text">
+              <h4>Développement Web & Logiciel</h4>
+              <span>Sites, Applications, Logiciels métiers</span>
+            </div>
+          </a>
+        </div>
+        <!-- Pôle 4 -->
+        <div class="col-md-6 col-lg-4">
+          <a href="pages/services.html" class="pole-preview-card">
+            <div class="pole-preview-num">04</div>
+            <div class="pole-preview-text">
+              <h4>Transformation & Automatisation</h4>
+              <span>Digital Office, Business Connect, CRM</span>
+            </div>
+          </a>
+        </div>
+        <!-- Pôle 5 -->
+        <div class="col-md-6 col-lg-4">
+          <a href="pages/services.html" class="pole-preview-card">
+            <div class="pole-preview-num">05</div>
+            <div class="pole-preview-text">
+              <h4>Intelligence Artificielle</h4>
+              <span>Assistants IA, Workflows, Gouvernance</span>
+            </div>
+          </a>
+        </div>
+        <!-- Pôle 6 -->
+        <div class="col-md-6 col-lg-4">
+          <a href="pages/services.html" class="pole-preview-card">
+            <div class="pole-preview-num">06</div>
+            <div class="pole-preview-text">
+              <h4>Maintenance & Performance</h4>
+              <span>Digital Care, Suivi, Optimisation</span>
+            </div>
+          </a>
+        </div>
+        <!-- Pôle 7 -->
+        <div class="col-md-6 col-lg-4">
+          <a href="pages/services.html" class="pole-preview-card">
+            <div class="pole-preview-num">07</div>
+            <div class="pole-preview-text">
+              <h4>Formation & Rédaction</h4>
+              <span>Formations pro, Documents, Modèles</span>
+            </div>
+          </a>
         </div>
       </div>
-    </section>
 
-    <!-- ===== SECTION DÉVELOPPEMENT WEB & MOBILE ===== -->
-    <section class="py-5">
-      <div class="container">
-        <div class="row g-5 align-items-center">
-          <div class="col-lg-6 order-lg-2">
-            <img src="assets/images/Developpement web.png" alt="Développement Web & Mobile - DH TECH AGENCY" class="img-fluid rounded-4 shadow" style="width: 100%; height: 400px; object-fit: cover;" loading="lazy" />
-          </div>
-          <div class="col-lg-6 order-lg-1">
-            <span class="eyebrow">Service 05</span>
-            <h2 class="section-title">Développement Web &amp; Mobile</h2>
-            <p class="text-muted">Nous concevons et développons des solutions digitales sur mesure : sites web performants, applications mobiles innovantes et logiciels adaptés à vos besoins spécifiques.</p>
-            <ul class="check-list mt-4">
-              <li>Sites web vitrines, institutionnels &amp; e-commerce</li>
-              <li>Applications web progressives (PWA)</li>
-              <li>Applications mobiles iOS &amp; Android</li>
-              <li>Logiciels sur mesure &amp; systèmes de gestion (ERP, CRM)</li>
-              <li>Plateformes SaaS &amp; portails web</li>
-              <li>APIs &amp; intégrations de services tiers</li>
-              <li>Maintenance, support &amp; optimisation continue</li>
-              <li>Sécurité, performances &amp; hébergement</li>
-            </ul>
-            <div class="mt-4">
-              <a href="pages/devis.html" class="btn btn-dark">Demander un devis</a>
-              <a href="pages/services/creation-site-web.html" class="btn btn-outline-dark ms-2">En savoir plus</a>
-            </div>
-          </div>
-        </div>
+      <div class="text-center mt-5">
+        <a href="pages/services.html" class="btn btn-primary btn-lg">Voir le détail de nos services</a>
       </div>
-    </section>
-
-    <!-- ===== SECTION IA & AUTOMATISATION ===== -->
-    <section class="py-5">
-      <div class="container">
-        <div class="row g-5 align-items-center">
-          <div class="col-lg-6">
-            <img src="assets/images/Automatisation.png" alt="IA & Automatisation" class="img-fluid rounded-4 shadow" style="width: 100%; height: 400px; object-fit: cover;" />
-          </div>
-          <div class="col-lg-6">
-            <span class="eyebrow">Service 06</span>
-            <h2 class="section-title">IA &amp; Automatisation</h2>
-            <p class="text-muted">Nous intégrons des solutions d'intelligence artificielle et d'automatisation pour optimiser vos opérations, réduire vos coûts et améliorer votre efficacité.</p>
-            <ul class="check-list mt-4">
-              <li>Chatbots &amp; assistants virtuels intelligents</li>
-              <li>Automatisation des processus métiers</li>
-              <li>Analyse de données &amp; tableaux de bord</li>
-              <li>Intégration IA pour le service client</li>
-              <li>Génération automatisée de contenus</li>
-              <li>Outils de prédiction &amp; décision</li>
-            </ul>
-            <div class="mt-4">
-              <a href="pages/devis.html" class="btn btn-dark">Demander un devis</a>
-              <a href="pages/services/automatisation-ia.html" class="btn btn-outline-dark ms-2">En savoir plus</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== SECTION RÉDACTION DE DOCUMENTS PROFESSIONNELS & ADMINISTRATIFS ===== -->
-    <section class="py-5">
-      <div class="container">
-        <div class="row g-5 align-items-center">
-          <div class="col-lg-6">
-            <img src="assets/images/Redaction.png" alt="Rédaction de documents professionnels et administratifs" class="img-fluid rounded-4 shadow" style="width: 100%; height: 400px; object-fit: cover;" />
-          </div>
-          <div class="col-lg-6">
-            <span class="eyebrow">Service 07</span>
-            <h2 class="section-title">Rédaction de Documents Professionnels &amp; Administratifs</h2>
-            <p class="text-muted">Nous rédigeons vos documents professionnels et administratifs avec rigueur, confidentialité et professionnalisme pour vous aider à atteindre vos objectifs.</p>
-            <ul class="check-list mt-4">
-              <li>CV professionnels &amp; lettres de motivation</li>
-              <li>Lettres de recommandation &amp; de référence</li>
-              <li>Demandes d'emploi, de stage &amp; de formation</li>
-              <li>Lettres administratives &amp; officielles</li>
-              <li>Demandes de financement &amp; de subvention</li>
-              <li>Rapports, comptes rendus &amp; procès-verbaux</li>
-            </ul>
-            <div class="mt-4">
-              <a href="pages/devis.html" class="btn btn-dark">Demander un devis</a>
-              <a href="pages/services/documents.html" class="btn btn-outline-dark ms-2">En savoir plus</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ===== SECTION FORMATION, ACCOMPAGNEMENT & CONSEIL ===== -->
-    <section class="py-5 bg-light">
-      <div class="container">
-        <div class="row g-5 align-items-center">
-          <div class="col-lg-6 order-lg-2">
-            <img src="assets/images/Formationn.png" alt="Formation, accompagnement et conseil" class="img-fluid rounded-4 shadow" style="width: 100%; height: 400px; object-fit: cover;" />
-          </div>
-          <div class="col-lg-6 order-lg-1">
-            <span class="eyebrow">Service 08</span>
-            <h2 class="section-title">Formation, Accompagnement &amp; Conseil</h2>
-            <p class="text-muted">Notre équipe vous forme, vous accompagne et vous conseille pour développer vos compétences digitales et réussir votre transformation numérique.</p>
-            <ul class="check-list mt-4">
-              <li>Formations en marketing digital et autres métiers du numérique</li>
-              <li>Coaching personnalisé &amp; mentorat</li>
-              <li>Audit &amp; conseil stratégique</li>
-              <li>Accompagnement à la digitalisation</li>
-              <li>Ateliers pratiques &amp; bootcamps</li>
-              <li>Suivi personnalisé &amp; support continu</li>
-            </ul>
-            <div class="mt-4">
-              <a href="pages/devis.html" class="btn btn-dark">Demander un devis</a>
-              <a href="pages/services/formations.html" class="btn btn-outline-dark ms-2">En savoir plus</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== SECTION CTA ===== -->
-    <section class="py-5">
-      <div class="container">
-        <div class="cta-band">
-          <div class="row align-items-center">
-            <div class="col-lg-8">
-              <h2>Vous avez un projet en tête ?</h2>
-              <p>Contactez-nous pour une consultation gratuite et découvrez comment nous pouvons vous aider.</p>
-            </div>
-            <div class="col-lg-4 text-lg-end">
-              <a href="pages/devis.html" class="btn btn-dark btn-lg">Demander un devis</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+    </div>
   </section>
 
   <!-- ===== METHODOLOGY ===== -->
@@ -1270,7 +749,7 @@
   </section>
 
   <!-- ===== PROOFS / REALISATIONS TEASER ===== -->
-    <section id="realisations">
+  <section id="realisations">
     <div class="container">
       <div class="d-flex flex-wrap justify-content-between align-items-end mb-5 gap-2">
         <div>
@@ -1327,95 +806,64 @@
     </div>
   </section>
 
-    <!-- ===== SECTION SPOTS PUBLICITAIRES ===== -->
-  <section id="spots-publicitaires" class="spots-section py-5">
+  <!-- ===== SECTION SPOTS PUBLICITAIRES ===== -->
+  <section id="spots-publicitaires" class="spots-section py-5" style="background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);">
     <div class="container">
-      
-      <!-- En-tête -->
       <div class="text-center mb-5">
-        <span class="eyebrow">Spots publicitaires</span>
+        <span class="eyebrow" style="color: #f5a315;">Spots publicitaires</span>
         <h2 class="section-title text-white">Des campagnes qui marquent les esprits</h2>
-        <p class="section-sub" style="color:rgba(255,255,255,0.65)">Découvrez les spots publicitaires que nous avons réalisés pour nos clients à travers le Mali et l'Afrique de l'Ouest.</p>
+        <p class="section-sub" style="color:rgba(255,255,255,0.65)">Découvrez les spots publicitaires que nous avons réalisés pour nos clients.</p>
       </div>
 
-      <!-- Grille des spots (aperçu - 3 premiers) -->
       <div class="row g-4">
-        
-        <!-- Spot 1 : Maria Shop -->
+        <!-- Spot 1 -->
         <div class="col-md-6 col-lg-4">
-          <article class="spot-card reveal">
-            <div class="spot-thumb">
-              <img src="assets/videos/spots/maria-shop-thumb.jpg" alt="Spot publicitaire Maria Shop" loading="lazy">
-              <span class="spot-type-badge">Réseaux sociaux</span>
-              <span class="spot-new-badge">Nouveau</span>
-              <span class="spot-duration">00:45</span>
+          <article class="spot-card reveal" style="background: #1a1a1a; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; overflow: hidden;">
+            <div class="spot-thumb" style="position: relative; aspect-ratio: 16/9;">
+              <img src="assets/videos/spots/maria-shop-thumb.jpg" alt="Spot publicitaire Maria Shop" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
             </div>
-            <div class="spot-body">
-              <span class="spot-client">Maria Shop</span>
-              <h3>Collection "Élégance Africaine"</h3>
-              <p>Spot publicitaire pour le lancement de la nouvelle collection de vêtements africains modernes.</p>
-              <div class="spot-meta">
-                <span class="spot-views">👁 12 500 vues</span>
-                <span class="spot-play-icon">▶</span>
-              </div>
+            <div class="spot-body" style="padding: 1.5rem;">
+              <span class="spot-client" style="color: #f5a315; font-size: 0.82rem; font-weight: 600;">Maria Shop</span>
+              <h3 style="color: #fff; font-size: 1.15rem; margin-bottom: 0.5rem;">Collection "Élégance Africaine"</h3>
+              <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9rem; margin: 0;">Spot publicitaire pour le lancement de la nouvelle collection.</p>
             </div>
           </article>
         </div>
 
-        <!-- Spot 2 : ADASERVICE -->
+        <!-- Spot 2 -->
         <div class="col-md-6 col-lg-4">
-          <article class="spot-card reveal">
-            <div class="spot-thumb">
-              <img src="assets/videos/spots/adaservice-thumb.jpg" alt="Spot publicitaire ADASERVICE" loading="lazy">
-              <span class="spot-type-badge">Spot TV</span>
-              <span class="spot-duration">01:00</span>
+          <article class="spot-card reveal" style="background: #1a1a1a; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; overflow: hidden;">
+            <div class="spot-thumb" style="position: relative; aspect-ratio: 16/9;">
+              <img src="assets/videos/spots/adaservice-thumb.jpg" alt="Spot publicitaire ADASERVICE" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
             </div>
-            <div class="spot-body">
-              <span class="spot-client">ADASERVICE</span>
-              <h3>Le grossiste de confiance</h3>
-              <p>Spot TV de 60 secondes diffusé sur les chaînes nationales pour promouvoir les services du grossiste.</p>
-              <div class="spot-meta">
-                <span class="spot-views">👁 25 800 vues</span>
-                <span class="spot-play-icon">▶</span>
-              </div>
+            <div class="spot-body" style="padding: 1.5rem;">
+              <span class="spot-client" style="color: #f5a315; font-size: 0.82rem; font-weight: 600;">ADASERVICE</span>
+              <h3 style="color: #fff; font-size: 1.15rem; margin-bottom: 0.5rem;">Le grossiste de confiance</h3>
+              <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9rem; margin: 0;">Spot TV de 60 secondes diffusé sur les chaînes nationales.</p>
             </div>
           </article>
         </div>
 
-        <!-- Spot 3 : Royal Boubou -->
+        <!-- Spot 3 -->
         <div class="col-md-6 col-lg-4">
-          <article class="spot-card reveal">
-            <div class="spot-thumb">
-              <img src="assets/videos/spots/royal-boubou-thumb.jpg" alt="Spot publicitaire Royal Boubou" loading="lazy">
-              <span class="spot-type-badge">YouTube</span>
-              <span class="spot-new-badge">Nouveau</span>
-              <span class="spot-duration">00:30</span>
+          <article class="spot-card reveal" style="background: #1a1a1a; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; overflow: hidden;">
+            <div class="spot-thumb" style="position: relative; aspect-ratio: 16/9;">
+              <img src="assets/videos/spots/royal-boubou-thumb.jpg" alt="Spot publicitaire Royal Boubou" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
             </div>
-            <div class="spot-body">
-              <span class="spot-client">Royal Boubou</span>
-              <h3>L'élégance à la malienne</h3>
-              <p>Spot publicitaire YouTube pour le lancement de la nouvelle boutique en ligne de vêtements traditionnels.</p>
-              <div class="spot-meta">
-                <span class="spot-views">👁 8 200 vues</span>
-                <span class="spot-play-icon">▶</span>
-              </div>
+            <div class="spot-body" style="padding: 1.5rem;">
+              <span class="spot-client" style="color: #f5a315; font-size: 0.82rem; font-weight: 600;">Royal Boubou</span>
+              <h3 style="color: #fff; font-size: 1.15rem; margin-bottom: 0.5rem;">L'élégance à la malienne</h3>
+              <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9rem; margin: 0;">Spot publicitaire YouTube pour la nouvelle boutique en ligne.</p>
             </div>
           </article>
         </div>
-
       </div>
 
-      <!-- Bouton vers la page réalisations -->
       <div class="text-center mt-5">
-        <a href="pages/realisations.html#spots-publicitaires" class="btn btn-spots-cta">
-          Voir tous les spots publicitaires
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
+        <a href="pages/realisations.html#spots-publicitaires" class="btn btn-primary btn-lg" style="border-radius: 50px; padding: 1rem 2.25rem; font-weight: 700;">
+          Voir tous les spots publicitaires →
         </a>
       </div>
-      
     </div>
   </section>
 
@@ -1601,110 +1049,63 @@
   </section>
 
   <!-- ===== SECTION CLIENTS & PARTENAIRES ===== -->
-<section id="clients" class="clients-section py-5">
-  <div class="container">
-    <div class="text-center mb-5">
-      <span class="eyebrow">Ils nous font confiance</span>
-      <h2 class="section-title">Nos clients &amp; partenaires</h2>
-      <p class="section-sub">Des entreprises et organisations qui nous accompagnent dans notre mission.</p>
+  <section id="clients" class="clients-section py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="eyebrow">Ils nous font confiance</span>
+        <h2 class="section-title">Nos clients &amp; partenaires</h2>
+        <p class="section-sub">Des entreprises et organisations qui nous accompagnent dans notre mission.</p>
+      </div>
     </div>
-  </div>
-  
-  <!-- Carrousel infini de logos -->
-  <div class="clients-carousel-wrapper">
-    <div class="clients-carousel-track" id="clientsTrack">
-      <!-- Groupe 1 (original) -->
-      <div class="client-logo-item">
-        <img src="assets/clients/10000CODEURS.jpg" alt="10000codeurs" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="assets/clients/Aro international.jpeg" alt="Aro-international" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="assets/clients/Façacy.jpeg" alt="Façasy" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="assets/clients/Logo THIAM.png" alt="Thiam" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="assets/clients/ASAEM.jpeg" alt="Asem" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="assets/clients/APNA.jpeg" alt="Apna" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="assets/clients/Adaservice.png" alt="adaservices" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="assets/clients/Logo bamako clean.jpeg" alt="bamako-clean" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="assets/clients/images.png" alt="Médecin-sans-frontière" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="assets/clients/ot.png" alt="ot" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="assets/clients/Smartlink.png" alt="Smartlink" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="assets/clients/Toniot.png" alt="Toniot" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="assets/clients/Demebala est.jpeg" alt="Dembala-est" loading="lazy" />
+    
+    <!-- Carrousel infini de logos -->
+    <div class="clients-carousel-wrapper">
+      <div class="clients-carousel-track" id="clientsTrack">
+        <!-- Groupe 1 (original) -->
+        <div class="client-logo-item"><img src="assets/clients/10000CODEURS.jpg" alt="10000codeurs" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/clients/Aro international.jpeg" alt="Aro-international" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/clients/Façacy.jpeg" alt="Façasy" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/clients/Logo THIAM.png" alt="Thiam" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/clients/ASAEM.jpeg" alt="Asem" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/clients/APNA.jpeg" alt="Apna" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/clients/Adaservice.png" alt="adaservices" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/clients/Logo bamako clean.jpeg" alt="bamako-clean" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/clients/images.png" alt="Médecin-sans-frontière" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/clients/ot.png" alt="ot" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/clients/Smartlink.png" alt="Smartlink" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/clients/Toniot.png" alt="Toniot" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/clients/Demebala est.jpeg" alt="Dembala-est" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/clients/logo-asem.jpeg" alt="asem" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/clients/logo-garage.jpeg" alt="garage-moderne" loading="lazy" /></div>
+        
+        <!-- Groupe 2 (dupliqué pour l'effet infini) -->
+        <div class="client-logo-item"><img src="assets/clients/10000CODEURS.jpg" alt="10000codeurs" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/clients/Aro international.jpeg" alt="Aro-international" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/clients/Façacy.jpeg" alt="Façasy" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/clients/Logo THIAM.png" alt="Thiam" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/clients/ASAEM.jpeg" alt="Asem" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/clients/APNA.jpeg" alt="Apna" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/clients/Adaservice.png" alt="adaservices" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/clients/Logo bamako clean.jpeg" alt="bamako-clean" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/clients/images.png" alt="Médecin-sans-frontière" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/clients/ot.png" alt="ot" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/clients/Smartlink.png" alt="Smartlink" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/clients/Toniot.png" alt="Toniot" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/clients/Demebala est.jpeg" alt="Dembala-est" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/clients/logo-asem.jpeg" alt="asem" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/clients/logo-garage.jpeg" alt="garage-moderne" loading="lazy" /></div>
       </div>
       
-      <!-- Groupe 2 (dupliqué pour l'effet infini) -->
-      <div class="client-logo-item">
-        <img src="assets/clients/10000CODEURS.jpg" alt="10000codeurs" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="assets/clients/Aro international.jpeg" alt="Aro-international" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="assets/clients/Façacy.jpeg" alt="Façasy" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="assets/clients/Logo THIAM.png" alt="Thiam" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="assets/clients/ASAEM.jpeg" alt="Asem" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="assets/clients/APNA.jpeg" alt="Apna" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="assets/clients/Adaservice.png" alt="adaservices" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="assets/clients/Logo bamako clean.jpeg" alt="bamako-clean" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="assets/clients/images.png" alt="Médecin-sans-frontière" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="assets/clients/ot.png" alt="ot" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="assets/clients/Smartlink.png" alt="Smartlink" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="assets/clients/Toniot.png" alt="Toniot" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="assets/clients/Demebala est.jpeg" alt="Dembala-est" loading="lazy" />
-      </div>
+      <!-- Ombre de bord gauche -->
+      <div class="clients-fade clients-fade-left"></div>
+      <!-- Ombre de bord droit -->
+      <div class="clients-fade clients-fade-right"></div>
+    </div>
     
-    <!-- Ombre de bord gauche -->
-    <div class="clients-fade clients-fade-left"></div>
-    <!-- Ombre de bord droit -->
-    <div class="clients-fade clients-fade-right"></div>
-  </div>
-  
-  <div class="container text-center mt-4">
-    <a href="pages/contact.html" class="btn btn-outline-dark">Devenir partenaire</a>
-  </div>
-</section>
+    <div class="container text-center mt-4">
+      <a href="pages/contact.html" class="btn btn-outline-dark">Devenir partenaire</a>
+    </div>
+  </section>
 
   <!-- ===== CTA BAND ===== -->
   <section class="py-5">
@@ -1737,29 +1138,19 @@
           </div>
           <p class="mb-3" style="font-size:0.92rem">Agence de transformation digitale et centre de formation numérique. Le digital au service de votre croissance.</p>
           <div class="footer-social">
-            <a href="#" aria-label="Facebook">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13 22v-8h3l.5-4H13V7.5c0-1 .3-1.7 1.8-1.7H17V2.2c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5V10H7v4h3v8z"/></svg>
-            </a>
-            <a href="#" aria-label="LinkedIn">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 0 0 2.5 6a2.5 2.5 0 0 0 2.48 2.5A2.5 2.5 0 0 0 7.5 6a2.5 2.5 0 0 0-2.52-2.5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4 0 4.75 2.6 4.75 6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>
-            </a>
-            <a href="https://wa.me/22369023957" aria-label="WhatsApp" target="_blank" rel="noopener">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>
-            </a>
-            <a href="#" aria-label="Instagram">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
-            </a>
+            <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13 22v-8h3l.5-4H13V7.5c0-1 .3-1.7 1.8-1.7H17V2.2c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5V10H7v4h3v8z"/></svg></a>
+            <a href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 0 0 2.5 6a2.5 2.5 0 0 0 2.48 2.5A2.5 2.5 0 0 0 7.5 6a2.5 2.5 0 0 0-2.52-2.5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4 0 4.75 2.6 4.75 6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
+            <a href="https://wa.me/22369023957" aria-label="WhatsApp" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg></a>
+            <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
           </div>
         </div>
         <div class="col-6 col-md-3 col-lg-2">
-          <h4>Services</h4>
+          <h4>Solutions</h4>
           <ul>
-            <li><a href="pages/services/marketing-digital.html">Marketing digital</a></li>
-            <li><a href="pages/services/creation-site-web.html">Création de sites</a></li>
-            <li><a href="pages/services/automatisation-ia.html">IA &amp; Automatisation</a></li>
-            <li><a href="pages/services/formations.html">Formations</a></li>
-            <li><a href="pages/services/branding.html">Branding</a></li>
-            <li><a href="pages/services.html">Tous les services</a></li>
+            <li><a href="pages/services.html">Business Digitalisation</a></li>
+            <li><a href="pages/services.html">Business Growth</a></li>
+            <li><a href="pages/services.html">Digital Continuity</a></li>
+            <li><a href="pages/services.html">Tous nos services</a></li>
           </ul>
         </div>
         <div class="col-6 col-md-3 col-lg-2">
@@ -1768,7 +1159,6 @@
             <li><a href="pages/a-propos.html">À propos</a></li>
             <li><a href="pages/equipe.html">Équipe</a></li>
             <li><a href="pages/realisations.html">Réalisations</a></li>
-            <li><a href="pages/etudes-de-cas.html">Études de cas</a></li>
             <li><a href="pages/blog.html">Blog</a></li>
             <li><a href="pages/faq.html">FAQ</a></li>
           </ul>
@@ -1783,7 +1173,6 @@
             <li><a href="mailto:contact@dhtechagency.com">contact@dhtechagency.com</a></li>
             <li><a href="pages/contact.html">Nous contacter</a></li>
             <li><a href="pages/devis.html">Demander un devis</a></li>
-            <li><a href="pages/rendez-vous.html">Prendre rendez-vous</a></li>
           </ul>
         </div>
       </div>
@@ -1807,12 +1196,8 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/main.js"></script>
   <script src="js/analytics.js"></script>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/analytics.js"></script>
   
-  <!-- Script du carrousel d'équipe -->
+  <!-- Script du carrousel d'équipe (inchangé) -->
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       const track = document.getElementById('teamCarouselTrack');
@@ -1825,14 +1210,12 @@
       let autoScrollInterval;
       let cardsPerView = 3;
       
-      // Déterminer le nombre de cartes visibles selon la largeur
       function getCardsPerView() {
         if (window.innerWidth <= 576) return 1;
         if (window.innerWidth <= 991) return 2;
         return 3;
       }
       
-      // Créer les points de navigation
       function createDots() {
         dotsContainer.innerHTML = '';
         const totalPages = Math.ceil(cards.length / cardsPerView);
@@ -1846,30 +1229,24 @@
         }
       }
       
-      // Aller à une page spécifique
       function goToPage(pageIndex) {
         const totalPages = Math.ceil(cards.length / cardsPerView);
         if (pageIndex < 0) pageIndex = totalPages - 1;
         if (pageIndex >= totalPages) pageIndex = 0;
-        
         currentIndex = pageIndex;
         updateCarousel();
       }
       
-      // Mettre à jour le carrousel
       function updateCarousel() {
-        const cardWidth = cards[0].offsetWidth + 24; // 24px = gap
+        const cardWidth = cards[0].offsetWidth + 24;
         const offset = currentIndex * cardsPerView * cardWidth;
         track.style.transform = 'translateX(-' + offset + 'px)';
-        
-        // Mettre à jour les points
         const dots = dotsContainer.querySelectorAll('.team-carousel-dot');
         dots.forEach((dot, index) => {
           dot.classList.toggle('active', index === currentIndex);
         });
       }
       
-      // Navigation
       nextBtn.addEventListener('click', () => {
         const totalPages = Math.ceil(cards.length / cardsPerView);
         currentIndex = (currentIndex + 1) % totalPages;
@@ -1884,13 +1261,12 @@
         resetAutoScroll();
       });
       
-      // Auto-scroll
       function startAutoScroll() {
         autoScrollInterval = setInterval(() => {
           const totalPages = Math.ceil(cards.length / cardsPerView);
           currentIndex = (currentIndex + 1) % totalPages;
           updateCarousel();
-        }, 4000); // 4 secondes
+        }, 4000);
       }
       
       function resetAutoScroll() {
@@ -1898,12 +1274,10 @@
         startAutoScroll();
       }
       
-      // Pause au survol
       const wrapper = document.querySelector('.team-carousel-wrapper');
       wrapper.addEventListener('mouseenter', () => clearInterval(autoScrollInterval));
       wrapper.addEventListener('mouseleave', startAutoScroll);
       
-      // Gestion du redimensionnement
       window.addEventListener('resize', () => {
         const newCardsPerView = getCardsPerView();
         if (newCardsPerView !== cardsPerView) {
@@ -1914,7 +1288,6 @@
         }
       });
       
-      // Initialisation
       cardsPerView = getCardsPerView();
       createDots();
       updateCarousel();

@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>À propos | DH TECH AGENCY</title>
-  <meta name="description" content="Découvrez DH TECH AGENCY, agence de transformation digitale basée au Mali. Notre mission, nos valeurs et notre équipe." />
+  <meta name="description" content="Découvrez DH TECH AGENCY, agence de transformation digitale basée au Mali. Notre mission, notre vision, nos engagements et notre équipe." />
   
   <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="../favicon.ico" />
+  <link rel="icon" type="image/x-icon" href="../assets/logos/Logo .png" />
   <link rel="apple-touch-icon" href="../assets/icons/Logo .png" />
   
   <!-- Fonts -->
@@ -22,6 +22,73 @@
   <link rel="stylesheet" href="../css/main.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
   <link rel="stylesheet" href="../css/variables.css" />
+
+  <style>
+    /* Styles spécifiques pour les engagements */
+    .engagement-card {
+      background: var(--color-white);
+      border: 1px solid var(--color-gray-200);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      height: 100%;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .engagement-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--color-orange);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.3s ease;
+    }
+
+    .engagement-card:hover::before {
+      transform: scaleY(1);
+    }
+    
+    .engagement-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: transparent;
+    }
+
+    .engagement-icon {
+      width: 50px;
+      height: 50px;
+      background: rgba(245, 163, 21, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .engagement-card:hover .engagement-icon {
+      background: var(--color-orange);
+      color: var(--color-white);
+    }
+
+    .engagement-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .engagement-card p {
+      color: var(--color-gray-500);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+  </style>
 </head>
 <body>
 
@@ -81,7 +148,7 @@
       </div>
       <span class="eyebrow">Qui sommes-nous</span>
       <h1>DH TECH AGENCY</h1>
-      <p>Agence de transformation digitale basée au Mali, nous accompagnons les entreprises, startups, institutions et entrepreneurs dans leur transition numérique.</p>
+      <p>Agence de création digitale et de transformation numérique, nous accompagnons les organisations dans la modernisation de leurs méthodes de travail et l'intégration des nouvelles technologies.</p>
     </div>
   </section>
 
@@ -111,19 +178,19 @@
         
         <!-- Contenu texte -->
         <div class="col-lg-6">
-          <span class="eyebrow">Qui sommes-nous ?</span>
-          <h2 class="section-title mb-4">DH TECH AGENCY : Votre partenaire de transformation digitale en Afrique</h2>
+          <span class="eyebrow">Notre identité</span>
+          <h2 class="section-title mb-4">DH TECH AGENCY : Créateur de solutions numériques en Afrique</h2>
           
           <p class="text-muted mb-4" style="font-size: 1.05rem; line-height: 1.8;">
-            <strong style="color: var(--color-black);">DH TECH AGENCY</strong> est une agence de transformation digitale 
-            basée à <strong>Bamako, Mali</strong>. Nous accompagnons les entreprises, startups, institutions, ONG 
-            et entrepreneurs dans leur transition numérique avec des solutions innovantes et adaptées au contexte africain.
+            <strong style="color: var(--color-black);">DH TECH AGENCY</strong> est une agence spécialisée dans la conception, le développement et l'intégration de solutions numériques adaptées aux besoins des organisations.
           </p>
           
           <p class="text-muted mb-4" style="font-size: 0.95rem; line-height: 1.7;">
-            Notre mission est simple : <strong style="color: var(--color-orange);">mettre le digital au service de votre croissance</strong>. 
-            De la stratégie marketing à l'intelligence artificielle, en passant par le développement web et la formation, 
-            nous offrons un accompagnement complet pour vous aider à réussir dans l'économie numérique.
+            Nous ne nous limitons pas à la réalisation de prestations numériques isolées. Nous concevons également des <strong>solutions intégrées</strong> permettant de connecter les outils, de structurer les processus et d'améliorer le fonctionnement des organisations.
+          </p>
+
+          <p class="text-muted mb-4" style="font-size: 0.95rem; line-height: 1.7;">
+            Notre approche repose sur une combinaison de <strong>créativité</strong>, d'<strong>expertise technologique</strong>, de <strong>conseil</strong>, d'<strong>automatisation</strong> et d'<strong>accompagnement</strong>.
           </p>
           
           <!-- Points clés -->
@@ -133,7 +200,7 @@
                 <span class="text-orange fw-bold">✓</span>
                 <div>
                   <h3 class="h6 mb-1">Expertise pluridisciplinaire</h3>
-                  <p class="text-muted small mb-0">Marketing, développement, IA, design, formation</p>
+                  <p class="text-muted small mb-0">7 pôles de compétences complémentaires</p>
                 </div>
               </div>
             </div>
@@ -146,80 +213,48 @@
                 </div>
               </div>
             </div>
-            <div class="col-md-6">
-              <div class="d-flex align-items-start gap-2">
-                <span class="text-orange fw-bold">✓</span>
-                <div>
-                  <h3 class="h6 mb-1">Adaptation locale</h3>
-                  <p class="text-muted small mb-0">Connaissance approfondie du marché africain</p>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-6">
-              <div class="d-flex align-items-start gap-2">
-                <span class="text-orange fw-bold">✓</span>
-                <div>
-                  <h3 class="h6 mb-1">Support continu</h3>
-                  <p class="text-muted small mb-0">Accompagnement à chaque étape de votre projet</p>
-                </div>
-              </div>
-            </div>
           </div>
           
           <!-- Boutons CTA -->
           <div class="d-flex flex-wrap gap-3">
-            <a href="../pages/a-propos.html" class="btn btn-dark btn-lg">Découvrir notre histoire</a>
-            <a href="../pages/contact.html" class="btn btn-outline-dark btn-lg">Nous contacter</a>
+            <a href="services.html" class="btn btn-dark btn-lg">Découvrir nos services</a>
+            <a href="contact.html" class="btn btn-outline-dark btn-lg">Nous contacter</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== SECTION NOTRE MISSION & VALEURS ===== -->
-  <section id="mission-valeurs" class="py-5" style="background: var(--color-black);">
+  <!-- ===== SECTION NOTRE MISSION & VISION ===== -->
+  <section id="mission-vision" class="py-5" style="background: var(--color-black);">
     <div class="container">
       <div class="text-center mb-5">
-        <span class="eyebrow">Notre mission &amp; valeurs</span>
-        <h2 class="section-title text-white">Ce qui nous anime au quotidien</h2>
+        <span class="eyebrow">Notre raison d'être</span>
+        <h2 class="section-title text-white">Mission & Vision</h2>
         <p class="section-sub" style="color: rgba(255, 255, 255, 0.7);">
-          Des principes forts qui guident chacune de nos actions.
+          Ce qui nous anime au quotidien pour accompagner votre croissance.
         </p>
       </div>
       
-      <div class="row g-4">
+      <div class="row g-4 justify-content-center">
         <!-- Mission -->
-        <div class="col-md-6 col-lg-4">
-          <div class="p-4 h-100 rounded-4 text-center" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.4s ease;" onmouseover="this.style.background='rgba(245, 163, 21, 0.15)'; this.style.borderColor='var(--color-orange)'" onmouseout="this.style.background='rgba(255, 255, 255, 0.05)'; this.style.borderColor='rgba(255, 255, 255, 0.1)'">
+        <div class="col-md-6 col-lg-5">
+          <div class="p-5 h-100 rounded-4 text-center" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.4s ease;" onmouseover="this.style.background='rgba(245, 163, 21, 0.15)'; this.style.borderColor='var(--color-orange)'" onmouseout="this.style.background='rgba(255, 255, 255, 0.05)'; this.style.borderColor='rgba(255, 255, 255, 0.1)'">
             <div style="font-size: 3rem; margin-bottom: 1rem;">🎯</div>
-            <h3 class="text-orange mb-2">Notre Mission</h3>
-            <p style="color: rgba(255, 255, 255, 0.75); font-size: 0.92rem; margin: 0;">
-              Démocratiser l'accès au digital en Afrique en proposant des solutions innovantes, 
-              accessibles et adaptées aux réalités locales.
+            <h3 class="text-orange mb-3">Notre Mission</h3>
+            <p style="color: rgba(255, 255, 255, 0.8); font-size: 1rem; line-height: 1.7; margin: 0;">
+              Accompagner les entreprises, ONG, associations et institutions dans la modernisation de leurs méthodes de travail et l'intégration des nouvelles technologies dans leurs activités.
             </p>
           </div>
         </div>
         
         <!-- Vision -->
-        <div class="col-md-6 col-lg-4">
-          <div class="p-4 h-100 rounded-4 text-center" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.4s ease;" onmouseover="this.style.background='rgba(245, 163, 21, 0.15)'; this.style.borderColor='var(--color-orange)'" onmouseout="this.style.background='rgba(255, 255, 255, 0.05)'; this.style.borderColor='rgba(255, 255, 255, 0.1)'">
+        <div class="col-md-6 col-lg-5">
+          <div class="p-5 h-100 rounded-4 text-center" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.4s ease;" onmouseover="this.style.background='rgba(245, 163, 21, 0.15)'; this.style.borderColor='var(--color-orange)'" onmouseout="this.style.background='rgba(255, 255, 255, 0.05)'; this.style.borderColor='rgba(255, 255, 255, 0.1)'">
             <div style="font-size: 3rem; margin-bottom: 1rem;">👁️</div>
-            <h3 class="text-orange mb-2">Notre Vision</h3>
-            <p style="color: rgba(255, 255, 255, 0.75); font-size: 0.92rem; margin: 0;">
-              Devenir le leader de la transformation digitale en Afrique de l'Ouest d'ici 2030, 
-              en formant une génération d'entrepreneurs et de professionnels du numérique.
-            </p>
-          </div>
-        </div>
-        
-        <!-- Valeurs -->
-        <div class="col-md-6 col-lg-4">
-          <div class="p-4 h-100 rounded-4 text-center" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.4s ease;" onmouseover="this.style.background='rgba(245, 163, 21, 0.15)'; this.style.borderColor='var(--color-orange)'" onmouseout="this.style.background='rgba(255, 255, 255, 0.05)'; this.style.borderColor='rgba(255, 255, 255, 0.1)'">
-            <div style="font-size: 3rem; margin-bottom: 1rem;">💎</div>
-            <h3 class="text-orange mb-2">Nos Valeurs</h3>
-            <p style="color: rgba(255, 255, 255, 0.75); font-size: 0.92rem; margin: 0;">
-              <strong>Innovation</strong> · <strong>Excellence</strong> · <strong>Intégrité</strong><br>
-              <strong>Collaboration</strong> · <strong>Impact</strong>
+            <h3 class="text-orange mb-3">Notre Vision</h3>
+            <p style="color: rgba(255, 255, 255, 0.8); font-size: 1rem; line-height: 1.7; margin: 0;">
+              Devenir un partenaire de référence dans la création digitale, le développement de solutions numériques et l'accompagnement à la transformation numérique en Afrique.
             </p>
           </div>
         </div>
@@ -227,46 +262,146 @@
     </div>
   </section>
 
-  <!-- ===== CONTENU PRINCIPAL ===== -->
-  <main>
-    <section>
-      <div class="container">
-        <div class="row g-5 align-items-center">
-          <div class="col-lg-6">
-            <span class="eyebrow">Notre histoire</span>
-            <h2 class="section-title">Le digital au service de votre croissance</h2>
-            <p class="text-muted">DH TECH AGENCY est née d'une conviction : le numérique est un levier puissant de transformation pour les entreprises africaines. Basée à Bamako et Tombouctou, nous mettons notre expertise au service de votre développement.</p>
-            <p class="text-muted">Notre approche combine stratégie, créativité et technologies de pointe pour offrir des solutions sur mesure, accessibles et performantes.</p>
-            <ul class="check-list mt-4">
-              <li>Expertise locale et internationale</li>
-              <li>Solutions digitales sur mesure</li>
-              <li>Accompagnement de long terme</li>
-              <li>Innovation et veille technologique</li>
-            </ul>
+  <!-- ===== SECTION NOS 7 ENGAGEMENTS (NOUVEAU) ===== -->
+  <section id="engagements" class="py-5" style="background: var(--color-gray-100);">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="eyebrow">Notre éthique de travail</span>
+        <h2 class="section-title">Nos Engagements</h2>
+        <p class="section-sub">Des principes forts qui guident chacune de nos actions et garantissent la qualité de nos prestations.</p>
+      </div>
+      
+      <div class="row g-4">
+        <!-- Engagement 1 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="engagement-card">
+            <div class="engagement-icon">🎯</div>
+            <h3>Pertinence</h3>
+            <p>Proposer des solutions adaptées aux besoins réels de chaque organisation, sans superflu.</p>
           </div>
-          <div class="col-lg-6">
-            <div class="p-4 rounded-4 bg-dark text-white h-100">
-              <h3 class="text-white mb-3">Nos valeurs</h3>
-              <ul class="check-list check-list-orange">
-                <li><strong>Innovation</strong> – Toujours à la pointe des technologies</li>
-                <li><strong>Excellence</strong> – Des solutions de qualité supérieure</li>
-                <li><strong>Proximité</strong> – Un accompagnement personnalisé</li>
-                <li><strong>Impact</strong> – Des résultats mesurables et durables</li>
-                <li><strong>Intégrité</strong> – Transparence et confiance</li>
-              </ul>
-            </div>
+        </div>
+
+        <!-- Engagement 2 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="engagement-card">
+            <div class="engagement-icon">💎</div>
+            <h3>Qualité</h3>
+            <p>Privilégier des réalisations professionnelles, fonctionnelles et durables dans le temps.</p>
+          </div>
+        </div>
+
+        <!-- Engagement 3 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="engagement-card">
+            <div class="engagement-icon">💡</div>
+            <h3>Innovation</h3>
+            <p>Exploiter les technologies pertinentes (IA, automatisation) pour créer de la valeur ajoutée.</p>
+          </div>
+        </div>
+
+        <!-- Engagement 4 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="engagement-card">
+            <div class="engagement-icon">✨</div>
+            <h3>Simplicité</h3>
+            <p>Concevoir des outils accessibles et faciles à prendre en main pour vos équipes.</p>
+          </div>
+        </div>
+
+        <!-- Engagement 5 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="engagement-card">
+            <div class="engagement-icon">🧩</div>
+            <h3>Adaptabilité</h3>
+            <p>Tenir compte du contexte, des ressources et des objectifs spécifiques de chaque client.</p>
+          </div>
+        </div>
+
+        <!-- Engagement 6 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="engagement-card">
+            <div class="engagement-icon">🤝</div>
+            <h3>Accompagnement</h3>
+            <p>Ne pas limiter la relation client à la livraison, mais assurer un suivi et un support continu.</p>
+          </div>
+        </div>
+
+        <!-- Engagement 7 -->
+        <div class="col-md-6 col-lg-4 mx-auto">
+          <div class="engagement-card">
+            <div class="engagement-icon">📈</div>
+            <h3>Amélioration continue</h3>
+            <p>Faire évoluer les solutions en fonction des besoins et des usages au fil du temps.</p>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-     <!-- ===== SECTION ÉQUIPE - CARROUSEL AUTOMATIQUE ===== -->
+  <!-- ===== SECTION MÉTHODE ===== -->
+  <section id="methode" class="section-dark py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="eyebrow">Notre processus</span>
+        <h2 class="section-title text-white">Notre Méthode d'Accompagnement</h2>
+        <p class="section-sub text-white-50">Chaque projet suit une démarche structurée et adaptée à son niveau de complexité.</p>
+      </div>
+      <div class="row g-4 method-steps">
+        <div class="col-md-6 col-lg-4">
+          <div class="method-step reveal">
+            <div class="num">01</div>
+            <h3>Analyse et diagnostic</h3>
+            <p>Comprendre l'activité, les objectifs, les difficultés et les besoins du client.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="method-step reveal">
+            <div class="num">02</div>
+            <h3>Conseil et conception</h3>
+            <p>Définir une approche, sélectionner les outils et concevoir une solution adaptée.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="method-step reveal">
+            <div class="num">03</div>
+            <h3>Développement et intégration</h3>
+            <p>Configurer les outils, développer les fonctionnalités et connecter les systèmes.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="method-step reveal">
+            <div class="num">04</div>
+            <h3>Tests et déploiement</h3>
+            <p>Vérifier le fonctionnement, corriger les problèmes et procéder à la mise en service.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="method-step reveal">
+            <div class="num">05</div>
+            <h3>Formation et prise en main</h3>
+            <p>Accompagner les utilisateurs dans l'adoption et l'utilisation des solutions.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="method-step reveal">
+            <div class="num">06</div>
+            <h3>Suivi et amélioration</h3>
+            <p>Assurer la maintenance, l'assistance, les évolutions et l'optimisation des outils.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTENU PRINCIPAL (Suite) ===== -->
+  <main>
+    <!-- ===== SECTION ÉQUIPE - CARROUSEL AUTOMATIQUE ===== -->
     <section id="equipe" class="team-carousel-section py-5">
       <div class="container">
         <div class="text-center mb-5">
           <span class="eyebrow">Notre équipe</span>
-          <h2 class="section-title">Des experts passionnés à votre service</h2>
-          <p class="section-sub">Découvrez les talents qui font la force de DH TECH AGENCY.</p>
+          <h2 class="section-title text-white">Des experts passionnés à votre service</h2>
+          <p class="section-sub" style="color: rgba(255, 255, 255, 0.7);">Découvrez les talents qui font la force de DH TECH AGENCY.</p>
         </div>
         
         <div class="team-carousel-wrapper">
@@ -276,14 +411,14 @@
             <div class="team-carousel-card">
               <div class="team-carousel-photo">
                 <span class="team-carousel-badge">Fondateur</span>
-                <img src="assets/team/Dicko.jpg" alt="Alhousseiny Aboubacrine DICKO - Fondateur" loading="lazy" />
+                <img src="../assets/team/Dicko.jpg" alt="Alhousseiny Aboubacrine DICKO - Fondateur" loading="lazy" />
                 <div class="team-carousel-overlay"></div>
               </div>
               <div class="team-carousel-body">
                 <h3>Alhousseiny Aboubacrine DICKO</h3>
                 <span class="role">Fondateur &amp; Directeur</span>
                 <div class="team-carousel-divider"></div>
-                <p>Vision, stratégie et pilotage de l'agence. Passionné par la transformation numérique.</p>
+                <p>Vision, stratégie et pilotage de l'agence.</p>
               </div>
             </div>
             
@@ -291,7 +426,7 @@
             <div class="team-carousel-card">
               <div class="team-carousel-photo">
                 <span class="team-carousel-badge">Expert Tech</span>
-                <img src="assets/team/developpeur-web.jpg" alt="Développeur Web - Expert technique" loading="lazy" />
+                <img src="../assets/team/developpeur-web.jpg" alt="Développeur Web - Expert technique" loading="lazy" />
                 <div class="team-carousel-overlay"></div>
               </div>
               <div class="team-carousel-body">
@@ -306,7 +441,7 @@
             <div class="team-carousel-card">
               <div class="team-carousel-photo">
                 <span class="team-carousel-badge">Marketing</span>
-                <img src="assets/team/expert-marketing.jpg" alt="Expert Marketing Digital" loading="lazy" />
+                <img src="../assets/team/expert-marketing.jpg" alt="Expert Marketing Digital" loading="lazy" />
                 <div class="team-carousel-overlay"></div>
               </div>
               <div class="team-carousel-body">
@@ -321,7 +456,7 @@
             <div class="team-carousel-card">
               <div class="team-carousel-photo">
                 <span class="team-carousel-badge">Créatif</span>
-                <img src="assets/team/designer.jpg" alt="Designer - Identité visuelle" loading="lazy" />
+                <img src="../assets/team/designer.jpg" alt="Designer - Identité visuelle" loading="lazy" />
                 <div class="team-carousel-overlay"></div>
               </div>
               <div class="team-carousel-body">
@@ -336,7 +471,7 @@
             <div class="team-carousel-card">
               <div class="team-carousel-photo">
                 <span class="team-carousel-badge">Social Media</span>
-                <img src="assets/team/community-manager.jpg" alt="Community Manager" loading="lazy" />
+                <img src="../assets/team/community-manager.jpg" alt="Community Manager" loading="lazy" />
                 <div class="team-carousel-overlay"></div>
               </div>
               <div class="team-carousel-body">
@@ -351,7 +486,7 @@
             <div class="team-carousel-card">
               <div class="team-carousel-photo">
                 <span class="team-carousel-badge">IA Expert</span>
-                <img src="assets/team/expert-ia.jpg" alt="Expert Intelligence Artificielle" loading="lazy" />
+                <img src="../assets/team/expert-ia.jpg" alt="Expert Intelligence Artificielle" loading="lazy" />
                 <div class="team-carousel-overlay"></div>
               </div>
               <div class="team-carousel-body">
@@ -373,7 +508,7 @@
         </div>
         
         <div class="text-center mt-5">
-          <a href="pages/equipe.html" class="btn btn-outline-light btn-lg">Découvrir toute l'équipe</a>
+          <a href="equipe.html" class="btn btn-outline-light btn-lg">Découvrir toute l'équipe</a>
         </div>
       </div>
     </section>
@@ -389,98 +524,47 @@
       </div>
       
       <!-- Carrousel infini de logos -->
-  <div class="clients-carousel-wrapper">
-    <div class="clients-carousel-track" id="clientsTrack">
-      <!-- Groupe 1 (original) -->
-      <div class="client-logo-item">
-        <img src="../assets/clients/10000CODEURS.jpg" alt="10000codeurs" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="../assets/clients/Aro international.jpeg" alt="Aro-international" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="../assets/clients/Façacy.jpeg" alt="Façasy" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="../assets/clients/Logo THIAM.png" alt="Thiam" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="../assets/clients/ASAEM.jpeg" alt="Asem" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="../assets/clients/APNA.jpeg" alt="Apna" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="../assets/clients/Adaservice.png" alt="adaservices" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="../assets/clients/Logo bamako clean.jpeg" alt="bamako-clean" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="../assets/clients/images.png" alt="Médecin-sans-frontière" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="../assets/clients/ot.png" alt="ot" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="../assets/clients/Smartlink.png" alt="Smartlink" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="../assets/clients/Toniot.png" alt="Toniot" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="../assets/clients/Demebala est.jpeg" alt="Dembala-est" loading="lazy" />
-      </div>
-      
-      <!-- Groupe 2 (dupliqué pour l'effet infini) -->
-      <div class="client-logo-item">
-        <img src="../assets/clients/10000CODEURS.jpg" alt="10000codeurs" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="../assets/clients/Aro international.jpeg" alt="Aro-international" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="../assets/clients/Façacy.jpeg" alt="Façasy" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="../assets/clients/Logo THIAM.png" alt="Thiam" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="../assets/clients/ASAEM.jpeg" alt="Asem" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="../assets/clients/APNA.jpeg" alt="Apna" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="../assets/clients/Adaservice.png" alt="adaservices" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="../assets/clients/Logo bamako clean.jpeg" alt="bamako-clean" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="../assets/clients/images.png" alt="Médecin-sans-frontière" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="../assets/clients/ot.png" alt="ot" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="../assets/clients/Smartlink.png" alt="Smartlink" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="../assets/clients/Toniot.png" alt="Toniot" loading="lazy" />
-      </div>
-      <div class="client-logo-item">
-        <img src="../assets/clients/Demebala est.jpeg" alt="Dembala-est" loading="lazy" />
-      </div>
-        
-        <!-- Ombre de bord gauche -->
-        <div class="clients-fade clients-fade-left"></div>
-        <!-- Ombre de bord droit -->
-        <div class="clients-fade clients-fade-right"></div>
+      <div class="clients-carousel-wrapper">
+        <div class="clients-carousel-track" id="clientsTrack">
+          <!-- Groupe 1 (original) -->
+          <div class="client-logo-item"><img src="../assets/clients/10000CODEURS.jpg" alt="10000codeurs" loading="lazy" /></div>
+          <div class="client-logo-item"><img src="../assets/clients/Aro international.jpeg" alt="Aro-international" loading="lazy" /></div>
+          <div class="client-logo-item"><img src="../assets/clients/Façacy.jpeg" alt="Façasy" loading="lazy" /></div>
+          <div class="client-logo-item"><img src="../assets/clients/Logo THIAM.png" alt="Thiam" loading="lazy" /></div>
+          <div class="client-logo-item"><img src="../assets/clients/ASAEM.jpeg" alt="Asem" loading="lazy" /></div>
+          <div class="client-logo-item"><img src="../assets/clients/APNA.jpeg" alt="Apna" loading="lazy" /></div>
+          <div class="client-logo-item"><img src="../assets/clients/Adaservice.png" alt="adaservices" loading="lazy" /></div>
+          <div class="client-logo-item"><img src="../assets/clients/Logo bamako clean.jpeg" alt="bamako-clean" loading="lazy" /></div>
+          <div class="client-logo-item"><img src="../assets/clients/images.png" alt="Médecin-sans-frontière" loading="lazy" /></div>
+          <div class="client-logo-item"><img src="../assets/clients/ot.png" alt="ot" loading="lazy" /></div>
+          <div class="client-logo-item"><img src="../assets/clients/Smartlink.png" alt="Smartlink" loading="lazy" /></div>
+          <div class="client-logo-item"><img src="../assets/clients/Toniot.png" alt="Toniot" loading="lazy" /></div>
+          <div class="client-logo-item"><img src="../assets/clients/Demebala est.jpeg" alt="Dembala-est" loading="lazy" /></div>
+          
+          <!-- Groupe 2 (dupliqué pour l'effet infini) -->
+          <div class="client-logo-item"><img src="../assets/clients/10000CODEURS.jpg" alt="10000codeurs" loading="lazy" /></div>
+          <div class="client-logo-item"><img src="../assets/clients/Aro international.jpeg" alt="Aro-international" loading="lazy" /></div>
+          <div class="client-logo-item"><img src="../assets/clients/Façacy.jpeg" alt="Façasy" loading="lazy" /></div>
+          <div class="client-logo-item"><img src="../assets/clients/Logo THIAM.png" alt="Thiam" loading="lazy" /></div>
+          <div class="client-logo-item"><img src="../assets/clients/ASAEM.jpeg" alt="Asem" loading="lazy" /></div>
+          <div class="client-logo-item"><img src="../assets/clients/APNA.jpeg" alt="Apna" loading="lazy" /></div>
+          <div class="client-logo-item"><img src="../assets/clients/Adaservice.png" alt="adaservices" loading="lazy" /></div>
+          <div class="client-logo-item"><img src="../assets/clients/Logo bamako clean.jpeg" alt="bamako-clean" loading="lazy" /></div>
+          <div class="client-logo-item"><img src="../assets/clients/images.png" alt="Médecin-sans-frontière" loading="lazy" /></div>
+          <div class="client-logo-item"><img src="../assets/clients/ot.png" alt="ot" loading="lazy" /></div>
+          <div class="client-logo-item"><img src="../assets/clients/Smartlink.png" alt="Smartlink" loading="lazy" /></div>
+          <div class="client-logo-item"><img src="../assets/clients/Toniot.png" alt="Toniot" loading="lazy" /></div>
+          <div class="client-logo-item"><img src="../assets/clients/Demebala est.jpeg" alt="Dembala-est" loading="lazy" /></div>
+        </div>
+          
+          <!-- Ombre de bord gauche -->
+          <div class="clients-fade clients-fade-left"></div>
+          <!-- Ombre de bord droit -->
+          <div class="clients-fade clients-fade-right"></div>
       </div>
       
       <div class="container text-center mt-4">
-        <a href="pages/contact.html" class="btn btn-outline-dark">Devenir partenaire</a>
+        <a href="contact.html" class="btn btn-outline-dark">Devenir partenaire</a>
       </div>
     </section>
 
@@ -502,7 +586,7 @@
     </section>
   </main>
 
-  <!-- ===== FOOTER AVEC LOGO ===== -->
+  <!-- ===== FOOTER ===== -->
   <footer class="site-footer">
     <div class="container">
       <div class="row g-4">
@@ -523,13 +607,12 @@
           </div>
         </div>
         <div class="col-6 col-md-3 col-lg-2">
-          <h4>Services</h4>
+          <h4>Solutions</h4>
           <ul>
-            <li><a href="services/marketing-digital.html">Marketing digital</a></li>
-            <li><a href="services/creation-site-web.html">Création de sites</a></li>
-            <li><a href="services/automatisation-ia.html">IA &amp; Automatisation</a></li>
-            <li><a href="services/formations.html">Formations</a></li>
-            <li><a href="services.html">Tous les services</a></li>
+            <li><a href="services.html">Business Digitalisation</a></li>
+            <li><a href="services.html">Business Growth</a></li>
+            <li><a href="services.html">Digital Continuity</a></li>
+            <li><a href="services.html">Tous nos services</a></li>
           </ul>
         </div>
         <div class="col-6 col-md-3 col-lg-2">
@@ -574,5 +657,103 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/main.js"></script>
+  
+  <!-- Script du carrousel d'équipe -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const track = document.getElementById('teamCarouselTrack');
+      const cards = track.querySelectorAll('.team-carousel-card');
+      const prevBtn = document.getElementById('teamPrev');
+      const nextBtn = document.getElementById('teamNext');
+      const dotsContainer = document.getElementById('teamDots');
+      
+      let currentIndex = 0;
+      let autoScrollInterval;
+      let cardsPerView = 3;
+      
+      function getCardsPerView() {
+        if (window.innerWidth <= 576) return 1;
+        if (window.innerWidth <= 991) return 2;
+        return 3;
+      }
+      
+      function createDots() {
+        dotsContainer.innerHTML = '';
+        const totalPages = Math.ceil(cards.length / cardsPerView);
+        for (let i = 0; i < totalPages; i++) {
+          const dot = document.createElement('button');
+          dot.classList.add('team-carousel-dot');
+          if (i === 0) dot.classList.add('active');
+          dot.setAttribute('aria-label', 'Page ' + (i + 1));
+          dot.addEventListener('click', () => goToPage(i));
+          dotsContainer.appendChild(dot);
+        }
+      }
+      
+      function goToPage(pageIndex) {
+        const totalPages = Math.ceil(cards.length / cardsPerView);
+        if (pageIndex < 0) pageIndex = totalPages - 1;
+        if (pageIndex >= totalPages) pageIndex = 0;
+        currentIndex = pageIndex;
+        updateCarousel();
+      }
+      
+      function updateCarousel() {
+        const cardWidth = cards[0].offsetWidth + 24;
+        const offset = currentIndex * cardsPerView * cardWidth;
+        track.style.transform = 'translateX(-' + offset + 'px)';
+        const dots = dotsContainer.querySelectorAll('.team-carousel-dot');
+        dots.forEach((dot, index) => {
+          dot.classList.toggle('active', index === currentIndex);
+        });
+      }
+      
+      nextBtn.addEventListener('click', () => {
+        const totalPages = Math.ceil(cards.length / cardsPerView);
+        currentIndex = (currentIndex + 1) % totalPages;
+        updateCarousel();
+        resetAutoScroll();
+      });
+      
+      prevBtn.addEventListener('click', () => {
+        const totalPages = Math.ceil(cards.length / cardsPerView);
+        currentIndex = (currentIndex - 1 + totalPages) % totalPages;
+        updateCarousel();
+        resetAutoScroll();
+      });
+      
+      function startAutoScroll() {
+        autoScrollInterval = setInterval(() => {
+          const totalPages = Math.ceil(cards.length / cardsPerView);
+          currentIndex = (currentIndex + 1) % totalPages;
+          updateCarousel();
+        }, 4000);
+      }
+      
+      function resetAutoScroll() {
+        clearInterval(autoScrollInterval);
+        startAutoScroll();
+      }
+      
+      const wrapper = document.querySelector('.team-carousel-wrapper');
+      wrapper.addEventListener('mouseenter', () => clearInterval(autoScrollInterval));
+      wrapper.addEventListener('mouseleave', startAutoScroll);
+      
+      window.addEventListener('resize', () => {
+        const newCardsPerView = getCardsPerView();
+        if (newCardsPerView !== cardsPerView) {
+          cardsPerView = newCardsPerView;
+          currentIndex = 0;
+          createDots();
+          updateCarousel();
+        }
+      });
+      
+      cardsPerView = getCardsPerView();
+      createDots();
+      updateCarousel();
+      startAutoScroll();
+    });
+  </script>
 </body>
 </html>

@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nos Services | DH TECH AGENCY</title>
-  <meta name="description" content="Découvrez nos services de transformation digitale : marketing digital, communication digitale, gestion des réseaux sociaux, graphisme, IA et plus encore." />
+  <title>Nos Services & Expertises | DH TECH AGENCY</title>
+  <meta name="description" content="Découvrez les 7 pôles d'expertise de DH TECH AGENCY : Stratégie, Création, Développement, Automatisation, IA, Maintenance et Formation." />
   
   <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="../favicon.ico" />
+  <link rel="icon" type="image/x-icon" href="../assets/logos/Logo .png" />
   <link rel="apple-touch-icon" href="../assets/icons/Logo .png" />
   
   <!-- Fonts -->
@@ -22,6 +22,332 @@
   <link rel="stylesheet" href="../css/main.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
   <link rel="stylesheet" href="../css/variables.css" />
+
+  <style>
+    /* ===== STYLES SPÉCIFIQUES À LA PAGE SERVICES ===== */
+    
+    /* Onglets des pôles */
+    .services-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 3rem;
+    }
+    
+    .service-tab-btn {
+      background: var(--color-gray-100);
+      border: 1px solid var(--color-gray-200);
+      color: var(--color-gray-600);
+      padding: 12px 24px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .service-tab-btn:hover {
+      background: var(--color-white);
+      border-color: var(--color-orange);
+      color: var(--color-orange);
+      box-shadow: 0 4px 15px rgba(245, 163, 21, 0.15);
+    }
+    
+    .service-tab-btn.active {
+      background: var(--color-orange);
+      border-color: var(--color-orange);
+      color: var(--color-white);
+      box-shadow: 0 8px 25px rgba(245, 163, 21, 0.3);
+    }
+
+    .service-tab-btn .tab-num {
+      font-size: 0.75rem;
+      opacity: 0.7;
+      font-weight: 700;
+    }
+
+    /* Conteneur des onglets */
+    .service-tab-pane {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    .service-tab-pane.active {
+      display: block;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== STYLE POUR L'ONGLET "VUE D'ENSEMBLE" (GRILLE) ===== */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .overview-card {
+      background: var(--color-white);
+      border: 1px solid var(--color-gray-200);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .overview-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--color-orange);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .overview-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .overview-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: transparent;
+    }
+
+    .overview-num {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 800;
+      color: rgba(245, 163, 21, 0.2);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .overview-card h3 {
+      font-size: 1.15rem;
+      color: var(--color-black);
+      margin-bottom: 0.75rem;
+    }
+
+    .overview-card p {
+      color: var(--color-gray-500);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      flex: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    .overview-link {
+      color: var(--color-orange);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      transition: gap 0.3s ease;
+    }
+
+    .overview-link:hover {
+      gap: 10px;
+      color: var(--color-orange-hover);
+    }
+
+    /* Images des services (pour les onglets individuels) */
+    .service-image-large {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Grille de prestations dans un pôle */
+    .prestation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .prestation-item {
+      background: var(--color-white);
+      border: 1px solid var(--color-gray-200);
+      padding: 15px 20px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--color-gray-700);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.3s ease;
+    }
+    
+    .prestation-item:hover {
+      border-color: var(--color-orange);
+      box-shadow: 0 5px 15px rgba(245, 163, 21, 0.1);
+      transform: translateY(-2px);
+    }
+    
+    .prestation-item::before {
+      content: '✓';
+      color: var(--color-orange);
+      font-weight: bold;
+    }
+
+    /* Encadré spécial pour les solutions DH TECH */
+    .dhtech-solution-box {
+      background: linear-gradient(135deg, var(--color-black) 0%, #1a1a1a 100%);
+      color: var(--color-white);
+      padding: 2.5rem;
+      border-radius: var(--radius-lg);
+      margin-top: 2rem;
+      border-left: 4px solid var(--color-orange);
+    }
+
+    .dhtech-solution-box h4 {
+      color: var(--color-orange);
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dhtech-solution-box h4::before {
+      content: '●';
+      font-size: 0.8rem;
+    }
+    
+    .dhtech-solution-box p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .dhtech-solution-box ul {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .dhtech-solution-box ul li {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dhtech-solution-box ul li::before {
+      content: '→';
+      color: var(--color-orange);
+    }
+
+    /* Section Solutions Intégrées */
+    .solutions-section {
+      background: var(--color-gray-100);
+    }
+
+    .solution-card {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      height: 100%;
+      border: 1px solid var(--color-gray-200);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .solution-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--color-orange);
+    }
+
+    .solution-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--color-orange);
+    }
+
+    .solution-card h3 {
+      color: var(--color-black);
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .solution-card p {
+      color: var(--color-gray-500);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .solution-card ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .solution-card ul li {
+      font-size: 0.9rem;
+      color: var(--color-gray-700);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .solution-card ul li::before {
+      content: '✓';
+      color: var(--color-orange);
+      font-weight: bold;
+    }
+
+    /* Responsive */
+    @media (max-width: 991px) {
+      .service-image-large {
+        height: 300px;
+        margin-bottom: 2rem;
+      }
+      .services-tabs {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+      .service-tab-btn {
+        white-space: nowrap;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -79,261 +405,441 @@
         <span>/</span>
         <span>Services</span>
       </div>
-      <span class="eyebrow">Nos services</span>
-      <h1>Des solutions digitales complètes</h1>
-      <p>De la stratégie à l'exécution, nous vous accompagnons à chaque étape de votre transformation numérique.</p>
+      <span class="eyebrow">Nos expertises</span>
+      <h1>7 Pôles pour votre transformation</h1>
+      <p>De la stratégie à l'automatisation, découvrez comment nous structurons nos solutions pour répondre à tous vos besoins numériques.</p>
     </div>
   </section>
 
   <!-- ===== CONTENU PRINCIPAL ===== -->
-  <main>
+  <main class="py-5">
+    <div class="container">
+      
+      <!-- Boutons d'onglets -->
+      <div class="services-tabs" id="servicesTabs">
+        <!-- NOUVEL ONGLET "TOUS" -->
+        <button class="service-tab-btn active" data-target="vue-ensemble">
+          <span class="tab-num">🌟</span> Tous les pôles
+        </button>
+        <button class="service-tab-btn" data-target="pole1">
+          <span class="tab-num">01</span> Stratégie & Com.
+        </button>
+        <button class="service-tab-btn" data-target="pole2">
+          <span class="tab-num">02</span> Création & Audiovisuel
+        </button>
+        <button class="service-tab-btn" data-target="pole3">
+          <span class="tab-num">03</span> Développement Web
+        </button>
+        <button class="service-tab-btn" data-target="pole4">
+          <span class="tab-num">04</span> Automatisation
+        </button>
+        <button class="service-tab-btn" data-target="pole5">
+          <span class="tab-num">05</span> Intelligence Artificielle
+        </button>
+        <button class="service-tab-btn" data-target="pole6">
+          <span class="tab-num">06</span> Maintenance
+        </button>
+        <button class="service-tab-btn" data-target="pole7">
+          <span class="tab-num">07</span> Formation & Rédaction
+        </button>
+      </div>
 
-    <!-- ===== SECTION MARKETING DIGITAL ===== -->
-    <section class="py-5">
-      <div class="container">
-        <div class="row g-5 align-items-center">
-          <div class="col-lg-6">
-            <img src="../assets/images/Marketing.png" alt="Marketing Digital" class="img-fluid rounded-4 shadow" style="width: 100%; height: 400px; object-fit: cover;" />
+      <!-- Contenu des onglets -->
+      <div class="services-content">
+
+        <!-- ================= ONGLET VUE D'ENSEMBLE ================= -->
+        <div id="vue-ensemble" class="service-tab-pane active">
+          <div class="text-center mb-5">
+            <h2 class="section-title">Notre écosystème d'expertises</h2>
+            <p class="section-sub">Cliquez sur un pôle pour découvrir le détail de nos prestations.</p>
           </div>
-          <div class="col-lg-6">
-            <span class="eyebrow">Service 01</span>
-            <h2 class="section-title">Marketing Digital</h2>
-            <p class="text-muted">Nous concevons et déployons des stratégies marketing complètes pour accroître votre visibilité, engager votre audience et convertir vos prospects en clients.</p>
-            <ul class="check-list mt-4">
-              <li>Stratégie social media (Facebook, Instagram, LinkedIn, TikTok)</li>
-              <li>Campagnes publicitaires (Google Ads, Meta Ads, TikTok Ads)</li>
-              <li>SEO / Référencement naturel</li>
-              <li>Email marketing &amp; newsletters</li>
-              <li>Gestion de communauté</li>
-              <li>Content marketing &amp; storytelling</li>
-            </ul>
-            <div class="mt-4">
-              <a href="devis.html" class="btn btn-dark">Demander un devis</a>
-              <a href="services/marketing-digital.html" class="btn btn-outline-dark ms-2">En savoir plus</a>
+
+          <div class="overview-grid">
+            
+            <!-- Pôle 1 -->
+            <div class="overview-card">
+              <div class="overview-num">01</div>
+              <h3>Stratégie Digitale & Communication</h3>
+              <p>Audit, élaboration de stratégies, community management, publicité en ligne et référencement SEO.</p>
+              <button class="overview-link" data-target="pole1">Voir les détails →</button>
+            </div>
+
+            <!-- Pôle 2 -->
+            <div class="overview-card">
+              <div class="overview-num">02</div>
+              <h3>Création Graphique & Audiovisuelle</h3>
+              <p>Logos, identités visuelles, chartes graphiques, production vidéo et motion design.</p>
+              <button class="overview-link" data-target="pole2">Voir les détails →</button>
+            </div>
+
+            <!-- Pôle 3 -->
+            <div class="overview-card">
+              <div class="overview-num">03</div>
+              <h3>Développement Web & Logiciel</h3>
+              <p>Sites vitrines, e-commerce, applications web/mobile, logiciels sur mesure et UX/UI design.</p>
+              <button class="overview-link" data-target="pole3">Voir les détails →</button>
+            </div>
+
+            <!-- Pôle 4 -->
+            <div class="overview-card">
+              <div class="overview-num">04</div>
+              <h3>Transformation Numérique & Automatisation</h3>
+              <p>Digitalisation des processus, CRM (Business Connect), et gestion commerciale (Commerce Connect).</p>
+              <button class="overview-link" data-target="pole4">Voir les détails →</button>
+            </div>
+
+            <!-- Pôle 5 -->
+            <div class="overview-card">
+              <div class="overview-num">05</div>
+              <h3>Intelligence Artificielle & Innovation</h3>
+              <p>Assistants IA, automatisation des tâches, traitement documentaire et gouvernance de l'IA.</p>
+              <button class="overview-link" data-target="pole5">Voir les détails →</button>
+            </div>
+
+            <!-- Pôle 6 -->
+            <div class="overview-card">
+              <div class="overview-num">06</div>
+              <h3>Maintenance & Performance</h3>
+              <p>Maintenance technique (Digital Care), optimisation des performances et assistance continue.</p>
+              <button class="overview-link" data-target="pole6">Voir les détails →</button>
+            </div>
+
+            <!-- Pôle 7 -->
+            <div class="overview-card">
+              <div class="overview-num">07</div>
+              <h3>Formation & Rédaction</h3>
+              <p>Formations professionnelles (Marketing, Dev, IA), rédaction de documents et assistance administrative.</p>
+              <button class="overview-link" data-target="pole7">Voir les détails →</button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ================= PÔLE 1 ================= -->
+        <div id="pole1" class="service-tab-pane">
+          <div class="row g-5 align-items-center">
+            <div class="col-lg-5">
+              <img src="../assets/images/Marketing.png" alt="Stratégie Digitale" class="service-image-large" />
+            </div>
+            <div class="col-lg-7">
+              <span class="eyebrow">Pôle 1</span>
+              <h2 class="section-title">Stratégie Digitale & Communication</h2>
+              <p class="text-muted mb-4">Nous accompagnons les organisations dans la définition et la mise en œuvre de leur stratégie de communication et de développement numérique.</p>
+              
+              <div class="prestation-grid">
+                <div class="prestation-item">Audit de présence numérique</div>
+                <div class="prestation-item">Élaboration de stratégies digitales</div>
+                <div class="prestation-item">Community management</div>
+                <div class="prestation-item">Marketing digital & publicité</div>
+                <div class="prestation-item">Référencement SEO & visibilité</div>
+                <div class="prestation-item">Campagnes Google Ads & Meta Ads</div>
+              </div>
+              
+              <div class="mt-4">
+                <a href="devis.html" class="btn btn-primary">Discuter de ma stratégie</a>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ===== SECTION COMMUNICATION DIGITALE ===== -->
-    <section class="py-5 bg-light">
-      <div class="container">
-        <div class="row g-5 align-items-center">
-          <div class="col-lg-6 order-lg-2">
-            <img src="../assets/images/Com.png" alt="Communication Digitale" class="img-fluid rounded-4 shadow" style="width: 100%; height: 400px; object-fit: cover;" />
-          </div>
-          <div class="col-lg-6 order-lg-1">
-            <span class="eyebrow">Service 02</span>
-            <h2 class="section-title">Communication Digitale</h2>
-            <p class="text-muted">Nous élaborons des stratégies de communication digitale percutantes pour renforcer votre image de marque et toucher efficacement votre audience cible.</p>
-            <ul class="check-list mt-4">
-              <li>Stratégie de communication digitale</li>
-              <li>Relations presse en ligne</li>
-              <li>Gestion de l'e-réputation</li>
-              <li>Création de contenus engageants</li>
-              <li>Campagnes d'influence</li>
-              <li>Communication de crise digitale</li>
-            </ul>
-            <div class="mt-4">
-              <a href="devis.html" class="btn btn-dark">Demander un devis</a>
-              <a href="services/communication-digitale.html" class="btn btn-outline-dark ms-2">En savoir plus</a>
+        <!-- ================= PÔLE 2 ================= -->
+        <div id="pole2" class="service-tab-pane">
+          <div class="row g-5 align-items-center">
+            <div class="col-lg-5 order-lg-2">
+              <img src="../assets/images/Identité visuelle.png" alt="Création Graphique" class="service-image-large" />
+            </div>
+            <div class="col-lg-7 order-lg-1">
+              <span class="eyebrow">Pôle 2</span>
+              <h2 class="section-title">Création Graphique & Audiovisuelle</h2>
+              <p class="text-muted mb-4">Nous développons des identités visuelles cohérentes et produisons des contenus visuels et audiovisuels professionnels.</p>
+              
+              <div class="prestation-grid">
+                <div class="prestation-item">Création d'identité visuelle</div>
+                <div class="prestation-item">Charte graphique complète</div>
+                <div class="prestation-item">Design de supports print & digitaux</div>
+                <div class="prestation-item">Production vidéo & montage</div>
+                <div class="prestation-item">Motion design & animations</div>
+                <div class="prestation-item">Création de contenus réseaux sociaux</div>
+              </div>
+              
+              <div class="mt-4">
+                <a href="devis.html" class="btn btn-primary">Créer mon identité</a>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ===== SECTION GESTION DES RÉSEAUX SOCIAUX ===== -->
-    <section class="py-5">
-      <div class="container">
-        <div class="row g-5 align-items-center">
-          <div class="col-lg-6">
-            <img src="../assets/images/Gestion.png" alt="Gestion des réseaux sociaux" class="img-fluid rounded-4 shadow" style="width: 100%; height: 400px; object-fit: cover;" />
-          </div>
-          <div class="col-lg-6">
-            <span class="eyebrow">Service 03</span>
-            <h2 class="section-title">Gestion des Réseaux Sociaux</h2>
-            <p class="text-muted">Nous gérons vos réseaux sociaux de A à Z pour développer votre communauté, animer vos pages et créer un engagement durable avec votre audience.</p>
-            <ul class="check-list mt-4">
-              <li>Création et optimisation des profils</li>
-              <li>Calendrier éditorial &amp; planification</li>
-              <li>Création de contenus visuels et rédactionnels</li>
-              <li>Animation et modération des communautés</li>
-              <li>Veille concurrentielle &amp; tendances</li>
-              <li>Reporting &amp; analyse des performances</li>
-            </ul>
-            <div class="mt-4">
-              <a href="devis.html" class="btn btn-dark">Demander un devis</a>
-              <a href="services/reseaux-sociaux.html" class="btn btn-outline-dark ms-2">En savoir plus</a>
+        <!-- ================= PÔLE 3 ================= -->
+        <div id="pole3" class="service-tab-pane">
+          <div class="row g-5 align-items-center">
+            <div class="col-lg-5">
+              <img src="../assets/images/Developpement web.png" alt="Développement Web" class="service-image-large" />
+            </div>
+            <div class="col-lg-7">
+              <span class="eyebrow">Pôle 3</span>
+              <h2 class="section-title">Développement Web, Logiciel & Solutions</h2>
+              <p class="text-muted mb-4">Nous concevons et développons des plateformes, applications et outils numériques répondant aux besoins des organisations.</p>
+              
+              <div class="prestation-grid">
+                <div class="prestation-item">Sites vitrines & institutionnels</div>
+                <div class="prestation-item">Sites e-commerce</div>
+                <div class="prestation-item">Applications web & mobiles</div>
+                <div class="prestation-item">Logiciels sur mesure (ERP/CRM)</div>
+                <div class="prestation-item">UX/UI Design & maquettes</div>
+                <div class="prestation-item">Hébergement & déploiement</div>
+              </div>
+              
+              <div class="mt-4">
+                <a href="devis.html" class="btn btn-primary">Développer mon projet</a>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ===== SECTION BRANDING & IDENTITÉ VISUELLE ===== -->
-    <section class="py-5 bg-light">
-      <div class="container">
-        <div class="row g-5 align-items-center">
-          <div class="col-lg-6 order-lg-2">
-            <img src="../assets/images/Identité visuelle.png" alt="Branding et Identité Visuelle" class="img-fluid rounded-4 shadow" style="width: 100%; height: 400px; object-fit: cover;" />
-          </div>
-          <div class="col-lg-6 order-lg-1">
-            <span class="eyebrow">Service 04</span>
-            <h2 class="section-title">Branding &amp; Identité Visuelle</h2>
-            <p class="text-muted">Nous créons des identités visuelles fortes et mémorables qui reflètent vos valeurs, renforcent votre image de marque et vous démarquent de la concurrence.</p>
-            <ul class="check-list mt-4">
-              <li>Création de logos &amp; identité visuelle</li>
-              <li>Charte graphique complète</li>
-              <li>Design de supports print &amp; digitaux</li>
-              <li>Packaging &amp; merchandising</li>
-              <li>Refonte d'image de marque</li>
-              <li>Branding personnel &amp; corporate</li>
-            </ul>
-            <div class="mt-4">
-              <a href="pages/devis.html" class="btn btn-dark">Demander un devis</a>
-              <a href="../pages/services/branding.html" class="btn btn-outline-dark ms-2">En savoir plus</a>
+        <!-- ================= PÔLE 4 ================= -->
+        <div id="pole4" class="service-tab-pane">
+          <div class="row g-5 align-items-center">
+            <div class="col-lg-5 order-lg-2">
+              <img src="../assets/images/Automatisation.png" alt="Transformation Numérique" class="service-image-large" />
+            </div>
+            <div class="col-lg-7 order-lg-1">
+              <span class="eyebrow">Pôle 4</span>
+              <h2 class="section-title">Transformation Numérique & Automatisation</h2>
+              <p class="text-muted mb-4">Nous modernisons vos processus, digitalisons vos opérations et intégrons des solutions dans votre fonctionnement quotidien.</p>
+              
+              <div class="dhtech-solution-box">
+                <h4>DH TECH DIGITAL OFFICE</h4>
+                <p>Digitalisation des processus administratifs et organisationnels.</p>
+                <ul>
+                  <li>Formulaires & demandes internes</li>
+                  <li>Circuits de validation</li>
+                  <li>Archives numériques</li>
+                  <li>Génération de documents</li>
+                </ul>
+              </div>
+
+              <div class="dhtech-solution-box mt-3">
+                <h4>DH TECH BUSINESS CONNECT</h4>
+                <p>Gestion numérique de la relation client et des activités commerciales.</p>
+                <ul>
+                  <li>Installation de CRM</li>
+                  <li>Centralisation des prospects</li>
+                  <li>Automatisation des relances</li>
+                  <li>Tableaux de bord commerciaux</li>
+                </ul>
+              </div>
+
+              <div class="mt-4">
+                <a href="devis.html" class="btn btn-primary">Digitaliser mon entreprise</a>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ===== SECTION DÉVELOPPEMENT WEB & MOBILE ===== -->
-    <section class="py-5">
-      <div class="container">
-        <div class="row g-5 align-items-center">
-          <div class="col-lg-6 order-lg-2">
-            <img src="../assets/images/Developpement web.png" alt="Développement Web & Mobile - DH TECH AGENCY" class="img-fluid rounded-4 shadow" style="width: 100%; height: 400px; object-fit: cover;" loading="lazy" />
-          </div>
-          <div class="col-lg-6 order-lg-1">
-            <span class="eyebrow">Service 05</span>
-            <h2 class="section-title">Développement Web &amp; Mobile</h2>
-            <p class="text-muted">Nous concevons et développons des solutions digitales sur mesure : sites web performants, applications mobiles innovantes et logiciels adaptés à vos besoins spécifiques.</p>
-            <ul class="check-list mt-4">
-              <li>Sites web vitrines, institutionnels &amp; e-commerce</li>
-              <li>Applications web progressives (PWA)</li>
-              <li>Applications mobiles iOS &amp; Android</li>
-              <li>Logiciels sur mesure &amp; systèmes de gestion (ERP, CRM)</li>
-              <li>Plateformes SaaS &amp; portails web</li>
-              <li>APIs &amp; intégrations de services tiers</li>
-              <li>Maintenance, support &amp; optimisation continue</li>
-              <li>Sécurité, performances &amp; hébergement</li>
-            </ul>
-            <div class="Reserve pour beaucoup d'instruction pour un bon faire play de discrètement et dispense"></div>
-            <div class="mt-4">
-              <a href="devis.html" class="btn btn-dark">Demander un devis</a>
-              <a href="../pages/services/creation-site-web.html" class="btn btn-outline-dark ms-2">En savoir plus</a>
+        <!-- ================= PÔLE 5 ================= -->
+        <div id="pole5" class="service-tab-pane">
+          <div class="row g-5 align-items-center">
+            <div class="col-lg-5">
+              <img src="../assets/images/Chatbot.png" alt="Intelligence Artificielle" class="service-image-large" />
+            </div>
+            <div class="col-lg-7">
+              <span class="eyebrow">Pôle 5</span>
+              <h2 class="section-title">Intelligence Artificielle & Innovation</h2>
+              <p class="text-muted mb-4">Nous aidons les organisations à comprendre, adopter et exploiter les technologies d'intelligence artificielle dans leurs activités.</p>
+              
+              <div class="dhtech-solution-box">
+                <h4>DH TECH AI & WORKFLOW</h4>
+                <p>Intelligence artificielle et automatisation des processus professionnels.</p>
+                <ul>
+                  <li>Assistants IA professionnels</li>
+                  <li>Automatisation des tâches</li>
+                  <li>Traitement de documents</li>
+                  <li>Conception de workflows</li>
+                  <li>Formation à l'usage de l'IA</li>
+                </ul>
+              </div>
+
+              <div class="prestation-grid mt-4">
+                <div class="prestation-item">Diagnostic des usages IA</div>
+                <div class="prestation-item">Assistants conversationnels</div>
+                <div class="prestation-item">Gouvernance des données</div>
+                <div class="prestation-item">Sensibilisation aux bonnes pratiques</div>
+              </div>
+
+              <div class="mt-4">
+                <a href="devis.html" class="btn btn-primary">Intégrer l'IA</a>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ===== SECTION IA & AUTOMATISATION ===== -->
-    <section class="py-5">
-      <div class="container">
-        <div class="row g-5 align-items-center">
-          <div class="col-lg-6">
-            <img src="../assets/images/Automatisation.png" alt="IA & Automatisation" class="img-fluid rounded-4 shadow" style="width: 100%; height: 400px; object-fit: cover;" />
-          </div>
-          <div class="col-lg-6">
-            <span class="eyebrow">Service 05</span>
-            <h2 class="section-title">IA &amp; Automatisation</h2>
-            <p class="text-muted">Nous intégrons des solutions d'intelligence artificielle et d'automatisation pour optimiser vos opérations, réduire vos coûts et améliorer votre efficacité.</p>
-            <ul class="check-list mt-4">
-              <li>Chatbots &amp; assistants virtuels intelligents</li>
-              <li>Automatisation des processus métiers</li>
-              <li>Analyse de données &amp; tableaux de bord</li>
-              <li>Intégration IA pour le service client</li>
-              <li>Génération automatisée de contenus</li>
-              <li>Outils de prédiction &amp; décision</li>
-            </ul>
-            <div class="mt-4">
-              <a href="devis.html" class="btn btn-dark">Demander un devis</a>
-              <a href="services/automatisation-ia.html" class="btn btn-outline-dark ms-2">En savoir plus</a>
+        <!-- ================= PÔLE 6 ================= -->
+        <div id="pole6" class="service-tab-pane">
+          <div class="row g-5 align-items-center">
+            <div class="col-lg-5 order-lg-2">
+              <img src="../assets/images/Site.png" alt="Maintenance & Performance" class="service-image-large" />
+            </div>
+            <div class="col-lg-7 order-lg-1">
+              <span class="eyebrow">Pôle 6</span>
+              <h2 class="section-title">Accompagnement Technique & Maintenance</h2>
+              <p class="text-muted mb-4">Nous assurons la continuité, la fiabilité et l'amélioration des solutions numériques mises en place auprès de nos clients.</p>
+              
+              <div class="dhtech-solution-box">
+                <h4>DH TECH DIGITAL CARE</h4>
+                <p>Maintenance et accompagnement numérique continu.</p>
+                <ul>
+                  <li>Maintenance de sites web</li>
+                  <li>Mises à jour techniques</li>
+                  <li>Sauvegardes périodiques</li>
+                  <li>Surveillance de disponibilité</li>
+                  <li>Assistance technique</li>
+                </ul>
+              </div>
+
+              <div class="prestation-grid mt-4">
+                <div class="prestation-item">Analyse du trafic web</div>
+                <div class="prestation-item">Suivi des conversions</div>
+                <div class="prestation-item">Rapports de performance</div>
+                <div class="prestation-item">Recommandations d'optimisation</div>
+              </div>
+
+              <div class="mt-4">
+                <a href="devis.html" class="btn btn-primary">Maintenir mes outils</a>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ===== SECTION RÉDACTION DE DOCUMENTS PROFESSIONNELS & ADMINISTRATIFS ===== -->
-    <section class="py-5">
-      <div class="container">
-        <div class="row g-5 align-items-center">
-          <div class="col-lg-6">
-            <img src="../assets/images/Redaction.png" alt="Rédaction de documents professionnels et administratifs" class="img-fluid rounded-4 shadow" style="width: 100%; height: 400px; object-fit: cover;" />
-          </div>
-          <div class="col-lg-6">
-            <span class="eyebrow">Service 06</span>
-            <h2 class="section-title">Rédaction de Documents Professionnels &amp; Administratifs</h2>
-            <p class="text-muted">Nous rédigeons vos documents professionnels et administratifs avec rigueur, confidentialité et professionnalisme pour vous aider à atteindre vos objectifs.</p>
-            <ul class="check-list mt-4">
-              <li>CV professionnels &amp; lettres de motivation</li>
-              <li>Lettres de recommandation &amp; de référence</li>
-              <li>Demandes d'emploi, de stage &amp; de formation</li>
-              <li>Lettres administratives &amp; officielles</li>
-              <li>Demandes de financement &amp; de subvention</li>
-              <li>Rapports, comptes rendus &amp; procès-verbaux</li>
-            </ul>
-            <div class="mt-4">
-              <a href="pages/devis.html" class="btn btn-dark">Demander un devis</a>
-              <a href="../pages/services/documents.html" class="btn btn-outline-dark ms-2">En savoir plus</a>
+        <!-- ================= PÔLE 7 ================= -->
+        <div id="pole7" class="service-tab-pane">
+          <div class="row g-5 align-items-center">
+            <div class="col-lg-5">
+              <img src="../assets/images/Formationn.png" alt="Formation & Rédaction" class="service-image-large" />
+            </div>
+            <div class="col-lg-7">
+              <span class="eyebrow">Pôle 7</span>
+              <h2 class="section-title">Formation & Assistance Documentaire</h2>
+              <p class="text-muted mb-4">Nous développons les compétences numériques de vos équipes et vous accompagnons dans la production de vos documents professionnels.</p>
+              
+              <div class="row mt-4">
+                <div class="col-md-6 mb-4">
+                  <h4 class="h6 fw-bold text-dark mb-3">Formations Professionnelles</h4>
+                  <ul class="check-list" style="font-size: 0.9rem;">
+                    <li>Marketing digital & Community Management</li>
+                    <li>Développement Web & Technologies</li>
+                    <li>Intelligence Artificielle & Outils génératifs</li>
+                    <li>Design graphique & Montage vidéo</li>
+                    <li>Formations intra-entreprise & ateliers</li>
+                  </ul>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <h4 class="h6 fw-bold text-dark mb-3">Rédaction & Documents</h4>
+                  <ul class="check-list" style="font-size: 0.9rem;">
+                    <li>Rédaction de lettres & rapports</li>
+                    <li>Mise en forme Word & PowerPoint</li>
+                    <li>Conception de modèles de documents</li>
+                    <li>Assistance documentaire numérique</li>
+                    <li>Automatisation de documents</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="mt-2">
+                <a href="devis.html" class="btn btn-primary">Demander une formation</a>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ===== SECTION FORMATION, ACCOMPAGNEMENT & CONSEIL ===== -->
-    <section class="py-5 bg-light">
-      <div class="container">
-        <div class="row g-5 align-items-center">
-          <div class="col-lg-6 order-lg-2">
-            <img src="../assets/images/Formationn.png" alt="Formation, accompagnement et conseil" class="img-fluid rounded-4 shadow" style="width: 100%; height: 400px; object-fit: cover;" />
-          </div>
-          <div class="col-lg-6 order-lg-1">
-            <span class="eyebrow">Service 07</span>
-            <h2 class="section-title">Formation, Accompagnement &amp; Conseil</h2>
-            <p class="text-muted">Notre équipe vous forme, vous accompagne et vous conseille pour développer vos compétences digitales et réussir votre transformation numérique.</p>
-            <ul class="check-list mt-4">
-              <li>Formations en marketing digital</li>
-              <li>Coaching personnalisé &amp; mentorat</li>
-              <li>Audit &amp; conseil stratégique</li>
-              <li>Accompagnement à la digitalisation</li>
-              <li>Ateliers pratiques &amp; bootcamps</li>
-              <li>Suivi personnalisé &amp; support continu</li>
-            </ul>
-            <div class="mt-4">
-              <a href="devis.html" class="btn btn-dark">Demander un devis</a>
-              <a href="../pages/services/formations.html" class="btn btn-outline-dark ms-2">En savoir plus</a>
-            </div>
-          </div>
-        </div>
       </div>
-    </section>
-
-    <!-- ===== SECTION CTA ===== -->
-    <section class="py-5">
-      <div class="container">
-        <div class="cta-band">
-          <div class="row align-items-center">
-            <div class="col-lg-8">
-              <h2>Vous avez un projet en tête ?</h2>
-              <p>Contactez-nous pour une consultation gratuite et découvrez comment nous pouvons vous aider.</p>
-            </div>
-            <div class="col-lg-4 text-lg-end">
-              <a href="devis.html" class="btn btn-dark btn-lg">Demander un devis</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    </div>
   </main>
 
-  <!-- ===== FOOTER AVEC LOGO ===== -->
+  <!-- ===== SECTION SOLUTIONS INTÉGRÉES ===== -->
+  <section class="solutions-section py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="eyebrow">Offres Packagées</span>
+        <h2 class="section-title">Nos 3 Solutions Intégrées</h2>
+        <p class="section-sub">Pour aller plus loin, nous combinons nos expertises en offres clés en main adaptées à vos objectifs.</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Solution A -->
+        <div class="col-md-4">
+          <div class="solution-card">
+            <h3>DH TECH Business Digitalisation</h3>
+            <p><strong>Objectif :</strong> Moderniser l'organisation et les processus internes.</p>
+            <ul>
+              <li>Conseil en transformation</li>
+              <li>Digital Office</li>
+              <li>AI & Workflow</li>
+              <li>Logiciels métiers</li>
+              <li>Formation des équipes</li>
+            </ul>
+            <div class="mt-4">
+              <a href="devis.html" class="btn btn-outline-dark w-100">Demander une étude</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Solution B -->
+        <div class="col-md-4">
+          <div class="solution-card" style="border-top-color: #e63946;">
+            <h3>DH TECH Business Growth</h3>
+            <p><strong>Objectif :</strong> Développer la visibilité et améliorer la relation client.</p>
+            <ul>
+              <li>Stratégie & Marketing digital</li>
+              <li>Community Management</li>
+              <li>Site web & E-commerce</li>
+              <li>Business Connect (CRM)</li>
+              <li>Commerce Connect</li>
+            </ul>
+            <div class="mt-4">
+              <a href="devis.html" class="btn btn-outline-dark w-100">Demander une étude</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Solution C -->
+        <div class="col-md-4">
+          <div class="solution-card" style="border-top-color: #28a745;">
+            <h3>DH TECH Digital Continuity</h3>
+            <p><strong>Objectif :</strong> Maintenir, accompagner et faire évoluer vos outils.</p>
+            <ul>
+              <li>Digital Care (Maintenance)</li>
+              <li>Assistance technique</li>
+              <li>Optimisation des performances</li>
+              <li>Formation complémentaire</li>
+              <li>Évolutions techniques</li>
+            </ul>
+            <div class="mt-4">
+              <a href="devis.html" class="btn btn-outline-dark w-100">Demander une étude</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION CTA ===== -->
+  <section class="py-5">
+    <div class="container">
+      <div class="cta-band">
+        <div class="row align-items-center">
+          <div class="col-lg-8">
+            <h2>Un projet spécifique ?</h2>
+            <p>Nos experts analysent votre besoin et vous proposent la solution la plus adaptée.</p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="devis.html" class="btn btn-dark btn-lg">Demander un devis gratuit</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
   <footer class="site-footer">
     <div class="container">
       <div class="row g-4">
@@ -354,13 +860,13 @@
           </div>
         </div>
         <div class="col-6 col-md-3 col-lg-2">
-          <h4>Services</h4>
+          <h4>Expertises</h4>
           <ul>
-            <li><a href="services/marketing-digital.html">Marketing digital</a></li>
-            <li><a href="services/communication-digitale.html">Communication digitale</a></li>
-            <li><a href="services/reseaux-sociaux.html">Réseaux sociaux</a></li>
-            <li><a href="services/graphisme.html">Graphisme</a></li>
-            <li><a href="services.html">Tous les services</a></li>
+            <li><a href="services.html">Stratégie</a></li>
+            <li><a href="services.html">Développement</a></li>
+            <li><a href="services.html">Automatisation</a></li>
+            <li><a href="services.html">Intelligence Artificielle</a></li>
+            <li><a href="services.html">Formations</a></li>
           </ul>
         </div>
         <div class="col-6 col-md-3 col-lg-2">
@@ -405,5 +911,53 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/main.js"></script>
+  
+  <!-- Script pour les onglets et la vue d'ensemble -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const tabBtns = document.querySelectorAll('.service-tab-btn');
+      const tabPanes = document.querySelectorAll('.service-tab-pane');
+      const overviewLinks = document.querySelectorAll('.overview-link');
+
+      // Fonction pour changer d'onglet
+      function switchTab(targetId) {
+        // Retirer la classe active de tous les boutons et panneaux
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabPanes.forEach(p => p.classList.remove('active'));
+
+        // Ajouter la classe active au bouton correspondant
+        const targetBtn = document.querySelector(`.service-tab-btn[data-target="${targetId}"]`);
+        if (targetBtn) targetBtn.classList.add('active');
+
+        // Afficher le panneau correspondant
+        const targetPane = document.getElementById(targetId);
+        if (targetPane) targetPane.classList.add('active');
+        
+        // Scroll vers le haut de la section si on clique depuis la vue d'ensemble
+        if(targetId !== 'vue-ensemble') {
+             window.scrollTo({
+                top: document.getElementById('servicesTabs').offsetTop - 100,
+                behavior: 'smooth'
+            });
+        }
+      }
+
+      // Écouteur sur les boutons d'onglets du haut
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-target');
+          switchTab(targetId);
+        });
+      });
+
+      // Écouteur sur les liens de la vue d'ensemble
+      overviewLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          const targetId = link.getAttribute('data-target');
+          switchTab(targetId);
+        });
+      });
+    });
+  </script>
 </body>
 </html>

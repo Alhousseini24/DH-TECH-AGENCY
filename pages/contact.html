@@ -7,7 +7,7 @@
   <meta name="description" content="Contactez DH TECH AGENCY pour discuter de votre projet de transformation digitale, marketing, développement web ou IA." />
   
   <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="../favicon.ico" />
+  <link rel="icon" type="image/x-icon" href="../assets/logos/Logo .png" />
   <link rel="apple-touch-icon" href="../assets/icons/Logo .png" />
   
   <!-- Fonts -->
@@ -378,15 +378,18 @@
   </main>
 
 
-  <!-- ===== FOOTER ===== -->
+   <!-- ===== FOOTER ===== -->
   <footer class="site-footer">
     <div class="container">
       <div class="row g-4">
         <div class="col-lg-4">
-          <a href="index.html" class="brand" aria-label="DH TECH AGENCY - Accueil">
-          <img src="assets/logos/Logo .png" alt="DH TECH AGENCY">
-          <span>DH TECH AGENCY<small>Le digital au service de votre croissance</small></span>
-        </a>
+          <div class="footer-brand-logo">
+            <img src="../assets/logos/Logo .png" alt="DH TECH AGENCY">
+            <div class="brand-text">
+              DH TECH AGENCY
+              <small>Le digital au service de votre croissance</small>
+            </div>
+          </div>
           <p class="mb-3" style="font-size:0.92rem">Agence de transformation digitale et centre de formation numérique. Le digital au service de votre croissance.</p>
           <div class="footer-social">
             <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13 22v-8h3l.5-4H13V7.5c0-1 .3-1.7 1.8-1.7H17V2.2c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5V10H7v4h3v8z"/></svg></a>
@@ -396,24 +399,22 @@
           </div>
         </div>
         <div class="col-6 col-md-3 col-lg-2">
-          <h4>Services</h4>
+          <h4>Solutions</h4>
           <ul>
-            <li><a href="services/marketing-digital.html">Marketing digital</a></li>
-            <li><a href="services/creation-site-web.html">Création de sites</a></li>
-            <li><a href="services/automatisation-ia.html">IA &amp; Automatisation</a></li>
-            <li><a href="services/formations.html">Formations</a></li>
-            <li><a href="services.html">Tous les services</a></li>
+            <li><a href="pages/services.html">Business Digitalisation</a></li>
+            <li><a href="pages/services.html">Business Growth</a></li>
+            <li><a href="pages/services.html">Digital Continuity</a></li>
+            <li><a href="pages/services.html">Tous nos services</a></li>
           </ul>
         </div>
         <div class="col-6 col-md-3 col-lg-2">
           <h4>Entreprise</h4>
           <ul>
-            <li><a href="a-propos.html">À propos</a></li>
-            <li><a href="equipe.html">Équipe</a></li>
-            <li><a href="realisations.html">Réalisations</a></li>
-            <li><a href="etudes-de-cas.html">Études de cas</a></li>
-            <li><a href="blog.html">Blog</a></li>
-            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="pages/a-propos.html">À propos</a></li>
+            <li><a href="pages/equipe.html">Équipe</a></li>
+            <li><a href="pages/realisations.html">Réalisations</a></li>
+            <li><a href="pages/blog.html">Blog</a></li>
+            <li><a href="pages/faq.html">FAQ</a></li>
           </ul>
         </div>
         <div class="col-12 col-md-3 col-lg-4">
@@ -424,8 +425,8 @@
             <li><a href="tel:+22370191624">+223 70-19-16-24</a></li>
             <li><a href="https://wa.me/22369023957" target="_blank" rel="noopener">WhatsApp</a></li>
             <li><a href="mailto:contact@dhtechagency.com">contact@dhtechagency.com</a></li>
-            <li><a href="contact.html">Nous contacter</a></li>
-            <li><a href="devis.html">Demander un devis</a></li>
+            <li><a href="pages/contact.html">Nous contacter</a></li>
+            <li><a href="pages/devis.html">Demander un devis</a></li>
           </ul>
         </div>
       </div>
@@ -433,9 +434,9 @@
         <span>© <span data-year>2025</span> DH TECH AGENCY. Tous droits réservés.</span>
         <span>Le digital au service de votre croissance</span>
         <span>
-          <a href="mentions-legales.html">Mentions légales</a> ·
-          <a href="politique-confidentialite.html">Confidentialité</a> ·
-          <a href="cgu.html">CGU</a>
+          <a href="pages/mentions-legales.html">Mentions légales</a> ·
+          <a href="pages/politique-confidentialite.html">Confidentialité</a> ·
+          <a href="pages/cgu.html">CGU</a>
         </span>
       </div>
     </div>
@@ -447,6 +448,105 @@
   </a>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="../js/main.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/analytics.js"></script>
+  
+  <!-- Script du carrousel d'équipe (inchangé) -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const track = document.getElementById('teamCarouselTrack');
+      const cards = track.querySelectorAll('.team-carousel-card');
+      const prevBtn = document.getElementById('teamPrev');
+      const nextBtn = document.getElementById('teamNext');
+      const dotsContainer = document.getElementById('teamDots');
+      
+      let currentIndex = 0;
+      let autoScrollInterval;
+      let cardsPerView = 3;
+      
+      function getCardsPerView() {
+        if (window.innerWidth <= 576) return 1;
+        if (window.innerWidth <= 991) return 2;
+        return 3;
+      }
+      
+      function createDots() {
+        dotsContainer.innerHTML = '';
+        const totalPages = Math.ceil(cards.length / cardsPerView);
+        for (let i = 0; i < totalPages; i++) {
+          const dot = document.createElement('button');
+          dot.classList.add('team-carousel-dot');
+          if (i === 0) dot.classList.add('active');
+          dot.setAttribute('aria-label', 'Page ' + (i + 1));
+          dot.addEventListener('click', () => goToPage(i));
+          dotsContainer.appendChild(dot);
+        }
+      }
+      
+      function goToPage(pageIndex) {
+        const totalPages = Math.ceil(cards.length / cardsPerView);
+        if (pageIndex < 0) pageIndex = totalPages - 1;
+        if (pageIndex >= totalPages) pageIndex = 0;
+        currentIndex = pageIndex;
+        updateCarousel();
+      }
+      
+      function updateCarousel() {
+        const cardWidth = cards[0].offsetWidth + 24;
+        const offset = currentIndex * cardsPerView * cardWidth;
+        track.style.transform = 'translateX(-' + offset + 'px)';
+        const dots = dotsContainer.querySelectorAll('.team-carousel-dot');
+        dots.forEach((dot, index) => {
+          dot.classList.toggle('active', index === currentIndex);
+        });
+      }
+      
+      nextBtn.addEventListener('click', () => {
+        const totalPages = Math.ceil(cards.length / cardsPerView);
+        currentIndex = (currentIndex + 1) % totalPages;
+        updateCarousel();
+        resetAutoScroll();
+      });
+      
+      prevBtn.addEventListener('click', () => {
+        const totalPages = Math.ceil(cards.length / cardsPerView);
+        currentIndex = (currentIndex - 1 + totalPages) % totalPages;
+        updateCarousel();
+        resetAutoScroll();
+      });
+      
+      function startAutoScroll() {
+        autoScrollInterval = setInterval(() => {
+          const totalPages = Math.ceil(cards.length / cardsPerView);
+          currentIndex = (currentIndex + 1) % totalPages;
+          updateCarousel();
+        }, 4000);
+      }
+      
+      function resetAutoScroll() {
+        clearInterval(autoScrollInterval);
+        startAutoScroll();
+      }
+      
+      const wrapper = document.querySelector('.team-carousel-wrapper');
+      wrapper.addEventListener('mouseenter', () => clearInterval(autoScrollInterval));
+      wrapper.addEventListener('mouseleave', startAutoScroll);
+      
+      window.addEventListener('resize', () => {
+        const newCardsPerView = getCardsPerView();
+        if (newCardsPerView !== cardsPerView) {
+          cardsPerView = newCardsPerView;
+          currentIndex = 0;
+          createDots();
+          updateCarousel();
+        }
+      });
+      
+      cardsPerView = getCardsPerView();
+      createDots();
+      updateCarousel();
+      startAutoScroll();
+    });
+  </script>
 </body>
 </html>
