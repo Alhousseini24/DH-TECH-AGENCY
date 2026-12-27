@@ -4,24 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="theme-color" content="#f5a315" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Formation & Rédaction | DH TECH ACADEMY | DH TECH AGENCY</title>
-  <meta name="description" content="Formations professionnelles en marketing digital, développement web, IA, design et bureautique. Coaching, mentorat et rédaction de documents professionnels." />
-  <meta name="keywords" content="formation digitale Mali, formation marketing Bamako, coaching entreprise, accompagnement digital, bootcamp web, rédaction documents, DH TECH AGENCY" />
+  <title>Nos formations | DH TECH AGENCY</title>
+  <meta name="description" content="Formations pratiques en informatique, bureautique, intelligence artificielle, sécurité numérique, création de contenus et marketing avec DH TECH AGENCY." />
+  <meta name="keywords" content="formation informatique Bamako, formation bureautique, formation intelligence artificielle, cybersécurité, montage vidéo, marketing numérique, DH TECH AGENCY" />
   <meta name="author" content="DH TECH AGENCY" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://www.dhtechagency.com/pages/formations.html" />
+  <link rel="canonical" href="https://www.dhtechagency.com/pages/services/formations.html" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:site_name" content="DH TECH AGENCY" />
-  <meta property="og:title" content="Formation & Rédaction | DH TECH AGENCY" />
-  <meta property="og:description" content="Formations professionnelles, coaching et rédaction de documents." />
-  <meta property="og:url" content="https://www.dhtechagency.com/pages/formations.html" />
+  <meta property="og:title" content="Nos formations | DH TECH AGENCY" />
+  <meta property="og:description" content="Formations pratiques en informatique, bureautique, intelligence artificielle, sécurité numérique, création de contenus et marketing avec DH TECH AGENCY." />
+  <meta property="og:url" content="https://www.dhtechagency.com/pages/services/formations.html" />
 
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="../../assets/logos/Logo .png" />
-  <link rel="apple-touch-icon" href="../assets/icons/Logo .png" />
+  <link rel="apple-touch-icon" href="../../assets/icons/Logo .png" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,209 +32,365 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
 
   <!-- Styles -->
-  <link rel="stylesheet" href="../css/main.css" />
-  <link rel="stylesheet" href="../css/responsive.css" />
-  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../../css/main.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
 
   <style>
-    /* ============================================================
-       STYLES SPÉCIFIQUES PAGE FORMATION & RÉDACTION
-       ============================================================ */
-    
-    /* Hero */
-    .formation-hero {
-      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
-      padding: calc(var(--header-height) + 4rem) 0 5rem;
-      position: relative;
-      overflow: hidden;
+    /* ===== PAGE NOS FORMATIONS ===== */
+    /* --jeu : les animations continues ne tournent que dans les zones visibles (classe .actif posée par le script) */
+    .fo section, .fo .volet { --jeu: paused; position: relative; }
+    .fo .actif { --jeu: running; }
+    .fo.en-pause .actif { --jeu: paused; }
+    .fo h1, .fo h2, .fo h3 { margin: 0; text-wrap: balance; }
+    .fo p { margin: 0; }
+    .fo ul, .fo ol { list-style: none; margin: 0; padding: 0; }
+    .fo svg, .fo canvas { display: block; }
+    .fo section { padding: clamp(4.5rem, 9vw, 8.5rem) 0; }
+    .fo h2 { font-size: clamp(2rem, 5.4vw, 4.6rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.04em; }
+    .fo a:focus-visible, .fo button:focus-visible, .fo li:focus-visible { outline: 3px solid var(--color-orange); outline-offset: 4px; }
+    .fond { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .halo { position: absolute; width: 44rem; height: 44rem; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgba(245, 163, 21, 0.26), transparent); animation: foHalo 16s ease-in-out infinite alternate var(--jeu); }
+    .fo .btn { position: relative; overflow: hidden; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+    .fo .btn-primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.55) 50%, transparent 60%); transform: translateX(-100%); animation: foReflet 6s ease-in-out infinite var(--jeu); }
+    .flotte { animation: foFlotte var(--t, 9s) ease-in-out var(--r, 0s) infinite alternate var(--jeu); }
+    .tourne { animation: foTourne var(--t, 40s) linear infinite var(--jeu); }
+    .respire { animation: foRespire var(--t, 6s) ease-in-out var(--r, 0s) infinite alternate var(--jeu); }
+    .fo svg :is(.flotte, .tourne, .respire, .sc) { transform-box: fill-box; transform-origin: center; }
+    .ecrit { transform-box: fill-box; transform-origin: left; animation: foEcrit 9s cubic-bezier(0.3, 0, 0.2, 1) calc(var(--l) * 0.35s) infinite both var(--jeu); }
+    .barre { transform-box: fill-box; transform-origin: bottom; animation: foBarre var(--t, 5s) ease-in-out var(--r, 0s) infinite alternate var(--jeu); }
+
+    /* ----- 1. Introduction ----- */
+    .fo .intro { --mx: 0; --my: 0; display: flex; align-items: flex-end; min-height: min(100svh, 60rem); padding: calc(var(--header-height) + 2rem) 0 clamp(2.5rem, 5vw, 4rem); overflow: hidden; background: var(--color-black); color: rgba(255, 255, 255, 0.8); }
+    .intro .halo { right: -8rem; top: -10rem; }
+    .intro .halo + .halo { right: auto; left: 22%; top: auto; bottom: -30rem; animation-duration: 22s; animation-direction: alternate-reverse; }
+    .intro .container { position: relative; }
+    .intro .breadcrumb { margin-bottom: clamp(1.5rem, 6vh, 4.5rem); }
+    .fo .intro h1 { position: relative; max-width: 9.8em; font-size: clamp(2.2rem, 6.2vw, 5.5rem) !important; font-weight: 800; line-height: 1.03; letter-spacing: -0.045em; color: var(--color-white); }
+    .mot { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.05em 0.16em 0; margin: 0 -0.05em -0.16em 0; }
+    .mot > span { display: inline-block; animation: foMot 1.2s cubic-bezier(0.16, 1, 0.3, 1) calc(0.1s + var(--n) * 0.08s) backwards; }
+    .intro-bas { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 2rem 3rem; margin-top: clamp(1.5rem, 4vh, 2.75rem); }
+    .intro-bas > p { max-width: 41rem; font-size: 1.1rem; line-height: 1.7; animation: foMonte 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.75s backwards; }
+    .intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; animation: foMonte 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.95s backwards; }
+    .bouton-pause { display: grid; place-items: center; width: 50px; height: 50px; flex: none; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 50%; background: rgba(5, 5, 5, 0.5); color: var(--color-white); transition: border-color 0.3s ease, color 0.3s ease; }
+    .bouton-pause:hover { border-color: var(--color-orange); color: var(--color-orange); }
+    .bouton-pause .lecture, .bouton-pause[aria-pressed="true"] .pause { display: none; }
+    .bouton-pause[aria-pressed="true"] .lecture { display: block; }
+    /* Les outils posés le long de l'escalier de lumière */
+    .objets { position: absolute; right: 0; top: -1rem; width: 41%; height: 31rem; pointer-events: none; }
+    .objet { position: absolute; left: var(--x); top: var(--y); width: var(--w); transform: translate3d(calc(var(--mx) * var(--p) * 1px), calc(var(--my) * var(--p) * 1px), 0); }
+    .objet > div { animation: foPose 1.3s cubic-bezier(0.16, 1, 0.3, 1) calc(0.5s + var(--o) * 0.16s) backwards; }
+    .objet svg { width: 100%; height: auto; rotate: var(--a, 0deg); border-radius: 12%; box-shadow: 0 24px 34px -8px rgba(0, 0, 0, 0.6); }
+    .objet:nth-last-child(2) svg { box-shadow: none; }
+    .pointeur { position: absolute; left: 0; top: 0; width: 100%; height: 100%; animation: foPointeur 14s cubic-bezier(0.6, 0, 0.3, 1) infinite var(--jeu); }
+    .pointeur svg { width: 2.4rem; }
+
+    /* ----- 2. Approche : un escalier que l'on gravit ----- */
+    .approche { background: var(--color-white); color: #45413a; overflow: hidden; }
+    .approche-tete { display: grid; grid-template-columns: 7fr 5fr; gap: 1.5rem 4rem; align-items: end; }
+    .approche h2 { color: var(--color-black); }
+    .approche-tete p { font-size: 1.1rem; line-height: 1.75; }
+    .escalier { position: relative; margin-top: clamp(1rem, 3vw, 2rem); }
+    .marches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; }
+    .marche { position: relative; }
+    .marche-bloc { display: flex; flex-direction: column; justify-content: space-between; height: calc(17rem + var(--n) * 4.5rem); padding: 1.6rem 1.5rem 1.5rem; background: var(--f); color: var(--color-black); }
+    .marche:nth-child(4) .marche-bloc { color: var(--color-white); }
+    .marche b { font: 800 0.95rem/1 var(--font-heading, Sora, sans-serif); }
+    .marche h3 { margin-top: 0.7rem; color: inherit; font-size: clamp(1.15rem, 2vw, 1.7rem); font-weight: 700; line-height: 1.18; letter-spacing: -0.02em; }
+    .marche svg { width: 100%; height: auto; max-height: 10.5rem; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+    .marche::before { content: ''; position: absolute; z-index: 1; left: 0; right: 0; top: -4px; height: 4px; background: var(--color-orange); transform-origin: left; }
+    .marche:nth-child(3)::before { background: var(--color-black); }
+    .marche + .marche::after { content: ''; position: absolute; left: -2px; top: -4px; width: 4px; height: calc(4.5rem + 4px); background: var(--color-orange); transform-origin: bottom; }
+    .balle { position: absolute; z-index: 2; left: 0; top: 0; width: 25%; height: 100%; pointer-events: none; animation: foBalleX 12s linear infinite var(--jeu); }
+    .balle span { position: absolute; left: 50%; bottom: calc(17rem + 4px); width: 1.9rem; height: 1.9rem; margin-left: -0.95rem; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #ffd894, var(--color-orange) 55%, #c97c00); box-shadow: 0 12px 26px -6px rgba(200, 124, 0, 0.7); animation: foBalleY 12s linear infinite var(--jeu); }
+    .marche .onde { transform-box: fill-box; transform-origin: center; animation: foOnde 5s ease-out infinite var(--jeu); }
+    .marche .curseur { animation: foCurseur 5s cubic-bezier(0.6, 0, 0.3, 1) infinite var(--jeu); }
+    .marche .aiguille { transform-box: fill-box; transform-origin: center; animation: foAiguille 7s ease-in-out infinite alternate var(--jeu); }
+
+    /* ----- 3. Domaines : six volets qui s'empilent ----- */
+    .fo .domaines { background: var(--color-black); color: rgba(255, 255, 255, 0.8); }
+    .domaines > .halo { left: -16rem; top: 4rem; }
+    .domaines h2 { position: relative; max-width: 9em; font-size: clamp(2.3rem, 7.4vw, 6.4rem); color: var(--color-white); }
+    .sommaire { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2rem; margin: clamp(2rem, 4vw, 3.5rem) 0 clamp(2.5rem, 5vw, 4.5rem) !important; }
+    .sommaire a { position: relative; display: flex; gap: 0.9rem; height: 100%; padding: 1.1rem 0; border-top: 1px solid rgba(255, 255, 255, 0.24); color: var(--color-white); font-weight: 600; text-decoration: none; transition: color 0.3s ease, padding 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+    .sommaire a::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--color-orange); transform: scaleX(0); transform-origin: left; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+    .sommaire span { color: var(--color-orange); }
+    .pile { --saut: 0.8rem; }
+    .domaine { --haut: calc(var(--header-height) + 1rem + var(--i) * var(--saut)); margin-bottom: 1.5rem; scroll-margin-top: var(--haut); }
+    .domaine:last-child { margin-bottom: 0; }
+    /* --c n'est pas héritée : la mettre à jour au défilement ne recalcule pas tout le volet */
+    @property --c { syntax: '<number>'; inherits: false; initial-value: 0; }
+    .fo .volet { --x: 70%; --y: 40%; display: grid; grid-template-columns: 5fr 6fr; min-height: 33rem; border-radius: 28px; overflow: hidden; background: var(--fond); color: var(--texte); transform: scale(calc(1 - var(--c) * 0.06)); transform-origin: top; }
+    .volet::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(30rem circle at var(--x) var(--y), var(--lumiere), transparent 70%); opacity: 0; transition: opacity 0.5s ease; }
+    .volet::after { --c: inherit; content: ''; position: absolute; z-index: 3; inset: 0; pointer-events: none; background: #050505; opacity: calc(var(--c) * 0.6); }
+    /* Volet recouvert par le suivant : son illustration s'arrête et n'est plus dessinée */
+    .fo .couvert.actif { --jeu: paused; }
+    .couvert .scene { visibility: hidden; }
+    .blanc { --fond: #fff; --texte: #45413a; --titre: #050505; --lumiere: rgba(245, 163, 21, 0.24); }
+    .orange { --fond: #f5a315; --texte: #1c1203; --titre: #050505; --lumiere: rgba(255, 236, 196, 0.6); }
+    .sombre { --fond: #181510; --texte: rgba(255, 255, 255, 0.8); --titre: #fff; --lumiere: rgba(245, 163, 21, 0.22); }
+    .volet-texte { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding: clamp(1.75rem, 3.6vw, 3.25rem); padding-right: 0; }
+    .volet-num { font: 800 clamp(3.5rem, 8vw, 7rem)/0.85 Sora, sans-serif; letter-spacing: -0.06em; color: var(--titre); }
+    .sombre .volet-num { color: var(--color-orange); }
+    .volet h3 { font-size: clamp(1.7rem, 3.5vw, 3rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.035em; color: var(--titre); }
+    .volet p { max-width: 29rem; margin-top: 1.1rem; font-size: 1.06rem; line-height: 1.7; }
+    .logiciels { margin-top: 1rem !important; max-width: 24rem; }
+    .logiciels li { padding: 0.65rem 0; border-top: 2px solid #050505; font: 700 1.15rem/1.3 Sora, sans-serif; color: #050505; transition: padding 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+    .scene { position: relative; min-width: 0; }
+    .scene > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    /* 01 Initiation */
+    .fichier { animation: foFichier 9s cubic-bezier(0.6, 0, 0.3, 1) infinite both var(--jeu); }
+    .main-souris { animation: foSouris 9s cubic-bezier(0.6, 0, 0.3, 1) infinite both var(--jeu); }
+    .dossier-cible { transform-box: fill-box; transform-origin: center; animation: foCible 9s ease-in-out infinite both var(--jeu); }
+    .fenetre { transform-box: fill-box; transform-origin: 0% 100%; animation: foFenetre 9s cubic-bezier(0.16, 1, 0.3, 1) infinite both var(--jeu); }
+    .touche { animation: foTouche 4.8s ease-in-out calc(var(--l) * 0.3s) infinite both var(--jeu); }
+    /* 02 Bureautique */
+    .feuille { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+    .feuille > g { animation: foAvant 12s ease-in-out calc(var(--l) * 4s) infinite var(--jeu); }
+    .cellule { animation: foCellule 7s ease-in-out calc(var(--l) * 0.45s) infinite both var(--jeu); }
+    /* 03 IA */
+    .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .echange { position: absolute; width: 14.5rem; padding: 1rem 1.1rem; border-radius: 18px; background: #fff; }
+    .echange-1 { left: 4%; top: 13%; border-bottom-left-radius: 4px; }
+    .echange-2 { right: 7%; bottom: 13%; background: var(--color-orange); border-bottom-right-radius: 4px; }
+    .echange i { display: block; height: 8px; margin: 6px 0; border-radius: 4px; background: #cfc9bd; width: var(--w); }
+    .echange-2 i { background: rgba(5, 5, 5, 0.75); }
+    /* 04 Sécurité */
+    .point { animation: foPoint 8s ease-out calc(var(--l) * 0.42s) infinite both var(--jeu); transform-box: fill-box; transform-origin: center; }
+    .anse { animation: foAnse 8s cubic-bezier(0.6, 0, 0.3, 1) infinite both var(--jeu); }
+    .coche { stroke-dasharray: 1; animation: foCoche 8s ease-out infinite both var(--jeu); }
+    .scene .onde { transform-box: fill-box; transform-origin: center; animation: foOnde2 6s ease-out calc(var(--l) * 2s) infinite both var(--jeu); }
+    /* 05 Vidéo */
+    .montage { position: absolute; inset: 7% 6% 8% 4%; display: grid; grid-template-rows: 1fr auto; gap: 1.1rem; }
+    .apercu-video { position: relative; min-height: 0; overflow: hidden; border-radius: 16px; background: #000; }
+    .apercu-video img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85; animation: foCamera 18s ease-in-out infinite alternate var(--jeu); }
+    .cadre { position: absolute; left: 50%; top: 6%; bottom: 6%; aspect-ratio: 9 / 16; border: 3px solid var(--color-orange); border-radius: 12px; box-shadow: 0 0 0 60rem rgba(5, 5, 5, 0.5); animation: foCadre 12s cubic-bezier(0.6, 0, 0.3, 1) infinite alternate var(--jeu); }
+    .pistes { position: relative; display: grid; gap: 7px; padding: 0.4rem 0; }
+    .piste { display: flex; gap: 5px; height: 1.9rem; }
+    .piste i { flex: var(--w); border-radius: 6px; background: var(--b, #3b352a); }
+    .piste i:nth-child(odd) { --b: #5b5140; } .piste .o { background: var(--color-orange) !important; } .piste .c { background: #fff !important; }
+    .piste-son { align-items: center; }
+    .piste-son i { flex: 1; height: var(--h); background: #cf8a12 !important; border-radius: 2px; transform-origin: center; }
+    .lecteur { position: absolute; inset: 0; animation: foLecture 14s linear infinite var(--jeu); }
+    .lecteur::before { content: ''; position: absolute; left: 0; top: -4px; bottom: -4px; width: 3px; border-radius: 2px; background: #fff; }
+    .lecteur::after { content: ''; position: absolute; left: -6px; top: -8px; width: 15px; height: 12px; border-radius: 3px 3px 8px 8px; background: #fff; }
+    /* 06 Marketing */
+    .reaction { animation: foReaction 9s ease-in calc(var(--l) * -1.5s) infinite both var(--jeu); }
+    .courbe { stroke-dasharray: 1; animation: foCourbe 9s cubic-bezier(0.5, 0, 0.3, 1) infinite both var(--jeu); }
+
+    /* ----- 4. Formats : des points qui se réorganisent ----- */
+    .formats { background: var(--color-white); color: #45413a; overflow: hidden; }
+    .formats h2 { max-width: 10em; color: var(--color-black); }
+    .formats-corps { display: grid; grid-template-columns: 6fr 6fr; gap: 1rem 4rem; align-items: center; margin-top: 1rem; }
+    .formats-toile { position: relative; height: 36rem; margin-left: -4rem; }
+    .formats-toile canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .formats-choix > p { margin-bottom: 1.75rem; font-size: 1.1rem; line-height: 1.75; }
+    .format h3 { font-size: inherit; }
+    .format button { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; padding: 1.15rem 0; border: 0; border-top: 1px solid #cbc6bc; background: none; color: #6a655b; font: 700 clamp(1.15rem, 2vw, 1.6rem)/1.25 Sora, sans-serif; letter-spacing: -0.02em; text-align: left; transition: color 0.4s ease, padding 0.6s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease; }
+    .format svg { flex: none; width: 3.4rem; height: 3.4rem; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s ease; transform: scale(0.72); }
+    .format button[aria-pressed="true"] { padding: 1.5rem 1.4rem; background: var(--color-black); border-color: var(--color-black); border-radius: 16px; color: var(--color-white); }
+    .format button[aria-pressed="true"] svg { color: var(--color-orange); transform: none; }
+    .format button[aria-pressed="true"] .g { animation: foTourne 16s linear infinite var(--jeu); transform-box: view-box; transform-origin: center; }
+
+    /* ----- 5. Engagements ----- */
+    .fo .engagements { background: var(--color-orange); color: #1c1203; }
+    .engagements a:focus-visible { outline-color: var(--color-black); }
+    .engagements h2 { position: relative; color: var(--color-black); }
+    .formes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .formes svg { position: absolute; width: 46rem; height: 46rem; right: -12rem; bottom: -10rem; overflow: visible; }
+    .engagements-tete { display: grid; grid-template-columns: 8fr 4fr; gap: 3rem; align-items: end; }
+    .engagements-photo { position: relative; z-index: 1; align-self: start; height: 27rem; margin-top: calc(-6rem - clamp(4.5rem, 9vw, 8.5rem)); margin-bottom: -4rem; border-radius: 22px; overflow: hidden; }
+    .engagements-photo img { position: absolute; left: 0; top: -9%; width: 100%; height: 118%; object-fit: cover; object-position: 60% 50%; animation: foCamera 20s ease-in-out infinite alternate var(--jeu); }
+    .engagement { position: relative; display: grid; grid-template-columns: 7rem 7fr 5fr; gap: 1rem 3rem; align-items: center; padding: 1.6rem 0; }
+    .engagements ol { position: relative; margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+    .engagement::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--color-black); transform-origin: left; }
+    .engagement.a::before { transform: scaleX(0); }
+    .engagement.vu::before { animation: foTrait 1.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .engagement svg { width: 7rem; height: 7rem; transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+    .engagement h3 { font-size: clamp(1.6rem, 3.9vw, 3.4rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.04em; color: var(--color-black); transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+    .engagement p { font-size: 1.12rem; line-height: 1.6; }
+    .bascule { transform-box: fill-box; transform-origin: center; animation: foBascule 6s ease-in-out infinite alternate var(--jeu); }
+    .emboite { animation: foEmboite 5s cubic-bezier(0.6, 0, 0.3, 1) infinite alternate var(--jeu); }
+    .envol { animation: foEnvol 6s cubic-bezier(0.5, 0, 0.3, 1) infinite var(--jeu); }
+
+    /* ----- 6. Appel final ----- */
+    .fo .final { padding: clamp(6rem, 12vw, 11rem) 0 clamp(9rem, 17vw, 15rem); overflow: hidden; background: var(--color-black); color: rgba(255, 255, 255, 0.8); text-align: center; }
+    .final .halo { left: 50%; bottom: -26rem; margin-left: -22rem; }
+    .final .container { position: relative; }
+    .final h2 { max-width: 12em; margin: 0 auto; font-size: clamp(2.2rem, 6.6vw, 5.7rem); line-height: 1.03; letter-spacing: -0.045em; color: var(--color-white); }
+    .final p { max-width: 44rem; margin: 2rem auto 0; font-size: 1.1rem; line-height: 1.7; }
+    .final-boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2.5rem; }
+
+    @media (hover: hover) {
+      .fo .btn:hover { transform: translateY(-3px); box-shadow: 0 16px 34px -14px rgba(245, 163, 21, 0.6); }
+      .marche:hover svg { transform: translateY(-8px) scale(1.05); }
+      .sommaire a:hover { color: var(--color-orange); padding-left: 0.7rem; }
+      .sommaire a:hover::before { transform: none; }
+      .volet:hover::before { opacity: 1; }
+      .logiciels li:hover { padding-left: 0.8rem; }
+      .volet:has(.logiciels li:nth-child(1):hover) .feuille:nth-of-type(1), .volet:has(.logiciels li:nth-child(2):hover) .feuille:nth-of-type(2), .volet:has(.logiciels li:nth-child(3):hover) .feuille:nth-of-type(3) { transform: translateY(-26px) scale(1.07); }
+      .format button:hover { color: var(--color-black); padding-left: 0.8rem; }
+      .format button[aria-pressed="true"]:hover { color: var(--color-white); padding-left: 1.8rem; }
+      .engagement:hover h3 { transform: translateX(0.8rem); }
+      .engagement:hover svg { transform: scale(1.12) rotate(-4deg); }
     }
-    
-    .formation-hero::before {
-      content: '';
-      position: absolute;
-      top: -35%;
-      left: -15%;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(245, 163, 21, 0.15), transparent 70%);
-      border-radius: 50%;
-      animation: formationPulse 5s ease-in-out infinite;
+    /* Empilement : seulement si un volet entier tient dans la fenêtre */
+    @media (min-width: 992px) and (min-height: 700px) { .domaine { position: sticky; top: var(--haut); } }
+    @media (max-width: 991px) and (min-height: 800px) { .domaine { position: sticky; top: var(--haut); } }
+
+    @media (min-width: 992px) { .intro-bas { padding-right: 4.5rem; } }
+    @media (min-width: 992px) and (max-width: 1320px) { .intro-actions { flex-basis: 100%; } }
+    @media (max-width: 1199px) {
+      .objets { height: 26rem; }
+      .formats-corps { column-gap: 2rem; }
     }
-    
-    @keyframes formationPulse {
-      0%, 100% { transform: scale(1); opacity: 0.7; }
-      50% { transform: scale(1.2); opacity: 1; }
+    @media (max-width: 991px) {
+      .fo .intro { min-height: 0; }
+      .objets { position: relative; top: 0; width: 100%; max-width: 34rem; height: 17rem; margin: -0.5rem auto 4.5rem; }
+      .formes svg { width: 24rem; height: 24rem; right: -9rem; bottom: -6rem; }
+      .marche h3 { font-size: 1.02rem; }
+      .intro .breadcrumb { margin-bottom: 1rem; }
+      .approche-tete { grid-template-columns: minmax(0, 1fr); }
+      .marche-bloc { padding: 1.2rem 1rem; }
+      .sommaire { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pile { --saut: 0.45rem; }
+      .fo .volet { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; min-height: 41rem; }
+      .volet-texte { padding-right: clamp(1.75rem, 3.6vw, 3.25rem); padding-bottom: 0; gap: 1rem; }
+      .scene { min-height: 17rem; }
+      .formats-corps { grid-template-columns: minmax(0, 1fr); }
+      .formats-toile { height: 26rem; margin: 0; }
+      .engagements-tete { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+      .engagements-photo { order: -1; margin-top: calc(-2.5rem - clamp(4.5rem, 9vw, 8.5rem)); margin-bottom: 0; height: 19rem; }
+      .engagement { grid-template-columns: 5rem minmax(0, 1fr); }
+      .engagement svg { width: 5rem; height: 5rem; grid-row: span 2; align-self: start; }
     }
-    
-    /* Cartes de formation */
-    .formation-card {
-      position: relative;
-      background: var(--color-white);
-      border: 1px solid var(--color-gray-200);
-      border-radius: var(--radius-lg);
-      padding: 2.5rem 2rem;
-      height: 100%;
-      overflow: hidden;
-      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-      display: flex;
-      flex-direction: column;
+    @media (max-width: 767px) {
+      .halo { width: 30rem; height: 30rem; }
+      .objets { height: 11rem; margin-bottom: 2rem; }
+      .intro-actions { width: 100%; }
+      .intro-actions .btn { flex: 1 1 100%; } .intro-actions .btn-primary { flex-basis: calc(100% - 70px); padding-left: 0.5rem; padding-right: 0.5rem; }
+      .bouton-pause { order: -1; }
+      .marches { grid-template-columns: minmax(0, 1fr); }
+      .marche { margin-left: calc(var(--n) * 1.1rem); }
+      .marche-bloc { flex-direction: row; align-items: center; gap: 1rem; height: 9rem; padding: 1rem 1.1rem 1rem 1.3rem; }
+      .marche-bloc > div { flex: 1; }
+      .marche svg { flex: none; width: 7.5rem; }
+      .marche::before { right: auto; top: 0; bottom: 0; width: 4px; height: auto; transform-origin: top; }
+      .marche + .marche::after { left: -1.1rem; top: -2px; width: calc(1.1rem + 4px); height: 4px; transform-origin: left; }
+      .balle { display: none; }
+      .sommaire { grid-template-columns: minmax(0, 1fr); }
+      .sommaire a { padding: 0.8rem 0; }
+      .fo .volet { min-height: 38rem; border-radius: 20px; }
+      .scene { min-height: 15.5rem; }
+      .volet-num { font-size: 3rem; }
+      .volet p { margin-top: 0.8rem; font-size: 1rem; line-height: 1.6; }
+      .logiciels li { padding: 0.4rem 0; font-size: 1rem; }
+      .marche h3 { font-size: 1.15rem; }
+      .echange { width: 9.5rem; padding: 0.7rem 0.8rem; } .echange i { height: 6px; }
+      .piste { height: 1.3rem; }
+      .formats-toile { height: 20rem; }
+      .engagements-photo { height: 15rem; }
+      .engagement { gap: 0.5rem 1.2rem; }
+      .final-boutons .btn { width: 100%; }
     }
-    
-    .formation-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 4px;
-      background: var(--color-orange);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.4s ease;
+
+    @media (max-width: 359px) {
+      .marche { margin-left: calc(var(--n) * 0.6rem); }
+      .marche + .marche::after { left: -0.6rem; width: calc(0.6rem + 4px); }
+      .marche-bloc { gap: 0.6rem; padding-right: 0.7rem; }
+      .marche svg { width: 5.6rem; }
+      .marche h3 { font-size: 1.05rem; }
     }
-    
-    .formation-card:hover::before {
-      transform: scaleX(1);
+
+    /* ===== APPARITIONS (même principe que les autres pages) ===== */
+    .a { opacity: 0; }
+    .a.vu { animation: var(--effet) var(--duree, 1.05s) cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) both; }
+    .a-monte { --effet: foMonte; }
+    .a-titre { --effet: foTitre; --duree: 1.25s; }
+    .a-fondu { --effet: foFondu; --duree: 1.5s; }
+    .a-gauche { --effet: foGauche; }
+    .a-droite { --effet: foDroite; }
+    .a-carte { --effet: foCarte; --duree: 1.3s; }
+    .a-rideau { --effet: foRideau; --duree: 1.5s; }
+    .a-ligne { --effet: foFondu; --duree: 1.6s; }
+    .a-scene { --effet: foScene; --duree: 3.4s; }
+    .a-scene.vu .marche-bloc { animation: foLeve 1.2s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--n) * 0.45s) backwards; }
+    .a-scene.vu .marche::before { animation: foTrait 0.7s ease-out calc(var(--n) * 0.45s + 0.35s) backwards; }
+    .a-scene.vu .marche::after { animation: foRiser 0.45s ease-out calc(var(--n) * 0.45s) backwards; }
+    @media (max-width: 767px) { .a-scene.vu .marche::before { animation-name: foRiser; } .a-scene.vu .marche::after { animation-name: foTrait; } }
+    @keyframes foScene { from, to { opacity: 1; } }
+    @keyframes foLeve { from { clip-path: inset(100% 0 0 0); transform: translateY(40px); } to { clip-path: inset(0 0 0 0); transform: none; } }
+    @keyframes foTrait { from { transform: scaleX(0); } to { transform: none; } }
+    @keyframes foRiser { from { transform: scaleY(0); } to { transform: none; } }
+    @keyframes foMonte { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+    @keyframes foTitre { from { opacity: 0; clip-path: inset(-5% -2% 100% -2%); transform: translateY(40%); } to { opacity: 1; clip-path: inset(-5% -2% -20% -2%); transform: none; } }
+    @keyframes foFondu { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes foGauche { from { opacity: 0; transform: translateX(-44px); } to { opacity: 1; transform: none; } }
+    @keyframes foDroite { from { opacity: 0; transform: translateX(44px); } to { opacity: 1; transform: none; } }
+    @keyframes foCarte { from { opacity: 0; transform: translateY(70px) scale(0.95); } to { opacity: 1; transform: none; } }
+    @keyframes foRideau { from { opacity: 1; clip-path: inset(50% 0 50% 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+    @keyframes foMot { from { transform: translateY(115%); } }
+    @keyframes foPose { from { opacity: 0; transform: translate3d(60px, 90px, 0) scale(0.8); } }
+
+    /* ===== MOUVEMENTS CONTINUS ===== */
+    @keyframes foHalo { from { transform: translate(0, 0) scale(1); opacity: 0.7; } to { transform: translate(-7rem, 5rem) scale(1.22); opacity: 1; } }
+    @keyframes foReflet { 0%, 55% { transform: translateX(-100%); } 85%, 100% { transform: translateX(100%); } }
+    @keyframes foFlotte { from { transform: translateY(-9px); } to { transform: translateY(11px); } }
+    @keyframes foTourne { to { transform: rotate(1turn); } }
+    @keyframes foRespire { from { opacity: 0.35; } to { opacity: 1; } }
+    @keyframes foEcrit { 0% { transform: scaleX(0); opacity: 0; } 8% { opacity: 1; } 16%, 82% { transform: none; opacity: 1; } 92%, 100% { transform: none; opacity: 0; } }
+    @keyframes foBarre { from { transform: scaleY(0.5); } to { transform: none; } }
+    @keyframes foPointeur { 0%, 12% { transform: translate(18%, 72%); } 28%, 40% { transform: translate(38%, 40%); } 56%, 70% { transform: translate(82%, 21%); } 86%, 92% { transform: translate(66%, 74%); } 100% { transform: translate(18%, 72%); } }
+    @keyframes foBalleX { 0%, 14% { transform: translateX(0); } 24%, 36% { transform: translateX(100%); } 46%, 58% { transform: translateX(200%); } 68%, 92% { transform: translateX(300%); opacity: 1; } 96% { transform: translateX(300%); opacity: 0; } 96.1% { transform: translateX(0); opacity: 0; } 100% { transform: translateX(0); opacity: 1; } }
+    @keyframes foBalleY {
+      0%, 14% { transform: translateY(0); animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1); } 20% { transform: translateY(-7.5rem); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4); }
+      24%, 36% { transform: translateY(-4.5rem); animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1); } 42% { transform: translateY(-12rem); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4); }
+      46%, 58% { transform: translateY(-9rem); animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1); } 64% { transform: translateY(-16.5rem); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4); }
+      68%, 96% { transform: translateY(-13.5rem); } 96.1%, 100% { transform: translateY(0); }
     }
-    
-    .formation-card:hover {
-      transform: translateY(-8px);
-      box-shadow: var(--shadow-lg);
-      border-color: transparent;
-    }
-    
-    .formation-icon {
-      width: 75px;
-      height: 75px;
-      border-radius: 20px;
-      background: rgba(245, 163, 21, 0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.2rem;
-      margin-bottom: 1.5rem;
-      transition: all 0.4s ease;
-    }
-    
-    .formation-card:hover .formation-icon {
-      background: var(--color-orange);
-      transform: scale(1.1) rotate(-5deg);
-    }
-    
-    .formation-card h3 {
-      font-size: 1.25rem;
-      margin-bottom: 0.75rem;
-      transition: color 0.3s ease;
-    }
-    
-    .formation-card:hover h3 {
-      color: var(--color-orange);
-    }
-    
-    .formation-card p {
-      color: var(--color-gray-500);
-      font-size: 0.92rem;
-      line-height: 1.6;
-      flex: 1;
-      margin-bottom: 1.25rem;
-    }
-    
-    .formation-card ul {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 1.5rem;
-    }
-    
-    .formation-card ul li {
-      padding: 0.35rem 0;
-      color: var(--color-gray-600);
-      font-size: 0.88rem;
-      display: flex;
-      align-items: flex-start;
-      gap: 0.6rem;
-    }
-    
-    .formation-card ul li::before {
-      content: '✓';
-      color: var(--color-orange);
-      font-weight: bold;
-      flex-shrink: 0;
-    }
-    
-    /* Statistiques */
-    .formation-stat {
-      text-align: center;
-      padding: 2rem;
-      background: var(--color-white);
-      border: 1px solid var(--color-gray-200);
-      border-radius: var(--radius-md);
-      transition: all 0.4s ease;
-    }
-    
-    .formation-stat:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--shadow-lg);
-      border-color: var(--color-orange);
-    }
-    
-    .formation-stat .stat-value {
-      font-family: var(--font-heading);
-      font-size: 2.8rem;
-      font-weight: 800;
-      color: var(--color-orange);
-      line-height: 1;
-      margin-bottom: 0.5rem;
-    }
-    
-    .formation-stat .stat-label {
-      color: var(--color-gray-500);
-      font-size: 0.9rem;
-    }
-    
-    /* Processus */
-    .formation-process-step {
-      text-align: center;
-      padding: 2rem 1.5rem;
-    }
-    
-    .formation-process-step .step-circle {
-      width: 65px;
-      height: 65px;
-      border-radius: 50%;
-      background: var(--color-black);
-      border: 3px solid var(--color-orange);
-      color: var(--color-orange);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      font-weight: 800;
-      margin: 0 auto 1.25rem;
-      transition: all 0.4s ease;
-    }
-    
-    .formation-process-step:hover .step-circle {
-      background: var(--color-orange);
-      color: var(--color-black);
-      transform: scale(1.1) rotate(360deg);
-    }
-    
-    /* Responsive */
-    @media (max-width: 768px) {
-      .formation-card {
-        padding: 2rem 1.5rem;
+    @keyframes foOnde { 0%, 44% { transform: scale(0.2); opacity: 0; } 48% { opacity: 0.9; } 80%, 100% { transform: scale(1.5); opacity: 0; } }
+    @keyframes foOnde2 { 0% { transform: scale(0.55); opacity: 0; } 25% { opacity: 0.7; } 100% { transform: scale(1.25); opacity: 0; } }
+    @keyframes foCurseur { 0% { transform: translate(52px, 38px); } 40%, 52% { transform: translate(0, 0); } 46% { transform: translate(0, 0) scale(0.94); } 100% { transform: translate(52px, 38px); } }
+    @keyframes foAiguille { 0% { transform: rotate(-60deg); } 40% { transform: rotate(35deg); } 70% { transform: rotate(10deg); } 100% { transform: rotate(48deg); } }
+    @keyframes foFichier { 0%, 18% { transform: none; opacity: 1; } 46% { transform: translate(-214px, 84px); opacity: 1; } 52%, 90% { transform: translate(-214px, 96px); opacity: 0; } 91% { transform: none; opacity: 0; } 100% { transform: none; opacity: 1; } }
+    @keyframes foSouris { 0% { transform: translate(60px, 110px); } 14%, 18% { transform: none; } 46%, 54% { transform: translate(-214px, 84px); } 72%, 80% { transform: translate(-60px, 130px); } 100% { transform: translate(60px, 110px); } }
+    @keyframes foCible { 0%, 42% { transform: none; } 50% { transform: scale(1.18); } 60%, 100% { transform: none; } }
+    @keyframes foFenetre { 0%, 56% { transform: scale(0); opacity: 0; } 66%, 90% { transform: none; opacity: 1; } 97%, 100% { transform: scale(0.96); opacity: 0; } }
+    @keyframes foTouche { 0%, 100% { opacity: 0.25; } 12% { opacity: 1; } 34% { opacity: 0.25; } }
+    @keyframes foAvant { 0%, 34%, 100% { transform: none; } 10%, 24% { transform: translateY(-20px); } }
+    @keyframes foCellule { 0%, 60%, 100% { opacity: 0.12; } 20%, 40% { opacity: 1; } }
+    @keyframes foPoint { 0% { transform: scale(0); } 6%, 88% { transform: none; opacity: 1; } 96%, 100% { transform: none; opacity: 0; } }
+    @keyframes foAnse { 0%, 42% { transform: translateY(-22px); } 52%, 90% { transform: none; } 100% { transform: translateY(-22px); } }
+    @keyframes foCoche { 0%, 50% { stroke-dashoffset: 1; opacity: 0; } 51% { opacity: 1; } 62%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes foCamera { from { transform: scale(1.03); } to { transform: scale(1.16) translate(-2%, -1.5%); } }
+    @keyframes foCadre { 0%, 20% { transform: translateX(-115%); } 50% { transform: translateX(-50%); } 80%, 100% { transform: translateX(18%); } }
+    @keyframes foLecture { from { transform: translateX(0); } to { transform: translateX(100%); } }
+    @keyframes foReaction { 0% { transform: translateY(70px) scale(0.5); opacity: 0; } 20% { opacity: 1; } 75% { opacity: 1; } 100% { transform: translateY(-250px) scale(1.1); opacity: 0; } }
+    @keyframes foCourbe { 0% { stroke-dashoffset: 1; } 45%, 88% { stroke-dashoffset: 0; opacity: 1; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes foBascule { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+    @keyframes foEmboite { 0%, 15% { transform: translate(var(--ex), var(--ey)); } 85%, 100% { transform: none; } }
+    @keyframes foEnvol { 0%, 12% { transform: translate(-16px, 16px); opacity: 0; } 34%, 66% { transform: none; opacity: 1; } 90%, 100% { transform: translate(18px, -18px); opacity: 0; } }
+
+    /* Parallaxe au défilement (navigateurs compatibles) */
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .engagements-photo { view-timeline: --photo block; }
+        .engagements-photo img { animation: foProfondeur linear both; animation-timeline: --photo; }
+        .formes { view-timeline: --formes block; }
+        .formes svg { animation: foGlisse linear both; animation-timeline: --formes; }
+        .intro .objets { animation: foRecul linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
       }
-      
-      .formation-icon {
-        width: 60px;
-        height: 60px;
-        font-size: 1.8rem;
-      }
-      
-      .formation-stat .stat-value {
-        font-size: 2.2rem;
-      }
     }
+    @keyframes foProfondeur { from { transform: translateY(-7%); } to { transform: translateY(7%); } }
+    @keyframes foGlisse { from { translate: 0 120px; } to { translate: 0 -120px; } }
+    @keyframes foRecul { from { translate: 0 0; } to { translate: 0 -70px; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fo *, .fo *::before, .fo *::after { animation: none !important; transition: none !important; }
+      .fo .volet { transform: none; }
+      .bouton-pause, .pointeur, .balle, .reaction:nth-of-type(n+4) { display: none; }
+    }
+    @media print { .a { opacity: 1; } .domaine { position: static !important; } }
   </style>
 </head>
 <body>
@@ -243,23 +399,23 @@
   <header class="site-header">
     <div class="container">
       <nav class="navbar" aria-label="Navigation principale">
-        <a href="../index.html" class="brand" aria-label="DH TECH AGENCY - Accueil">
-          <img src="../assets/logos/Logo .png" alt="DH TECH AGENCY">
+        <a href="../../index.html" class="brand" aria-label="DH TECH AGENCY - Accueil">
+          <img src="../../assets/logos/Logo .png" alt="DH TECH AGENCY">
           <span>DH TECH AGENCY<small>Le digital au service de votre croissance</small></span>
         </a>
         
         <ul class="nav-links">
-          <li><a href="../index.html">Accueil</a></li>
-          <li><a href="a-propos.html">À propos</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="realisations.html">Réalisations</a></li>
-          <li><a href="etudes-de-cas.html">Études de cas</a></li>
-          <li><a href="blog.html">Blog</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="../../index.html">Accueil</a></li>
+          <li><a href="../a-propos.html">À propos</a></li>
+          <li><a href="../services.html">Services</a></li>
+          <li><a href="../realisations.html">Réalisations</a></li>
+          <li><a href="../etudes-de-cas.html">Études de cas</a></li>
+          <li><a href="../blog.html">Blog</a></li>
+          <li><a href="../contact.html">Contact</a></li>
         </ul>
         
         <div class="nav-cta">
-          <a href="devis.html" class="btn btn-primary btn-sm desktop-cta">Demander un devis</a>
+          <a href="../devis.html" class="btn btn-primary btn-sm desktop-cta">Demander un devis</a>
           <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
             <span></span><span></span><span></span>
           </button>
@@ -268,344 +424,199 @@
       
       <div class="nav-menu-mobile" id="mobileMenu">
         <ul class="nav-links-mobile">
-          <li><a href="../index.html">Accueil</a></li>
-          <li><a href="a-propos.html">À propos</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="realisations.html">Réalisations</a></li>
-          <li><a href="etudes-de-cas.html">Études de cas</a></li>
-          <li><a href="blog.html">Blog</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="../../index.html">Accueil</a></li>
+          <li><a href="../a-propos.html">À propos</a></li>
+          <li><a href="../services.html">Services</a></li>
+          <li><a href="../realisations.html">Réalisations</a></li>
+          <li><a href="../etudes-de-cas.html">Études de cas</a></li>
+          <li><a href="../blog.html">Blog</a></li>
+          <li><a href="../contact.html">Contact</a></li>
           <li class="mobile-cta">
-            <a href="devis.html" class="btn btn-primary btn-block">Demander un devis</a>
+            <a href="../devis.html" class="btn btn-primary btn-block">Demander un devis</a>
           </li>
         </ul>
       </div>
     </div>
   </header>
 
-  <!-- ===== HERO ===== -->
-  <section class="formation-hero">
-    <div class="container">
-      <nav class="breadcrumb" aria-label="Fil d'ariane">
-        <a href="../index.html">Accueil</a> <span>/</span>
-        <a href="services.html">Services</a> <span>/</span>
-        <span>Formation & Rédaction</span>
-      </nav>
-      <div class="row align-items-center g-5">
-        <div class="col-lg-7">
-          <span class="eyebrow" style="color: var(--color-orange);">Pôle 7</span>
-          <h1 style="color: var(--color-white); font-size: clamp(2.2rem, 4.5vw, 3.2rem); margin-bottom: 1.25rem; line-height: 1.15;">
-            Formation & <span style="color: var(--color-orange);">Rédaction</span> Professionnelle
-          </h1>
-          <p style="color: rgba(255, 255, 255, 0.75); font-size: 1.1rem; max-width: 600px; margin-bottom: 2rem;">
-            Développez les compétences numériques de vos équipes et bénéficiez d'une assistance complète pour la production de vos documents professionnels et administratifs.
-          </p>
-          <div class="d-flex flex-wrap gap-3">
-            <a href="devis.html" class="btn btn-primary btn-lg">Demander un devis</a>
-            <a href="https://wa.me/22369023957?text=Bonjour%20DH%20TECH%20AGENCY%2C%20je%20souhaite%20me%20former." class="btn btn-outline-light btn-lg" target="_blank" rel="noopener">
-              Discuter sur WhatsApp
-            </a>
-          </div>
-        </div>
-        <div class="col-lg-5 text-center">
-          <div style="font-size: 8rem; animation: formationPulse 3s ease-in-out infinite;">🎓</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <main>
-    <!-- ===== SECTION FORMATIONS PROFESSIONNELLES ===== -->
-    <section class="py-5">
+  <main class="fo">
+    <!-- ===== 1. INTRODUCTION ===== -->
+    <section class="intro" id="introduction">
+      <span class="halo" aria-hidden="true"></span><span class="halo" aria-hidden="true"></span>
+      <canvas class="fond" id="fils-intro" aria-hidden="true"></canvas>
       <div class="container">
-        <div class="text-center mb-5">
-          <span class="eyebrow">Nos programmes</span>
-          <h2 class="section-title">Formations Professionnelles</h2>
-          <p class="section-sub">Des programmes adaptés à tous les niveaux pour maîtriser les métiers du numérique.</p>
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+          <a href="../../index.html">Accueil</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Nos formations</span>
+        </nav>
+        <div class="objets" aria-hidden="true">
+        <div class="objet" style="--x:20%;--y:58%;--w:25%;--p:14"><div style="--o:0"><svg class="flotte" style="--t:9s;--r:-0.0s;--a:-7deg" viewBox="0 0 160 200"><rect width="160" height="200" rx="14" fill="#fff" /><path class="ecrit" style="--l:0" d="M22 34h66" stroke="#f5a315" stroke-width="7" stroke-linecap="round" /><path class="ecrit" style="--l:1" d="M22 58h112" stroke="#050505" stroke-width="7" stroke-linecap="round" /><path class="ecrit" style="--l:2" d="M22 82h98" stroke="#c9c3b8" stroke-width="7" stroke-linecap="round" /><path class="ecrit" style="--l:3" d="M22 106h112" stroke="#c9c3b8" stroke-width="7" stroke-linecap="round" /><path class="ecrit" style="--l:4" d="M22 130h74" stroke="#c9c3b8" stroke-width="7" stroke-linecap="round" /><path class="ecrit" style="--l:5" d="M22 154h104" stroke="#c9c3b8" stroke-width="7" stroke-linecap="round" /></svg></div></div>
+        <div class="objet" style="--x:30%;--y:14%;--w:44%;--p:24"><div style="--o:1"><svg class="flotte" style="--t:11s;--r:-1.3s;--a:4deg" viewBox="0 0 230 180"><rect width="230" height="180" rx="14" fill="#1d1a15" stroke="rgba(255,255,255,0.22)" /><circle cx="20" cy="20" r="5" fill="#f5a315" /><circle cx="36" cy="20" r="5" fill="#6b6251" /><rect class="cellule" style="--l:0" x="16" y="40" width="36" height="20" rx="3" fill="#f5a315" /><rect class="cellule" style="--l:2" x="56" y="40" width="36" height="20" rx="3" fill="#8a7f6c" /><rect class="cellule" style="--l:4" x="96" y="40" width="36" height="20" rx="3" fill="#8a7f6c" /><rect class="cellule" style="--l:6" x="136" y="40" width="36" height="20" rx="3" fill="#f5a315" /><rect class="cellule" style="--l:0" x="176" y="40" width="36" height="20" rx="3" fill="#8a7f6c" /><rect class="cellule" style="--l:3" x="16" y="64" width="36" height="20" rx="3" fill="#8a7f6c" /><rect class="cellule" style="--l:5" x="56" y="64" width="36" height="20" rx="3" fill="#8a7f6c" /><rect class="cellule" style="--l:7" x="96" y="64" width="36" height="20" rx="3" fill="#f5a315" /><rect class="cellule" style="--l:1" x="136" y="64" width="36" height="20" rx="3" fill="#8a7f6c" /><rect class="cellule" style="--l:3" x="176" y="64" width="36" height="20" rx="3" fill="#8a7f6c" /><rect class="cellule" style="--l:6" x="16" y="88" width="36" height="20" rx="3" fill="#8a7f6c" /><rect class="cellule" style="--l:0" x="56" y="88" width="36" height="20" rx="3" fill="#f5a315" /><rect class="cellule" style="--l:2" x="96" y="88" width="36" height="20" rx="3" fill="#8a7f6c" /><rect class="cellule" style="--l:4" x="136" y="88" width="36" height="20" rx="3" fill="#8a7f6c" /><rect class="cellule" style="--l:6" x="176" y="88" width="36" height="20" rx="3" fill="#f5a315" /><rect class="cellule" style="--l:1" x="16" y="112" width="36" height="20" rx="3" fill="#f5a315" /><rect class="cellule" style="--l:3" x="56" y="112" width="36" height="20" rx="3" fill="#8a7f6c" /><rect class="cellule" style="--l:5" x="96" y="112" width="36" height="20" rx="3" fill="#8a7f6c" /><rect class="cellule" style="--l:7" x="136" y="112" width="36" height="20" rx="3" fill="#f5a315" /><rect class="cellule" style="--l:1" x="176" y="112" width="36" height="20" rx="3" fill="#8a7f6c" /><path d="M20 160C60 158 80 140 112 142S170 120 208 96" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" /></svg></div></div>
+        <div class="objet" style="--x:72%;--y:-3%;--w:27%;--p:36"><div style="--o:2"><svg class="flotte" style="--t:10s;--r:-2.6s;--a:-5deg" viewBox="0 0 150 150"><rect width="150" height="150" rx="24" fill="#f5a315" /><circle cx="75" cy="64" r="34" fill="#050505" /><path d="M66 48l26 16-26 16z" fill="#fff" /><path d="M22 122h106" stroke="#050505" stroke-opacity="0.3" stroke-width="7" stroke-linecap="round" /><path class="ecrit" style="--l:0" d="M22 122h70" stroke="#050505" stroke-width="7" stroke-linecap="round" /></svg></div></div>
+        <div class="objet" style="--x:57%;--y:70%;--w:18%;--p:30"><div style="--o:3"><svg class="flotte" style="--t:8s;--r:-3.9s;--a:8deg" viewBox="0 0 120 120"><rect width="120" height="120" rx="24" fill="#2a251c" stroke="rgba(255,255,255,0.22)" /><path d="M42 56V44a18 18 0 0 1 36 0v12" fill="none" stroke="#fff" stroke-width="7" /><rect x="32" y="54" width="56" height="42" rx="8" fill="#f5a315" /><circle cx="60" cy="75" r="6" fill="#050505" /></svg></div></div>
+        <div class="objet" style="--x:82%;--y:50%;--w:18%;--p:44"><div style="--o:4"><svg class="flotte" style="--t:12s;--r:-5.2s;--a:-4deg" viewBox="0 0 130 110"><path d="M20 0h90a20 20 0 0 1 20 20v46a20 20 0 0 1-20 20H56L30 108V86H20A20 20 0 0 1 0 66V20A20 20 0 0 1 20 0z" fill="#fff" /><circle class="respire" style="--t:1.8s;--r:-0.0s" cx="36" cy="43" r="9" fill="#050505" /><circle class="respire" style="--t:1.8s;--r:-0.6s" cx="65" cy="43" r="9" fill="#f5a315" /><circle class="respire" style="--t:1.8s;--r:-1.2s" cx="94" cy="43" r="9" fill="#050505" /></svg></div></div>
+          <div class="pointeur"><svg viewBox="-2 -2 30 42"><path d="M0 0l0 30 8-7 6 13 6-3-6-12 11-1z" fill="#fff" stroke="#050505" stroke-width="2" stroke-linejoin="round" /></svg></div>
         </div>
-        
-        <div class="row g-4">
-          
-          <!-- Formation 1 : Marketing -->
-          <div class="col-md-6 col-lg-4">
-            <div class="formation-card">
-              <div class="formation-icon">📈</div>
-              <h3>Marketing & Communication Digitale</h3>
-              <p>Maîtrisez les stratégies pour développer la visibilité de votre marque.</p>
-              <ul>
-                <li>Marketing digital</li>
-                <li>Community management</li>
-                <li>Publicité en ligne</li>
-                <li>Stratégie de communication</li>
-                <li>Création de contenus</li>
-              </ul>
-              <a href="devis.html" class="btn btn-outline-dark mt-auto">S'inscrire →</a>
-            </div>
-          </div>
-
-          <!-- Formation 2 : Développement -->
-          <div class="col-md-6 col-lg-4">
-            <div class="formation-card">
-              <div class="formation-icon">💻</div>
-              <h3>Développement & Technologies Web</h3>
-              <p>Apprenez à concevoir et développer des sites et applications web.</p>
-              <ul>
-                <li>HTML, CSS, JavaScript</li>
-                <li>Développement front-end & back-end</li>
-                <li>Création de sites web</li>
-                <li>Applications web</li>
-                <li>Outils numériques professionnels</li>
-              </ul>
-              <a href="devis.html" class="btn btn-outline-dark mt-auto">S'inscrire →</a>
-            </div>
-          </div>
-
-          <!-- Formation 3 : IA -->
-          <div class="col-md-6 col-lg-4">
-            <div class="formation-card">
-              <div class="formation-icon">🤖</div>
-              <h3>Intelligence Artificielle</h3>
-              <p>Exploitez la puissance de l'IA générative dans votre quotidien professionnel.</p>
-              <ul>
-                <li>Initiation à l'IA</li>
-                <li>Outils d'IA générative</li>
-                <li>Techniques de rédaction de prompts</li>
-                <li>IA pour le marketing</li>
-                <li>IA pour l'administratif</li>
-              </ul>
-              <a href="devis.html" class="btn btn-outline-dark mt-auto">S'inscrire →</a>
-            </div>
-          </div>
-
-          <!-- Formation 4 : Design -->
-          <div class="col-md-6 col-lg-4">
-            <div class="formation-card">
-              <div class="formation-icon">🎨</div>
-              <h3>Design & Production Numérique</h3>
-              <p>Créez des visuels et des contenus percutants pour vos supports.</p>
-              <ul>
-                <li>Design graphique</li>
-                <li>Création de visuels</li>
-                <li>Identité visuelle</li>
-                <li>Montage vidéo</li>
-                <li>Contenus pour réseaux sociaux</li>
-              </ul>
-              <a href="devis.html" class="btn btn-outline-dark mt-auto">S'inscrire →</a>
-            </div>
-          </div>
-
-          <!-- Formation 5 : Organisation -->
-          <div class="col-md-6 col-lg-4">
-            <div class="formation-card">
-              <div class="formation-icon">🏢</div>
-              <h3>Formation & Accompagnement des Organisations</h3>
-              <p>Renforcez les capacités numériques de vos équipes.</p>
-              <ul>
-                <li>Formations intra-entreprise</li>
-                <li>Ateliers pratiques</li>
-                <li>Sessions de sensibilisation</li>
-                <li>Accompagnement à l'adoption d'outils</li>
-                <li>Suivi personnalisé</li>
-              </ul>
-              <a href="devis.html" class="btn btn-outline-dark mt-auto">S'inscrire →</a>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== SECTION RÉDACTION & DOCUMENTS ===== -->
-    <section class="py-5 bg-light">
-      <div class="container">
-        <div class="text-center mb-5">
-          <span class="eyebrow">Assistance documentaire</span>
-          <h2 class="section-title">Rédaction & Documents Professionnels</h2>
-          <p class="section-sub">Nous produisons et structurons vos documents de travail et de communication.</p>
-        </div>
-        
-        <div class="row g-4">
-          <!-- Rédaction pro -->
-          <div class="col-md-6 col-lg-4">
-            <div class="formation-card">
-              <div class="formation-icon">✍️</div>
-              <h3>Rédaction Professionnelle</h3>
-              <p>Des documents clairs, professionnels et adaptés à votre contexte.</p>
-              <ul>
-                <li>Lettres professionnelles</li>
-                <li>Courriers administratifs</li>
-                <li>Rapports & comptes rendus</li>
-                <li>Notes de service</li>
-                <li>Propositions commerciales</li>
-              </ul>
-              <a href="devis.html" class="btn btn-outline-dark mt-auto">Demander un devis →</a>
-            </div>
-          </div>
-
-          <!-- Structuration -->
-          <div class="col-md-6 col-lg-4">
-            <div class="formation-card">
-              <div class="formation-icon">📄</div>
-              <h3>Conception & Structuration</h3>
-              <p>Mise en forme et structuration de vos documents pour un impact maximal.</p>
-              <ul>
-                <li>Mise en forme Word</li>
-                <li>Présentations PowerPoint</li>
-                <li>Modèles de documents</li>
-                <li>Mise en page de rapports</li>
-                <li>Supports de formation</li>
-              </ul>
-              <a href="devis.html" class="btn btn-outline-dark mt-auto">Demander un devis →</a>
-            </div>
-          </div>
-
-          <!-- Assistance numérique -->
-          <div class="col-md-6 col-lg-4">
-            <div class="formation-card">
-              <div class="formation-icon">💾</div>
-              <h3>Assistance Documentaire Numérique</h3>
-              <p>Organisez et automatisez la gestion de vos documents.</p>
-              <ul>
-                <li>Modèles documentaires</li>
-                <li>Bibliothèques de documents</li>
-                <li>Automatisation de documents</li>
-                <li>Intégration dans les workflows</li>
-                <li>Génération depuis formulaires</li>
-              </ul>
-              <a href="devis.html" class="btn btn-outline-dark mt-auto">Demander un devis →</a>
-            </div>
+        <h1><span class="mot"><span style="--n:0">Développez</span></span> <span class="mot"><span style="--n:1">vos</span></span> <span class="mot"><span style="--n:2">compétences,</span></span> <span class="mot"><span style="--n:3">maîtrisez</span></span> <span class="mot"><span style="--n:4">les</span></span> <span class="mot"><span style="--n:5">outils</span></span> <span class="mot"><span style="--n:6">du</span></span> <span class="mot"><span style="--n:7">numérique.</span></span></h1>
+        <div class="intro-bas">
+          <p>DH TECH AGENCY propose des formations pratiques destinées aux particuliers, aux professionnels et aux organisations souhaitant développer leurs compétences numériques, mieux exploiter les outils technologiques et s'adapter aux évolutions du digital.</p>
+          <div class="intro-actions">
+            <a href="#domaines" class="btn btn-primary btn-lg">Découvrir nos formations</a>
+            <a href="../contact.html" class="btn btn-outline-light btn-lg">Nous contacter</a>
+            <button class="bouton-pause" type="button" aria-pressed="false" aria-label="Mettre les animations en pause"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pause" d="M7 5h3.500v14H7zM13.5 5H17v14h-3.500z" /><path class="lecture" d="M8 5l11 7-11 7z" /></svg></button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== SECTION STATISTIQUES ===== -->
-    <section class="py-5">
+    <!-- ===== 2. APPROCHE PÉDAGOGIQUE ===== -->
+    <section class="approche" id="approche" aria-labelledby="approche-titre">
       <div class="container">
-        <div class="text-center mb-5">
-          <span class="eyebrow">Notre impact</span>
-          <h2 class="section-title">Des résultats qui parlent</h2>
+        <div class="approche-tete">
+          <h2 id="approche-titre">Apprendre, pratiquer et progresser.</h2>
+          <p>Nous privilégions une approche pédagogique accessible et orientée vers la pratique. L'objectif est de permettre aux apprenants de comprendre les outils, de les utiliser concrètement et de développer des compétences directement mobilisables dans leurs activités.</p>
         </div>
-        <div class="row g-4">
-          <div class="col-6 col-md-3">
-            <div class="formation-stat">
-              <div class="stat-value">100+</div>
-              <div class="stat-label">Étudiants formés</div>
-            </div>
-          </div>
-          <div class="col-6 col-md-3">
-            <div class="formation-stat">
-              <div class="stat-value">20+</div>
-              <div class="stat-label">Formations réalisées</div>
-            </div>
-          </div>
-          <div class="col-6 col-md-3">
-            <div class="formation-stat">
-              <div class="stat-value">95%</div>
-              <div class="stat-label">Taux de satisfaction</div>
-            </div>
-          </div>
-          <div class="col-6 col-md-3">
-            <div class="formation-stat">
-              <div class="stat-value">50+</div>
-              <div class="stat-label">Entreprises accompagnées</div>
-            </div>
-          </div>
+        <div class="escalier">
+          <span class="balle" aria-hidden="true"><span></span></span>
+          <ol class="marches">
+            <li class="marche" style="--n:0;--f:#f3eee4"><div class="marche-bloc"><div><b>01</b><h3>Apprendre progressivement</h3></div><svg viewBox="0 0 200 140" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><rect class="barre" style="--t:4.0s;--r:-0.0s" x="8" y="108" width="30" height="28" rx="5" fill="#050505" fill-opacity="0.16" /><rect class="barre" style="--t:4.6s;--r:-0.9s" x="46" y="84" width="30" height="52" rx="5" fill="#050505" fill-opacity="0.36" /><rect class="barre" style="--t:5.2s;--r:-1.8s" x="84" y="60" width="30" height="76" rx="5" fill="#050505" fill-opacity="0.56" /><rect class="barre" style="--t:5.8s;--r:-2.7s" x="122" y="36" width="30" height="100" rx="5" fill="#050505" fill-opacity="0.76" /><rect class="barre" style="--t:6.4s;--r:-3.6s" x="160" y="12" width="30" height="124" rx="5" fill="#f5a315" fill-opacity="1.00" /></svg></div></li>
+            <li class="marche" style="--n:1;--f:#ffdf9f"><div class="marche-bloc"><div><b>02</b><h3>Comprendre les outils</h3></div><svg viewBox="0 0 200 140" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><g class="tourne" style="--t:26s" fill="#050505"><rect x="75.6" y="20.8" width="12.8" height="20.0" rx="2" transform="rotate(0 82 72)" /><rect x="75.6" y="20.8" width="12.8" height="20.0" rx="2" transform="rotate(36 82 72)" /><rect x="75.6" y="20.8" width="12.8" height="20.0" rx="2" transform="rotate(72 82 72)" /><rect x="75.6" y="20.8" width="12.8" height="20.0" rx="2" transform="rotate(108 82 72)" /><rect x="75.6" y="20.8" width="12.8" height="20.0" rx="2" transform="rotate(144 82 72)" /><rect x="75.6" y="20.8" width="12.8" height="20.0" rx="2" transform="rotate(180 82 72)" /><rect x="75.6" y="20.8" width="12.8" height="20.0" rx="2" transform="rotate(216 82 72)" /><rect x="75.6" y="20.8" width="12.8" height="20.0" rx="2" transform="rotate(252 82 72)" /><rect x="75.6" y="20.8" width="12.8" height="20.0" rx="2" transform="rotate(288 82 72)" /><rect x="75.6" y="20.8" width="12.8" height="20.0" rx="2" transform="rotate(324 82 72)" /><circle cx="82" cy="72" r="40" /></g><circle cx="82" cy="72" r="16" fill="#ffdf9f" /><g class="tourne" style="--t:15s;animation-direction:reverse" fill="#f5a315"><rect x="146.5" y="11.8" width="7.0" height="11.0" rx="2" transform="rotate(0 150 40)" /><rect x="146.5" y="11.8" width="7.0" height="11.0" rx="2" transform="rotate(45 150 40)" /><rect x="146.5" y="11.8" width="7.0" height="11.0" rx="2" transform="rotate(90 150 40)" /><rect x="146.5" y="11.8" width="7.0" height="11.0" rx="2" transform="rotate(135 150 40)" /><rect x="146.5" y="11.8" width="7.0" height="11.0" rx="2" transform="rotate(180 150 40)" /><rect x="146.5" y="11.8" width="7.0" height="11.0" rx="2" transform="rotate(225 150 40)" /><rect x="146.5" y="11.8" width="7.0" height="11.0" rx="2" transform="rotate(270 150 40)" /><rect x="146.5" y="11.8" width="7.0" height="11.0" rx="2" transform="rotate(315 150 40)" /><circle cx="150" cy="40" r="22" /></g><circle cx="150" cy="40" r="8" fill="#ffdf9f" /><circle cx="140" cy="104" r="22" fill="none" stroke="#050505" stroke-width="6" /><path d="M156 120l18 16" stroke="#050505" stroke-width="8" stroke-linecap="round" /></svg></div></li>
+            <li class="marche" style="--n:2;--f:#f5a315"><div class="marche-bloc"><div><b>03</b><h3>Pratiquer concrètement</h3></div><svg viewBox="0 0 200 140" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><rect x="8" y="8" width="164" height="112" rx="12" fill="#050505" /><path d="M8 32h164" stroke="#f5a315" stroke-opacity="0.4" stroke-width="2" /><circle cx="22" cy="20" r="4" fill="#f5a315" /><circle cx="35" cy="20" r="4" fill="#fff" fill-opacity="0.5" /><path d="M28 50h70M28 66h48" stroke="#fff" stroke-opacity="0.35" stroke-width="7" stroke-linecap="round" /><rect x="60" y="80" width="68" height="24" rx="12" fill="#fff" /><circle class="onde" cx="106" cy="92" r="24" fill="none" stroke="#f5a315" stroke-width="4" /><g class="curseur"><g transform="translate(104 90)"><path d="M0 0l0 30 8-7 6 13 6-3-6-12 11-1z" fill="#fff" stroke="#050505" stroke-width="2" stroke-linejoin="round" /></g></g></svg></div></li>
+            <li class="marche" style="--n:3;--f:#050505"><div class="marche-bloc"><div><b>04</b><h3>Développer son autonomie</h3></div><svg viewBox="0 0 200 140" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><circle class="tourne" style="--t:50s" cx="90" cy="70" r="64" fill="none" stroke="#f5a315" stroke-width="2.5" stroke-dasharray="3 11" stroke-linecap="round" /><circle cx="90" cy="70" r="48" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-width="2" /><g class="aiguille"><path d="M90 30l12 40H78z" fill="#f5a315" /><path d="M90 110L78 70h24z" fill="#fff" /></g><circle cx="90" cy="70" r="5" fill="#050505" /></svg></div></li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <!-- ===== SECTION PROCESSUS ===== -->
-    <section class="py-5 bg-light">
+    <!-- ===== 3. DOMAINES DE FORMATION ===== -->
+    <section class="domaines" id="domaines" aria-labelledby="domaines-titre">
+      <span class="halo" aria-hidden="true"></span>
       <div class="container">
-        <div class="text-center mb-5">
-          <span class="eyebrow">Notre méthode</span>
-          <h2 class="section-title">Comment se déroule votre accompagnement</h2>
-        </div>
-        <div class="row g-4">
-          <div class="col-md-3">
-            <div class="formation-process-step">
-              <div class="step-circle">1</div>
-              <h3>Évaluation</h3>
-              <p class="text-muted">Analyse de vos besoins et de votre niveau.</p>
+        <h2 id="domaines-titre">Nos domaines de formation</h2>
+        <ul class="sommaire" aria-label="Accès direct à un domaine">
+          <li><a href="#domaine-1"><span>01</span>Initiation informatique</a></li>
+          <li><a href="#domaine-2"><span>02</span>Bureautique</a></li>
+          <li><a href="#domaine-3"><span>03</span>Intelligence artificielle</a></li>
+          <li><a href="#domaine-4"><span>04</span>Cybersécurité et sécurité numérique</a></li>
+          <li><a href="#domaine-5"><span>05</span>Création de contenus et montage vidéo</a></li>
+          <li><a href="#domaine-6"><span>06</span>Marketing et communication numérique</a></li>
+        </ul>
+        <ol class="pile">
+          <li class="domaine" id="domaine-1" style="--i:0" tabindex="-1">
+            <div class="volet blanc">
+              <div class="volet-texte">
+                <span class="volet-num" aria-hidden="true">01</span>
+                <div><h3>Initiation informatique</h3><p>Découverte de l'environnement informatique, utilisation de l'ordinateur, gestion des fichiers et maîtrise des bases essentielles.</p></div>
+              </div>
+              <div class="scene"><svg viewBox="0 0 570 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle cx="290" cy="210" r="196" fill="#f5a315" fill-opacity="0.16" /><rect x="70" y="40" width="430" height="282" rx="18" fill="#050505" /><rect x="84" y="54" width="402" height="254" rx="8" fill="#24201a" />
+<path d="M84 290h402v10a8 8 0 0 1-8 8H92a8 8 0 0 1-8-8z" fill="#3b352a" /><rect x="250" y="293" width="12" height="11" rx="3" fill="#f5a315" /><rect x="274" y="293" width="12" height="11" rx="3" fill="#fff" /><rect x="298" y="293" width="12" height="11" rx="3" fill="#8a7f6c" />
+<g ><path d="M112 92a6 6 0 0 1 6-6h20l8 9h30a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6H118a6 6 0 0 1-6-6z" fill="#8a7f6c" /></g><g class="dossier-cible"><path d="M112 174a6 6 0 0 1 6-6h20l8 9h30a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6H118a6 6 0 0 1-6-6z" fill="#f5a315" /></g>
+<g class="fenetre"><rect x="206" y="128" width="236" height="142" rx="10" fill="#fff" /><path d="M206 152v-14a10 10 0 0 1 10-10h216a10 10 0 0 1 10 10v14z" fill="#f5a315" /><circle cx="222" cy="140" r="4" fill="#050505" /><path d="M228 178h120M228 198h180M228 218h150M228 238h90" stroke="#c9c3b8" stroke-width="8" stroke-linecap="round" /></g>
+<g class="fichier"><g transform="translate(330 82)"><path d="M0 4a4 4 0 0 1 4-4h26l16 16v42a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z" fill="#fff" /><path d="M30 0v16h16" fill="#f5a315" /><path d="M9 28h28M9 38h28M9 48h16" stroke="#050505" stroke-width="4" /></g></g><g class="main-souris"><g transform="translate(360 126)"><path d="M0 0l0 30 8-7 6 13 6-3-6-12 11-1z" fill="#fff" stroke="#050505" stroke-width="2" stroke-linejoin="round" /></g></g>
+<path d="M100 340h380l24 62H76z" fill="#e9e3d6" /><rect class="touche" style="--l:0" x="118" y="352" width="25" height="17" rx="4" fill="#050505" /><rect class="touche" style="--l:3" x="148" y="352" width="25" height="17" rx="4" fill="#050505" /><rect class="touche" style="--l:6" x="178" y="352" width="25" height="17" rx="4" fill="#050505" /><rect class="touche" style="--l:9" x="208" y="352" width="25" height="17" rx="4" fill="#050505" /><rect class="touche" style="--l:12" x="238" y="352" width="25" height="17" rx="4" fill="#050505" /><rect class="touche" style="--l:15" x="268" y="352" width="25" height="17" rx="4" fill="#050505" /><rect class="touche" style="--l:2" x="298" y="352" width="25" height="17" rx="4" fill="#050505" /><rect class="touche" style="--l:5" x="328" y="352" width="25" height="17" rx="4" fill="#050505" /><rect class="touche" style="--l:8" x="358" y="352" width="25" height="17" rx="4" fill="#050505" /><rect class="touche" style="--l:11" x="388" y="352" width="25" height="17" rx="4" fill="#050505" /><rect class="touche" style="--l:14" x="418" y="352" width="25" height="17" rx="4" fill="#050505" /><rect class="touche" style="--l:5" x="127" y="374" width="25" height="17" rx="4" fill="#050505" /><rect class="touche" style="--l:8" x="157" y="374" width="25" height="17" rx="4" fill="#050505" /><rect class="touche" style="--l:11" x="187" y="374" width="25" height="17" rx="4" fill="#050505" /><rect class="touche" style="--l:14" x="217" y="374" width="25" height="17" rx="4" fill="#050505" /><rect class="touche" style="--l:1" x="247" y="374" width="25" height="17" rx="4" fill="#050505" /><rect class="touche" style="--l:4" x="277" y="374" width="25" height="17" rx="4" fill="#050505" /><rect class="touche" style="--l:7" x="307" y="374" width="25" height="17" rx="4" fill="#050505" /><rect class="touche" style="--l:10" x="337" y="374" width="25" height="17" rx="4" fill="#050505" /><rect class="touche" style="--l:13" x="367" y="374" width="25" height="17" rx="4" fill="#050505" /><rect class="touche" style="--l:0" x="397" y="374" width="25" height="17" rx="4" fill="#050505" /></svg></div>
             </div>
-          </div>
-          <div class="col-md-3">
-            <div class="formation-process-step">
-              <div class="step-circle">2</div>
-              <h3>Planification</h3>
-              <p class="text-muted">Définition du programme et du calendrier.</p>
+          </li>
+          <li class="domaine" id="domaine-2" style="--i:1" tabindex="-1">
+            <div class="volet orange">
+              <div class="volet-texte">
+                <span class="volet-num" aria-hidden="true">02</span>
+                <div><h3>Bureautique</h3><p>Formation aux outils de bureautique, notamment&nbsp;:</p><ul class="logiciels"><li>Microsoft Word</li><li>Microsoft Excel</li><li>Microsoft PowerPoint</li></ul></div>
+              </div>
+              <div class="scene"><svg viewBox="0 0 570 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><ellipse cx="290" cy="372" rx="240" ry="16" fill="#050505" fill-opacity="0.14" /><g class="feuille"><g style="--l:0"><g transform="rotate(-6 130 220)"><rect x="36" y="92" width="190" height="250" rx="12" fill="#fff" /><path d="M36 122v-18a12 12 0 0 1 12-12h166a12 12 0 0 1 12 12v18z" fill="#050505" /><path class="ecrit" style="--l:0" d="M60 154h84" stroke="#f5a315" stroke-width="8" stroke-linecap="round" /><path class="ecrit" style="--l:1" d="M60 179h142" stroke="#050505" stroke-width="8" stroke-linecap="round" /><path class="ecrit" style="--l:2" d="M60 204h126" stroke="#c9c3b8" stroke-width="8" stroke-linecap="round" /><path class="ecrit" style="--l:3" d="M60 229h142" stroke="#c9c3b8" stroke-width="8" stroke-linecap="round" /><path class="ecrit" style="--l:4" d="M60 254h110" stroke="#c9c3b8" stroke-width="8" stroke-linecap="round" /><path class="ecrit" style="--l:5" d="M60 279h142" stroke="#c9c3b8" stroke-width="8" stroke-linecap="round" /><path class="ecrit" style="--l:6" d="M60 304h70" stroke="#c9c3b8" stroke-width="8" stroke-linecap="round" /></g></g></g><g class="feuille"><g style="--l:1"><g transform="rotate(2 286 220)"><rect x="176" y="136" width="220" height="222" rx="12" fill="#050505" /><rect class="cellule" style="--l:0" x="192" y="152" width="44" height="18" rx="3" fill="#fff" /><rect class="cellule" style="--l:3" x="240" y="152" width="44" height="18" rx="3" fill="#f5a315" /><rect class="cellule" style="--l:6" x="288" y="152" width="44" height="18" rx="3" fill="#f5a315" /><rect class="cellule" style="--l:0" x="336" y="152" width="44" height="18" rx="3" fill="#fff" /><rect class="cellule" style="--l:5" x="192" y="174" width="44" height="18" rx="3" fill="#f5a315" /><rect class="cellule" style="--l:8" x="240" y="174" width="44" height="18" rx="3" fill="#f5a315" /><rect class="cellule" style="--l:2" x="288" y="174" width="44" height="18" rx="3" fill="#fff" /><rect class="cellule" style="--l:5" x="336" y="174" width="44" height="18" rx="3" fill="#f5a315" /><rect class="cellule" style="--l:1" x="192" y="196" width="44" height="18" rx="3" fill="#f5a315" /><rect class="cellule" style="--l:4" x="240" y="196" width="44" height="18" rx="3" fill="#fff" /><rect class="cellule" style="--l:7" x="288" y="196" width="44" height="18" rx="3" fill="#f5a315" /><rect class="cellule" style="--l:1" x="336" y="196" width="44" height="18" rx="3" fill="#f5a315" /><rect class="cellule" style="--l:6" x="192" y="218" width="44" height="18" rx="3" fill="#fff" /><rect class="cellule" style="--l:0" x="240" y="218" width="44" height="18" rx="3" fill="#f5a315" /><rect class="cellule" style="--l:3" x="288" y="218" width="44" height="18" rx="3" fill="#f5a315" /><rect class="cellule" style="--l:6" x="336" y="218" width="44" height="18" rx="3" fill="#fff" /><rect class="barre" style="--t:4.0s;--r:-0.0s" x="196" y="302" width="22" height="40" rx="3" fill="#fff" /><rect class="barre" style="--t:4.7s;--r:-0.8s" x="228" y="280" width="22" height="62" rx="3" fill="#f5a315" /><rect class="barre" style="--t:5.4s;--r:-1.6s" x="260" y="294" width="22" height="48" rx="3" fill="#fff" /><rect class="barre" style="--t:6.1s;--r:-2.4s" x="292" y="262" width="22" height="80" rx="3" fill="#f5a315" /><rect class="barre" style="--t:6.8s;--r:-3.2s" x="324" y="272" width="22" height="70" rx="3" fill="#fff" /><rect class="barre" style="--t:7.5s;--r:-4.0s" x="356" y="250" width="22" height="92" rx="3" fill="#f5a315" /></g></g></g><g class="feuille"><g style="--l:2"><g transform="rotate(6 438 220)"><rect x="330" y="84" width="216" height="160" rx="12" fill="#fff" /><path d="M352 112h86" stroke="#050505" stroke-width="11" stroke-linecap="round" /><path class="ecrit" style="--l:2" d="M352 146h60" stroke="#c9c3b8" stroke-width="7" stroke-linecap="round" /><path class="ecrit" style="--l:3" d="M352 168h46" stroke="#c9c3b8" stroke-width="7" stroke-linecap="round" /><path class="ecrit" style="--l:4" d="M352 190h60" stroke="#c9c3b8" stroke-width="7" stroke-linecap="round" /><g class="tourne" style="--t:18s"><circle cx="482" cy="172" r="36" fill="none" stroke="#050505" stroke-width="20" /><path d="M482 136a36 36 0 0 1 34 48" fill="none" stroke="#f5a315" stroke-width="20" /></g></g></g></g></svg></div>
             </div>
-          </div>
-          <div class="col-md-3">
-            <div class="formation-process-step">
-              <div class="step-circle">3</div>
-              <h3>Formation</h3>
-              <p class="text-muted">Sessions pratiques et exercices concrets.</p>
+          </li>
+          <li class="domaine" id="domaine-3" style="--i:2" tabindex="-1">
+            <div class="volet sombre">
+              <div class="volet-texte">
+                <span class="volet-num" aria-hidden="true">03</span>
+                <div><h3>Intelligence artificielle</h3><p>Découverte et utilisation des outils d'intelligence artificielle, compréhension de leurs possibilités et mise en pratique dans les activités quotidiennes et professionnelles.</p></div>
+              </div>
+              <div class="scene"><canvas id="reseau-ia" aria-hidden="true"></canvas><div class="echange echange-1 flotte" style="--t:9s" aria-hidden="true"><i class="ecrit" style="--w:86%;--l:0"></i><i class="ecrit" style="--w:58%;--l:1.5"></i></div><div class="echange echange-2 flotte" style="--t:11s;--r:-5s" aria-hidden="true"><i class="ecrit" style="--w:94%;--l:4"></i><i class="ecrit" style="--w:76%;--l:5.5"></i><i class="ecrit" style="--w:46%;--l:7"></i></div></div>
             </div>
-          </div>
-          <div class="col-md-3">
-            <div class="formation-process-step">
-              <div class="step-circle">4</div>
-              <h3>Certification</h3>
-              <p class="text-muted">Évaluation finale et remise de certificat.</p>
+          </li>
+          <li class="domaine" id="domaine-4" style="--i:3" tabindex="-1">
+            <div class="volet blanc">
+              <div class="volet-texte">
+                <span class="volet-num" aria-hidden="true">04</span>
+                <div><h3>Cybersécurité et sécurité numérique</h3><p>Sensibilisation aux bonnes pratiques, protection des comptes, sécurité des données, navigation sécurisée et compréhension des risques numériques.</p></div>
+              </div>
+              <div class="scene"><svg viewBox="0 0 570 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="none" stroke="#050505"><circle class="onde" style="--l:0" cx="290" cy="196" r="176" stroke="#f5a315" stroke-width="3" /><circle class="onde" style="--l:1" cx="290" cy="196" r="176" stroke="#f5a315" stroke-width="3" /><circle class="onde" style="--l:2" cx="290" cy="196" r="176" stroke="#f5a315" stroke-width="3" /><circle class="tourne" style="--t:60s" cx="290" cy="196" r="172" stroke-opacity="0.45" stroke-width="2.5" stroke-dasharray="2 14" stroke-linecap="round" /></g><circle cx="290" cy="196" r="128" fill="#050505" />
+<g class="anse"><path d="M250 186v-34a40 40 0 0 1 80 0v34" fill="none" stroke="#fff" stroke-width="16" /></g><rect x="226" y="180" width="128" height="94" rx="16" fill="#f5a315" /><circle cx="290" cy="220" r="11" fill="#050505" /><path d="M290 224v22" stroke="#050505" stroke-width="9" stroke-linecap="round" />
+<g class="flotte" style="--t:10s"><rect x="96" y="318" width="388" height="66" rx="33" fill="#fff" stroke="#050505" stroke-width="3" /><circle class="point" style="--l:0" cx="136" cy="351" r="8.5" fill="#050505" /><circle class="point" style="--l:1" cx="167" cy="351" r="8.5" fill="#050505" /><circle class="point" style="--l:2" cx="198" cy="351" r="8.5" fill="#050505" /><circle class="point" style="--l:3" cx="229" cy="351" r="8.5" fill="#050505" /><circle class="point" style="--l:4" cx="260" cy="351" r="8.5" fill="#050505" /><circle class="point" style="--l:5" cx="291" cy="351" r="8.5" fill="#050505" /><circle class="point" style="--l:6" cx="322" cy="351" r="8.5" fill="#050505" /><circle class="point" style="--l:7" cx="353" cy="351" r="8.5" fill="#050505" /><circle cx="446" cy="351" r="22" fill="#f5a315" /><path class="coche" pathLength="1" d="M435 352l8 8 14-17" fill="none" stroke="#050505" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g></svg></div>
             </div>
-          </div>
-        </div>
+          </li>
+          <li class="domaine" id="domaine-5" style="--i:4" tabindex="-1">
+            <div class="volet sombre">
+              <div class="volet-texte">
+                <span class="volet-num" aria-hidden="true">05</span>
+                <div><h3>Création de contenus et montage vidéo</h3><p>Initiation à la création de contenus visuels et audiovisuels, utilisation d'outils de création et montage vidéo avec des outils comme CapCut.</p></div>
+              </div>
+              <div class="scene"><div class="montage" aria-hidden="true"><div class="apercu-video"><img src="../../assets/hero/hero-visibilite-m.webp" width="800" height="533" loading="lazy" decoding="async" alt="" /><span class="cadre"></span></div><div class="pistes"><div class="piste"><i style="--w:3"></i><i class="o" style="--w:5"></i><i style="--w:4"></i><i class="c" style="--w:2"></i><i class="o" style="--w:3"></i></div><div class="piste"><i style="--w:2;opacity:0"></i><i class="c" style="--w:3"></i><i style="--w:4"></i><i class="o" style="--w:2"></i><i style="--w:5"></i></div><div class="piste piste-son"><i class="barre" style="--h:30%;--t:3.0s;--r:-0.0s"></i><i class="barre" style="--h:88%;--t:3.6s;--r:-0.7s"></i><i class="barre" style="--h:40%;--t:4.2s;--r:-1.4s"></i><i class="barre" style="--h:43%;--t:4.8s;--r:-2.1s"></i><i class="barre" style="--h:37%;--t:5.4s;--r:-2.8s"></i><i class="barre" style="--h:62%;--t:3.0s;--r:-3.5s"></i><i class="barre" style="--h:71%;--t:3.6s;--r:-4.2s"></i><i class="barre" style="--h:70%;--t:4.2s;--r:-0.0s"></i><i class="barre" style="--h:80%;--t:4.8s;--r:-0.7s"></i><i class="barre" style="--h:45%;--t:5.4s;--r:-1.4s"></i><i class="barre" style="--h:43%;--t:3.0s;--r:-2.1s"></i><i class="barre" style="--h:32%;--t:3.6s;--r:-2.8s"></i><i class="barre" style="--h:71%;--t:4.2s;--r:-3.5s"></i><i class="barre" style="--h:36%;--t:4.8s;--r:-4.2s"></i><i class="barre" style="--h:93%;--t:5.4s;--r:-0.0s"></i><i class="barre" style="--h:50%;--t:3.0s;--r:-0.7s"></i><i class="barre" style="--h:64%;--t:3.6s;--r:-1.4s"></i><i class="barre" style="--h:37%;--t:4.2s;--r:-2.1s"></i><i class="barre" style="--h:41%;--t:4.8s;--r:-2.8s"></i><i class="barre" style="--h:62%;--t:5.4s;--r:-3.5s"></i><i class="barre" style="--h:61%;--t:3.0s;--r:-4.2s"></i><i class="barre" style="--h:89%;--t:3.6s;--r:-0.0s"></i><i class="barre" style="--h:47%;--t:4.2s;--r:-0.7s"></i><i class="barre" style="--h:68%;--t:4.8s;--r:-1.4s"></i><i class="barre" style="--h:30%;--t:5.4s;--r:-2.1s"></i><i class="barre" style="--h:46%;--t:3.0s;--r:-2.8s"></i><i class="barre" style="--h:39%;--t:3.6s;--r:-3.5s"></i><i class="barre" style="--h:85%;--t:4.2s;--r:-4.2s"></i><i class="barre" style="--h:59%;--t:4.8s;--r:-0.0s"></i><i class="barre" style="--h:77%;--t:5.4s;--r:-0.7s"></i><i class="barre" style="--h:55%;--t:3.0s;--r:-1.4s"></i><i class="barre" style="--h:37%;--t:3.6s;--r:-2.1s"></i><i class="barre" style="--h:44%;--t:4.2s;--r:-2.8s"></i><i class="barre" style="--h:48%;--t:4.8s;--r:-3.5s"></i><i class="barre" style="--h:86%;--t:5.4s;--r:-4.2s"></i><i class="barre" style="--h:42%;--t:3.0s;--r:-0.0s"></i><i class="barre" style="--h:87%;--t:3.6s;--r:-0.7s"></i><i class="barre" style="--h:32%;--t:4.2s;--r:-1.4s"></i><i class="barre" style="--h:41%;--t:4.8s;--r:-2.1s"></i><i class="barre" style="--h:35%;--t:5.4s;--r:-2.8s"></i><i class="barre" style="--h:68%;--t:3.0s;--r:-3.5s"></i><i class="barre" style="--h:63%;--t:3.6s;--r:-4.2s"></i><i class="barre" style="--h:79%;--t:4.2s;--r:-0.0s"></i><i class="barre" style="--h:72%;--t:4.8s;--r:-0.7s"></i></div><span class="lecteur"></span></div></div></div>
+            </div>
+          </li>
+          <li class="domaine" id="domaine-6" style="--i:5" tabindex="-1">
+            <div class="volet orange">
+              <div class="volet-texte">
+                <span class="volet-num" aria-hidden="true">06</span>
+                <div><h3>Marketing et communication numérique</h3><p>Découverte des outils et pratiques du marketing numérique, gestion des réseaux sociaux, communication en ligne et création de contenus.</p></div>
+              </div>
+              <div class="scene"><svg viewBox="0 0 570 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle class="tourne" style="--t:70s" cx="250" cy="210" r="186" fill="none" stroke="#050505" stroke-opacity="0.4" stroke-width="2.5" stroke-dasharray="3 12" stroke-linecap="round" />
+<g class="flotte" style="--t:11s"><rect x="150" y="26" width="206" height="368" rx="30" fill="#050505" /><rect x="162" y="38" width="182" height="344" rx="20" fill="#fff" /><circle cx="188" cy="66" r="13" fill="#f5a315" /><path d="M210 60h70M210 74h42" stroke="#c9c3b8" stroke-width="7" stroke-linecap="round" /><rect x="174" y="92" width="158" height="150" rx="10" fill="#050505" />
+<path class="courbe" pathLength="1" d="M190 220C212 216 218 186 240 190S272 160 286 146 304 118 316 112" fill="none" stroke="#f5a315" stroke-width="7" stroke-linecap="round" /><g fill="#050505"><g transform="translate(190 266) scale(0.7)"><path d="M0 12C-26-6-14-26 0-12 14-26 26-6 0 12z" /></g><g transform="translate(222 264) scale(0.62)"><path d="M-14-14h28a7 7 0 0 1 7 7v12a7 7 0 0 1-7 7H0l-9 9v-9h-5a7 7 0 0 1-7-7V-7a7 7 0 0 1 7-7z" /></g><g transform="translate(252 267) scale(0.62)"><path d="M-14 8C-10-6 0-8 6-8v-9l16 14L6 11V2C-2 2-8 4-14 8z" /></g></g><path class="ecrit" style="--l:0" d="M178 296h140" stroke="#c9c3b8" stroke-width="7" stroke-linecap="round" /><path class="ecrit" style="--l:1" d="M178 316h118" stroke="#c9c3b8" stroke-width="7" stroke-linecap="round" /><path class="ecrit" style="--l:2" d="M178 336h64" stroke="#c9c3b8" stroke-width="7" stroke-linecap="round" /></g>
+<g class="flotte" style="--t:9s;--r:-4s"><circle cx="84" cy="128" r="42" fill="#fff" /><path d="M62 118v20h12l28 15v-50l-28 15z" fill="#050505" /></g><g class="flotte" style="--t:12s;--r:-6s"><circle cx="96" cy="300" r="32" fill="#050505" /><circle cx="96" cy="300" r="9" fill="none" stroke="#f5a315" stroke-width="5" /><path d="M105 291v12c0 9 11 6 11-4a20 20 0 1 0-8 17" fill="none" stroke="#f5a315" stroke-width="5" stroke-linecap="round" /></g><g class="reaction" style="--l:0"><g transform="translate(424 300) scale(1.7)" fill="#050505"><path d="M0 12C-26-6-14-26 0-12 14-26 26-6 0 12z" /></g></g><g class="reaction" style="--l:1"><g transform="translate(500 316) scale(1.3)" fill="#fff"><path d="M-14-14h28a7 7 0 0 1 7 7v12a7 7 0 0 1-7 7H0l-9 9v-9h-5a7 7 0 0 1-7-7V-7a7 7 0 0 1 7-7z" /></g></g><g class="reaction" style="--l:2"><g transform="translate(456 330) scale(1.2)" fill="#fff"><path d="M0 12C-26-6-14-26 0-12 14-26 26-6 0 12z" /></g></g><g class="reaction" style="--l:3"><g transform="translate(528 290) scale(1.4)" fill="#050505"><path d="M-14 8C-10-6 0-8 6-8v-9l16 14L6 11V2C-2 2-8 4-14 8z" /></g></g><g class="reaction" style="--l:4"><g transform="translate(400 330) scale(1.1)" fill="#050505"><path d="M-14-14h28a7 7 0 0 1 7 7v12a7 7 0 0 1-7 7H0l-9 9v-9h-5a7 7 0 0 1-7-7V-7a7 7 0 0 1 7-7z" /></g></g><g class="reaction" style="--l:5"><g transform="translate(486 286) scale(1.9)" fill="#fff"><path d="M0 12C-26-6-14-26 0-12 14-26 26-6 0 12z" /></g></g></svg></div>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- ===== SECTION POURQUOI NOUS CHOISIR ===== -->
-    <section class="py-5">
+    <!-- ===== 4. FORMATS D'APPRENTISSAGE ===== -->
+    <section class="formats" id="formats" aria-labelledby="formats-titre">
       <div class="container">
-        <div class="row align-items-center g-5">
-          <div class="col-lg-6">
-            <span class="eyebrow">Pourquoi nous choisir ?</span>
-            <h2 class="section-title">Votre partenaire en développement de compétences</h2>
-            <ul class="check-list mt-4">
-              <li><strong>Formateurs expérimentés</strong> — Experts dans leur domaine</li>
-              <li><strong>Approche pratique</strong> — Projets réels et exercices concrets</li>
-              <li><strong>Petits groupes</strong> — Attention personnalisée</li>
-              <li><strong>Certification reconnue</strong> — Attestation de formation</li>
-              <li><strong>Suivi post-formation</strong> — Accompagnement après la formation</li>
-              <li><strong>Flexibilité</strong> — Présentiel et en ligne</li>
+        <h2 id="formats-titre">Des formats adaptés à vos besoins.</h2>
+        <div class="formats-corps">
+          <div class="formats-toile"><canvas id="essaim" aria-hidden="true"></canvas></div>
+          <div class="formats-choix">
+            <p>Parce que les besoins d'apprentissage varient selon les profils et les objectifs, plusieurs formats peuvent être envisagés afin de proposer une expérience adaptée aux participants.</p>
+            <ul>
+            <li class="format"><h3><button type="button" aria-pressed="true">Formations individuelles<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><g class="g"><circle cx="32" cy="32" r="9" /><circle cx="56.0" cy="32.0" r="2" /><circle cx="51.4" cy="46.1" r="2" /><circle cx="39.4" cy="54.8" r="2" /><circle cx="24.6" cy="54.8" r="2" /><circle cx="12.6" cy="46.1" r="2" /><circle cx="8.0" cy="32.0" r="2" /><circle cx="12.6" cy="17.9" r="2" /><circle cx="24.6" cy="9.2" r="2" /><circle cx="39.4" cy="9.2" r="2" /><circle cx="51.4" cy="17.9" r="2" /></g></svg></button></h3></li>
+            <li class="format"><h3><button type="button" aria-pressed="false">Formations en groupe<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><g class="g"><circle cx="46.0" cy="32.0" r="5.5" /><circle cx="39.0" cy="44.1" r="5.5" /><circle cx="25.0" cy="44.1" r="5.5" /><circle cx="18.0" cy="32.0" r="5.5" /><circle cx="25.0" cy="19.9" r="5.5" /><circle cx="39.0" cy="19.9" r="5.5" /><circle cx="32" cy="32" r="5.5" /></g></svg></button></h3></li>
+            <li class="format"><h3><button type="button" aria-pressed="false">Formations destinées aux entreprises et organisations<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><g class="g"><circle cx="10" cy="10" r="4" /><circle cx="10" cy="22" r="4" /><circle cx="22" cy="10" r="4" /><circle cx="22" cy="22" r="4" /><circle cx="10" cy="42" r="4" /><circle cx="10" cy="54" r="4" /><circle cx="22" cy="42" r="4" /><circle cx="22" cy="54" r="4" /><circle cx="42" cy="10" r="4" /><circle cx="42" cy="22" r="4" /><circle cx="54" cy="10" r="4" /><circle cx="54" cy="22" r="4" /><circle cx="42" cy="42" r="4" /><circle cx="42" cy="54" r="4" /><circle cx="54" cy="42" r="4" /><circle cx="54" cy="54" r="4" /></g></svg></button></h3></li>
+            <li class="format"><h3><button type="button" aria-pressed="false">Ateliers pratiques<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><g class="g"><rect x="22" y="22" width="20" height="20" rx="4" /><circle cx="57.0" cy="32.0" r="4" /><circle cx="49.7" cy="49.7" r="4" /><circle cx="32.0" cy="57.0" r="4" /><circle cx="14.3" cy="49.7" r="4" /><circle cx="7.0" cy="32.0" r="4" /><circle cx="14.3" cy="14.3" r="4" /><circle cx="32.0" cy="7.0" r="4" /><circle cx="49.7" cy="14.3" r="4" /></g></svg></button></h3></li>
             </ul>
           </div>
-          <div class="col-lg-6">
-            <div class="p-4 rounded-4 shadow" style="background: var(--color-white); border: 2px solid var(--color-orange);">
-              <h3 class="mb-4 text-center">🎓 Ce que vous allez apprendre</h3>
-              <ul class="check-list">
-                <li>Maîtriser les outils digitaux essentiels</li>
-                <li>Créer une stratégie marketing efficace</li>
-                <li>Développer des sites web professionnels</li>
-                <li>Automatiser vos processus métiers</li>
-                <li>Analyser vos données pour décider</li>
-                <li>Gérer vos réseaux sociaux</li>
-                <li>Créer des contenus engageants</li>
-                <li>Optimiser votre présence en ligne</li>
-              </ul>
-              <div class="text-center mt-4">
-                <a href="devis.html" class="btn btn-primary btn-lg">Commencer ma formation</a>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== SECTION CTA ===== -->
-    <section class="py-5">
+    <!-- ===== 5. POURQUOI CHOISIR NOS FORMATIONS ===== -->
+    <section class="engagements" id="engagements" aria-labelledby="engagements-titre">
+      <div class="formes" aria-hidden="true"><svg viewBox="0 0 600 600"><polygon class="tourne" style="--t:90s" points="300,10 551,155 551,445 300,590 49,445 49,155" fill="none" stroke="#050505" stroke-opacity="0.15" stroke-width="2.5" /><polygon class="tourne" style="--t:112s;animation-direction:reverse" points="300,62 506,181 506,419 300,538 94,419 94,181" fill="none" stroke="#050505" stroke-opacity="0.15" stroke-width="2.5" /><polygon class="tourne" style="--t:134s" points="300,114 461,207 461,393 300,486 139,393 139,207" fill="none" stroke="#050505" stroke-opacity="0.15" stroke-width="2.5" /><polygon class="tourne" style="--t:156s;animation-direction:reverse" points="300,166 416,233 416,367 300,434 184,367 184,233" fill="none" stroke="#050505" stroke-opacity="0.15" stroke-width="2.5" /><polygon class="tourne" style="--t:178s" points="300,218 371,259 371,341 300,382 229,341 229,259" fill="none" stroke="#050505" stroke-opacity="0.15" stroke-width="2.5" /></svg></div>
       <div class="container">
-        <div class="cta-band">
-          <div class="row align-items-center">
-            <div class="col-lg-8">
-              <h2>Prêt à développer vos compétences ?</h2>
-              <p>Contactez-nous et obtenez un programme personnalisé sous 48h.</p>
-            </div>
-            <div class="col-lg-4 text-lg-end">
-              <a href="devis.html" class="btn btn-dark btn-lg">Demander un devis</a>
-            </div>
-          </div>
+        <div class="engagements-tete">
+          <h2 id="engagements-titre">Des compétences numériques utiles, concrètes et accessibles.</h2>
+          <div class="engagements-photo"><img src="../../assets/accueil/formation.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Présentation d'un schéma au tableau devant un groupe de participants" /></div>
+        </div>
+        <ol>
+          <li class="engagement"><svg viewBox="0 0 120 120" overflow="visible" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="#050505" /><g class="bascule"><path d="M36 74V52a24 24 0 0 1 48 0v22" fill="none" stroke="#f5a315" stroke-width="7" /><circle cx="60" cy="56" r="10" fill="#fff" /></g><path d="M40 88h40" stroke="#fff" stroke-width="7" stroke-linecap="round" /></svg><h3>Une approche accessible</h3><p>Rendre les outils numériques compréhensibles.</p></li>
+          <li class="engagement"><svg viewBox="0 0 120 120" overflow="visible" aria-hidden="true"><rect class="emboite" style="--ex:-10px;--ey:-10px" x="16" y="16" width="42" height="42" rx="7" fill="#050505" /><rect class="emboite" style="--ex:10px;--ey:-10px" x="62" y="16" width="42" height="42" rx="7" fill="#fff" /><rect class="emboite" style="--ex:-10px;--ey:10px" x="16" y="62" width="42" height="42" rx="7" fill="#fff" /><rect class="emboite" style="--ex:10px;--ey:10px" x="62" y="62" width="42" height="42" rx="7" fill="#050505" /></svg><h3>Une pédagogie pratique</h3><p>Privilégier la mise en application.</p></li>
+          <li class="engagement"><svg viewBox="0 0 120 120" overflow="visible" aria-hidden="true"><path d="M12 26h96" stroke="#050505" stroke-width="7" stroke-linecap="round" /><circle class="emboite" style="--ex:-54px;--ey:0px;animation-duration:6s" cx="84" cy="26" r="13" fill="#fff" stroke="#050505" stroke-width="6" /><path d="M12 60h96" stroke="#050505" stroke-width="7" stroke-linecap="round" /><circle class="emboite" style="--ex:48px;--ey:0px;animation-duration:7.5s" cx="36" cy="60" r="13" fill="#fff" stroke="#050505" stroke-width="6" /><path d="M12 94h96" stroke="#050505" stroke-width="7" stroke-linecap="round" /><circle class="emboite" style="--ex:-38px;--ey:0px;animation-duration:5s" cx="70" cy="94" r="13" fill="#fff" stroke="#050505" stroke-width="6" /></svg><h3>Des contenus adaptés</h3><p>Tenir compte des besoins et des objectifs des apprenants.</p></li>
+          <li class="engagement"><svg viewBox="0 0 120 120" overflow="visible" aria-hidden="true"><circle class="tourne" style="--t:36s" cx="60" cy="60" r="53" fill="none" stroke="#050505" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round" /><g class="envol"><path d="M36 84l46-46M50 36h34v34" fill="none" stroke="#050505" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /></g></svg><h3>Une orientation vers l'autonomie</h3><p>Permettre aux participants de mieux exploiter les outils dans leurs activités.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== 6. APPEL FINAL ===== -->
+    <section class="final" id="contact" aria-labelledby="final-titre">
+      <span class="halo" aria-hidden="true"></span>
+      <canvas class="fond" id="fils-final" aria-hidden="true"></canvas>
+      <div class="container">
+        <h2 id="final-titre">Votre prochaine compétence commence ici.</h2>
+        <p>Vous souhaitez développer vos compétences numériques, découvrir les possibilités de l'intelligence artificielle ou renforcer les capacités de votre organisation&nbsp;? Échangeons sur vos objectifs et étudions ensemble le format de formation adapté à vos besoins.</p>
+        <div class="final-boutons">
+          <a href="#domaines" class="btn btn-primary btn-lg">Découvrir nos formations</a>
+          <a href="../contact.html" class="btn btn-outline-light btn-lg">Nous contacter</a>
         </div>
       </div>
     </section>
@@ -617,7 +628,7 @@
       <div class="row g-4">
         <div class="col-lg-4">
           <div class="footer-brand-logo">
-            <img src="../assets/logos/Logo .png" alt="DH TECH AGENCY" style="height: 40px; width: auto;">
+            <img src="../../assets/logos/Logo .png" alt="DH TECH AGENCY" style="height: 40px; width: auto;">
             <div class="brand-text">
               DH TECH AGENCY
               <small>Le digital au service de votre croissance</small>
@@ -634,20 +645,20 @@
         <div class="col-6 col-md-3 col-lg-2">
           <h4>Solutions</h4>
           <ul>
-            <li><a href="services.html">Business Digitalisation</a></li>
-            <li><a href="services.html">Business Growth</a></li>
-            <li><a href="services.html">Digital Continuity</a></li>
-            <li><a href="services.html">Tous nos services</a></li>
+            <li><a href="../services.html">Business Digitalisation</a></li>
+            <li><a href="../services.html">Business Growth</a></li>
+            <li><a href="../services.html">Digital Continuity</a></li>
+            <li><a href="../services.html">Tous nos services</a></li>
           </ul>
         </div>
         <div class="col-6 col-md-3 col-lg-2">
           <h4>Entreprise</h4>
           <ul>
-            <li><a href="a-propos.html">À propos</a></li>
-            <li><a href="equipe.html">Équipe</a></li>
-            <li><a href="realisations.html">Réalisations</a></li>
-            <li><a href="blog.html">Blog</a></li>
-            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="../a-propos.html">À propos</a></li>
+            <li><a href="../equipe.html">Équipe</a></li>
+            <li><a href="../realisations.html">Réalisations</a></li>
+            <li><a href="../blog.html">Blog</a></li>
+            <li><a href="../faq.html">FAQ</a></li>
           </ul>
         </div>
         <div class="col-12 col-md-3 col-lg-4">
@@ -658,8 +669,8 @@
             <li><a href="tel:+22370191624">+223 70-19-16-24</a></li>
             <li><a href="https://wa.me/22369023957" target="_blank" rel="noopener">WhatsApp</a></li>
             <li><a href="mailto:contact@dhtechagency.com">contact@dhtechagency.com</a></li>
-            <li><a href="contact.html">Nous contacter</a></li>
-            <li><a href="devis.html">Demander un devis</a></li>
+            <li><a href="../contact.html">Nous contacter</a></li>
+            <li><a href="../devis.html">Demander un devis</a></li>
           </ul>
         </div>
       </div>
@@ -667,9 +678,9 @@
         <span>© <span data-year>2025</span> DH TECH AGENCY. Tous droits réservés.</span>
         <span>Le digital au service de votre croissance</span>
         <span>
-          <a href="mentions-legales.html">Mentions légales</a> ·
-          <a href="politique-confidentialite.html">Confidentialité</a> ·
-          <a href="cgu.html">CGU</a>
+          <a href="../mentions-legales.html">Mentions légales</a> ·
+          <a href="../politique-confidentialite.html">Confidentialité</a> ·
+          <a href="../cgu.html">CGU</a>
         </span>
       </div>
     </div>
@@ -681,7 +692,421 @@
   </a>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="../js/main.js"></script>
-  <script src="../js/analytics.js"></script>
+  <script src="../../js/main.js"></script>
+  <script src="../../js/analytics.js"></script>
+  <script>
+    /* Page Nos formations : animations sans bibliothèque */
+    (function () {
+      const page = document.querySelector('.fo');
+      const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const petit = matchMedia('(max-width: 767px)').matches;
+      const souris = matchMedia('(hover: hover) and (pointer: fine)').matches && !calme;
+      let enPause = false;
+
+      /* ---------- Scènes dessinées (canvas) ----------
+         Une seule boucle pour toutes ; elle s'arrête quand aucune scène n'est visible,
+         quand l'onglet est caché ou quand le visiteur met les animations en pause. */
+      const scenes = [];
+      let boucle = 0;
+      let dernier = 0;
+      let horloge = 0;
+
+      function ajouter(toile, creer) {
+        const ctx = toile.getContext('2d');
+        const scene = { visible: false, ctx, dessiner: null };
+        new ResizeObserver(() => {
+          const l = toile.clientWidth;
+          const h = toile.clientHeight;
+          if (!l || !h) return;
+          const dpr = Math.min(devicePixelRatio || 1, petit ? 1.25 : 1.5);
+          toile.width = Math.round(l * dpr);
+          toile.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          scene.dessiner = creer(ctx, l, h);
+          scene.dessiner(horloge);
+        }).observe(toile);
+        new IntersectionObserver((e) => { scene.visible = e[e.length - 1].isIntersecting; relancer(); }).observe(toile);
+        scenes.push(scene);
+      }
+
+      function relancer() {
+        if (boucle || calme || enPause || document.hidden || !scenes.some((s) => s.visible)) return;
+        dernier = performance.now();
+        boucle = requestAnimationFrame(tourner);
+      }
+      function tourner(t) {
+        boucle = 0;
+        if (enPause || document.hidden || !scenes.some((s) => s.visible)) return;
+        // Environ 40 images par seconde suffisent à des mouvements lents
+        if (t - dernier >= 23) {
+          horloge += Math.min(t - dernier, 60) / 1000;
+          dernier = t;
+          scenes.forEach((s) => { if (s.visible && s.dessiner) s.dessiner(horloge); });
+        }
+        boucle = requestAnimationFrame(tourner);
+      }
+      document.addEventListener('visibilitychange', relancer);
+
+      // Escalier de lumière : cinq fils montent de palier en palier, des impulsions les gravissent
+      const vise = { x: 0, y: 0 };
+      function parcours(final) {
+        return (ctx, l, h) => {
+          const etroit = l < 992;
+          const pas = petit ? 48 : 90;
+          const paliers = etroit ? 4 : 5;
+          const grains = Array.from({ length: petit ? 16 : 38 }, (_, i) => ({ x: (i * 0.618) % 1, y: (i * 0.7549) % 1, r: 0.7 + (i % 4) * 0.45, v: 0.006 + (i % 5) * 0.003 }));
+          const degrade = ctx.createLinearGradient(0, 0, l, 0);
+          (final ? [[0, 0.7], [0.5, 1], [1, 0.7]] : etroit ? [[0, 0.25], [1, 0.75]] : [[0, 0.06], [0.45, 0.34], [1, 1]]).forEach(([p, a]) => degrade.addColorStop(p, 'rgba(245,163,21,' + a + ')'));
+          let mx = 0;
+          let my = 0;
+          // Montée par paliers : plat, puis franchissement adouci
+          const marche = (u) => {
+            const k = Math.floor(u * paliers);
+            const f = Math.max(0, Math.min(1, (u * paliers - k - 0.45) / 0.55));
+            return (k + f * f * (3 - 2 * f)) / paliers;
+          };
+          const bas = etroit ? 0.5 : 0.98;
+          const course = etroit ? 0.42 : 0.86;
+          const y = (i, u, t) => {
+            const ecart = i - 2;
+            if (final) {
+              const o = Math.abs(u - 0.5) * 2; // les fils se rejoignent au centre
+              return h * 0.86 + ecart * o * o * h * 0.13 + Math.sin(u * 5 + t * 0.5 + i * 0.7) * h * 0.035 * o;
+            }
+            return h * (bas - marche(Math.max(0, Math.min(1, u + ecart * 0.012))) * course) + ecart * h * 0.016 * (0.6 + u)
+              + Math.sin(u * 5 - t * 0.5 + i * 0.6) * h * 0.012 * (1 + u) + my * u * 14;
+          };
+          return (t) => {
+            mx += (vise.x - mx) * 0.05;
+            my += (vise.y - my) * 0.05;
+            ctx.clearRect(0, 0, l, h);
+            ctx.strokeStyle = degrade;
+            for (let i = 0; i < 5; i++) {
+              ctx.globalAlpha = i === 2 ? 1 : 0.5;
+              ctx.lineWidth = i === 2 ? 2.6 : 1.3;
+              ctx.beginPath();
+              for (let k = 0; k <= pas; k++) ctx.lineTo(k / pas * l, y(i, k / pas, t));
+              ctx.stroke();
+              const u = (t * (0.045 + i * 0.006) + i * 0.23) % 1;
+              const force = final ? Math.sin(u * Math.PI) : u;
+              ctx.fillStyle = '#ffd27a';
+              for (let q = 0; q < 6; q++) {
+                const v = u - q * 0.007;
+                if (v < 0) break;
+                ctx.globalAlpha = force * (1 - q / 6);
+                ctx.beginPath();
+                ctx.arc(v * l, y(i, v, t), 3.2 - q * 0.42, 0, 7);
+                ctx.fill();
+              }
+            }
+            // Un repère par palier, qui s'illumine au passage de l'impulsion centrale
+            if (!final) {
+              const u2 = (t * 0.057 + 0.46) % 1;
+              for (let k = 1; k <= paliers; k++) {
+                const u = (k - 0.78) / paliers;
+                const py = y(2, u, t);
+                const eclat = Math.max(0, 1 - Math.abs(u2 - u - 0.02) * 11);
+                ctx.strokeStyle = '#f5a315';
+                ctx.fillStyle = '#ffffff';
+                ctx.lineWidth = 1.4;
+                ctx.globalAlpha = (0.25 + eclat * 0.75) * (etroit ? 0.9 : 0.15 + u * 0.85);
+                ctx.beginPath();
+                ctx.arc(u * l, py, 9 + eclat * 16 + Math.sin(t * 0.8 + k) * 1.5, 0, 7);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(u * l, py, 3 + eclat * 2, 0, 7);
+                ctx.fill();
+              }
+            }
+            ctx.fillStyle = '#f5a315';
+            grains.forEach((g, i) => {
+              const gy = 1 - ((g.y + t * g.v) % 1);
+              ctx.globalAlpha = Math.sin(gy * Math.PI) * (0.25 + 0.4 * Math.abs(Math.sin(t * 0.5 + i)));
+              ctx.beginPath();
+              ctx.arc((g.x + Math.sin(t * 0.2 + i) * 0.012) * l + mx * g.r * 9, gy * h + my * g.r * 9, g.r, 0, 7);
+              ctx.fill();
+            });
+            ctx.globalAlpha = 1;
+          };
+        };
+      }
+
+      // Réseau neuronal : sphère de points reliés à leurs voisins, parcourue d'impulsions
+      function reseau(ctx, l, h) {
+        const n = petit ? 50 : 92;
+        const pts = Array.from({ length: n }, (_, i) => {
+          const y = 1 - (i + 0.5) / n * 2;
+          const r = Math.sqrt(1 - y * y);
+          const a = i * 2.39996;
+          const k = i % 5 === 0 ? 0.7 : 1;
+          return [Math.cos(a) * r * k, y * k, Math.sin(a) * r * k];
+        });
+        const liens = [];
+        pts.forEach((p, i) => pts
+          .map((q, j) => [Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]), j])
+          .sort((a, b) => a[0] - b[0]).slice(1, 6)
+          .forEach(([, j]) => { if (i < j || !liens.some(([a, b]) => a === j && b === i)) liens.push([i, j]); }));
+        const R = Math.min(l, h) * 0.39;
+        const lueur = ctx.createRadialGradient(l / 2, h / 2, 0, l / 2, h / 2, R * 0.62);
+        lueur.addColorStop(0, 'rgba(255,196,92,0.75)');
+        lueur.addColorStop(0.18, 'rgba(245,163,21,0.32)');
+        lueur.addColorStop(1, 'rgba(245,163,21,0)');
+        const volet = ctx.canvas.closest('.volet');
+        return (t) => {
+          if (volet.classList.contains('couvert')) return;
+          ctx.clearRect(0, 0, l, h);
+          const a = t * 0.16 + vise.x * 0.25;
+          const b = 0.32 + Math.sin(t * 0.13) * 0.16 + vise.y * 0.15;
+          const [ca, sa, cb, sb] = [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b)];
+          const s = R * (1 + Math.sin(t * 0.7) * 0.018);
+          const v = pts.map(([x, y, z]) => {
+            const x1 = x * ca + z * sa;
+            const z1 = z * ca - x * sa;
+            const y1 = y * cb - z1 * sb;
+            const z2 = z1 * cb + y * sb;
+            const f = 1 / (1.25 - z2 * 0.25);
+            return [l / 2 + x1 * s * f, h / 2 + y1 * s * f, (z2 + 1) / 2];
+          });
+          ctx.globalAlpha = 0.75 + Math.sin(t * 0.9) * 0.25;
+          ctx.fillStyle = lueur;
+          ctx.fillRect(0, 0, l, h);
+          ctx.strokeStyle = '#f5a315';
+          ctx.lineWidth = 1;
+          liens.forEach(([i, j]) => {
+            ctx.globalAlpha = 0.06 + (v[i][2] + v[j][2]) * 0.22;
+            ctx.beginPath();
+            ctx.moveTo(v[i][0], v[i][1]);
+            ctx.lineTo(v[j][0], v[j][1]);
+            ctx.stroke();
+          });
+          v.forEach(([x, y, z], i) => {
+            ctx.fillStyle = i % 5 ? '#f5a315' : '#ffffff';
+            ctx.globalAlpha = 0.25 + z * 0.75;
+            ctx.beginPath();
+            ctx.arc(x, y, 1.1 + z * 2.1, 0, 7);
+            ctx.fill();
+          });
+          ctx.fillStyle = '#fff1d0';
+          for (let k = 0; k < (petit ? 7 : 14); k++) {
+            const avance = t * 0.5 + k * 0.37;
+            const [i, j] = liens[(k * 13 + Math.floor(avance) * 7) % liens.length];
+            const p = avance % 1;
+            ctx.globalAlpha = Math.sin(p * Math.PI);
+            ctx.beginPath();
+            ctx.arc(v[i][0] + (v[j][0] - v[i][0]) * p, v[i][1] + (v[j][1] - v[i][1]) * p, 2.4, 0, 7);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        };
+      }
+      // Formats : les mêmes points se réorganisent selon le format choisi
+      const N = 49;
+      const choix = [...document.querySelectorAll('.format button')];
+      let format = 0;
+      let auto = !calme;
+      let depuis = 0;
+      const dispositions = (() => {
+        const tour = (n, r, d) => (i) => [Math.cos(i / n * Math.PI * 2 + (d || 0)) * r, Math.sin(i / n * Math.PI * 2 + (d || 0)) * r];
+        const large = tour(24, 0.92);
+        const moyen = tour(24, 0.6, 0.13);
+        return [
+          // Un apprenant au centre, tout s'organise autour de lui
+          (i) => (i === 0 ? [0, 0, 0.27, 1] : [...(i < 25 ? large(i - 1) : moyen(i - 25)), i < 25 ? 0.022 : 0.034, 0]),
+          // Un groupe : des points réunis, reliés les uns aux autres
+          (i) => { const a = i * 2.39996; const r = Math.sqrt(i / N) * 0.92; return [Math.cos(a) * r, Math.sin(a) * r, 0.05 + (i % 3) * 0.014, i % 6 === 0 ? 1 : 0]; },
+          // Une organisation : quatre équipes structurées autour d'un même point
+          (i) => {
+            if (i === 0) return [0, 0, 0.12, 1];
+            const q = Math.floor((i - 1) / 12);
+            const k = (i - 1) % 12;
+            return [(q % 2 ? 1 : -1) * 0.56 + (k % 4 - 1.5) * 0.19, (q > 1 ? 1 : -1) * 0.56 + (Math.floor(k / 4) - 1) * 0.19, 0.055, k === 0 ? 1 : 0];
+          },
+          // Un atelier : les participants autour de la table, l'ouvrage prend forme au milieu
+          (i) => {
+            if (i < 12) return [...tour(12, 0.9)(i), 0.085, i % 4 === 0 ? 1 : 0];
+            const k = i - 12;
+            if (k < 36) { const c = k % 6 - 2.5; const g = Math.floor(k / 6) - 2.5; return [c * 0.15, g * 0.15, 0.052, (c + g) % 2 === 0 ? 1 : 0]; }
+            return [0, 0, 0.02, 0];
+          }
+        ];
+      })();
+      const cibles = dispositions.map((f) => Array.from({ length: N }, (_, i) => f(i)));
+      const points = cibles[0].map((c) => c.slice());
+      function essaim(ctx, l, h) {
+        const R = Math.min(l, h) * 0.44;
+        const lueur = ctx.createRadialGradient(l / 2, h / 2, 0, l / 2, h / 2, R * 1.1);
+        lueur.addColorStop(0, 'rgba(245,163,21,0.26)');
+        lueur.addColorStop(1, 'rgba(245,163,21,0)');
+        let mx = 0;
+        let my = 0;
+        return (t) => {
+          if (auto && t - depuis > 6) { depuis = t; activer((format + 1) % 4); }
+          mx += (vise.x - mx) * 0.05;
+          my += (vise.y - my) * 0.05;
+          ctx.clearRect(0, 0, l, h);
+          ctx.fillStyle = lueur;
+          ctx.fillRect(0, 0, l, h);
+          const but = cibles[format];
+          const net = calme || enPause ? 1 : 0;
+          const a = format === 0 || format === 3 ? t * 0.07 : Math.sin(t * 0.3) * 0.06;
+          const ca = Math.cos(a);
+          const sa = Math.sin(a);
+          const v = points.map((p, i) => {
+            for (let k = 0; k < 4; k++) p[k] += (but[i][k] - p[k]) * (net || 0.035 + (i % 7) * 0.008);
+            const x = p[0] + Math.sin(t * 0.7 + i * 1.7) * 0.012;
+            const y = p[1] + Math.cos(t * 0.6 + i * 2.3) * 0.012;
+            const f = 1 + p[2] * 0.9;
+            return [l / 2 + (x * ca - y * sa) * R + mx * 16 * f, h / 2 + (x * sa + y * ca) * R + my * 16 * f, p[2] * R * (1 + Math.sin(t * 0.9 + i) * 0.05), p[3]];
+          });
+          const seuil = R * [0.29, 0.31, 0.215, 0.3][format];
+          ctx.strokeStyle = '#050505';
+          ctx.lineWidth = 1;
+          for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+            const d = Math.hypot(v[i][0] - v[j][0], v[i][1] - v[j][1]);
+            if (d < seuil) {
+              ctx.globalAlpha = 0.4 * (1 - d / seuil * 0.7);
+              ctx.beginPath(); ctx.moveTo(v[i][0], v[i][1]); ctx.lineTo(v[j][0], v[j][1]); ctx.stroke();
+            }
+          }
+          ctx.globalAlpha = 1;
+          v.forEach(([x, y, r, o]) => {
+            ctx.fillStyle = o > 0.5 ? '#f5a315' : '#050505';
+            ctx.beginPath();
+            ctx.arc(x, y, Math.max(1, r), 0, 7);
+            ctx.fill();
+          });
+        };
+      }
+      function activer(i) {
+        format = i;
+        choix.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+      }
+      choix.forEach((b, i) => b.addEventListener('click', () => {
+        auto = false; // le visiteur a choisi : plus de changement automatique
+        activer(i);
+        if (calme || enPause) scenes.forEach((s) => { if (s.dessiner) s.dessiner(horloge); });
+      }));
+
+      if ('ResizeObserver' in window) {
+        ajouter(document.getElementById('fils-intro'), parcours(false));
+        ajouter(document.getElementById('reseau-ia'), reseau);
+        ajouter(document.getElementById('essaim'), essaim);
+        ajouter(document.getElementById('fils-final'), parcours(true));
+      }
+
+      /* ---------- Domaines : volets empilés ---------- */
+      const pile = document.querySelector('.pile');
+      const volets = [...document.querySelectorAll('.domaine')];
+      // Une ancre vers un élément déjà collé ne défile pas : la position naturelle est calculée
+      document.querySelectorAll('a[href^="#domaine-"]').forEach((lien) => lien.addEventListener('click', (e) => {
+        const cible = document.querySelector(lien.hash);
+        let y = pile.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(cible).scrollMarginTop);
+        for (const v of volets) {
+          if (v === cible) break;
+          y += v.offsetHeight + parseFloat(getComputedStyle(v).marginBottom);
+        }
+        e.preventDefault();
+        history.pushState(null, '', lien.hash);
+        scrollTo({ top: y, behavior: calme ? 'instant' : 'smooth' });
+        cible.focus({ preventScroll: true });
+      }));
+
+      if (calme) return;
+
+      let image = 0;
+      function enfoncer() {
+        image = 0;
+        const c = volets.map((v) => v.getBoundingClientRect());
+        volets.forEach((v, i) => {
+          const suivant = c[i + 1];
+          const p = suivant && getComputedStyle(v).position === 'sticky' ? Math.max(0, Math.min(1, (c[i].bottom - suivant.top) / c[i].height)) : 0;
+          v.firstElementChild.style.setProperty('--c', p.toFixed(3));
+          v.firstElementChild.classList.toggle('couvert', p > 0.985);
+        });
+      }
+      const planifier = () => { if (!image) image = requestAnimationFrame(enfoncer); };
+      new IntersectionObserver((e) => {
+        if (e[e.length - 1].isIntersecting) addEventListener('scroll', planifier, { passive: true });
+        else removeEventListener('scroll', planifier);
+        planifier();
+      }).observe(pile);
+
+      /* ---------- Mouvements continus : seulement dans les zones visibles ---------- */
+      const veille = new IntersectionObserver((e) => e.forEach((x) => x.target.classList.toggle('actif', x.isIntersecting)), { rootMargin: '80px 0px' });
+      page.querySelectorAll('section, .volet').forEach((s) => veille.observe(s));
+      const pause = document.querySelector('.bouton-pause');
+      pause.addEventListener('click', () => {
+        enPause = !enPause;
+        pause.setAttribute('aria-pressed', String(enPause));
+        page.classList.toggle('en-pause', enPause);
+        relancer();
+      });
+
+      /* ---------- Apparitions au défilement ---------- */
+      const effets = [
+        ['.fo h2', 'titre'],
+        ['.escalier', 'scene'],
+        ['.engagements-photo', 'rideau'],
+        ['.approche-tete p, .sommaire li, .volet-texte > div, .formats-choix > p, .final p', 'monte'],
+        ['.volet-num', 'gauche'],
+        ['.scene', 'carte'],
+        ['.format', 'droite'],
+        ['.formats-toile, .final-boutons', 'fondu'],
+        ['.engagement', 'ligne'],
+        ['.engagement h3', 'gauche'],
+        ['.engagement p', 'droite']
+      ];
+      const guetteur = new IntersectionObserver((entrees) => {
+        let rang = 0;
+        entrees.forEach((e) => {
+          if (e.isIntersecting) {
+            guetteur.unobserve(e.target);
+            e.target.style.setProperty('--d', Math.min(rang++, 7) * 0.09 + 's');
+            e.target.classList.add('vu');
+          } else if (e.boundingClientRect.bottom < 0) terminer(e.target);
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+      function terminer(el) {
+        guetteur.unobserve(el);
+        el.classList.remove('a', 'vu');
+      }
+      effets.forEach(([selecteur, effet]) => document.querySelectorAll(selecteur).forEach((el) => {
+        el.classList.add('a', 'a-' + effet);
+        guetteur.observe(el);
+      }));
+      document.addEventListener('animationend', (e) => {
+        if (!e.pseudoElement && e.target.classList.contains('vu') && e.animationName === getComputedStyle(e.target).getPropertyValue('--effet').trim()) terminer(e.target);
+      });
+      document.addEventListener('focusin', (e) => {
+        for (let el = e.target; el && el !== document.body; el = el.parentElement) if (el.classList.contains('a')) terminer(el);
+      });
+
+      /* ---------- Souris : profondeur et lumière ---------- */
+      if (souris) {
+        const intro = document.querySelector('.intro');
+        let evt = null;
+        page.addEventListener('pointermove', (e) => {
+          if (!evt) requestAnimationFrame(() => {
+            const { target, clientX, clientY } = evt;
+            evt = null;
+            if (enPause) return;
+            vise.x = clientX / innerWidth * 2 - 1;
+            vise.y = clientY / innerHeight * 2 - 1;
+            if (intro.contains(target)) {
+              intro.style.setProperty('--mx', vise.x.toFixed(3));
+              intro.style.setProperty('--my', vise.y.toFixed(3));
+            }
+            const volet = target.closest('.volet');
+            if (volet) {
+              const c = volet.getBoundingClientRect();
+              volet.style.setProperty('--x', (clientX - c.left).toFixed(0) + 'px');
+              volet.style.setProperty('--y', (clientY - c.top).toFixed(0) + 'px');
+            }
+          });
+          evt = e;
+        }, { passive: true });
+      }
+    })();
+  </script>
 </body>
 </html>
