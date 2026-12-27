@@ -35,6 +35,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
+  <!-- Première photo du Hero -->
+  <link rel="preload" as="image" href="assets/hero/hero-ambitions.webp" media="(min-width: 576px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/hero/hero-ambitions-m.webp" media="(max-width: 575px)" fetchpriority="high" />
+
   <!-- Google Analytics GA4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
   <script>
@@ -54,241 +58,296 @@
   <style>
     /* ===== STYLES SPÉCIFIQUES À L'ACCUEIL ===== */
     
-    /* Hero - version améliorée */
+    /* ===== HERO =====
+       Trois panneaux décalés montrent chacun une tranche de la même photo.
+       Seuls transform et opacity sont animés. Le contrôleur est dans js/main.js. */
     .hero {
       position: relative;
       min-height: 100vh;
+      min-height: 100svh;
       display: flex;
       align-items: center;
-      padding-top: var(--header-height);
-      background: radial-gradient(1200px 600px at 85% -10%, rgba(245, 163, 21, 0.15), transparent 60%),
-                  radial-gradient(900px 500px at 0% 110%, rgba(245, 163, 21, 0.07), transparent 55%),
-                  var(--color-black);
+      padding: calc(var(--header-height) + 2rem) 0 3rem;
+      background:
+        radial-gradient(60vw 48vw at 82% 42%, rgba(245, 163, 21, 0.2), transparent 68%),
+        radial-gradient(50vw 40vw at 0% 110%, rgba(245, 163, 21, 0.09), transparent 65%),
+        var(--color-black);
       overflow: hidden;
+      isolation: isolate;
     }
-    
-    .hero-slider {
+    .hero-grid { z-index: -1; }
+
+    /* Polices de secours de même largeur : le texte ne bouge pas au chargement */
+    @font-face { font-family: 'Sora secours'; src: local('Arial Bold'), local('Arial'); font-weight: 800; size-adjust: 107.9%; }
+    @font-face { font-family: 'Inter secours'; src: local('Arial'); size-adjust: 107%; }
+
+    /* Arcs lumineux en arrière-plan */
+    .hero-arcs {
       position: absolute;
-      inset: 0;
-      z-index: 0;
-      overflow: hidden;
-      background: var(--color-black);
+      z-index: -1;
+      top: 50%;
+      right: max(-14vw, -260px);
+      width: min(74vw, 1080px);
+      aspect-ratio: 1;
+      margin-top: calc(min(74vw, 1080px) / -2);
+      animation: heroTour 90s linear infinite;
     }
-    .hero-slide {
-      position: absolute;
-      inset: 0;
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      opacity: 0;
-      transform: scale(1.06);
-      transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1), transform 2.4s cubic-bezier(0.4, 0, 0.2, 1);
-      will-change: opacity, transform;
+    .hero-arcs svg { display: block; width: 100%; height: 100%; }
+    @keyframes heroTour { to { transform: rotate(360deg); } }
+
+    .hero-scene {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(2rem, 4.5vw, 4.5rem);
     }
-    .hero-slide.active {
-      opacity: 1;
-      transform: scale(1);
-    }
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: linear-gradient(100deg,
-        rgba(5, 5, 5, 0.92) 22%,
-        rgba(5, 5, 5, 0.55) 55%,
-        rgba(5, 5, 5, 0.35) 100%);
-    }
-    .hero-grid {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(ellipse at center, #000 40%, transparent 75%);
-      -webkit-mask-image: radial-gradient(ellipse at center, #000 40%, transparent 75%);
-    }
-    .hero-content {
-      position: relative;
-      max-width: 760px;
-      z-index: 2;
-    }
+
+    /* Texte */
+    .hero-content { max-width: 640px; }
+    /* Hauteur du texte le plus long, affinée ensuite par js/main.js */
+    @media (min-width: 992px)  { .hero-content { min-height: 520px; } }
+    @media (min-width: 1140px) { .hero-content { min-height: 472px; } }
+    @media (min-width: 1240px) { .hero-content { min-height: 540px; } }
+    @media (min-width: 1420px) { .hero-content { min-height: 556px; } }
+    @media (min-width: 1500px) { .hero-content { min-height: 565px; } }
     .hero h1 {
+      font-family: 'Sora', 'Sora secours', sans-serif;
       color: var(--color-white);
-      font-size: clamp(2.2rem, 5.5vw, 3.75rem);
-      margin-bottom: 1.25rem;
+      font-size: clamp(2rem, 3.75vw, 3.5rem);
       font-weight: 800;
       line-height: 1.1;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+      margin-bottom: 1.25rem;
     }
     .hero h1 .highlight {
       color: var(--color-orange);
-      background: linear-gradient(120deg, #b06e00, var(--color-orange), #ffb52e);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: heroShine 3s linear infinite;
+      background: none;
+      -webkit-text-fill-color: currentColor;
+      animation: none;
     }
-    @keyframes heroShine {
-      0%   { background-position: 0% center; }
-      100% { background-position: 200% center; }
-    }
+    .hero p, .hero .btn, .hero-badge { font-family: 'Inter', 'Inter secours', sans-serif; }
     .hero p {
-      color: rgba(255, 255, 255, 0.78);
-      font-size: 1.12rem;
-      max-width: 620px;
-      margin-bottom: 2rem;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 1.1rem;
       line-height: 1.7;
+      max-width: 560px;
+      margin-bottom: 2rem;
     }
-    .hero-actions {
+    .hero-actions .btn-primary { box-shadow: 0 10px 34px -10px rgba(245, 163, 21, 0.6); }
+
+    /* Entrée du premier texte, puis de chaque vue */
+    .hero-badge { animation: heroMonte 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .hero h1.premier { animation: heroGlisse 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+    .hero-mot {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: top;
+      padding: 0.08em 0.04em 0.16em;
+      margin: -0.08em -0.04em -0.16em;
+    }
+    .hero-mot > span {
+      display: inline-block;
+      animation: heroMot 0.75s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--n) * 38ms) both;
+    }
+    .hero-entree { animation: heroMonte 0.75s cubic-bezier(0.16, 1, 0.3, 1) var(--retard, 0.28s) both; }
+    #hero-actions { --retard: 0.4s; }
+    #hero-title, #hero-desc, #hero-actions { transition: opacity 0.2s ease; }
+    .hero-content.sortie :is(#hero-title, #hero-desc, #hero-actions) { opacity: 0; }
+    @keyframes heroMot { from { transform: translateY(115%); } }
+    @keyframes heroMonte { from { opacity: 0; transform: translateY(20px); } }
+    @keyframes heroGlisse { from { transform: translateY(20px); } }
+
+    /* Navigation */
+    .hero-nav {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.9rem;
-    }
-    .hero-badge {
-      display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.45rem 1rem;
-      border-radius: var(--radius-full);
-      background: rgba(245, 163, 21, 0.12);
-      border: 1px solid rgba(245, 163, 21, 0.3);
-      color: var(--color-orange);
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 1.5rem;
+      gap: 0.6rem;
+      margin-top: 2.25rem;
     }
-    
-    /* Animations d'entrée du texte */
-    .hero-badge { animation: heroFadeUp 0.8s 0.2s both; }
-    #hero-title.hero-anim { animation: heroSlideFadeIn 0.65s 0.15s forwards; }
-    #hero-desc.hero-anim  { animation: heroSlideFadeIn 0.65s 0.35s forwards; }
-    #hero-actions.hero-anim { animation: heroSlideFadeIn 0.65s 0.55s forwards; }
-    .hero-anim { opacity: 0; }
-    @keyframes heroFadeUp {
-      0%   { opacity: 0; transform: translateY(34px); }
-      100% { opacity: 1; transform: none; }
-    }
-    @keyframes heroSlideFadeIn {
-      0%   { opacity: 0; transform: translateY(18px); }
-      100% { opacity: 1; transform: none; }
-    }
-    
-    /* Flèches du slider */
-    .hero-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 3;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(5, 5, 5, 0.35);
-      color: var(--color-white);
-      font-size: 1.6rem;
-      line-height: 1;
+    .hero-arrow, .hero-pause {
+      position: static;
+      transform: none;
+      flex: none;
       display: grid;
       place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--color-white);
       cursor: pointer;
-      transition: var(--transition);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      transition: background-color 0.25s, border-color 0.25s, color 0.25s;
     }
-    .hero-arrow:hover {
+    .hero-arrow:hover, .hero-pause:hover {
       background: var(--color-orange);
       border-color: var(--color-orange);
       color: var(--color-black);
     }
-    .hero-arrow-prev { left: 1.5rem; }
-    .hero-arrow-next { right: 1.5rem; }
-    
+    .hero-nav svg { width: 18px; height: 18px; }
+    .hero-pause .lecture, .hero-pause[aria-pressed="true"] .pause { display: none; }
+    .hero-pause[aria-pressed="true"] .lecture { display: block; }
     .hero-dots {
-      position: absolute;
-      bottom: 3.5rem;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 3;
+      position: static;
+      transform: none;
       display: flex;
-      gap: 0.6rem;
+      gap: 0.4rem;
+      margin: 0 0.4rem;
     }
-    .hero-dot {
-      width: 28px;
-      height: 4px;
+    .hero-dot, .hero-dot.active {
+      position: relative;
+      width: 34px;
+      height: 32px;
+      background: none;
+      border-radius: 4px;
+    }
+    .hero-dot::before, .hero-dot::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 14px;
+      height: 3px;
       border-radius: 2px;
-      border: none;
-      background: rgba(255, 255, 255, 0.3);
-      cursor: pointer;
-      padding: 0;
-      transition: var(--transition);
+      background: rgba(255, 255, 255, 0.28);
+      transition: background-color 0.25s;
     }
-    .hero-dot.active {
-      background: var(--color-orange);
-      width: 40px;
-    }
+    .hero-dot:hover::before { background: rgba(255, 255, 255, 0.6); }
+    .hero-dot::after { background: var(--color-orange); transform: scaleX(0); transform-origin: left; }
+    .hero-dot.active::after { animation: heroProgression 7s linear both; }
+    @keyframes heroProgression { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .hero.en-pause .hero-dot::after,
+    .hero.hors-champ *, .hero.hors-champ *::after { animation-play-state: paused; }
+    .hero :focus-visible { outline: 2px solid var(--color-orange); outline-offset: 3px; }
 
-    /* Particules flottantes */
-    .hero-particles {
+    /* Visuel */
+    .hero-visual {
+      --ecart: 10px;
+      --colonne: calc((100cqw - 2 * var(--ecart)) / 3);
+      --photo: max(112cqh, 70cqw);
+      position: relative;
+      height: clamp(400px, 68vh, 640px);
+      container-type: size;
+    }
+    .hero-cadres {
+      position: absolute;
+      inset: 0;
+      transform: perspective(1500px) rotateY(-6deg);
+    }
+    .hero-cadre {
+      --d: 0px;
+      position: absolute;
+      top: var(--d);
+      left: calc(var(--i) * (var(--colonne) + var(--ecart)));
+      width: var(--colonne);
+      height: calc(100cqh - 64px);
+      overflow: hidden;
+      border-radius: 18px;
+      background: #14110c;
+      box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.9);
+      translate: calc(var(--mx, 0) * var(--force)) calc(var(--my, 0) * var(--force));
+      transition: translate 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: heroFlotte 9s ease-in-out calc(var(--i) * -2.4s) infinite alternate;
+    }
+    .hero-cadre:nth-child(1) { --i: 0; --d: 36px; --force: -8px; }
+    .hero-cadre:nth-child(2) { --i: 1; --d: 0px; --force: -16px; }
+    .hero-cadre:nth-child(3) { --i: 2; --d: 64px; --force: -11px; }
+    @keyframes heroFlotte { from { transform: translateY(-5px); } to { transform: translateY(6px); } }
+    .hero-plan {
+      position: absolute;
+      inset: 0;
+      visibility: hidden;
+      background-image: var(--img);
+      background-repeat: no-repeat;
+      background-size: auto var(--photo);
+      background-position:
+        calc((1.5 * var(--photo) - 100cqw) * var(--fx, 0.5) * -1 - var(--i) * (var(--colonne) + var(--ecart)))
+        calc((var(--photo) - 100cqh) / -2 - var(--d));
+    }
+    .hero-plan.active { visibility: visible; }
+    /* Reflet et liseré */
+    .hero-cadre::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), inset 0 1px 0 rgba(255, 210, 130, 0.5);
+      background: linear-gradient(180deg, transparent 58%, rgba(5, 5, 5, 0.5));
+    }
+    .hero-cadre::before {
+      content: '';
       position: absolute;
       inset: 0;
       z-index: 4;
-      overflow: hidden;
-      pointer-events: none;
+      background: linear-gradient(105deg, transparent 35%, rgba(255, 214, 140, 0.3) 50%, transparent 65%);
+      transform: translateX(-110%);
     }
-    .hero-particles span {
+    .hero-visual.reflet .hero-cadre::before { animation: heroReflet 1.1s ease-out calc(0.45s + var(--i) * 0.09s); }
+    @keyframes heroReflet { to { transform: translateX(110%); } }
+
+    /* Pictogramme de la vue */
+    .hero-picto {
       position: absolute;
-      width: 3px;
-      height: 3px;
-      background: var(--color-orange);
-      border-radius: 50%;
-      box-shadow: 0 0 10px var(--color-orange), 0 0 20px rgba(245, 163, 21, 0.5);
-      opacity: 0;
-      animation: particleFloat 8s infinite ease-in-out;
+      z-index: 5;
+      left: -26px;
+      bottom: 0;
+      width: 92px;
+      height: 92px;
+      display: grid;
+      place-items: center;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #ffb52e, var(--color-orange));
+      color: var(--color-black);
+      box-shadow: 0 22px 44px -14px rgba(245, 163, 21, 0.55);
+      translate: calc(var(--mx, 0) * 14px) calc(var(--my, 0) * 14px);
+      transition: translate 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .hero-particles span:nth-child(1)  { left: 10%; bottom: -10px; animation-delay: 0s;    animation-duration: 9s; }
-    .hero-particles span:nth-child(2)  { left: 20%; bottom: -10px; animation-delay: 1.2s;  animation-duration: 11s; }
-    .hero-particles span:nth-child(3)  { left: 30%; bottom: -10px; animation-delay: 2.5s;  animation-duration: 8s; }
-    .hero-particles span:nth-child(4)  { left: 42%; bottom: -10px; animation-delay: 0.8s;  animation-duration: 10s; }
-    .hero-particles span:nth-child(5)  { left: 55%; bottom: -10px; animation-delay: 3s;    animation-duration: 12s; }
-    .hero-particles span:nth-child(6)  { left: 65%; bottom: -10px; animation-delay: 1.8s;  animation-duration: 9s; }
-    .hero-particles span:nth-child(7)  { left: 75%; bottom: -10px; animation-delay: 2.2s;  animation-duration: 11s; }
-    .hero-particles span:nth-child(8)  { left: 85%; bottom: -10px; animation-delay: 0.5s;  animation-duration: 10s; }
-    .hero-particles span:nth-child(9)  { left: 92%; bottom: -10px; animation-delay: 3.5s;  animation-duration: 13s; }
-    .hero-particles span:nth-child(10) { left: 15%; bottom: -10px; animation-delay: 4s;    animation-duration: 9.5s; }
-    @keyframes particleFloat {
-      0% { transform: translateY(0) translateX(0); opacity: 0; }
-      10% { opacity: 1; }
-      90% { opacity: 1; }
-      100% { transform: translateY(-100vh) translateX(30px); opacity: 0; }
+    .hero-picto svg { width: 44px; height: 44px; }
+    .hero-picto path {
+      stroke-dasharray: 1;
+      animation: heroTrace 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.25s both;
+    }
+    @keyframes heroTrace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+    .scroll-hint { bottom: 0; }
+    .scroll-hint::after { height: 26px; }
+    @media (max-height: 859px), (max-width: 991px) { .scroll-hint { display: none; } }
+
+    @media (max-width: 991px) {
+      .hero { padding: calc(var(--header-height) + 1.5rem) 0 1.75rem; min-height: auto; }
+      .hero-scene { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+      .hero-visual { --ecart: 9px; order: -1; height: clamp(160px, 25vh, 380px); }
+      .hero-cadres { transform: none; }
+      .hero-cadre { height: calc(100cqh - 26px); border-radius: 14px; }
+      .hero-cadre:nth-child(1) { --d: 14px; }
+      .hero-cadre:nth-child(3) { --d: 26px; }
+      .hero-content { max-width: 680px; }
+      .hero-picto { left: auto; right: 14px; bottom: -14px; width: 62px; height: 62px; border-radius: 16px; }
+      .hero-picto svg { width: 30px; height: 30px; }
+      .hero-arcs { top: 200px; opacity: 0.7; }
+      .hero-arcs, .hero-cadre { animation: none; } /* économie de batterie */
+      .hero-nav { margin-top: 1.25rem; padding-right: 4.25rem; } /* place du bouton WhatsApp */
+    }
+    @media (max-width: 575px) {
+      .hero p { font-size: 1rem; line-height: 1.6; margin-bottom: 1.5rem; }
+      .hero-badge { margin-bottom: 1rem; }
+      .hero-dots { flex: 1; gap: 0.3rem; margin: 0 0.2rem; }
+      .hero-dot, .hero-dot.active { flex: 1; width: auto; }
     }
 
-    .scroll-hint {
-      position: absolute;
-      bottom: 2rem;
-      left: 50%;
-      transform: translateX(-50%);
-      color: rgba(255, 255, 255, 0.45);
-      font-size: 0.78rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-      z-index: 2;
+    @media (prefers-reduced-motion: reduce) {
+      .hero *, .hero *::before, .hero *::after { animation: none !important; transition: none !important; }
+      .hero-cadre, .hero-picto { translate: none; }
+      .hero-dot.active::after { transform: none; }
     }
-    .scroll-hint::after {
-      content: '';
-      width: 1px;
-      height: 40px;
-      background: linear-gradient(var(--color-orange), transparent);
-      animation: scrollPulse 2s infinite;
-    }
-    @keyframes scrollPulse {
-      0% { opacity: 0; transform: scaleY(0); transform-origin: top; }
-      40% { opacity: 1; }
-      100% { opacity: 0; transform: scaleY(1); transform-origin: top; }
-    }
+
+    .hero-visual { --fx: 0.35; --img: url("assets/hero/hero-ambitions.webp"); }
+    @media (max-width: 575px) { .hero-visual { --img: url("assets/hero/hero-ambitions-m.webp"); } }
 
     /* Stats Band */
     .stats-band {
@@ -440,33 +499,44 @@
 
   <!-- ===== HERO ===== -->
   <section class="hero" id="hero" aria-label="Présentation de DH TECH AGENCY">
-    <div class="hero-slider" aria-hidden="true">
-      <div class="hero-slide" style="background-image:url('assets/hero/hero-marketing.svg')"></div>
-      <div class="hero-slide" style="background-image:url('assets/hero/hero-web.svg')"></div>
-      <div class="hero-slide" style="background-image:url('assets/hero/hero-ia.svg')"></div>
-      <div class="hero-slide" style="background-image:url('assets/hero/hero-social.svg')"></div>
-      <div class="hero-slide" style="background-image:url('assets/hero/hero-data.svg')"></div>
-      <div class="hero-slide" style="background-image:url('assets/hero/hero-growth.svg')"></div>
-    </div>
-
-    <div class="hero-particles" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span><span></span>
-    </div>
-
-    <div class="hero-overlay" aria-hidden="true"></div>
     <div class="hero-grid" aria-hidden="true"></div>
-    <div class="container">
-      <div class="hero-content">
-        <span class="hero-badge">Agence digitale basée au Mali</span>
-        <h1 id="hero-title"></h1>
-        <p id="hero-desc"></p>
-        <div class="hero-actions" id="hero-actions"></div>
+    <div class="hero-arcs" aria-hidden="true">
+      <svg viewBox="0 0 1000 1000" fill="none" stroke="#f5a315" stroke-linecap="round">
+        <circle cx="500" cy="500" r="480" stroke-opacity="0.14" />
+        <circle cx="500" cy="500" r="390" stroke-opacity="0.12" stroke-dasharray="2 14" stroke-width="2" />
+        <path d="M500 20a480 480 0 0 1 415.7 240" stroke-opacity="0.75" stroke-width="2" />
+        <path d="M110 500a390 390 0 0 0 195 337.7" stroke-opacity="0.5" stroke-width="2" />
+        <circle cx="915.7" cy="260" r="6" fill="#f5a315" stroke="none" />
+        <circle cx="110" cy="500" r="5" fill="#f5a315" stroke="none" />
+      </svg>
+    </div>
+
+    <div class="container hero-scene">
+      <div>
+        <div class="hero-content">
+          <span class="hero-badge">Agence digitale basée au Mali</span>
+          <!-- Première vue écrite dans la page ; les suivantes viennent de js/main.js -->
+          <h1 id="hero-title" class="premier">Nous transformons vos ambitions en <span class="highlight">solutions digitales performantes</span>.</h1>
+          <p id="hero-desc">Nous accompagnons les entreprises dans leur transformation digitale avec des stratégies, des outils et des solutions conçus pour accélérer leur croissance.</p>
+          <div class="hero-actions" id="hero-actions"><a href="pages/devis.html" class="btn btn-primary btn-lg">Demander un devis</a><a href="https://wa.me/22369023957" class="btn btn-outline-light btn-lg">Parler à un expert</a></div>
+        </div>
+        <div class="hero-nav" role="group" aria-label="Navigation des slides">
+          <button class="hero-arrow hero-arrow-prev" aria-label="Slide précédente" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+          <div class="hero-dots"></div>
+          <button class="hero-arrow hero-arrow-next" aria-label="Slide suivante" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+          <button class="hero-pause" aria-label="Mettre le défilement en pause" aria-pressed="false" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pause" d="M7 5h3.500v14H7zM13.5 5H17v14h-3.500z" /><path class="lecture" d="M8 5l11 7-11 7z" /></svg></button>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-cadres">
+          <div class="hero-cadre"><div class="hero-plan active"></div></div>
+          <div class="hero-cadre"><div class="hero-plan active"></div></div>
+          <div class="hero-cadre"><div class="hero-plan active"></div></div>
+        </div>
+        <div class="hero-picto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M12 3l9 5-9 5-9-5zM3 12.500l9 5 9-5M3 17l9 5 9-5" /></svg></div>
       </div>
     </div>
-    <button class="hero-arrow hero-arrow-prev" aria-label="Slide précédente" type="button">‹</button>
-    <button class="hero-arrow hero-arrow-next" aria-label="Slide suivante" type="button">›</button>
-    <div class="hero-dots" role="tablist" aria-label="Navigation des slides"></div>
     <span class="scroll-hint">Défiler</span>
   </section>
 
