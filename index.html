@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DH TECH AGENCY | Transformation Digitale, IA, Web & Marketing</title>
-  <meta name="description" content="DH TECH AGENCY accompagne les entreprises, startups, institutions, ONG et entrepreneurs dans leur transformation digitale : marketing, développement web, IA, automatisation, communication et formation." />
-  <meta name="keywords" content="agence digitale Mali, agence marketing digital Mali, création site web Mali, intelligence artificielle Mali, automatisation entreprise Mali, transformation digitale, DH TECH AGENCY" />
+  <title>DH TECH AGENCY | Solutions numériques et cybersécurité au Mali</title>
+  <meta name="description" content="DH TECH AGENCY, votre partenaire pour concevoir, sécuriser et développer vos activités numériques : logiciels, cybersécurité, communication et audiovisuel." />
+  <meta name="keywords" content="agence digitale Mali, création site web Mali, cybersécurité Mali, marketing digital Mali, production audiovisuelle Mali, formation numérique Mali, DH TECH AGENCY" />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="DH TECH AGENCY" />
   <link rel="canonical" href="https://www.dhtechagency.com/" />
@@ -15,14 +15,14 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:site_name" content="DH TECH AGENCY" />
-  <meta property="og:title" content="DH TECH AGENCY | Transformation Digitale, IA, Web & Marketing" />
-  <meta property="og:description" content="Le digital au service de votre croissance. Marketing, développement web, IA, automatisation, communication et formation." />
+  <meta property="og:title" content="DH TECH AGENCY | Solutions numériques et cybersécurité au Mali" />
+  <meta property="og:description" content="DH TECH AGENCY, votre partenaire pour concevoir, sécuriser et développer vos activités numériques : logiciels, cybersécurité, communication et audiovisuel." />
   <meta property="og:url" content="https://www.dhtechagency.com/" />
   <meta property="og:image" content="https://www.dhtechagency.com/assets/og-image.jpg" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="DH TECH AGENCY | Transformation Digitale, IA, Web & Marketing" />
+  <meta name="twitter:title" content="DH TECH AGENCY | Solutions numériques et cybersécurité au Mali" />
   <meta name="twitter:description" content="Le digital au service de votre croissance." />
 
   <!-- Favicon -->
@@ -363,28 +363,9 @@
     }
     @media (prefers-reduced-motion: reduce) { .besoins .service-card:hover { transform: none; } }
 
-    /* Stats Band */
-    .stats-band {
-      background: var(--color-gray-900);
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-    .stat-item { text-align: center; padding: 2rem 1rem; }
-    .stat-num {
-      font-family: var(--font-heading);
-      font-size: 2.6rem;
-      font-weight: 800;
-      color: var(--color-orange);
-      line-height: 1;
-    }
-    .stat-label {
-      color: rgba(255, 255, 255, 0.65);
-      font-size: 0.9rem;
-      margin-top: 0.5rem;
-    }
-
     /* Nos solutions numériques (Accueil) */
     .solutions-tete { max-width: 760px; margin-bottom: 2.5rem; }
+    .solutions-tete .section-title { text-wrap: balance; }
     .solutions-tete .section-sub { margin: 0; }
     .solution-carte {
       position: relative;
@@ -408,9 +389,9 @@
       transform-origin: left;
       transition: transform 0.4s ease;
     }
-    /* Zone image 16:10 ; le fond neutre reste visible tant que l'image n'existe pas */
+    /* Zone image 16:9 ; le fond neutre reste visible tant que l'image n'existe pas */
     .solution-image {
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 16 / 9;
       overflow: hidden;
       background:
         linear-gradient(rgba(5, 5, 5, 0.04) 1px, transparent 1px) 0 0 / 32px 32px,
@@ -445,7 +426,6 @@
     .solution-carte:hover .pole-lien svg { transform: translateX(4px); }
     @media (max-width: 575px) {
       .solutions-tete { margin-bottom: 1.75rem; }
-      .solution-image { aspect-ratio: 16 / 9; }
       .solution-corps { padding: 0 1.25rem 1.25rem; }
       .solution-num { width: 50px; height: 50px; margin: -25px 0 0.85rem; }
       .solution-carte h3 { font-size: 1.12rem; }
@@ -512,7 +492,212 @@
       .pole-carte, .pole-icone, .pole-lien svg { transition: none; }
       .pole-carte:hover, .pole-carte:hover .pole-lien svg { transform: none; }
     }
+
+    /* L'intelligence artificielle au service de votre activité (Accueil) */
+    .ia { background: radial-gradient(ellipse 60% 70% at 12% 45%, rgba(245, 163, 21, 0.16), transparent 70%) var(--color-black); }
+    .ia-scene { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; align-items: center; }
+    .ia-image { border-radius: var(--radius-lg); overflow: hidden; background: var(--color-gray-900); border: 1px solid rgba(255, 255, 255, 0.1); align-self: stretch; }
+    .ia-image img { width: 100%; height: 100%; object-fit: cover; object-position: 0 50%; }
+    .ia h2 { color: var(--color-white); text-wrap: balance; }
+    .ia-intro { color: rgba(255, 255, 255, 0.75); font-size: 1.05rem; margin-bottom: 1.5rem; }
+    .ia-axes { margin: 0; padding: 0; }
+    .ia-axes li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0.35rem 1.5rem; position: relative; padding: 1rem 0 1rem 2.25rem; }
+    /* Circuit : un nœud lumineux par axe */
+    .ia-axes li::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: rgba(245, 163, 21, 0.35); }
+    .ia-axes li:first-child::before { top: 1.7rem; }
+    .ia-axes li:last-child::before { bottom: auto; height: 1.7rem; }
+    .ia-axes li::after { content: ''; position: absolute; left: 0; top: 1.25rem; width: 16px; height: 16px; border-radius: 50%; background: var(--color-black); border: 3px solid var(--color-orange); box-shadow: 0 0 0 5px rgba(245, 163, 21, 0.16); }
+    .ia-axes h3 { color: var(--color-orange); font-size: 1.05rem; line-height: 1.4; margin: 0; }
+    .ia-axes p { color: rgba(255, 255, 255, 0.75); font-size: 0.95rem; margin: 0; }
+
+    /* Nos formations (Accueil) */
+    .formations-tete { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1rem 3rem; align-items: end; margin-bottom: 2.5rem; }
+    .formations-tete h2 { margin: 0; text-wrap: balance; }
+    .formations-tete p { color: var(--color-gray-500); font-size: 1.05rem; margin: 0; }
+    .formations-grille { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(150px, auto); gap: 1rem; margin: 0; padding: 0; }
+    .formations-grille li { display: flex; border-radius: var(--radius-md); overflow: hidden; }
+    .formations-photo { grid-column: span 2; grid-row: span 2; background: var(--color-gray-200); }
+    .formations-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .formations-grille .formations-domaine { flex-direction: column; justify-content: space-between; gap: 1rem; padding: 1.25rem; background: var(--color-gray-100); border-top: 3px solid var(--color-orange); }
+    .formations-domaine svg { flex-shrink: 0; color: var(--color-gray-700); }
+    .formations-domaine h3 { font-size: 1.05rem; line-height: 1.4; margin: 0; }
+    .formations-cta a { flex: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding: 1.25rem; background: var(--color-black); color: var(--color-white); font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; line-height: 1.4; transition: var(--transition); }
+    .formations-cta svg { flex-shrink: 0; color: var(--color-orange); transition: var(--transition); }
+    .formations-cta a:hover { background: var(--color-orange); color: var(--color-black); }
+    .formations-cta a:hover svg { color: var(--color-black); transform: translateX(4px); }
+    .formations-cta a:focus-visible { outline: 3px solid var(--color-orange); outline-offset: -6px; }
+    .formations-formats { display: flex; flex-wrap: wrap; gap: 0.6rem 2.25rem; margin: 1.75rem 0 0; padding: 0; }
+    .formations-formats li { display: flex; gap: 0.6rem; color: var(--color-gray-700); font-weight: 500; }
+    .formations-formats li::before { content: '✓'; color: var(--color-orange); font-weight: 800; }
+
+    /* Notre méthode de travail (Accueil) */
+    .methode-titre { max-width: 760px; margin-bottom: 3rem; text-wrap: balance; }
+    .methode-parcours { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin: 0; padding: 0; list-style: none; }
+    .methode-parcours.reveal { opacity: 1; transform: none; }
+    .methode-parcours::before, .methode-parcours::after { content: ''; position: absolute; top: 29px; left: 0; right: 0; height: 2px; background: var(--color-gray-300); }
+    .methode-parcours::after { background: var(--color-orange); transform: scaleX(0); transform-origin: left; transition: transform 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.15s; }
+    .methode-parcours.visible::after { transform: scaleX(1); }
+    .methode-parcours li { position: relative; z-index: 1; }
+    .methode-num { width: 60px; height: 60px; display: grid; place-items: center; margin-bottom: 1.5rem; border-radius: 50%; background: var(--color-black); color: var(--color-orange); box-shadow: 0 0 0 10px #f8f9fa; font-family: var(--font-heading); font-size: 1.2rem; font-weight: 800; }
+    .methode-parcours h3 { font-size: 1.15rem; line-height: 1.35; margin-bottom: 0.6rem; }
+    .methode-parcours p { color: var(--color-gray-500); font-size: 0.95rem; margin: 0; }
+
+    /* Nos réalisations (Accueil) */
+    .projets-tete { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.25rem 2rem; margin-bottom: 2.5rem; }
+    .projets-tete .section-sub { margin: 0; }
+    .projets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+    .projet-image { border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); overflow: hidden; background: var(--color-gray-200); aspect-ratio: 16 / 10; margin-bottom: 1rem; }
+    .projet-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+    .projet:hover .projet-image img { transform: scale(1.03); }
+    .projet-domaine { font-size: 0.85rem; font-weight: 600; color: var(--color-gray-500); }
+    .projet h3 { font-size: 1.1rem; line-height: 1.35; margin: 0.2rem 0 0.4rem; }
+    .projet p { color: var(--color-gray-500); font-size: 0.92rem; margin-bottom: 0.6rem; }
+    .projet-phare { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; }
+    .projet-phare .projet-image { flex: 1; aspect-ratio: auto; min-height: 320px; }
+    .projet-phare h3 { font-size: 1.5rem; }
+    .projet-phare p { font-size: 1rem; }
+    .projet .pole-lien { font-size: 0.92rem; }
+    .projet .pole-lien:hover svg { transform: translateX(4px); }
+    .avis { margin-top: 4.5rem; padding-top: 3.5rem; border-top: 1px solid var(--color-gray-200); }
+    .avis > h3 { font-size: clamp(1.35rem, 2.6vw, 1.75rem); margin-bottom: 1.75rem; }
+    .avis .testimonial { display: flex; flex-direction: column; justify-content: space-between; margin: 0; }
+    .avis .testimonial h4 { margin: 0; }
+    .clients-carousel-wrapper { margin-top: 2.5rem; }
+    .client-logo-item { cursor: default; }
+
+    /* Nos spots publicitaires (Accueil) */
+    .spots { background: radial-gradient(ellipse 55% 45% at 85% 0, rgba(245, 163, 21, 0.14), transparent 70%) var(--color-black); }
+    .spots-tete { max-width: 760px; margin-bottom: 2.5rem; }
+    .spots-tete h2 { color: var(--color-white); }
+    .spots-tete p { color: rgba(255, 255, 255, 0.75); font-size: 1.05rem; margin: 0; }
+    .spots-galerie { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 2.25rem 1.25rem; margin: 0; padding: 0; }
+    .spot-paysage { grid-column: span 5; }
+    .spot-carre { grid-column: span 3; }
+    .spot a { display: block; color: var(--color-white); }
+    .spot-vignette { position: relative; display: block; overflow: hidden; margin-bottom: 0.9rem; border-radius: var(--radius-md); background: var(--color-gray-900); aspect-ratio: 16 / 9; }
+    .spot-carre .spot-vignette { aspect-ratio: 1; }
+    .spot-vignette img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+    .spot-lecture { position: absolute; inset: 0; margin: auto; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: var(--color-orange); color: var(--color-black); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45); transition: var(--transition); }
+    .spot-duree { white-space: nowrap; }
+    .spot h3 { color: inherit; font-size: 1.05rem; line-height: 1.4; margin: 0 0 0.35rem; }
+    .spot p { color: rgba(255, 255, 255, 0.68); font-size: 0.92rem; margin: 0; }
+    .spot a:hover img { transform: scale(1.04); }
+    .spot a:hover .spot-lecture { transform: scale(1.1); background: var(--color-orange-hover); }
+    .spot a:hover h3 { color: var(--color-orange); }
+    .spot a:focus-visible { outline: 3px solid var(--color-orange); outline-offset: 6px; border-radius: var(--radius-md); }
+
+    /* Nos créations visuelles (Accueil) : colonnes de hauteur égale */
+    .creations-tete { display: grid; justify-items: center; text-align: center; margin-bottom: 2.5rem; }
+    .creations-galerie { columns: 4; column-gap: 1.25rem; margin: 0 0 -1.25rem; padding: 0; }
+    .creation { break-inside: avoid; padding-bottom: 1.25rem; }
+    .creation button { position: relative; display: block; width: 100%; overflow: hidden; padding: 0; border: 0; border-radius: var(--radius-md); cursor: zoom-in; background: linear-gradient(135deg, rgba(5, 5, 5, 0.05) 25%, transparent 25% 50%, rgba(5, 5, 5, 0.05) 50% 75%, transparent 75%) 0 0 / 28px 28px, var(--color-gray-100); }
+    .creation button:disabled { cursor: default; }
+    .creation-vertical button { aspect-ratio: 3 / 4; }
+    .creation-carre button { aspect-ratio: 1; }
+    .creation-horizontal button { aspect-ratio: 3 / 2; }
+    .creation img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+    .creation img[hidden] { display: none; }
+    .creation span { position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.75rem; width: fit-content; padding: 0.3rem 0.7rem; border-radius: var(--radius-sm); background: var(--color-white); color: var(--color-gray-900); font-family: var(--font-body); font-size: 0.82rem; font-weight: 500; line-height: 1.35; text-align: left; }
+    .creation button:not(:disabled):hover img { transform: scale(1.04); }
+    .creation button:focus-visible { outline: 3px solid var(--color-orange); outline-offset: 3px; }
+
+    /* Fenêtre d'agrandissement : vidéos et créations */
+    .visionneuse { --r: 16 / 9; width: min(94vw, 1040px, calc((100svh - 150px) * (var(--r)))); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; background: transparent; color: var(--color-white); overflow: visible; }
+    .visionneuse::backdrop { background: rgba(5, 5, 5, 0.9); }
+    .visionneuse-media { aspect-ratio: var(--r); border-radius: var(--radius-md); overflow: hidden; background: var(--color-black); }
+    .visionneuse iframe, .visionneuse-media img { display: block; width: 100%; height: 100%; border: 0; object-fit: contain; }
+    .visionneuse-barre { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 60px; }
+    .visionneuse-barre a { color: var(--color-white); text-decoration: underline; text-underline-offset: 5px; }
+    .visionneuse-barre button { margin-left: auto; min-height: 44px; padding: 0 1.1rem; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: var(--radius-sm); background: transparent; color: var(--color-white); font-weight: 600; }
+    .visionneuse-barre button:hover { background: var(--color-white); color: var(--color-black); }
+    .visionneuse :focus-visible { outline: 3px solid var(--color-orange); outline-offset: 3px; }
+    @media (max-width: 991px) {
+      .spots-galerie { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .spot-paysage, .spot-carre { grid-column: span 2; }
+      .spot:nth-last-child(-n + 2) { grid-column: span 3; }
+      .creations-galerie { columns: 2; }
+    }
+    @media (max-width: 575px) {
+      .spots-galerie { gap: 1.75rem 1rem; }
+      .spot-paysage, .spot:last-child { grid-column: 1 / -1; }
+      .spot-carre:not(:last-child) { grid-column: span 3; }
+      .spot-lecture { width: 48px; height: 48px; }
+      .spots-tete, .creations-tete { margin-bottom: 1.75rem; }
+      .creations-galerie { column-gap: 0.75rem; margin-bottom: -0.75rem; }
+      .creation { padding-bottom: 0.75rem; }
+      .creation span { left: 0.5rem; right: 0.5rem; bottom: 0.5rem; font-size: 0.78rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .spot-vignette img, .spot-lecture, .creation img { transition: none; }
+      .spot a:hover img, .spot a:hover .spot-lecture, .creation button:not(:disabled):hover img { transform: none; }
+    }
+
+    /* À propos de DH TECH AGENCY (Accueil) */
+    .apropos { background: linear-gradient(180deg, var(--color-black), #0d0b07); }
+    .apropos-scene { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem 4rem; align-items: start; }
+    .apropos h2 { color: var(--color-white); text-wrap: balance; }
+    .apropos-texte p { color: rgba(255, 255, 255, 0.78); font-size: 1.05rem; margin-bottom: 1rem; }
+    .apropos-engagements { margin: 0; padding: 0; }
+    .apropos-engagements li { padding: 0.35rem 0 0.35rem 1.25rem; border-left: 3px solid var(--color-orange); }
+    .apropos-engagements li + li { margin-top: 1.35rem; }
+    .apropos-engagements h3 { color: var(--color-white); font-size: 1.1rem; margin-bottom: 0.3rem; }
+    .apropos-engagements p { color: rgba(255, 255, 255, 0.72); font-size: 0.95rem; margin: 0; }
+    .apropos-equipe { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1rem; margin: 3rem 0 2.25rem; padding: 0; }
+    .apropos-equipe img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-md); border: 1px solid rgba(255, 255, 255, 0.1); margin-bottom: 0.75rem; }
+    .apropos-equipe strong { display: block; color: var(--color-white); font-size: 0.88rem; line-height: 1.35; }
+    .apropos-equipe span { display: block; margin-top: 0.2rem; color: rgba(255, 255, 255, 0.65); font-size: 0.8rem; line-height: 1.4; }
+    .apropos-equipe:focus-visible { outline: 3px solid var(--color-orange); outline-offset: 6px; }
+    .apropos-liens { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+
+    /* Appel à l'action final (Accueil) */
+    .appel .cta-band h2 { text-wrap: balance; }
+    .appel .cta-band p { max-width: 720px; margin-bottom: 0; }
+    .appel-boutons { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.75rem; }
+    .appel-boutons .btn { margin-top: 0; }
+
+    @media (max-width: 1199px) {
+      .ia-scene { gap: 2.5rem; }
+      .ia-axes li { grid-template-columns: minmax(0, 1fr); }
+      .projets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .projet-phare { grid-row: auto; }
+      .projet-phare .projet-image { flex: none; aspect-ratio: 16 / 9; min-height: 0; }
+      .apropos-equipe { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 170px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 1rem; scrollbar-color: var(--color-orange) transparent; }
+      .apropos-equipe li { scroll-snap-align: start; }
+    }
+    @media (max-width: 991px) {
+      .ia-scene, .formations-tete, .apropos-scene { grid-template-columns: minmax(0, 1fr); }
+      .ia-image { aspect-ratio: 16 / 10; }
+      .formations-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(120px, auto); }
+      .formations-photo { grid-row: auto; aspect-ratio: 2 / 1; }
+      .methode-parcours { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+      .methode-parcours li { padding-left: 84px; min-height: 60px; }
+      .methode-num { position: absolute; left: 0; top: 0; margin: 0; box-shadow: 0 0 0 6px #f8f9fa; }
+      .methode-parcours::before, .methode-parcours::after { top: 0; bottom: 0; left: 29px; right: auto; width: 2px; height: auto; }
+      .methode-parcours::after { transform: scaleY(0); transform-origin: top; }
+      .methode-parcours.visible::after { transform: scaleY(1); }
+    }
+    @media (max-width: 575px) {
+      .ia-scene { gap: 1.75rem; }
+      .formations-tete, .projets-tete, .methode-titre { margin-bottom: 1.75rem; }
+      .formations-grille { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 0.6rem; }
+      .formations-photo { grid-column: auto; }
+      .formations-grille .formations-domaine { flex-direction: row; align-items: center; justify-content: flex-start; padding: 0.95rem 1.1rem; border-top: 0; border-left: 3px solid var(--color-orange); }
+      .formations-formats { flex-direction: column; }
+      .projets { grid-template-columns: minmax(0, 1fr); }
+      .projet-phare { grid-column: auto; }
+      .projet-phare h3 { font-size: 1.25rem; }
+      .avis { margin-top: 3rem; padding-top: 2.5rem; }
+      .apropos-equipe { grid-auto-columns: 150px; margin-top: 2.25rem; }
+      .appel-boutons .btn, .apropos-liens .btn, .projets-tete .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .methode-parcours::after, .projet-image img, .formations-cta a, .formations-cta svg { transition: none; }
+      .projet:hover .projet-image img { transform: none; }
+      .client-logo-item { width: 140px; }
+      .client-logo-item[aria-hidden] { display: none; }
+    }
   </style>
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
 
@@ -562,6 +747,7 @@
     </div>
   </header>
 
+  <main>
   <!-- ===== HERO ===== -->
   <section class="hero" id="hero" aria-label="Présentation de DH TECH AGENCY">
     <div class="hero-grid" aria-hidden="true"></div>
@@ -651,74 +837,6 @@
             <h3>Renforcer les compétences de ses équipes</h3>
             <p>Formations aux outils numériques et à l'intelligence artificielle.</p>
           </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== STATS BAND ===== -->
-  <section class="stats-band" aria-label="Chiffres clés">
-    <div class="container">
-      <div class="row">
-        <div class="col-6 col-md-3">
-          <div class="stat-item">
-            <div class="stat-num" data-count="10" data-suffix="+">0</div>
-            <div class="stat-label">Services digitaux</div>
-          </div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="stat-item">
-            <div class="stat-num" data-count="100" data-suffix="+">0</div>
-            <div class="stat-label">Étudiants formés</div>
-          </div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="stat-item">
-            <div class="stat-num" data-count="50" data-suffix="+">0</div>
-            <div class="stat-label">Projets accompagnés</div>
-          </div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="stat-item">
-            <div class="stat-num" data-count="24" data-suffix="/7">0</div>
-            <div class="stat-label">Support &amp; accompagnement</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== PROBLÈMES ===== -->
-  <section id="problemes">
-    <div class="container">
-      <div class="row align-items-center g-5">
-        <div class="col-lg-6">
-          <span class="eyebrow">Le constat</span>
-          <h2 class="section-title">Votre entreprise mérite plus qu'une simple présence en ligne.</h2>
-          <p class="mb-4 text-muted">De nombreuses entreprises peinent encore à exploiter tout le potentiel du numérique.</p>
-          <div class="problem-items">
-            <div class="problem-item"><span class="x">✕</span><span>Manque de visibilité sur les moteurs de recherche</span></div>
-            <div class="problem-item"><span class="x">✕</span><span>Site internet obsolète ou inexistant</span></div>
-            <div class="problem-item"><span class="x">✕</span><span>Faible acquisition de clients</span></div>
-            <div class="problem-item"><span class="x">✕</span><span>Processus manuels qui font perdre du temps</span></div>
-            <div class="problem-item"><span class="x">✕</span><span>Communication irrégulière sur les réseaux</span></div>
-            <div class="problem-item"><span class="x">✕</span><span>Absence de stratégie digitale</span></div>
-            <div class="problem-item"><span class="x">✕</span><span>Faible taux de conversion</span></div>
-          </div>
-        </div>
-        <div class="col-lg-6">
-          <div class="p-4 rounded-4 bg-dark text-white h-100">
-            <span class="eyebrow">Notre réponse</span>
-            <h3 class="text-white mb-3">Nous construisons l'écosystème numérique qui permet à votre entreprise de passer à l'étape supérieure.</h3>
-            <ul class="check-list check-list-orange mb-4">
-              <li>Stratégie digitale claire et orientée résultats</li>
-              <li>Développement web performant et SEO-first</li>
-              <li>Intelligence artificielle et automatisation</li>
-              <li>Marketing et communication digitale</li>
-              <li>Accompagnement et formation continue</li>
-            </ul>
-            <a href="pages/devis.html" class="btn btn-primary">Obtenir un audit gratuit</a>
-          </div>
         </div>
       </div>
     </div>
@@ -853,7 +971,7 @@
   <section id="solutions" class="bg-light" aria-labelledby="solutions-titre">
     <div class="container">
       <div class="solutions-tete">
-        <h2 class="section-title" id="solutions-titre">Nos solutions numériques</h2>
+        <h2 class="section-title" id="solutions-titre">Des solutions numériques pour accompagner votre développement</h2>
         <p class="section-sub">Nous concevons et proposons des solutions numériques adaptées aux besoins des entreprises et des organisations pour développer leurs activités, améliorer leur gestion et renforcer leur efficacité.</p>
       </div>
 
@@ -862,7 +980,7 @@
         <div class="col-md-6 col-lg-4">
           <article class="solution-carte">
             <div class="solution-image">
-              <img src="assets/solutions/solution-01-sites-web.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Site web professionnel affiché sur un ordinateur et un smartphone" onerror="this.hidden=true">
+              <img src="assets/solutions/solution-01-sites-web.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Site web professionnel affiché sur un ordinateur et un smartphone" onerror="this.hidden=true">
             </div>
             <div class="solution-corps">
               <span class="solution-num">01</span>
@@ -882,7 +1000,7 @@
         <div class="col-md-6 col-lg-4">
           <article class="solution-carte">
             <div class="solution-image">
-              <img src="assets/solutions/solution-02-applications.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Interface d'une application affichée sur plusieurs appareils" onerror="this.hidden=true">
+              <img src="assets/solutions/solution-02-applications.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Interface d'une application affichée sur plusieurs appareils" onerror="this.hidden=true">
             </div>
             <div class="solution-corps">
               <span class="solution-num">02</span>
@@ -902,7 +1020,7 @@
         <div class="col-md-6 col-lg-4">
           <article class="solution-carte">
             <div class="solution-image">
-              <img src="assets/solutions/solution-03-logiciels-gestion.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Tableau de bord d'un logiciel de gestion" onerror="this.hidden=true">
+              <img src="assets/solutions/solution-03-logiciels-gestion.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Tableau de bord d'un logiciel de gestion" onerror="this.hidden=true">
             </div>
             <div class="solution-corps">
               <span class="solution-num">03</span>
@@ -922,7 +1040,7 @@
         <div class="col-md-6 col-lg-4">
           <article class="solution-carte">
             <div class="solution-image">
-              <img src="assets/solutions/solution-04-plateformes.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Plateforme numérique et ses différentes fonctionnalités" onerror="this.hidden=true">
+              <img src="assets/solutions/solution-04-plateformes.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Plateforme numérique et ses différentes fonctionnalités" onerror="this.hidden=true">
             </div>
             <div class="solution-corps">
               <span class="solution-num">04</span>
@@ -932,7 +1050,7 @@
                 <li>Portails professionnels</li>
                 <li>Plateformes de services</li>
                 <li>Espaces utilisateurs</li>
-                <li>Plateformes de mise en relation</li>
+                <li>Solutions de mise en relation</li>
               </ul>
               <a href="pages/services/creation-site-web.html" class="pole-lien" id="solution-4-lien" aria-labelledby="solution-4-lien solution-4-titre">Découvrir<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
             </div>
@@ -942,7 +1060,7 @@
         <div class="col-md-6 col-lg-4">
           <article class="solution-carte">
             <div class="solution-image">
-              <img src="assets/solutions/solution-05-gestion-commerciale.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Interface de gestion des ventes, des stocks et des commandes" onerror="this.hidden=true">
+              <img src="assets/solutions/solution-05-gestion-commerciale.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Interface de gestion des ventes, des stocks et des commandes" onerror="this.hidden=true">
             </div>
             <div class="solution-corps">
               <span class="solution-num">05</span>
@@ -951,9 +1069,9 @@
               <ul class="solution-exemples" aria-label="Exemples">
                 <li>Gestion des ventes</li>
                 <li>Gestion des stocks</li>
-                <li>Suivi des commandes</li>
-                <li>Gestion de la relation client</li>
-                <li>Outils de caisse</li>
+                <li>Gestion des commandes</li>
+                <li>Outils CRM</li>
+                <li>Solutions de caisse</li>
               </ul>
               <a href="pages/solutions.html" class="pole-lien" id="solution-5-lien" aria-labelledby="solution-5-lien solution-5-titre">Découvrir<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
             </div>
@@ -963,7 +1081,7 @@
         <div class="col-md-6 col-lg-4">
           <article class="solution-carte">
             <div class="solution-image">
-              <img src="assets/solutions/solution-06-intelligence-artificielle.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Interface d'un assistant intelligent en conversation avec un utilisateur" onerror="this.hidden=true">
+              <img src="assets/solutions/solution-06-intelligence-artificielle.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Interface d'un assistant intelligent en conversation avec un utilisateur" onerror="this.hidden=true">
             </div>
             <div class="solution-corps">
               <span class="solution-num">06</span>
@@ -987,323 +1105,148 @@
     </div>
   </section>
 
-  <!-- ===== METHODOLOGY ===== -->
-  <section id="methode" class="section-dark">
-    <div class="container">
-      <div class="text-center mb-5">
-        <span class="eyebrow">Notre méthode</span>
-        <h2 class="section-title text-white">Une approche structurée, orientée résultats</h2>
-        <p class="section-sub text-white-50">Six étapes claires pour transformer vos objectifs en succès mesurables.</p>
-      </div>
-      <div class="row g-4 method-steps">
-        <div class="col-md-6 col-lg-4">
-          <div class="method-step reveal">
-            <div class="num">01</div>
-            <h3>Comprendre</h3>
-            <p>Analyse approfondie de votre besoin et de vos objectifs.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="method-step reveal">
-            <div class="num">02</div>
-            <h3>Auditer</h3>
-            <p>Diagnostic complet de votre présence et de vos outils existants.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="method-step reveal">
-            <div class="num">03</div>
-            <h3>Concevoir</h3>
-            <p>Stratégie, UX/UI et architecture d'information.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="method-step reveal">
-            <div class="num">04</div>
-            <h3>Développer</h3>
-            <p>Production technique soignée et conforme aux standards.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="method-step reveal">
-            <div class="num">05</div>
-            <h3>Optimiser</h3>
-            <p>SEO, performance et optimisation de la conversion.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="method-step reveal">
-            <div class="num">06</div>
-            <h3>Accompagner</h3>
-            <p>Suivi, amélioration continue et support de long terme.</p>
-          </div>
-        </div>
+  <!-- ===== INTELLIGENCE ARTIFICIELLE ===== -->
+  <section id="intelligence-artificielle" class="ia" aria-labelledby="ia-titre">
+    <div class="container ia-scene">
+      <!-- Visuel remplaçable : assets/accueil/ia-assistant.webp (1000 x 900) -->
+      <div class="ia-image reveal"><img src="assets/accueil/ia-assistant.webp" width="1000" height="900" loading="lazy" decoding="async" alt="Assistant intelligent en conversation avec un client sur un smartphone"></div>
+      <div>
+        <h2 class="section-title" id="ia-titre">L'intelligence artificielle au service de votre activité</h2>
+        <p class="ia-intro">L'intelligence artificielle ouvre de nouvelles possibilités pour les entreprises et les organisations. DH TECH AGENCY vous accompagne dans la découverte, l'adoption et l'intégration de solutions IA adaptées à vos besoins.</p>
+        <ul class="ia-axes">
+          <li>
+            <h3>Conseil et accompagnement IA</h3>
+            <p>Identifier les opportunités d'utilisation de l'intelligence artificielle selon les besoins et les objectifs de l'organisation.</p>
+          </li>
+          <li>
+            <h3>Intégration d'outils IA</h3>
+            <p>Accompagner les professionnels dans le choix et l'utilisation d'outils d'intelligence artificielle adaptés à leurs activités.</p>
+          </li>
+          <li>
+            <h3>Conception et intégration d'agents IA</h3>
+            <p>Présenter et proposer des agents IA capables d'assister les utilisateurs dans des tâches et des besoins professionnels définis.</p>
+          </li>
+          <li>
+            <h3>Assistants intelligents et chatbots</h3>
+            <p>Proposer des assistants conversationnels adaptés à l'information, à l'accompagnement et à la relation client.</p>
+          </li>
+          <li>
+            <h3>Accompagnement à l'adoption de l'IA</h3>
+            <p>Former et accompagner les équipes dans l'utilisation pertinente et responsable de l'intelligence artificielle.</p>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- ===== PROOFS / REALISATIONS TEASER ===== -->
-  <section id="realisations">
+  <!-- ===== FORMATIONS ===== -->
+  <section id="formations" aria-labelledby="formations-titre">
     <div class="container">
-      <div class="d-flex flex-wrap justify-content-between align-items-end mb-5 gap-2">
+      <div class="formations-tete">
+        <h2 class="section-title" id="formations-titre">Développez vos compétences numériques avec DH TECH AGENCY</h2>
+        <p>Nous proposons des formations pratiques destinées aux particuliers, aux professionnels et aux organisations souhaitant renforcer leurs compétences et mieux exploiter les outils numériques.</p>
+      </div>
+      <ul class="formations-grille">
+        <li class="formations-photo"><img src="assets/accueil/formation.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Formateur présentant un schéma au tableau devant un groupe de participants"></li>
+        <li class="formations-domaine"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v11H3zM9 20h6M12 16v4" /></svg><h3>Initiation informatique</h3></li>
+        <li class="formations-domaine"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6" /></svg><h3>Bureautique : Word, Excel et PowerPoint</h3></li>
+        <li class="formations-domaine"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10H7zM10.5 10.5h3v3h-3zM10 7V3M14 7V3M10 21v-4M14 21v-4M7 10H3M7 14H3M21 10h-4M21 14h-4" /></svg><h3>Intelligence artificielle</h3></li>
+        <li class="formations-domaine"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.5-3 8-7.5 9.5-4.5-1.5-7.5-5-7.5-9.5V6zM8.7 12l2.3 2.3 4.300-4.600" /></svg><h3>Cybersécurité et bonnes pratiques numériques</h3></li>
+        <li class="formations-domaine"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h12v10H3zM15 11l6-3.5v9L15 13" /></svg><h3>Création de contenus numériques et montage vidéo avec CapCut</h3></li>
+        <li class="formations-domaine"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l8 4.500V5.500L7 10zM8 14.200l1.500 5.300H12l-1.300-4M18 9.500a4 4 0 0 1 0 5" /></svg><h3>Marketing numérique</h3></li>
+        <li class="formations-domaine"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 17l2.200 2.200L20.500 15" /></svg><h3>Outils numériques et productivité</h3></li>
+        <li class="formations-cta"><a href="pages/services/formations.html">Découvrir nos formations<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a></li>
+      </ul>
+      <ul class="formations-formats" aria-label="Formats de formation">
+        <li>Formations individuelles</li>
+        <li>Formations en groupe</li>
+        <li>Formations destinées aux entreprises et organisations</li>
+        <li>Ateliers pratiques</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== MÉTHODE DE TRAVAIL ===== -->
+  <section id="methode" class="bg-light" aria-labelledby="methode-titre">
+    <div class="container">
+      <h2 class="section-title methode-titre" id="methode-titre">Une approche structurée, de l'idée à la réalisation</h2>
+      <ol class="methode-parcours reveal">
+        <li>
+          <span class="methode-num" aria-hidden="true">01</span>
+          <h3>Écoute et compréhension du besoin</h3>
+          <p>Nous prenons le temps de comprendre votre activité, vos objectifs, vos contraintes et vos attentes.</p>
+        </li>
+        <li>
+          <span class="methode-num" aria-hidden="true">02</span>
+          <h3>Analyse et proposition de solutions</h3>
+          <p>Nous étudions votre besoin afin d'identifier les solutions les plus pertinentes et adaptées à votre situation.</p>
+        </li>
+        <li>
+          <span class="methode-num" aria-hidden="true">03</span>
+          <h3>Conception et réalisation</h3>
+          <p>Nous concevons et mettons en œuvre la solution retenue en tenant compte des exigences définies.</p>
+        </li>
+        <li>
+          <span class="methode-num" aria-hidden="true">04</span>
+          <h3>Livraison et accompagnement</h3>
+          <p>Nous assurons la livraison de la solution, sa prise en main et son évolution selon les besoins.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== RÉALISATIONS ===== -->
+  <section id="realisations" aria-labelledby="realisations-titre">
+    <div class="container">
+      <div class="projets-tete">
         <div>
-          <span class="eyebrow">Nos réalisations</span>
-          <h2 class="section-title mb-0">Des projets qui font la différence</h2>
+          <h2 class="section-title" id="realisations-titre">Quelques projets et réalisations</h2>
+          <p class="section-sub">Découvrez une sélection de projets réalisés et de travaux illustrant nos domaines d'intervention.</p>
         </div>
         <a href="pages/realisations.html" class="btn btn-outline-dark">Voir toutes nos réalisations</a>
       </div>
-      <div class="row g-4">
-        
-        <!-- Projet 1 : Site Vitrine -->
-        <div class="col-md-6 col-lg-4">
-          <article class="project-card reveal">
-            <div class="project-thumb">
-              <img src="assets/images/Site.png" alt="Site vitrine professionnel" loading="lazy" style="width: 100%; height: 250px; object-fit: cover;">
-            </div>
-            <div class="project-body">
-              <span class="tag">Développement Web</span>
-              <h3>Site vitrine professionnel</h3>
-              <p>Création d'un site vitrine moderne et rapide pour une PME.</p>
-            </div>
-          </article>
-        </div>
-        
-        <!-- Projet 2 : Réseaux Sociaux -->
-        <div class="col-md-6 col-lg-4">
-          <article class="project-card reveal">
-            <div class="project-thumb">
-              <img src="assets/images/Réseaux.png" alt="Gestion de communauté réseaux sociaux" loading="lazy" style="width: 100%; height: 250px; object-fit: cover;">
-            </div>
-            <div class="project-body">
-              <span class="tag">Social Media</span>
-              <h3>Gestion de communauté</h3>
-              <p>Développement de la présence et de l'engagement sur les réseaux.</p>
-            </div>
-          </article>
-        </div>
-        
-        <!-- Projet 3 : Chatbot IA -->
-        <div class="col-md-6 col-lg-4">
-          <article class="project-card reveal">
-            <div class="project-thumb">
-              <img src="assets/images/Chatbot.png" alt="Chatbot intelligent IA" loading="lazy" style="width: 100%; height: 250px; object-fit: cover;">
-            </div>
-            <div class="project-body">
-              <span class="tag">IA &amp; Automatisation</span>
-              <h3>Chatbot intelligent</h3>
-              <p>Automatisation de la relation client avec un chatbot WhatsApp.</p>
-            </div>
-          </article>
-        </div>
-        
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== SECTION SPOTS PUBLICITAIRES ===== -->
-  <section id="spots-publicitaires" class="spots-section py-5" style="background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);">
-    <div class="container">
-      <div class="text-center mb-5">
-        <span class="eyebrow" style="color: #f5a315;">Spots publicitaires</span>
-        <h2 class="section-title text-white">Des campagnes qui marquent les esprits</h2>
-        <p class="section-sub" style="color:rgba(255,255,255,0.65)">Découvrez les spots publicitaires que nous avons réalisés pour nos clients.</p>
+      <div class="projets">
+        <article class="projet projet-phare reveal">
+          <div class="projet-image"><img src="assets/accueil/projet-maria-shop.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Site de Maria Shop affiché sur un ordinateur portable et un smartphone"></div>
+          <span class="projet-domaine">Site e-commerce</span>
+          <h3 id="projet-1-titre">Maria Shop</h3>
+          <p>Boutique en ligne pour une marque de mode et de beauté africaines à Bamako.</p>
+          <a href="https://www.mariashop.ml" class="pole-lien" target="_blank" rel="noopener" id="projet-1-lien" aria-labelledby="projet-1-lien projet-1-titre">Voir le projet<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        </article>
+        <article class="projet reveal">
+          <div class="projet-image"><img src="assets/accueil/projet-royal-boubou.webp" width="800" height="500" loading="lazy" decoding="async" alt="Site de Royal Boubou affiché sur un ordinateur portable et un smartphone"></div>
+          <span class="projet-domaine">Site e-commerce</span>
+          <h3 id="projet-2-titre">Royal Boubou</h3>
+          <p>Boutique en ligne de boubous et de prêt-à-porter à Bamako.</p>
+          <a href="https://www.royalboubou.com" class="pole-lien" target="_blank" rel="noopener" id="projet-2-lien" aria-labelledby="projet-2-lien projet-2-titre">Voir le projet<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        </article>
+        <article class="projet reveal">
+          <div class="projet-image"><img src="assets/accueil/projet-ajftpe.webp" width="800" height="500" loading="lazy" decoding="async" alt="Site de l'AJFTPE affiché sur ordinateur, tablette et smartphone"></div>
+          <span class="projet-domaine">Site vitrine</span>
+          <h3 id="projet-3-titre">AJFTPE</h3>
+          <p>Site de l'Action des Jeunes Femmes de Tombouctou pour la Préservation de l'Environnement.</p>
+          <a href="https://www.ajftpe.org" class="pole-lien" target="_blank" rel="noopener" id="projet-3-lien" aria-labelledby="projet-3-lien projet-3-titre">Voir le projet<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        </article>
+        <article class="projet reveal">
+          <div class="projet-image"><img src="assets/accueil/projet-vehicules.webp" width="800" height="500" loading="lazy" decoding="async" alt="Plateforme de véhicules affichée sur ordinateur, tablette et smartphone"></div>
+          <span class="projet-domaine">Plateforme web</span>
+          <h3 id="projet-4-titre">Location et achat de véhicules</h3>
+          <p>Plateforme avec recherche et filtrage des véhicules.</p>
+          <a href="https://parc-auto-webdesign.vercel.app/" class="pole-lien" target="_blank" rel="noopener" id="projet-4-lien" aria-labelledby="projet-4-lien projet-4-titre">Voir le projet<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        </article>
+        <article class="projet reveal">
+          <div class="projet-image"><img src="assets/accueil/projet-thiam-service.webp" width="800" height="500" loading="lazy" decoding="async" alt="Logo de Thiam Service"></div>
+          <span class="projet-domaine">Identité visuelle</span>
+          <h3 id="projet-5-titre">Thiam Service</h3>
+          <p>Refonte de l'identité visuelle de l'entreprise.</p>
+        </article>
       </div>
 
-      <div class="row g-4">
-        <!-- Spot 1 -->
-        <div class="col-md-6 col-lg-4">
-          <article class="spot-card reveal" style="background: #1a1a1a; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; overflow: hidden;">
-            <div class="spot-thumb" style="position: relative; aspect-ratio: 16/9;">
-              <img src="assets/videos/spots/maria-shop-thumb.jpg" alt="Spot publicitaire Maria Shop" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
-            </div>
-            <div class="spot-body" style="padding: 1.5rem;">
-              <span class="spot-client" style="color: #f5a315; font-size: 0.82rem; font-weight: 600;">Maria Shop</span>
-              <h3 style="color: #fff; font-size: 1.15rem; margin-bottom: 0.5rem;">Collection "Élégance Africaine"</h3>
-              <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9rem; margin: 0;">Spot publicitaire pour le lancement de la nouvelle collection.</p>
-            </div>
-          </article>
-        </div>
-
-        <!-- Spot 2 -->
-        <div class="col-md-6 col-lg-4">
-          <article class="spot-card reveal" style="background: #1a1a1a; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; overflow: hidden;">
-            <div class="spot-thumb" style="position: relative; aspect-ratio: 16/9;">
-              <img src="assets/videos/spots/adaservice-thumb.jpg" alt="Spot publicitaire ADASERVICE" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
-            </div>
-            <div class="spot-body" style="padding: 1.5rem;">
-              <span class="spot-client" style="color: #f5a315; font-size: 0.82rem; font-weight: 600;">ADASERVICE</span>
-              <h3 style="color: #fff; font-size: 1.15rem; margin-bottom: 0.5rem;">Le grossiste de confiance</h3>
-              <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9rem; margin: 0;">Spot TV de 60 secondes diffusé sur les chaînes nationales.</p>
-            </div>
-          </article>
-        </div>
-
-        <!-- Spot 3 -->
-        <div class="col-md-6 col-lg-4">
-          <article class="spot-card reveal" style="background: #1a1a1a; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; overflow: hidden;">
-            <div class="spot-thumb" style="position: relative; aspect-ratio: 16/9;">
-              <img src="assets/videos/spots/royal-boubou-thumb.jpg" alt="Spot publicitaire Royal Boubou" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
-            </div>
-            <div class="spot-body" style="padding: 1.5rem;">
-              <span class="spot-client" style="color: #f5a315; font-size: 0.82rem; font-weight: 600;">Royal Boubou</span>
-              <h3 style="color: #fff; font-size: 1.15rem; margin-bottom: 0.5rem;">L'élégance à la malienne</h3>
-              <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9rem; margin: 0;">Spot publicitaire YouTube pour la nouvelle boutique en ligne.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <div class="text-center mt-5">
-        <a href="pages/realisations.html#spots-publicitaires" class="btn btn-primary btn-lg" style="border-radius: 50px; padding: 1rem 2.25rem; font-weight: 700;">
-          Voir tous les spots publicitaires →
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== SECTION ÉQUIPE - CARROUSEL AUTOMATIQUE ===== -->
-  <section id="equipe" class="team-carousel-section py-5">
-    <div class="container">
-      <div class="text-center mb-5">
-        <span class="eyebrow">Notre équipe</span>
-        <h2 class="section-title">Des experts passionnés à votre service</h2>
-        <p class="section-sub">Découvrez les talents qui font la force de DH TECH AGENCY.</p>
-      </div>
-      
-      <div class="team-carousel-wrapper">
-        <div class="team-carousel-track" id="teamCarouselTrack">
-          
-          <!-- Membre 1 -->
-          <div class="team-carousel-card">
-            <div class="team-carousel-photo">
-              <span class="team-carousel-badge">Fondateur</span>
-              <img src="assets/team/Mr DICKO.png" alt="Alhousseiny Aboubacrine DICKO - Fondateur" loading="lazy" />
-              <div class="team-carousel-overlay"></div>
-            </div>
-            <div class="team-carousel-body">
-              <h3>Alhousseiny Aboubacrine DICKO</h3>
-              <span class="role">Fondateur &amp; Directeur Général</span>
-              <div class="team-carousel-divider"></div>
-              <p>Vision, stratégie et pilotage de l'agence. Consultant en transformation numérique.</p>
-            </div>
-          </div>
-          
-          <!-- Membre 2 -->
-          <div class="team-carousel-card">
-            <div class="team-carousel-photo">
-              <span class="team-carousel-badge">Expert Tech</span>
-              <img src="assets/team/Boubacar DIARRA.png" alt="Développeur Web - Expert technique" loading="lazy" />
-              <div class="team-carousel-overlay"></div>
-            </div>
-            <div class="team-carousel-body">
-              <h3>Boubacar DIARRA</h3>
-              <span class="role">Développement &amp; Technique</span>
-              <div class="team-carousel-divider"></div>
-              <p>Développeur web & mobile.</p>
-            </div>
-          </div>
-          
-          <!-- Membre 3 -->
-          <div class="team-carousel-card">
-            <div class="team-carousel-photo">
-              <span class="team-carousel-badge">Marketing</span>
-              <img src="assets/team/Halimatou MAÏGA.png" alt="Experte Marketing Digital" loading="lazy" />
-              <div class="team-carousel-overlay"></div>
-            </div>
-            <div class="team-carousel-body">
-              <h3>Halimatou MAÏGA</h3>
-              <span class="role">Marketing &amp; Acquisition</span>
-              <div class="team-carousel-divider"></div>
-              <p>Sociale Média Managère (SMM).</p>
-            </div>
-          </div>
-          
-          <!-- Membre 4 -->
-          <div class="team-carousel-card">
-            <div class="team-carousel-photo">
-              <span class="team-carousel-badge">Créatif</span>
-              <img src="assets/team/Ibrahima SACKO.png" alt="Designer - Identité visuelle" loading="lazy" />
-              <div class="team-carousel-overlay"></div>
-            </div>
-            <div class="team-carousel-body">
-              <h3>Ibrahima SACKO</h3>
-              <span class="role">Design &amp; Identité visuelle</span>
-              <div class="team-carousel-divider"></div>
-              <p>Graphiste - Designer.</p>
-            </div>
-          </div>
-          
-          <!-- Membre 5 -->
-          <div class="team-carousel-card">
-            <div class="team-carousel-photo">
-              <span class="team-carousel-badge">Social Media</span>
-              <img src="assets/team/Aïssata TRAORE (2).png" alt="Community Manager" loading="lazy" />
-              <div class="team-carousel-overlay"></div>
-            </div>
-            <div class="team-carousel-body">
-              <h3>Aïssata TRAORE</h3>
-              <span class="role">Réseaux sociaux</span>
-              <div class="team-carousel-divider"></div>
-              <p>Community Manager.</p>
-            </div>
-          </div>
-
-          <!-- Membre 6 -->
-          <div class="team-carousel-card">
-            <div class="team-carousel-photo">
-              <span class="team-carousel-badge">Social Media</span>
-              <img src="assets/team/Mariam CISSE.png" alt="Responsable commercial" loading="lazy" />
-              <div class="team-carousel-overlay"></div>
-            </div>
-            <div class="team-carousel-body">
-              <h3>Mariam CISSE</h3>
-              <span class="role">Prospection - Relation client</span>
-              <div class="team-carousel-divider"></div>
-              <p>Responsable commercial.</p>
-            </div>
-          </div>
-          
-          <!-- Membre 7 -->
-          <div class="team-carousel-card">
-            <div class="team-carousel-photo">
-              <span class="team-carousel-badge">Développeur IA </span>
-              <img src="assets/team/Mahamed ALASSANE.png" alt="Développeur IA" loading="lazy" />
-              <div class="team-carousel-overlay"></div>
-            </div>
-            <div class="team-carousel-body">
-              <h3>Mohamed ALASSANE</h3>
-              <span class="role">IA - Machine Learning &amp; Automatisation</span>
-              <div class="team-carousel-divider"></div>
-              <p>Développeur IA.</p>
-            </div>
-          </div>
-          
-        </div>
-        
-        <!-- Flèches de navigation -->
-        <button class="team-carousel-arrow team-carousel-arrow-prev" id="teamPrev" aria-label="Membre précédent">‹</button>
-        <button class="team-carousel-arrow team-carousel-arrow-next" id="teamNext" aria-label="Membre suivant">›</button>
-        
-        <!-- Points de navigation -->
-        <div class="team-carousel-dots" id="teamDots"></div>
-      </div>
-      
-      <div class="text-center mt-5">
-        <a href="pages/equipe.html" class="btn btn-outline-light btn-lg">Découvrir toute l'équipe</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== TESTIMONIALS ===== -->
-  <section id="temoignages" class="bg-light">
-    <div class="container">
-      <div class="text-center mb-5">
-        <span class="eyebrow">Témoignages</span>
-        <h2 class="section-title">Ils nous font confiance</h2>
-      </div>
+      <div class="avis" id="temoignages">
+        <h3>Ils nous font confiance</h3>
       <div class="row g-4">
         <div class="col-md-4">
-          <div class="testimonial reveal">
+          <div class="testimonial">
             <p class="quote">« DH TECH AGENCY a transformé notre présence en ligne. Nous recevons désormais plus de demandes qu'avant. »</p>
             <div class="author">
               <div class="avatar">AD</div>
@@ -1315,7 +1258,7 @@
           </div>
         </div>
         <div class="col-md-4">
-          <div class="testimonial reveal">
+          <div class="testimonial">
             <p class="quote">« L'équipe a su comprendre notre projet et livrer un site moderne, rapide et bien référencé. »</p>
             <div class="author">
               <div class="avatar">AM</div>
@@ -1327,7 +1270,7 @@
           </div>
         </div>
         <div class="col-md-4">
-          <div class="testimonial reveal">
+          <div class="testimonial">
             <p class="quote">« La formation était très pratique. Nous avons immédiatement appliqué les compétences apprises. »</p>
             <div class="author">
               <div class="avatar">KK</div>
@@ -1339,55 +1282,45 @@
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ===== SECTION CLIENTS & PARTENAIRES ===== -->
-  <section id="clients" class="clients-section py-5">
-    <div class="container">
-      <div class="text-center mb-5">
-        <span class="eyebrow">Ils nous font confiance</span>
-        <h2 class="section-title">Nos clients &amp; partenaires</h2>
-        <p class="section-sub">Des entreprises et organisations qui nous accompagnent dans notre mission.</p>
       </div>
     </div>
-    
+
     <!-- Carrousel infini de logos -->
     <div class="clients-carousel-wrapper">
       <div class="clients-carousel-track" id="clientsTrack">
         <!-- Groupe 1 (original) -->
-        <div class="client-logo-item"><img src="assets/clients/10000CODEURS.jpg" alt="10000codeurs" loading="lazy" /></div>
-        <div class="client-logo-item"><img src="assets/clients/Aro international.jpeg" alt="Aro-international" loading="lazy" /></div>
-        <div class="client-logo-item"><img src="assets/clients/Façacy.jpeg" alt="Façasy" loading="lazy" /></div>
-        <div class="client-logo-item"><img src="assets/clients/Logo THIAM.png" alt="Thiam" loading="lazy" /></div>
-        <div class="client-logo-item"><img src="assets/clients/ASAEM.jpeg" alt="Asem" loading="lazy" /></div>
-        <div class="client-logo-item"><img src="assets/clients/APNA.jpeg" alt="Apna" loading="lazy" /></div>
-        <div class="client-logo-item"><img src="assets/clients/Adaservice.png" alt="adaservices" loading="lazy" /></div>
-        <div class="client-logo-item"><img src="assets/clients/Logo bamako clean.jpeg" alt="bamako-clean" loading="lazy" /></div>
-        <div class="client-logo-item"><img src="assets/clients/images.png" alt="Médecin-sans-frontière" loading="lazy" /></div>
-        <div class="client-logo-item"><img src="assets/clients/ot.png" alt="ot" loading="lazy" /></div>
-        <div class="client-logo-item"><img src="assets/clients/Smartlink.png" alt="Smartlink" loading="lazy" /></div>
-        <div class="client-logo-item"><img src="assets/clients/Toniot.png" alt="Toniot" loading="lazy" /></div>
-        <div class="client-logo-item"><img src="assets/clients/Demebala est.jpeg" alt="Dembala-est" loading="lazy" /></div>
-        <div class="client-logo-item"><img src="assets/clients/logo-asem.jpeg" alt="asem" loading="lazy" /></div>
-        <div class="client-logo-item"><img src="assets/clients/logo-garage.jpeg" alt="garage-moderne" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/accueil/client-10000codeurs.webp" width="200" height="200" alt="10000 Codeurs" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/accueil/client-aro-international.webp" width="200" height="200" alt="Aro International" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/accueil/client-facacy.webp" width="214" height="200" alt="Façasy" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/accueil/client-logo-thiam.webp" width="300" height="200" alt="Thiam" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/accueil/client-asaem.webp" width="200" height="200" alt="Asem" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/accueil/client-apna.webp" width="320" height="128" alt="Apna" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/accueil/client-adaservice.webp" width="300" height="200" alt="Adaservice" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/accueil/client-logo-bamako-clean.webp" width="200" height="200" alt="Bamako Clean" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/accueil/client-images.webp" width="320" height="190" alt="Médecins Sans Frontières" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/accueil/client-ot.webp" width="300" height="200" alt="ot" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/accueil/client-smartlink.webp" width="200" height="200" alt="Smartlink" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/accueil/client-toniot.webp" width="201" height="200" alt="Toniot" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/accueil/client-demebala-est.webp" width="300" height="200" alt="Dembala-est" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/accueil/client-logo-asem.webp" width="200" height="200" alt="asem" loading="lazy" /></div>
+        <div class="client-logo-item"><img src="assets/accueil/client-logo-garage.webp" width="200" height="200" alt="Garage Moderne" loading="lazy" /></div>
         
         <!-- Groupe 2 (dupliqué pour l'effet infini) -->
-        <div class="client-logo-item"><img src="assets/clients/10000CODEURS.jpg" alt="10000codeurs" loading="lazy" /></div>
-        <div class="client-logo-item"><img src="assets/clients/Aro international.jpeg" alt="Aro-international" loading="lazy" /></div>
-        <div class="client-logo-item"><img src="assets/clients/Façacy.jpeg" alt="Façasy" loading="lazy" /></div>
-        <div class="client-logo-item"><img src="assets/clients/Logo THIAM.png" alt="Thiam" loading="lazy" /></div>
-        <div class="client-logo-item"><img src="assets/clients/ASAEM.jpeg" alt="Asem" loading="lazy" /></div>
-        <div class="client-logo-item"><img src="assets/clients/APNA.jpeg" alt="Apna" loading="lazy" /></div>
-        <div class="client-logo-item"><img src="assets/clients/Adaservice.png" alt="adaservices" loading="lazy" /></div>
-        <div class="client-logo-item"><img src="assets/clients/Logo bamako clean.jpeg" alt="bamako-clean" loading="lazy" /></div>
-        <div class="client-logo-item"><img src="assets/clients/images.png" alt="Médecin-sans-frontière" loading="lazy" /></div>
-        <div class="client-logo-item"><img src="assets/clients/ot.png" alt="ot" loading="lazy" /></div>
-        <div class="client-logo-item"><img src="assets/clients/Smartlink.png" alt="Smartlink" loading="lazy" /></div>
-        <div class="client-logo-item"><img src="assets/clients/Toniot.png" alt="Toniot" loading="lazy" /></div>
-        <div class="client-logo-item"><img src="assets/clients/Demebala est.jpeg" alt="Dembala-est" loading="lazy" /></div>
-        <div class="client-logo-item"><img src="assets/clients/logo-asem.jpeg" alt="asem" loading="lazy" /></div>
-        <div class="client-logo-item"><img src="assets/clients/logo-garage.jpeg" alt="garage-moderne" loading="lazy" /></div>
+        <div class="client-logo-item" aria-hidden="true"><img src="assets/accueil/client-10000codeurs.webp" width="200" height="200" alt="" loading="lazy" /></div>
+        <div class="client-logo-item" aria-hidden="true"><img src="assets/accueil/client-aro-international.webp" width="200" height="200" alt="" loading="lazy" /></div>
+        <div class="client-logo-item" aria-hidden="true"><img src="assets/accueil/client-facacy.webp" width="214" height="200" alt="" loading="lazy" /></div>
+        <div class="client-logo-item" aria-hidden="true"><img src="assets/accueil/client-logo-thiam.webp" width="300" height="200" alt="" loading="lazy" /></div>
+        <div class="client-logo-item" aria-hidden="true"><img src="assets/accueil/client-asaem.webp" width="200" height="200" alt="" loading="lazy" /></div>
+        <div class="client-logo-item" aria-hidden="true"><img src="assets/accueil/client-apna.webp" width="320" height="128" alt="" loading="lazy" /></div>
+        <div class="client-logo-item" aria-hidden="true"><img src="assets/accueil/client-adaservice.webp" width="300" height="200" alt="" loading="lazy" /></div>
+        <div class="client-logo-item" aria-hidden="true"><img src="assets/accueil/client-logo-bamako-clean.webp" width="200" height="200" alt="" loading="lazy" /></div>
+        <div class="client-logo-item" aria-hidden="true"><img src="assets/accueil/client-images.webp" width="320" height="190" alt="" loading="lazy" /></div>
+        <div class="client-logo-item" aria-hidden="true"><img src="assets/accueil/client-ot.webp" width="300" height="200" alt="" loading="lazy" /></div>
+        <div class="client-logo-item" aria-hidden="true"><img src="assets/accueil/client-smartlink.webp" width="200" height="200" alt="" loading="lazy" /></div>
+        <div class="client-logo-item" aria-hidden="true"><img src="assets/accueil/client-toniot.webp" width="201" height="200" alt="" loading="lazy" /></div>
+        <div class="client-logo-item" aria-hidden="true"><img src="assets/accueil/client-demebala-est.webp" width="300" height="200" alt="" loading="lazy" /></div>
+        <div class="client-logo-item" aria-hidden="true"><img src="assets/accueil/client-logo-asem.webp" width="200" height="200" alt="" loading="lazy" /></div>
+        <div class="client-logo-item" aria-hidden="true"><img src="assets/accueil/client-logo-garage.webp" width="200" height="200" alt="" loading="lazy" /></div>
       </div>
       
       <!-- Ombre de bord gauche -->
@@ -1395,28 +1328,168 @@
       <!-- Ombre de bord droit -->
       <div class="clients-fade clients-fade-right"></div>
     </div>
-    
-    <div class="container text-center mt-4">
-      <a href="pages/contact.html" class="btn btn-outline-dark">Devenir partenaire</a>
+  </section>
+
+  <!-- ===== SPOTS PUBLICITAIRES =====
+       Seules les vignettes YouTube sont chargées ; le lecteur est créé au clic.
+       Pour ajouter une vidéo : copier un <li> et changer l'identifiant (href, data-video, vignette). -->
+  <section id="spots-publicitaires" class="spots" aria-labelledby="spots-titre">
+    <div class="container">
+      <div class="spots-tete">
+        <h2 class="section-title" id="spots-titre">Nos spots publicitaires</h2>
+        <p>Découvrez quelques productions audiovisuelles conçues pour valoriser des produits, promouvoir des services et renforcer la communication des marques et des organisations.</p>
+      </div>
+      <ul class="spots-galerie">
+        <li class="spot spot-paysage reveal">
+          <a href="https://www.youtube.com/watch?v=w9LpADpJQQM" target="_blank" rel="noopener" data-video="w9LpADpJQQM" data-format="paysage">
+            <span class="spot-vignette"><img src="https://i.ytimg.com/vi/w9LpADpJQQM/sddefault.jpg" width="640" height="480" loading="lazy" decoding="async" alt=""><span class="spot-lecture" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z" /></svg></span></span>
+            <h3><span class="visually-hidden">Regarder le spot : </span>Bu Nafama Production de Grand Moulins du Mali</h3>
+          </a>
+          <p>Pour une bonne santé de vos animaux, commander Bu Nafama chez Dily Distribution. <span class="spot-duree">(1:03)</span></p>
+        </li>
+        <li class="spot spot-paysage reveal">
+          <a href="https://www.youtube.com/watch?v=S-ombC3VEbA" target="_blank" rel="noopener" data-video="S-ombC3VEbA" data-format="paysage">
+            <span class="spot-vignette"><img src="https://i.ytimg.com/vi/S-ombC3VEbA/sddefault.jpg" width="640" height="480" loading="lazy" decoding="async" alt=""><span class="spot-lecture" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z" /></svg></span></span>
+            <h3><span class="visually-hidden">Regarder le spot : </span>Façasy Prestation &amp; Service</h3>
+          </a>
+          <p>Pour une bonne formation certifiée, contacter Façasy. <span class="spot-duree">(0:54)</span></p>
+        </li>
+        <li class="spot spot-paysage reveal">
+          <a href="https://www.youtube.com/watch?v=TG5uglA0m4w" target="_blank" rel="noopener" data-video="TG5uglA0m4w" data-format="paysage">
+            <span class="spot-vignette"><img src="https://i.ytimg.com/vi/TG5uglA0m4w/sddefault.jpg" width="640" height="480" loading="lazy" decoding="async" alt=""><span class="spot-lecture" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z" /></svg></span></span>
+            <h3><span class="visually-hidden">Regarder le spot : </span>Kids Driver Bamako</h3>
+          </a>
+          <p>Les enfants ont droit à la protection, sécurité et surveillance permanente. <span class="spot-duree">(1:02)</span></p>
+        </li>
+        <li class="spot spot-carre reveal">
+          <a href="https://www.youtube.com/watch?v=W6cpj7VIl9M" target="_blank" rel="noopener" data-video="W6cpj7VIl9M" data-format="carre">
+            <span class="spot-vignette"><img src="https://i.ytimg.com/vi/W6cpj7VIl9M/sddefault.jpg" width="640" height="480" loading="lazy" decoding="async" alt=""><span class="spot-lecture" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z" /></svg></span></span>
+            <h3><span class="visually-hidden">Regarder le spot : </span>Lit et matelas orthopédiques</h3>
+          </a>
+          <p>Spot publicitaire pour de la literie. <span class="spot-duree">(1:12)</span></p>
+        </li>
+        <li class="spot spot-carre reveal">
+          <a href="https://www.youtube.com/watch?v=-C-djkJXafE" target="_blank" rel="noopener" data-video="-C-djkJXafE" data-format="carre">
+            <span class="spot-vignette"><img src="https://i.ytimg.com/vi/-C-djkJXafE/sddefault.jpg" width="640" height="480" loading="lazy" decoding="async" alt=""><span class="spot-lecture" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z" /></svg></span></span>
+            <h3><span class="visually-hidden">Regarder le spot : </span>Abacoste Okay</h3>
+          </a>
+          <p>Spot publicitaire pour une tenue abacost. <span class="spot-duree">(1:00)</span></p>
+        </li>
+        <li class="spot spot-carre reveal">
+          <a href="https://www.youtube.com/watch?v=Gdz4Ry2HkwM" target="_blank" rel="noopener" data-video="Gdz4Ry2HkwM" data-format="carre">
+            <span class="spot-vignette"><img src="https://i.ytimg.com/vi/Gdz4Ry2HkwM/sddefault.jpg" width="640" height="480" loading="lazy" decoding="async" alt=""><span class="spot-lecture" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z" /></svg></span></span>
+            <h3><span class="visually-hidden">Regarder le spot : </span>Ada Services</h3>
+          </a>
+          <p>Spot publicitaire pour Ada Services. <span class="spot-duree">(1:00)</span></p>
+        </li>
+        <li class="spot spot-carre reveal">
+          <a href="https://www.youtube.com/watch?v=cSdhkU3cbf4" target="_blank" rel="noopener" data-video="cSdhkU3cbf4" data-format="carre">
+            <span class="spot-vignette"><img src="https://i.ytimg.com/vi/cSdhkU3cbf4/sddefault.jpg" width="640" height="480" loading="lazy" decoding="async" alt=""><span class="spot-lecture" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z" /></svg></span></span>
+            <h3><span class="visually-hidden">Regarder le spot : </span>Montre Poedagar</h3>
+          </a>
+          <p>Spot publicitaire pour une montre. <span class="spot-duree">(1:00)</span></p>
+        </li>
+        <li class="spot spot-carre reveal">
+          <a href="https://www.youtube.com/watch?v=_RG-nwTKbxc" target="_blank" rel="noopener" data-video="_RG-nwTKbxc" data-format="carre">
+            <span class="spot-vignette"><img src="https://i.ytimg.com/vi/_RG-nwTKbxc/sddefault.jpg" width="640" height="480" loading="lazy" decoding="async" alt=""><span class="spot-lecture" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z" /></svg></span></span>
+            <h3><span class="visually-hidden">Regarder le spot : </span>Promotion audit gratuit</h3>
+          </a>
+          <p>Spot publicitaire pour une offre promotionnelle. <span class="spot-duree">(0:57)</span></p>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <!-- ===== CTA BAND ===== -->
-  <section class="py-5">
+  <!-- ===== CRÉATIONS VISUELLES =====
+       Déposer les images dans assets/creations/ avec les noms indiqués : elles s'affichent sans autre changement.
+       Pour en ajouter : copier un <li> ; formats creation-vertical (3:4), creation-carre (1:1), creation-horizontal (3:2). -->
+  <section id="creations" class="creations" aria-labelledby="creations-titre">
     <div class="container">
-      <div class="cta-band reveal">
-        <div class="row align-items-center">
-          <div class="col-lg-8">
-            <h2>Prêt à faire passer votre entreprise à l'étape supérieure ?</h2>
-            <p>Discutons de votre projet et obtenez un devis gratuit sous 48h.</p>
-          </div>
-          <div class="col-lg-4 text-lg-end">
-            <a href="pages/devis.html" class="btn btn-dark btn-lg">Demander un devis</a>
-          </div>
+      <div class="creations-tete">
+        <h2 class="section-title" id="creations-titre">Nos créations visuelles</h2>
+        <p class="section-sub">Découvrez une sélection de créations graphiques et de supports visuels conçus pour valoriser l'identité, les produits et les activités de nos clients.</p>
+      </div>
+      <ul class="creations-galerie">
+        <!-- Emplacement 01 : assets/creations/creation-01-affiche.webp (1200 x 1600) -->
+        <li class="creation creation-vertical">
+          <button type="button" disabled aria-label="Agrandir la création 1 : Affiche publicitaire"><img src="assets/creations/creation-01-affiche.webp" width="1200" height="1600" loading="lazy" decoding="async" alt="Affiche publicitaire" onload="this.parentNode.disabled=false" onerror="this.hidden=true"><span>Affiche publicitaire</span></button>
+        </li>
+        <!-- Emplacement 02 : assets/creations/creation-02-communication.webp (1500 x 1000) -->
+        <li class="creation creation-horizontal">
+          <button type="button" disabled aria-label="Agrandir la création 2 : Support de communication"><img src="assets/creations/creation-02-communication.webp" width="1500" height="1000" loading="lazy" decoding="async" alt="Support de communication" onload="this.parentNode.disabled=false" onerror="this.hidden=true"><span>Support de communication</span></button>
+        </li>
+        <!-- Emplacement 03 : assets/creations/creation-03-reseaux-sociaux.webp (1200 x 1200) -->
+        <li class="creation creation-carre">
+          <button type="button" disabled aria-label="Agrandir la création 3 : Visuel pour les réseaux sociaux"><img src="assets/creations/creation-03-reseaux-sociaux.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="Visuel pour les réseaux sociaux" onload="this.parentNode.disabled=false" onerror="this.hidden=true"><span>Visuel pour les réseaux sociaux</span></button>
+        </li>
+        <!-- Emplacement 04 : assets/creations/creation-04-creation-graphique.webp (1200 x 1200) -->
+        <li class="creation creation-carre">
+          <button type="button" disabled aria-label="Agrandir la création 4 : Création graphique"><img src="assets/creations/creation-04-creation-graphique.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="Création graphique" onload="this.parentNode.disabled=false" onerror="this.hidden=true"><span>Création graphique</span></button>
+        </li>
+        <!-- Emplacement 05 : assets/creations/creation-05-support-marque.webp (1500 x 1000) -->
+        <li class="creation creation-horizontal">
+          <button type="button" disabled aria-label="Agrandir la création 5 : Support de marque"><img src="assets/creations/creation-05-support-marque.webp" width="1500" height="1000" loading="lazy" decoding="async" alt="Support de marque" onload="this.parentNode.disabled=false" onerror="this.hidden=true"><span>Support de marque</span></button>
+        </li>
+        <!-- Emplacement 06 : assets/creations/creation-06-affiche.webp (1200 x 1600) -->
+        <li class="creation creation-vertical">
+          <button type="button" disabled aria-label="Agrandir la création 6 : Affiche publicitaire"><img src="assets/creations/creation-06-affiche.webp" width="1200" height="1600" loading="lazy" decoding="async" alt="Affiche publicitaire" onload="this.parentNode.disabled=false" onerror="this.hidden=true"><span>Affiche publicitaire</span></button>
+        </li>
+        <!-- Emplacement 07 : assets/creations/creation-07-identite-visuelle.webp (1200 x 1200) -->
+        <li class="creation creation-carre">
+          <button type="button" disabled aria-label="Agrandir la création 7 : Identité visuelle"><img src="assets/creations/creation-07-identite-visuelle.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="Identité visuelle" onload="this.parentNode.disabled=false" onerror="this.hidden=true"><span>Identité visuelle</span></button>
+        </li>
+        <!-- Emplacement 08 : assets/creations/creation-08-reseaux-sociaux.webp (1200 x 1200) -->
+        <li class="creation creation-carre">
+          <button type="button" disabled aria-label="Agrandir la création 8 : Visuel pour les réseaux sociaux"><img src="assets/creations/creation-08-reseaux-sociaux.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="Visuel pour les réseaux sociaux" onload="this.parentNode.disabled=false" onerror="this.hidden=true"><span>Visuel pour les réseaux sociaux</span></button>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== À PROPOS ===== -->
+  <section id="a-propos" class="apropos" aria-labelledby="apropos-titre">
+    <div class="container">
+      <div class="apropos-scene">
+        <div class="apropos-texte">
+          <h2 class="section-title" id="apropos-titre">Le digital au service de votre croissance.</h2>
+          <p>DH TECH AGENCY est une structure spécialisée dans l'accompagnement numérique des entreprises et des organisations. Nous intervenons dans la conception de solutions logicielles, la cybersécurité, la communication numérique, la production audiovisuelle et la digitalisation des activités. Notre ambition est de rendre les technologies numériques accessibles, utiles et adaptées aux réalités de chaque organisation, afin de contribuer à son développement et à sa croissance.</p>
+        </div>
+        <ul class="apropos-engagements" aria-label="Nos engagements">
+          <li><h3>Des solutions adaptées</h3><p>Des réponses pensées selon les besoins, les objectifs et les réalités de chaque organisation.</p></li>
+          <li><h3>Une approche orientée résultats</h3><p>Des solutions numériques conçues pour apporter une réelle valeur aux activités.</p></li>
+          <li><h3>Un accompagnement de proximité</h3><p>Une relation fondée sur l'écoute, la compréhension et l'accompagnement des projets.</p></li>
+        </ul>
+      </div>
+      <ul class="apropos-equipe" id="equipe" aria-label="L'équipe de DH TECH AGENCY" tabindex="0">
+        <li><img src="assets/accueil/equipe-dicko.webp" width="480" height="600" loading="lazy" decoding="async" alt=""><strong>Alhousseiny Aboubacrine DICKO</strong><span>Fondateur &amp; Directeur Général</span></li>
+        <li><img src="assets/accueil/equipe-diarra.webp" width="480" height="600" loading="lazy" decoding="async" alt=""><strong>Boubacar DIARRA</strong><span>Développement &amp; Technique</span></li>
+        <li><img src="assets/accueil/equipe-maiga.webp" width="480" height="600" loading="lazy" decoding="async" alt=""><strong>Halimatou MAÏGA</strong><span>Marketing &amp; Acquisition</span></li>
+        <li><img src="assets/accueil/equipe-sacko.webp" width="480" height="600" loading="lazy" decoding="async" alt=""><strong>Ibrahima SACKO</strong><span>Design &amp; Identité visuelle</span></li>
+        <li><img src="assets/accueil/equipe-traore.webp" width="480" height="600" loading="lazy" decoding="async" alt=""><strong>Aïssata TRAORE</strong><span>Réseaux sociaux</span></li>
+        <li><img src="assets/accueil/equipe-cisse.webp" width="480" height="600" loading="lazy" decoding="async" alt=""><strong>Mariam CISSE</strong><span>Prospection - Relation client</span></li>
+        <li><img src="assets/accueil/equipe-alassane.webp" width="480" height="600" loading="lazy" decoding="async" alt=""><strong>Mohamed ALASSANE</strong><span>Développeur IA</span></li>
+      </ul>
+      <div class="apropos-liens">
+        <a href="pages/a-propos.html" class="btn btn-primary">En savoir plus sur DH TECH AGENCY</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== APPEL À L'ACTION ===== -->
+  <section id="projet" class="appel" aria-labelledby="appel-titre">
+    <div class="container">
+      <div class="cta-band">
+        <h2 id="appel-titre">Vous avez un projet numérique&nbsp;? <span class="text-nowrap">Construisons-le</span> ensemble.</h2>
+        <p>Que vous souhaitiez développer votre présence en ligne, sécuriser vos activités, améliorer votre communication ou digitaliser votre organisation, DH TECH AGENCY vous accompagne dans la recherche de solutions adaptées à vos besoins.</p>
+        <div class="appel-boutons">
+          <a href="pages/devis.html" class="btn btn-dark btn-lg">Demander un devis</a>
+          <a href="pages/contact.html" class="btn btn-outline-dark btn-lg">Nous contacter</a>
         </div>
       </div>
     </div>
   </section>
+
+  </main>
 
   <!-- ===== FOOTER ===== -->
   <footer class="site-footer">
@@ -1490,103 +1563,56 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/main.js"></script>
   <script src="js/analytics.js"></script>
-  
-  <!-- Script du carrousel d'équipe (inchangé) -->
+  <!-- Visionneuse de l'accueil : spots YouTube et créations visuelles -->
+  <dialog class="visionneuse" id="visionneuse" aria-label="Lecture">
+    <div class="visionneuse-media"></div>
+    <div class="visionneuse-barre"><a target="_blank" rel="noopener">Ouvrir sur YouTube</a><button type="button">Fermer</button></div>
+  </dialog>
   <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const track = document.getElementById('teamCarouselTrack');
-      const cards = track.querySelectorAll('.team-carousel-card');
-      const prevBtn = document.getElementById('teamPrev');
-      const nextBtn = document.getElementById('teamNext');
-      const dotsContainer = document.getElementById('teamDots');
-      
-      let currentIndex = 0;
-      let autoScrollInterval;
-      let cardsPerView = 3;
-      
-      function getCardsPerView() {
-        if (window.innerWidth <= 576) return 1;
-        if (window.innerWidth <= 991) return 2;
-        return 3;
+    (function () {
+      const fenetre = document.getElementById('visionneuse');
+      if (!fenetre.showModal) return; // ancien navigateur : le lien ouvre YouTube
+      const media = fenetre.querySelector('.visionneuse-media');
+      const lien = fenetre.querySelector('a');
+
+      function ouvrir(contenu, titre, ratio, adresse) {
+        media.replaceChildren(contenu);
+        fenetre.style.setProperty('--r', ratio);
+        fenetre.setAttribute('aria-label', titre);
+        lien.hidden = !adresse;
+        if (adresse) lien.href = adresse;
+        fenetre.showModal();
       }
-      
-      function createDots() {
-        dotsContainer.innerHTML = '';
-        const totalPages = Math.ceil(cards.length / cardsPerView);
-        for (let i = 0; i < totalPages; i++) {
-          const dot = document.createElement('button');
-          dot.classList.add('team-carousel-dot');
-          if (i === 0) dot.classList.add('active');
-          dot.setAttribute('aria-label', 'Page ' + (i + 1));
-          dot.addEventListener('click', () => goToPage(i));
-          dotsContainer.appendChild(dot);
-        }
-      }
-      
-      function goToPage(pageIndex) {
-        const totalPages = Math.ceil(cards.length / cardsPerView);
-        if (pageIndex < 0) pageIndex = totalPages - 1;
-        if (pageIndex >= totalPages) pageIndex = 0;
-        currentIndex = pageIndex;
-        updateCarousel();
-      }
-      
-      function updateCarousel() {
-        const cardWidth = cards[0].offsetWidth + 24;
-        const offset = currentIndex * cardsPerView * cardWidth;
-        track.style.transform = 'translateX(-' + offset + 'px)';
-        const dots = dotsContainer.querySelectorAll('.team-carousel-dot');
-        dots.forEach((dot, index) => {
-          dot.classList.toggle('active', index === currentIndex);
+
+      document.querySelectorAll('[data-video]').forEach((spot) => {
+        spot.addEventListener('click', (e) => {
+          if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+          e.preventDefault();
+          const titre = spot.querySelector('h3').lastChild.textContent;
+          const lecteur = document.createElement('iframe');
+          lecteur.title = titre;
+          lecteur.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+          lecteur.allowFullscreen = true;
+          lecteur.referrerPolicy = 'strict-origin-when-cross-origin';
+          lecteur.src = 'https://www.youtube-nocookie.com/embed/' + spot.dataset.video + '?autoplay=1&rel=0&playsinline=1';
+          ouvrir(lecteur, titre, spot.dataset.format === 'paysage' ? '16 / 9' : '1 / 1', spot.href);
         });
-      }
-      
-      nextBtn.addEventListener('click', () => {
-        const totalPages = Math.ceil(cards.length / cardsPerView);
-        currentIndex = (currentIndex + 1) % totalPages;
-        updateCarousel();
-        resetAutoScroll();
       });
-      
-      prevBtn.addEventListener('click', () => {
-        const totalPages = Math.ceil(cards.length / cardsPerView);
-        currentIndex = (currentIndex - 1 + totalPages) % totalPages;
-        updateCarousel();
-        resetAutoScroll();
+
+      document.querySelectorAll('.creation button').forEach((bouton) => {
+        bouton.addEventListener('click', () => {
+          const source = bouton.querySelector('img');
+          const image = new Image();
+          image.src = source.currentSrc;
+          image.alt = source.alt;
+          ouvrir(image, source.alt, source.naturalWidth + ' / ' + source.naturalHeight);
+        });
       });
-      
-      function startAutoScroll() {
-        autoScrollInterval = setInterval(() => {
-          const totalPages = Math.ceil(cards.length / cardsPerView);
-          currentIndex = (currentIndex + 1) % totalPages;
-          updateCarousel();
-        }, 4000);
-      }
-      
-      function resetAutoScroll() {
-        clearInterval(autoScrollInterval);
-        startAutoScroll();
-      }
-      
-      const wrapper = document.querySelector('.team-carousel-wrapper');
-      wrapper.addEventListener('mouseenter', () => clearInterval(autoScrollInterval));
-      wrapper.addEventListener('mouseleave', startAutoScroll);
-      
-      window.addEventListener('resize', () => {
-        const newCardsPerView = getCardsPerView();
-        if (newCardsPerView !== cardsPerView) {
-          cardsPerView = newCardsPerView;
-          currentIndex = 0;
-          createDots();
-          updateCarousel();
-        }
-      });
-      
-      cardsPerView = getCardsPerView();
-      createDots();
-      updateCarousel();
-      startAutoScroll();
-    });
+
+      fenetre.querySelector('button').addEventListener('click', () => fenetre.close());
+      fenetre.addEventListener('click', (e) => { if (e.target === fenetre) fenetre.close(); });
+      fenetre.addEventListener('close', () => media.replaceChildren()); // arrête la vidéo
+    })();
   </script>
 </body>
 </html>
