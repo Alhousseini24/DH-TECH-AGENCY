@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nos Services & Expertises | DH TECH AGENCY</title>
-  <meta name="description" content="Découvrez les 7 pôles d'expertise de DH TECH AGENCY : Stratégie, Création, Développement, Automatisation, IA, Maintenance et Formation." />
+  <title>Nos expertises | DH TECH AGENCY</title>
+  <meta name="description" content="Logiciels, cybersécurité, communication, production audiovisuelle et digitalisation du commerce : les cinq pôles d'expertise de DH TECH AGENCY." />
   
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="../assets/logos/Logo .png" />
@@ -24,329 +24,378 @@
   <link rel="stylesheet" href="../css/variables.css" />
 
   <style>
-    /* ===== STYLES SPÉCIFIQUES À LA PAGE SERVICES ===== */
-    
-    /* Onglets des pôles */
-    .services-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 3rem;
-    }
-    
-    .service-tab-btn {
-      background: var(--color-gray-100);
-      border: 1px solid var(--color-gray-200);
-      color: var(--color-gray-600);
-      padding: 12px 24px;
-      border-radius: var(--radius-full);
-      font-family: var(--font-heading);
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    
-    .service-tab-btn:hover {
-      background: var(--color-white);
-      border-color: var(--color-orange);
-      color: var(--color-orange);
-      box-shadow: 0 4px 15px rgba(245, 163, 21, 0.15);
-    }
-    
-    .service-tab-btn.active {
-      background: var(--color-orange);
-      border-color: var(--color-orange);
-      color: var(--color-white);
-      box-shadow: 0 8px 25px rgba(245, 163, 21, 0.3);
+    /* ===== PAGE NOS EXPERTISES ===== */
+    /* --jeu : les animations continues ne tournent que dans les sections visibles (classe .actif posée par le script) */
+    .ex section, .ex .pole { --jeu: paused; position: relative; }
+    .ex .actif { --jeu: running; }
+    .ex.en-pause .actif { --jeu: paused; }
+    .ex h1, .ex h2, .ex h3 { margin: 0; text-wrap: balance; }
+    .ex p { margin: 0; }
+    .ex ul, .ex ol { list-style: none; margin: 0; padding: 0; }
+    .ex svg, .ex canvas { display: block; }
+    .ex section { padding: clamp(4.5rem, 9vw, 8.5rem) 0; }
+    .ex h2 { font-size: clamp(1.9rem, 4.4vw, 3.6rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.035em; }
+    .ex a:focus-visible, .ex button:focus-visible { outline: 3px solid var(--color-orange); outline-offset: 4px; }
+    .ex .sur-orange a:focus-visible { outline-color: var(--color-black); }
+    .trait { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .fond { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .halo { position: absolute; width: 44rem; height: 44rem; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgba(245, 163, 21, 0.26), transparent); animation: exHalo 16s ease-in-out infinite alternate var(--jeu); }
+    .ex .btn { position: relative; overflow: hidden; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+    .ex .btn-primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.55) 50%, transparent 60%); transform: translateX(-100%); animation: exReflet 6s ease-in-out infinite var(--jeu); }
+    .lien { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0; font-weight: 600; border-bottom: 2px solid var(--color-orange); transition: gap 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    .sur-orange .lien { border-color: var(--color-black); }
+
+    /* 1. Introduction */
+    .ex .intro { display: flex; align-items: flex-end; min-height: min(100svh, 58rem); padding: calc(var(--header-height) + 2.5rem) 0 clamp(2.5rem, 5vw, 4rem); overflow: hidden; background: var(--color-black); color: rgba(255, 255, 255, 0.8); }
+    .intro .halo { right: -10rem; top: -12rem; }
+    .intro .halo + .halo { right: auto; left: 30%; top: auto; bottom: -30rem; animation-duration: 22s; animation-direction: alternate-reverse; }
+    .intro .container { position: relative; }
+    .intro .breadcrumb { margin-bottom: clamp(2rem, 7vh, 5rem); }
+    .ex .intro h1 { max-width: 10.6em; font-size: clamp(2.3rem, 7.3vw, 6.3rem) !important; font-weight: 800; line-height: 1.02; letter-spacing: -0.045em; color: var(--color-white); }
+    .mot { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.05em 0.16em 0; margin: 0 -0.05em -0.16em 0; }
+    .mot > span { display: inline-block; animation: exMot 1.2s cubic-bezier(0.16, 1, 0.3, 1) calc(0.1s + var(--n) * 0.08s) backwards; }
+    .intro-bas { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 2rem 4rem; margin-top: clamp(1.75rem, 4vh, 3rem); }
+    .intro-bas > p { max-width: 39rem; font-size: 1.1rem; line-height: 1.7; animation: exMonte 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.75s backwards; }
+    .intro-actions { display: flex; align-items: center; gap: 1rem; animation: exMonte 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.95s backwards; }
+    .bouton-pause { display: grid; place-items: center; width: 50px; height: 50px; flex: none; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 50%; background: rgba(5, 5, 5, 0.5); color: var(--color-white); transition: border-color 0.3s ease, color 0.3s ease; }
+    .bouton-pause:hover { border-color: var(--color-orange); color: var(--color-orange); }
+    .bouton-pause .lecture, .bouton-pause[aria-pressed="true"] .pause { display: none; }
+    .bouton-pause[aria-pressed="true"] .lecture { display: block; }
+
+    /* 2. Les cinq pôles : collage asymétrique */
+    .apercus-tete { max-width: 46rem; }
+    .apercus { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.25rem; margin-top: clamp(2.5rem, 5vw, 4rem) !important; }
+    .apercu { grid-column: span 7; perspective: 1200px; }
+    .apercu a { --texte: var(--color-gray-700); position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; min-height: 29rem; padding: clamp(1.5rem, 2.8vw, 2.4rem); overflow: hidden; border-radius: var(--radius-lg); background: var(--color-gray-100); color: var(--color-black); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease; }
+    .apercu-num { position: absolute; z-index: 1; left: clamp(1.5rem, 2.8vw, 2.4rem); top: clamp(1.2rem, 2.2vw, 1.9rem); font-family: var(--font-heading); font-weight: 800; font-size: clamp(2.4rem, 4vw, 3.4rem); line-height: 1; letter-spacing: -0.05em; }
+    .apercu h3 { position: relative; max-width: 17ch; font-size: clamp(1.45rem, 2.5vw, 2.15rem); line-height: 1.14; letter-spacing: -0.03em; color: inherit; }
+    .apercu p { position: relative; max-width: 27rem; margin-top: 0.7rem; color: var(--texte); }
+    .apercu .suite { position: relative; display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 1.2rem; font-weight: 600; }
+    .suite svg, .lien svg { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    .apercu .dessin { position: absolute; right: 0; top: 0; width: 72%; height: 66%; transition: translate 0.7s cubic-bezier(0.16, 1, 0.3, 1), scale 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+    .apercu-1 a, .apercu-4 a { --texte: rgba(255, 255, 255, 0.76); background: var(--color-black); color: var(--color-white); }
+    .apercu-1 .apercu-num, .apercu-4 .apercu-num { color: var(--color-orange); }
+    .apercu-1 a { min-height: 35rem; }
+    .apercu-2 { grid-column: span 5; margin-top: 5rem; }
+    .apercu-3 { grid-column: span 5; }
+    .apercu-3 a { --texte: var(--color-black); background: var(--color-orange); }
+    .apercu-4 { grid-column: span 7; }
+    .apercu-3 a, .apercu-4 a { min-height: 32rem; }
+    .apercu-4 .dessin { height: 56%; }
+    .apercu-5 { grid-column: 1 / -1; }
+    .apercu-5 a { min-height: 25rem; }
+    .apercu-5 h3 { max-width: 14ch; }
+    .apercu-5 p { max-width: 19rem; }
+    .apercu-5 .dessin { width: 66%; height: 100%; }
+    .flotte { animation: exFlotte var(--t, 9s) ease-in-out var(--r, 0s) infinite alternate var(--jeu); }
+    .tourne { animation: exTourne var(--t, 40s) linear infinite var(--jeu); }
+    .respire { animation: exRespire var(--t, 6s) ease-in-out var(--r, 0s) infinite alternate var(--jeu); }
+    .apercu .dessin .flotte, .apercu .dessin .tourne, .apercu .dessin .respire { transform-box: fill-box; transform-origin: center; }
+
+    /* 3. Détail : repère de progression */
+    .reperes { position: sticky; z-index: 20; top: var(--header-height); background: var(--color-black); border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .ex .reperes ol { margin: 0 auto; padding: 0 1.25rem; }
+    .reperes ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem; }
+    .reperes a { position: relative; display: flex; align-items: baseline; gap: 0.6rem; padding: 0.95rem 0 1rem; color: rgba(255, 255, 255, 0.66); font-size: 0.92rem; font-weight: 500; white-space: nowrap; transition: color 0.3s ease; }
+    .reperes a span:first-child { font-family: var(--font-heading); font-weight: 700; }
+    .reperes a::before, .reperes a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, 0.14); }
+    .reperes a::after { background: var(--color-orange); transform: scaleX(var(--p, 0)); transform-origin: left; }
+    .reperes a:hover, .reperes a[aria-current] { color: var(--color-white); }
+    .reperes a[aria-current] span:first-child { color: var(--color-orange); }
+    .ex .pole { padding: clamp(5rem, 9vw, 8.5rem) 0; overflow: hidden; scroll-margin-top: calc(var(--header-height) + 3.4rem); }
+    .pole-n { display: block; font-family: var(--font-heading); font-weight: 800; font-size: clamp(1.3rem, 2.2vw, 1.7rem); line-height: 1; letter-spacing: -0.03em; color: var(--color-orange); }
+    .ex .pole h2 { margin-top: 1.1rem; }
+    .pole-texte { font-size: 1.12rem; line-height: 1.7; }
+    .deux { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 5.5rem); align-items: center; }
+
+    /* Pôle 1 : fenêtres en profondeur */
+    .p1 .pole-n { color: var(--color-black); }
+    .p1 .pole-texte { margin-top: 1.5rem; color: var(--color-gray-700); }
+    .services-1 { margin: 2rem 0 1.75rem !important; }
+    .services-1 li { position: relative; padding: 0.82rem 0 0.82rem 2rem; border-top: 1px solid var(--color-gray-300); font-weight: 500; transition: padding 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+    .services-1 li::before { content: ''; position: absolute; left: 0; top: 1.45rem; width: 1rem; height: 3px; background: var(--color-orange); transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+    .atelier { position: relative; height: 38rem; perspective: 1500px; }
+    .atelier::before { content: ''; position: absolute; inset: 4% -30% 4% 8%; border-radius: var(--radius-lg) 0 0 var(--radius-lg); background: var(--color-gray-100); }
+    .atelier-3d { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(calc(7deg - var(--my, 0) * 4deg)) rotateY(calc(-17deg + var(--mx, 0) * 5deg)); transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1); }
+    .fen { position: absolute; border-radius: var(--radius-md); box-shadow: 0 30px 60px -24px rgba(5, 5, 5, 0.5); }
+    .fen-barre { display: flex; gap: 6px; padding: 0.85rem 1rem; }
+    .fen-barre i { width: 9px; height: 9px; border-radius: 50%; background: currentColor; opacity: 0.35; }
+    .fen-barre i:first-child { background: var(--color-orange); opacity: 1; }
+    .fen-code { left: 2%; top: 7%; width: 74%; height: 56%; background: var(--color-black); color: var(--color-white); }
+    .fen-code ol { padding: 0.4rem 1.4rem !important; }
+    .fen-code li { display: flex; gap: 0.6rem; height: 1.62rem; padding-left: calc(var(--i, 0) * 1.3rem) !important; align-items: center; transform-origin: left; animation: exFrappe 12s cubic-bezier(0.5, 0, 0.2, 1) calc(var(--l) * 0.28s) infinite var(--jeu); }
+    .fen-code b { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.24); width: var(--w); }
+    .fen-code b.o { background: var(--color-orange); }
+    .fen-code b.c { background: rgba(255, 255, 255, 0.72); }
+    .fen-page { right: -2%; top: 33%; width: 56%; height: 46%; background: var(--color-white); color: var(--color-black); }
+    .fen-page div:last-child { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0.7rem; padding: 0.2rem 1rem 1rem; height: calc(100% - 2.6rem); }
+    .fen-page u { border-radius: 8px; background: var(--color-gray-200); }
+    .fen-page u:nth-child(1) { grid-column: 1 / -1; background: linear-gradient(110deg, var(--color-black) 40%, #4a3208); }
+    .fen-graphe { left: 12%; bottom: 5%; width: 47%; height: 30%; padding: 1.3rem; background: var(--color-orange); }
+    .barres { display: flex; align-items: flex-end; gap: 9%; height: 100%; }
+    .barres i { flex: 1; height: var(--h); border-radius: 4px 4px 0 0; background: var(--color-black); transform-origin: bottom; animation: exBarre var(--t, 5s) ease-in-out var(--r, 0s) infinite alternate var(--jeu); }
+
+    /* Pôle 2 : bouclier au centre du dispositif */
+    .p2 { background: var(--color-black); color: rgba(255, 255, 255, 0.8); }
+    .p2::before { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px) 0 0 / 64px 64px, linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px) 0 0 / 64px 64px; -webkit-mask: radial-gradient(60% 60% at 50% 62%, #000, transparent); mask: radial-gradient(60% 60% at 50% 62%, #000, transparent); }
+    .p2 .container { position: relative; }
+    .p2-tete { max-width: 52rem; margin: 0 auto; text-align: center; }
+    .p2 h2 { color: var(--color-white); }
+    .p2-tete .pole-texte { margin-top: 1.4rem; }
+    .p2-corps { display: grid; grid-template-columns: minmax(0, 1fr) 27rem minmax(0, 1fr); gap: 2rem; align-items: center; margin-top: 3rem; }
+    .services-2 li { position: relative; padding: 1.15rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.16); color: var(--color-white); font-weight: 500; line-height: 1.45; }
+    .services-2:first-child { text-align: right; }
+    .services-2 li::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--color-orange), transparent); opacity: 0; animation: exParcours 9s ease-in-out calc(var(--l) * 1.1s) infinite var(--jeu); }
+    .garde { position: relative; aspect-ratio: 1; }
+    .garde > * { position: absolute; }
+    .orbite { inset: var(--e); border: 1px solid rgba(245, 163, 21, var(--a, 0.3)); border-radius: 50%; }
+    .orbite.pointille { border-style: dashed; }
+    .orbite::before { content: ''; position: absolute; left: 50%; top: -5px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--color-orange); box-shadow: 0 0 18px 4px rgba(245, 163, 21, 0.5); }
+    .radar { inset: 12%; border-radius: 50%; background: conic-gradient(from 0deg, transparent 72%, rgba(245, 163, 21, 0.34)); }
+    .bouclier { inset: 25%; }
+    .bouclier svg { width: 100%; height: 100%; }
+    .balayage { inset: 25%; overflow: hidden; clip-path: polygon(50% 7%, 88% 21%, 88% 49%, 82% 70%, 68% 87%, 50% 96%, 32% 87%, 18% 70%, 12% 49%, 12% 21%); }
+    .balayage::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(245, 163, 21, 0.75), rgba(245, 163, 21, 0.18) 3%, transparent 38%); transform: translateY(-100%); animation: exBalayage 5.5s ease-in-out infinite alternate var(--jeu); }
+    .p2-lien { margin-top: 2.75rem !important; text-align: center; }
+    .p2-lien .lien { color: var(--color-white); }
+
+    /* Pôle 3 : mur de publications */
+    .p3 { background: var(--color-orange); color: var(--color-black); }
+    .p3 .pole-n { color: var(--color-black); }
+    .p3 .deux { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+    .p3 .pole-texte { margin-top: 1.5rem; }
+    .services-3 { margin: 2.25rem 0 1.75rem !important; font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.2rem, 2.1vw, 1.65rem); line-height: 1.25; letter-spacing: -0.025em; }
+    .services-3 li { padding: 0.42rem 0; transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+    .mur { position: absolute; left: 0; top: 0; bottom: 0; width: calc(50vw - 7rem); }
+    .mur-cadre { position: absolute; inset: -2rem -1rem -2rem -5rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; transform: rotate(-7deg) scale(1.08); }
+    .defile { display: flex; flex-direction: column; animation: exDefile var(--t) linear infinite var(--jeu); }
+    .defile:nth-child(2) { animation-direction: reverse; }
+    .tuile { position: relative; flex: none; height: var(--h); margin-bottom: 1rem; overflow: hidden; border-radius: 18px; background: var(--color-black); color: var(--color-orange); }
+    .tuile.b { background: var(--color-white); color: var(--color-black); }
+    .tuile.c { background: #ffc661; color: var(--color-black); }
+    .tuile img { width: 100%; height: 100%; object-fit: cover; }
+    .tuile svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+    /* Pôle 4 : écran et banc de montage */
+    .p4 { background: var(--color-black); color: rgba(255, 255, 255, 0.8); }
+    .ex .p4 { padding-top: 0; }
+    .ecran { position: relative; height: clamp(26rem, 50vw, 43rem); overflow: hidden; }
+    .ecran img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; animation: exCamera 24s ease-in-out infinite alternate var(--jeu); }
+    .ecran::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, var(--color-black) 2%, rgba(5, 5, 5, 0.45) 45%, rgba(5, 5, 5, 0.25)); }
+    .viseur { position: absolute; z-index: 1; inset: 2.5rem 2.5rem 2rem; color: rgba(255, 255, 255, 0.75); background: linear-gradient(currentColor, currentColor) 0 0 / 2.4rem 2px, linear-gradient(currentColor, currentColor) 0 0 / 2px 2.4rem, linear-gradient(currentColor, currentColor) 100% 0 / 2.4rem 2px, linear-gradient(currentColor, currentColor) 100% 0 / 2px 2.4rem, linear-gradient(currentColor, currentColor) 0 100% / 2.4rem 2px, linear-gradient(currentColor, currentColor) 0 100% / 2px 2.4rem, linear-gradient(currentColor, currentColor) 100% 100% / 2.4rem 2px, linear-gradient(currentColor, currentColor) 100% 100% / 2px 2.4rem; background-repeat: no-repeat; }
+    .viseur::after { content: ''; position: absolute; right: 1.4rem; top: 1.4rem; width: 12px; height: 12px; border-radius: 50%; background: var(--color-orange); animation: exRespire 1.8s ease-in-out infinite alternate var(--jeu); }
+    .ecran .container { position: absolute; z-index: 2; left: 0; right: 0; bottom: clamp(5.25rem, 8vw, 6.5rem); }
+    .p4 h2 { max-width: 17ch; color: var(--color-white); font-size: clamp(2rem, 5.2vw, 4.4rem); }
+    .p4-texte { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem 3rem; margin-top: 2.5rem; }
+    .p4-texte .pole-texte { max-width: 42rem; }
+    .p4 .lien { color: var(--color-white); }
+    .montage { position: relative; margin-top: 3rem; padding: 2.4rem 0 0; overflow: hidden; }
+    .montage::before { content: ''; position: absolute; inset: 0 0 auto; height: 1rem; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.4) 0 1px, transparent 1px 4.1667%), repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0 1px, transparent 1px 0.8333%) 0 100% / 100% 45% no-repeat; }
+    .montage ul { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 0.6rem 4px; }
+    .plan { position: relative; grid-column: var(--c); display: flex; align-items: center; min-height: 4.1rem; padding: 0.7rem 1.2rem; overflow: hidden; border-radius: 8px; background: #201d18; color: var(--color-white); font-weight: 500; line-height: 1.35; border-left: 4px solid var(--color-orange); transition: background-color 0.35s ease, color 0.35s ease; }
+    .plan.o { background: var(--color-orange); color: var(--color-black); border-color: var(--color-white); }
+    .plan.b { background: var(--color-white); color: var(--color-black); }
+    .tete-lecture { position: absolute; z-index: 1; inset: 0; border-left: 2px solid var(--color-white); pointer-events: none; animation: exLecture 18s linear infinite var(--jeu); }
+    .tete-lecture::before { content: ''; position: absolute; left: -8px; top: 0; border: 7px solid transparent; border-top: 11px solid var(--color-white); }
+
+    /* Pôle 5 : flux des opérations */
+    .p5 .pole-n { color: var(--color-black); }
+    .p5-tete { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); align-items: end; }
+    .p5 .pole-texte { color: var(--color-gray-700); }
+    .flux { position: relative; height: 19rem; margin: 3.5rem 0 3rem; }
+    .voie { position: absolute; left: 0; right: 0; height: 2px; background: var(--color-gray-300); }
+    .voie:nth-child(1) { top: 38%; } .voie:nth-child(2) { top: 66%; }
+    .colis { position: absolute; inset: 0; animation: exLecture var(--t) linear var(--r, 0s) infinite var(--jeu); }
+    .voie:nth-child(2) .colis { animation-direction: reverse; }
+    .colis::before { content: ''; position: absolute; left: 0; top: -7px; width: 16px; height: 16px; border-radius: 4px; background: var(--color-orange); }
+    .voie:nth-child(2) .colis::before { background: var(--color-black); border-radius: 50%; width: 12px; height: 12px; top: -5px; }
+    .postes { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(1rem, 4vw, 3.5rem); height: 100%; max-width: 76rem; margin: 0 auto; padding: 0 1.25rem; align-items: center; }
+    .poste { display: grid; place-items: center; height: var(--h); border-radius: var(--radius-lg); background: var(--color-gray-100); color: var(--color-black); box-shadow: 0 0 0 8px var(--color-white); }
+    .poste svg { width: 58%; max-width: 6.5rem; height: auto; }
+    .poste:nth-child(even) { background: var(--color-black); color: var(--color-orange); }
+    .poste:nth-child(3) { background: var(--color-orange); }
+    .services-5 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--color-black); }
+    .services-5 li { position: relative; padding: 1.5rem 1.5rem 1.6rem 0; border-bottom: 1px solid var(--color-gray-300); font-family: var(--font-heading); font-weight: 600; font-size: 1.08rem; line-height: 1.4; }
+    .services-5 li:not(:nth-child(3n + 1)) { padding-left: 1.5rem; border-left: 1px solid var(--color-gray-300); }
+    .services-5 li::after { content: ''; position: absolute; left: 0; bottom: -1px; width: 100%; height: 3px; background: var(--color-orange); transform: scaleX(0); transform-origin: left; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+    .p5-lien { margin-top: 2rem !important; }
+
+    /* 4. Intelligence artificielle */
+    .ex .ia { padding-bottom: clamp(3.5rem, 6vw, 5rem); overflow: hidden; background: var(--color-black); color: rgba(255, 255, 255, 0.8); }
+    .ia .container { position: relative; }
+    .ia .halo { right: 2%; top: 2%; }
+    .ia .halo + .halo { left: -20rem; right: auto; top: 45%; animation-duration: 20s; }
+    .ia-haut { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1rem, 4vw, 4rem); align-items: center; }
+    .ia h2 { font-size: clamp(2.1rem, 5.4vw, 4.5rem); color: var(--color-white); }
+    .ia-haut p { margin-top: 1.6rem; font-size: 1.12rem; line-height: 1.7; }
+    .cerveau { position: relative; aspect-ratio: 1; margin: -3rem -3rem -2rem 0; }
+    .ia-liste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2.5rem; margin-top: 2.5rem !important; }
+    .ia-liste li { position: relative; padding: 1.4rem 0 1.4rem 2.4rem; color: var(--color-white); font-family: var(--font-heading); font-weight: 600; font-size: 1.1rem; line-height: 1.4; border-top: 1px solid rgba(255, 255, 255, 0.16); }
+    .ia-liste li::before { content: ''; position: absolute; left: 0.2rem; top: 1.85rem; width: 9px; height: 9px; border-radius: 50%; background: var(--color-orange); }
+    .ia-liste li::after { content: ''; position: absolute; left: calc(0.2rem - 8px); top: calc(1.85rem - 8px); width: 25px; height: 25px; border-radius: 50%; border: 1px solid var(--color-orange); animation: exOnde 4.8s ease-out calc(var(--l) * 0.8s) infinite var(--jeu); }
+    .fils { position: relative; height: 9rem; margin-top: 2.5rem; color: var(--color-orange); }
+    .fils svg { width: 100%; height: 100%; overflow: visible; }
+    .fils path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-opacity: 0.35; vector-effect: non-scaling-stroke; }
+    .fils path.flux-ia { stroke-opacity: 1; stroke-width: 2.5; stroke-dasharray: 26 420; animation: exFil 5s linear calc(var(--l) * -0.9s) infinite var(--jeu); }
+    .ia-poles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+    .ia-poles li { padding-top: 0.4rem; text-align: center; font-size: 0.95rem; line-height: 1.45; color: rgba(255, 255, 255, 0.82); }
+    .ia-poles b { display: block; margin-bottom: 0.35rem; font-family: var(--font-heading); color: var(--color-orange); }
+
+    /* 5. Approche : trois cercles qui se recouvrent */
+    .ex .adaptation { overflow: hidden; background: var(--color-gray-100); }
+    .adaptation-tete { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); align-items: end; }
+    .adaptation-tete p { font-size: 1.06rem; color: var(--color-gray-700); }
+    .cercles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(3rem, 6vw, 5rem) !important; }
+    .cercle { position: relative; display: grid; align-content: center; justify-items: center; aspect-ratio: 1; margin: 0 -1.1rem; padding: 17%; text-align: center; }
+    .cercle::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--fond); mix-blend-mode: multiply; animation: exRespire2 var(--t) ease-in-out infinite alternate var(--jeu); }
+    .cercle:nth-child(1) { --fond: var(--color-white); --t: 9s; }
+    .cercle:nth-child(2) { --fond: var(--color-orange); --t: 11s; margin-top: 3.5rem; margin-bottom: -3.5rem; }
+    .cercle:nth-child(3) { --fond: var(--color-black); --t: 10s; color: rgba(255, 255, 255, 0.82); }
+    .cercle:nth-child(odd)::before { mix-blend-mode: normal; }
+    .cercle .orbite { position: absolute; --e: -1.1rem; --a: 0.55; }
+    .cercle > :not(.orbite) { position: relative; }
+    .cercle b { font-family: var(--font-heading); font-weight: 800; font-size: 2.6rem; line-height: 1; letter-spacing: -0.05em; }
+    .cercle:nth-child(3) :is(b, h3) { color: var(--color-white); }
+    .cercle h3 { margin-top: 0.9rem; font-size: clamp(1.15rem, 1.9vw, 1.5rem); line-height: 1.2; letter-spacing: -0.02em; }
+    .cercle p { margin-top: 0.7rem; max-width: 15.5rem; }
+    .adaptation .container { padding-bottom: 3.5rem; }
+
+    /* 6. Appel final */
+    .ex .final { padding: clamp(6rem, 12vw, 11rem) 0 clamp(9rem, 17vw, 15rem); overflow: hidden; background: var(--color-black); color: rgba(255, 255, 255, 0.8); text-align: center; }
+    .final .halo { left: 50%; bottom: -26rem; margin-left: -22rem; }
+    .final .container { position: relative; }
+    .final h2 { max-width: 16ch; margin: 0 auto; font-size: clamp(2.2rem, 6.6vw, 5.7rem); line-height: 1.03; letter-spacing: -0.045em; color: var(--color-white); }
+    .final p { max-width: 42rem; margin: 2rem auto 0; font-size: 1.1rem; line-height: 1.7; }
+    .final-boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2.5rem; }
+
+    @media (hover: hover) {
+      .apercu a:hover { box-shadow: 0 34px 60px -30px rgba(5, 5, 5, 0.55); }
+      .apercu a:hover .dessin { scale: 1.05; translate: calc(var(--ry, 0deg) / 1deg * -3px) calc(var(--rx, 0deg) / 1deg * 3px); }
+      .apercu a:hover .suite svg { transform: translate(3px, 5px); }
+      .lien:hover { gap: 1rem; }
+      .services-1 li:hover { padding-left: 2.8rem; }
+      .services-1 li:hover::before { width: 1.8rem; }
+      .services-3 li:hover { transform: translateX(14px); }
+      .plan:hover { background: var(--color-orange); color: var(--color-black); }
+      .plan.o:hover { background: var(--color-orange-hover); }
+      .services-5 li:hover::after { transform: none; }
+      .ex .btn:hover { transform: translateY(-3px); box-shadow: 0 16px 34px -14px rgba(245, 163, 21, 0.6); }
     }
 
-    .service-tab-btn .tab-num {
-      font-size: 0.75rem;
-      opacity: 0.7;
-      font-weight: 700;
+    @media (min-width: 992px) { .intro-bas { padding-right: 4.5rem; } }
+    @media (max-width: 1199px) {
+      .p2-corps { grid-template-columns: minmax(0, 1fr) 21rem minmax(0, 1fr); gap: 1.5rem; }
+      .reperes a { font-size: 0.85rem; }
     }
-
-    /* Conteneur des onglets */
-    .service-tab-pane {
-      display: none;
-      animation: fadeIn 0.5s ease;
-    }
-    
-    .service-tab-pane.active {
-      display: block;
-    }
-    
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ===== STYLE POUR L'ONGLET "VUE D'ENSEMBLE" (GRILLE) ===== */
-    .overview-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 24px;
-    }
-
-    .overview-card {
-      background: var(--color-white);
-      border: 1px solid var(--color-gray-200);
-      border-radius: var(--radius-lg);
-      padding: 2rem;
-      transition: all 0.3s ease;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .overview-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 4px;
-      background: var(--color-orange);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.3s ease;
-    }
-
-    .overview-card:hover::before {
-      transform: scaleX(1);
-    }
-
-    .overview-card:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--shadow-lg);
-      border-color: transparent;
-    }
-
-    .overview-num {
-      font-family: var(--font-heading);
-      font-size: 2rem;
-      font-weight: 800;
-      color: rgba(245, 163, 21, 0.2);
-      line-height: 1;
-      margin-bottom: 1rem;
-    }
-
-    .overview-card h3 {
-      font-size: 1.15rem;
-      color: var(--color-black);
-      margin-bottom: 0.75rem;
-    }
-
-    .overview-card p {
-      color: var(--color-gray-500);
-      font-size: 0.9rem;
-      line-height: 1.6;
-      flex: 1;
-      margin-bottom: 1.5rem;
-    }
-
-    .overview-link {
-      color: var(--color-orange);
-      font-weight: 600;
-      font-size: 0.9rem;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      cursor: pointer;
-      background: none;
-      border: none;
-      padding: 0;
-      transition: gap 0.3s ease;
-    }
-
-    .overview-link:hover {
-      gap: 10px;
-      color: var(--color-orange-hover);
-    }
-
-    /* Images des services (pour les onglets individuels) */
-    .service-image-large {
-      width: 100%;
-      height: 400px;
-      object-fit: cover;
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-lg);
-    }
-
-    /* Grille de prestations dans un pôle */
-    .prestation-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 15px;
-      margin-top: 20px;
-    }
-    
-    .prestation-item {
-      background: var(--color-white);
-      border: 1px solid var(--color-gray-200);
-      padding: 15px 20px;
-      border-radius: var(--radius-md);
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--color-gray-700);
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      transition: all 0.3s ease;
-    }
-    
-    .prestation-item:hover {
-      border-color: var(--color-orange);
-      box-shadow: 0 5px 15px rgba(245, 163, 21, 0.1);
-      transform: translateY(-2px);
-    }
-    
-    .prestation-item::before {
-      content: '✓';
-      color: var(--color-orange);
-      font-weight: bold;
-    }
-
-    /* Encadré spécial pour les solutions DH TECH */
-    .dhtech-solution-box {
-      background: linear-gradient(135deg, var(--color-black) 0%, #1a1a1a 100%);
-      color: var(--color-white);
-      padding: 2.5rem;
-      border-radius: var(--radius-lg);
-      margin-top: 2rem;
-      border-left: 4px solid var(--color-orange);
-    }
-
-    .dhtech-solution-box h4 {
-      color: var(--color-orange);
-      font-size: 1.2rem;
-      margin-bottom: 0.5rem;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .dhtech-solution-box h4::before {
-      content: '●';
-      font-size: 0.8rem;
-    }
-    
-    .dhtech-solution-box p {
-      color: rgba(255, 255, 255, 0.7);
-      font-size: 0.95rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .dhtech-solution-box ul {
-      list-style: none;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 10px;
-    }
-
-    .dhtech-solution-box ul li {
-      color: rgba(255, 255, 255, 0.9);
-      font-size: 0.9rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .dhtech-solution-box ul li::before {
-      content: '→';
-      color: var(--color-orange);
-    }
-
-    /* Section Solutions Intégrées */
-    .solutions-section {
-      background: var(--color-gray-100);
-    }
-
-    .solution-card {
-      background: var(--color-white);
-      border-radius: var(--radius-lg);
-      padding: 2rem;
-      height: 100%;
-      border: 1px solid var(--color-gray-200);
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .solution-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: var(--color-orange);
-    }
-
-    .solution-card:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--shadow-lg);
-      border-color: var(--color-orange);
-    }
-
-    .solution-card h3 {
-      color: var(--color-black);
-      font-size: 1.25rem;
-      margin-bottom: 1rem;
-    }
-
-    .solution-card p {
-      color: var(--color-gray-500);
-      font-size: 0.95rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .solution-card ul {
-      list-style: none;
-      padding: 0;
-    }
-
-    .solution-card ul li {
-      font-size: 0.9rem;
-      color: var(--color-gray-700);
-      margin-bottom: 0.5rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .solution-card ul li::before {
-      content: '✓';
-      color: var(--color-orange);
-      font-weight: bold;
-    }
-
-    /* Responsive */
     @media (max-width: 991px) {
-      .service-image-large {
-        height: 300px;
-        margin-bottom: 2rem;
-      }
-      .services-tabs {
-        justify-content: flex-start;
-        overflow-x: auto;
-        padding-bottom: 10px;
-        flex-wrap: nowrap;
-        -webkit-overflow-scrolling: touch;
-      }
-      .service-tab-btn {
-        white-space: nowrap;
+      .ex .intro { min-height: min(100svh, 50rem); }
+      .apercu:nth-child(n) { grid-column: span 6; margin-top: 0; }
+      .apercu:nth-child(1), .apercu:nth-child(4), .apercu:nth-child(5) { grid-column: 1 / -1; }
+      .apercu-5 p { max-width: 16rem; }
+      .apercu-5 .dessin { width: 58%; }
+      .apercu:nth-child(n) a { min-height: 27rem; }
+      .apercu:nth-child(5) a { min-height: 22rem; }
+      .reperes a { justify-content: center; padding: 0.8rem 0 0.9rem; }
+      .reperes a span + span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .deux, .p3 .deux, .p5-tete, .ia-haut, .adaptation-tete { grid-template-columns: minmax(0, 1fr); }
+      .atelier { order: 2; height: 30rem; }
+      .p2-corps { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 2rem; margin-top: 1rem; }
+      .garde { grid-column: 1 / -1; grid-row: 1; width: min(100%, 26rem); margin: 0 auto 1rem; }
+      .services-2:first-child { text-align: left; }
+      .mur { position: relative; width: auto; height: 24rem; margin: calc(clamp(5rem, 9vw, 8.5rem) * -1) -1.25rem 0; overflow: hidden; }
+      .mur-cadre { inset: -4rem -3rem; }
+      .cerveau { width: min(100%, 30rem); margin: -1rem auto; }
+      .ia-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .montage ul { grid-template-columns: minmax(0, 1fr); }
+      .plan:nth-child(n) { grid-column: 1; margin-left: calc(var(--m) * 1%); margin-right: calc(var(--f) * 1%); min-height: 3.6rem; }
+      .cercles { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+      .cercle:nth-child(n) { width: min(100%, 25rem); margin: 0 0 -1.6rem; padding: 3.5rem; }
+      .p2-corps { align-items: start; }
+      .cercle:nth-child(1) { transform: translateX(-12%); } .cercle:nth-child(3) { transform: translateX(12%); }
+      .cercle .orbite { --e: -0.6rem; }
+    }
+    @media (max-width: 767px) {
+      .halo { width: 30rem; height: 30rem; }
+      .apercu:nth-child(n) { grid-column: 1 / -1; }
+      .apercu:nth-child(n) a { min-height: 25rem; }
+      .apercu:nth-child(n) .dessin { width: 78%; height: 52%; }
+      .intro-bas .btn { flex: 1; }
+      .intro-actions { width: 100%; }
+      .bouton-pause { order: -1; }
+      .atelier { height: 23rem; }
+      .atelier::before { inset: 4% -10% 4% 10%; }
+      .fen-code li { height: 1.12rem; } .fen-code b { height: 6px; }
+      .p2-corps { grid-template-columns: minmax(0, 1fr); }
+      .mur { height: 19rem; }
+      .viseur { inset: 1.25rem; }
+      .plan:nth-child(n) { margin-left: 0; margin-right: 0; }
+      .flux { height: 11rem; }
+      .postes { gap: 0.7rem; } .poste { border-radius: 12px; box-shadow: 0 0 0 5px var(--color-white); height: calc(var(--h) * 0.72); }
+      .poste svg { width: 68%; }
+      .services-5 { grid-template-columns: minmax(0, 1fr); }
+      .ex .services-5 li { padding: 1.1rem 0; border-left: 0; }
+      .ia-liste { grid-template-columns: minmax(0, 1fr); }
+      .fils { display: none; }
+      .ia-poles { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 2.5rem !important; }
+      .ia-poles li { display: flex; gap: 1rem; padding: 0.7rem 0; text-align: left; border-top: 1px dashed rgba(245, 163, 21, 0.4); }
+      .ia-poles b { margin: 0; }
+      .cercle:nth-child(n) { transform: none; }
+      .final-boutons .btn { width: 100%; }
+    }
+
+    /* ===== APPARITIONS (même principe que l'accueil et À propos) ===== */
+    .a { opacity: 0; }
+    .a.vu { animation: var(--effet) var(--duree, 1.05s) cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) both; }
+    .a-monte { --effet: exMonte; }
+    .a-titre { --effet: exTitre; --duree: 1.25s; }
+    .a-fondu { --effet: exFondu; --duree: 1.5s; }
+    .a-gauche { --effet: exGauche; }
+    .a-droite { --effet: exDroite; }
+    .a-carte { --effet: exCarte; --duree: 1.3s; }
+    .a-rideau { --effet: exRideau; --duree: 1.5s; }
+    .a-clip { --effet: exClip; --duree: 1.1s; }
+    @keyframes exMonte { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+    @keyframes exTitre { from { opacity: 0; clip-path: inset(-5% -2% 100% -2%); transform: translateY(40%); } to { opacity: 1; clip-path: inset(-5% -2% -20% -2%); transform: none; } }
+    @keyframes exFondu { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes exGauche { from { opacity: 0; transform: translateX(-44px); } to { opacity: 1; transform: none; } }
+    @keyframes exDroite { from { opacity: 0; transform: translateX(44px); } to { opacity: 1; transform: none; } }
+    @keyframes exCarte { from { opacity: 0; transform: translateY(70px) scale(0.95); } to { opacity: 1; transform: none; } }
+    @keyframes exRideau { from { opacity: 1; clip-path: inset(50% 0 50% 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+    @keyframes exClip { from { opacity: 1; clip-path: inset(0 100% 0 0 round 8px); } to { opacity: 1; clip-path: inset(0 0 0 0 round 8px); } }
+    @keyframes exMot { from { transform: translateY(115%); } }
+
+    /* ===== MOUVEMENTS CONTINUS ===== */
+    @keyframes exHalo { from { transform: translate(0, 0) scale(1); opacity: 0.7; } to { transform: translate(-7rem, 5rem) scale(1.22); opacity: 1; } }
+    @keyframes exReflet { 0%, 55% { transform: translateX(-100%); } 85%, 100% { transform: translateX(100%); } }
+    @keyframes exFlotte { from { transform: translateY(-9px); } to { transform: translateY(11px); } }
+    @keyframes exTourne { to { transform: rotate(1turn); } }
+    @keyframes exRespire { from { opacity: 0.4; } to { opacity: 1; } }
+    @keyframes exRespire2 { from { transform: scale(0.97); } to { transform: scale(1.025); } }
+    @keyframes exFrappe { 0% { transform: scaleX(0); opacity: 0; } 9%, 66% { transform: none; opacity: 1; } 74%, 100% { transform: none; opacity: 0; } }
+    @keyframes exBarre { from { transform: scaleY(0.55); } to { transform: none; } }
+    @keyframes exParcours { 0% { opacity: 0; transform: translateX(-60%); } 18% { opacity: 1; } 36%, 100% { opacity: 0; transform: translateX(60%); } }
+    @keyframes exBalayage { from { transform: translateY(-100%); } to { transform: translateY(12%); } }
+    @keyframes exDefile { to { transform: translateY(-50%); } }
+    @keyframes exCamera { from { transform: scale(1.03); } to { transform: scale(1.16) translate(-2%, -1.5%); } }
+    @keyframes exLecture { from { transform: translateX(0); } to { transform: translateX(100%); } }
+    @keyframes exOnde { 0% { transform: scale(0.4); opacity: 0.9; } 55%, 100% { transform: scale(1.5); opacity: 0; } }
+    @keyframes exFil { from { stroke-dashoffset: 446; } to { stroke-dashoffset: 0; } }
+
+    /* Parallaxe légère au défilement (navigateurs compatibles) */
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) and (min-width: 992px) {
+        .ex .pole { view-timeline: --pole block; }
+        .garde, .fen-graphe-plan { animation: exPlan linear both; animation-timeline: --pole; }
       }
     }
+    @keyframes exPlan { from { translate: 0 40px; } to { translate: 0 -40px; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ex *, .ex *::before, .ex *::after { animation: none !important; transition: none !important; }
+      .apercu a { transform: none !important; }
+      .bouton-pause { display: none; }
+    }
+    @media print { .a { opacity: 1; } }
   </style>
 </head>
 <body>
@@ -397,447 +446,236 @@
     </div>
   </header>
 
-  <!-- ===== PAGE HERO ===== -->
-  <section class="page-hero">
-    <div class="container">
-      <div class="breadcrumb">
-        <a href="../index.html">Accueil</a>
-        <span>/</span>
-        <span>Services</span>
+  <main class="ex">
+    <!-- ===== 1. INTRODUCTION ===== -->
+    <section class="intro" id="introduction">
+      <span class="halo" aria-hidden="true"></span><span class="halo" aria-hidden="true"></span>
+      <canvas class="fond" id="fils-intro" aria-hidden="true"></canvas>
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+          <a href="../index.html">Accueil</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Nos expertises</span>
+        </nav>
+        <h1><span class="mot"><span style="--n:0">Nos</span></span> <span class="mot"><span style="--n:1">expertises</span></span> <span class="mot"><span style="--n:2">au</span></span> <span class="mot"><span style="--n:3">service</span></span> <span class="mot"><span style="--n:4">de</span></span> <span class="mot"><span style="--n:5">votre</span></span> <span class="mot"><span style="--n:6">évolution</span></span> <span class="mot"><span style="--n:7">numérique.</span></span></h1>
+        <div class="intro-bas">
+          <p>De la conception de solutions logicielles à la sécurité numérique, en passant par la communication, la production audiovisuelle et la digitalisation des activités, DH TECH AGENCY mobilise différentes expertises pour accompagner les organisations dans leurs projets numériques.</p>
+          <div class="intro-actions">
+            <a href="#poles" class="btn btn-primary btn-lg">Découvrir les cinq pôles</a>
+            <button class="bouton-pause" type="button" aria-pressed="false" aria-label="Mettre les animations en pause"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pause" d="M7 5h3.500v14H7zM13.5 5H17v14h-3.500z" /><path class="lecture" d="M8 5l11 7-11 7z" /></svg></button>
+          </div>
+        </div>
       </div>
-      <span class="eyebrow">Nos expertises</span>
-      <h1>7 Pôles pour votre transformation</h1>
-      <p>De la stratégie à l'automatisation, découvrez comment nous structurons nos solutions pour répondre à tous vos besoins numériques.</p>
+    </section>
+
+    <!-- ===== 2. LES CINQ PÔLES ===== -->
+    <section class="poles" id="poles" aria-labelledby="poles-titre">
+      <div class="container">
+        <h2 class="apercus-tete" id="poles-titre">Nos cinq pôles d'expertise</h2>
+        <ol class="apercus">
+          <li class="apercu apercu-1">
+            <a href="#pole-1">
+              <span class="apercu-num">01</span>
+              <svg class="dessin" viewBox="0 0 500 300" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><g class="flotte" style="--t:8s"><rect x="70" y="40" width="300" height="200" rx="12" fill="#191714" stroke="rgba(255,255,255,0.16)" /><circle cx="92" cy="62" r="5" fill="#f5a315" /><circle cx="110" cy="62" r="5" fill="rgba(255,255,255,0.22)" /><circle cx="128" cy="62" r="5" fill="rgba(255,255,255,0.22)" /><g stroke-linecap="round"><path d="M96 92h60" stroke="#f5a315" stroke-width="7" /><path d="M168 92h90" stroke="rgba(255,255,255,0.22)" stroke-width="7" /><path d="M116 116h120" stroke="rgba(255,255,255,0.22)" stroke-width="7" /><path d="M116 140h46" stroke="#fff" stroke-width="7" /><path d="M174 140h70" stroke="rgba(255,255,255,0.22)" stroke-width="7" /><path d="M136 164h96" stroke="rgba(255,255,255,0.22)" stroke-width="7" /><path d="M116 188h72" stroke="#f5a315" stroke-width="7" /><path d="M96 212h40" stroke="rgba(255,255,255,0.22)" stroke-width="7" /></g></g><g class="flotte" style="--t:11s;--r:-4s"><rect x="280" y="140" width="200" height="140" rx="12" fill="#fff" /><rect x="296" y="158" width="168" height="44" rx="6" fill="#050505" /><rect x="296" y="212" width="78" height="52" rx="6" fill="#e9e9e9" /><rect x="384" y="212" width="80" height="52" rx="6" fill="#f5a315" /></g></svg>
+              <h3>Solutions logicielles &amp; transformation numérique</h3>
+              <p>Conception de sites web, applications, logiciels métier et plateformes numériques.</p>
+              <span class="suite">Découvrir ce pôle<svg class="trait" style="stroke-width:2.2" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg></span>
+            </a>
+          </li>
+          <li class="apercu apercu-2">
+            <a href="#pole-2">
+              <span class="apercu-num">02</span>
+              <svg class="dessin" viewBox="0 0 500 300" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><g fill="none" stroke="#050505"><g class="tourne"><circle cx="300" cy="150" r="128" stroke-opacity="0.35" stroke-dasharray="3 12" stroke-width="2" /><circle cx="428" cy="150" r="7" fill="#f5a315" stroke="none" /></g><circle cx="300" cy="150" r="98" stroke-opacity="0.18" /><path transform="translate(230 78) scale(0.7)" d="M100 14L176 42V98C176 146 143 178 100 192 57 178 24 146 24 98V42z" fill="#050505" stroke="none" /><path d="M272 146l20 20 38-42" stroke="#f5a315" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></g></svg>
+              <h3>Cybersécurité &amp; confiance numérique</h3>
+              <p>Évaluation de la sécurité, tests d'intrusion autorisés, sécurisation et sensibilisation.</p>
+              <span class="suite">Découvrir ce pôle<svg class="trait" style="stroke-width:2.2" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg></span>
+            </a>
+          </li>
+          <li class="apercu apercu-3">
+            <a href="#pole-3">
+              <span class="apercu-num">03</span>
+              <svg class="dessin" viewBox="0 0 500 300" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><g class="flotte" style="--t:9s"><path d="M210 60h170a30 30 0 0 1 30 30v84a30 30 0 0 1-30 30h-96l-44 38v-38h-30a30 30 0 0 1-30-30V90a30 30 0 0 1 30-30z" fill="#050505" /><path d="M296 168c-60-36-34-76 0-46 34-30 60 10 0 46z" fill="#f5a315" /></g><g class="flotte" style="--t:12s;--r:-5s"><circle cx="440" cy="196" r="62" fill="#fff" /><path d="M412 214l20-26 16 14 24-32" fill="none" stroke="#050505" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /></g><circle class="respire" cx="150" cy="226" r="14" fill="#fff" /></svg>
+              <h3>Communication &amp; marketing numérique</h3>
+              <p>Stratégie de communication, présence numérique, community management et campagnes publicitaires.</p>
+              <span class="suite">Découvrir ce pôle<svg class="trait" style="stroke-width:2.2" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg></span>
+            </a>
+          </li>
+          <li class="apercu apercu-4">
+            <a href="#pole-4">
+              <span class="apercu-num">04</span>
+              <svg class="dessin" viewBox="0 0 500 300" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><g class="flotte" style="--t:10s"><rect x="110" y="46" width="360" height="154" rx="10" fill="#1c1915" stroke="rgba(255,255,255,0.2)" /><circle cx="290" cy="123" r="40" fill="#f5a315" /><path d="M278 103l34 20-34 20z" fill="#050505" /></g><g><rect x="110" y="222" width="150" height="20" rx="5" fill="#f5a315" /><rect x="266" y="222" width="94" height="20" rx="5" fill="#fff" /><rect x="366" y="222" width="104" height="20" rx="5" fill="#4a4436" /><rect x="150" y="250" width="180" height="20" rx="5" fill="#4a4436" /><rect x="336" y="250" width="134" height="20" rx="5" fill="#f5a315" /></g></svg>
+              <h3>Production audiovisuelle &amp; création de contenus</h3>
+              <p>Spots publicitaires, vidéos promotionnelles, montage, motion design et créations graphiques.</p>
+              <span class="suite">Découvrir ce pôle<svg class="trait" style="stroke-width:2.2" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg></span>
+            </a>
+          </li>
+          <li class="apercu apercu-5">
+            <a href="#pole-5">
+              <span class="apercu-num">05</span>
+              <svg class="dessin" viewBox="0 0 600 300" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><g fill="none" stroke="#050505" stroke-opacity="0.3" stroke-width="2"><path d="M0 160H620" stroke-dasharray="4 10" /></g><g class="flotte" style="--t:9s"><rect x="60" y="100" width="110" height="120" rx="16" fill="#050505" /><path d="M88 142h12l10 40h34l10-28H106" fill="none" stroke="#f5a315" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g><g class="flotte" style="--t:11s;--r:-3s"><rect x="230" y="70" width="150" height="170" rx="16" fill="#f5a315" /><path d="M262 206v-40M294 206v-72M326 206v-52M352 206v-96" stroke="#050505" stroke-width="15" /></g><g class="flotte" style="--t:10s;--r:-6s"><rect x="440" y="104" width="116" height="116" rx="16" fill="#fff" /><path d="M472 162l18 18 34-40" fill="none" stroke="#050505" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /></g></svg>
+              <h3>Digitalisation du commerce &amp; des opérations</h3>
+              <p>Solutions de gestion commerciale, ventes, stocks, commandes et relation client.</p>
+              <span class="suite">Découvrir ce pôle<svg class="trait" style="stroke-width:2.2" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg></span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== 3. LES PÔLES EN DÉTAIL ===== -->
+    <div class="poles-detail">
+      <nav class="reperes" aria-label="Les cinq pôles en détail">
+        <ol class="container">
+          <li><a href="#pole-1"><span>01</span><span>Logiciels</span></a></li>
+          <li><a href="#pole-2"><span>02</span><span>Cybersécurité</span></a></li>
+          <li><a href="#pole-3"><span>03</span><span>Communication</span></a></li>
+          <li><a href="#pole-4"><span>04</span><span>Audiovisuel</span></a></li>
+          <li><a href="#pole-5"><span>05</span><span>Commerce</span></a></li>
+        </ol>
+      </nav>
+
+      <article class="pole p1" id="pole-1" aria-labelledby="pole-1-titre">
+        <div class="container deux">
+          <div>
+            <span class="pole-n">01</span>
+            <h2 id="pole-1-titre">Solutions logicielles &amp; transformation numérique</h2>
+            <p class="pole-texte">Nous accompagnons les organisations dans la conception et la mise en place de solutions numériques adaptées à leurs besoins opérationnels, à leurs objectifs et à leur évolution.</p>
+            <ul class="services-1" aria-label="Services du pôle 01"><li style="--l:0">Développement de sites web professionnels</li><li style="--l:1">Conception d'applications web et mobiles</li><li style="--l:2">Développement de logiciels de gestion</li><li style="--l:3">Création de plateformes numériques</li><li style="--l:4">Conception de solutions métiers</li><li style="--l:5">Conseil et accompagnement en transformation numérique</li><li style="--l:6">Optimisation de la présence et des outils numériques</li></ul>
+            <a class="lien" href="services/creation-site-web.html">Voir la création de sites web<svg class="trait" style="stroke-width:2.2" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+          </div>
+          <div class="atelier" aria-hidden="true">
+            <div class="atelier-3d">
+              <div class="fen fen-code flotte" style="--t:10s"><div class="fen-barre"><i></i><i></i><i></i></div><ol><li style="--l:0;--i:0"><b class="o" style="--w:22%"></b><b class="" style="--w:30%"></b></li><li style="--l:1;--i:1"><b class="" style="--w:18%"></b><b class="c" style="--w:34%"></b></li><li style="--l:2;--i:1"><b class="c" style="--w:14%"></b><b class="" style="--w:44%"></b></li><li style="--l:3;--i:2"><b class="o" style="--w:26%"></b><b class="" style="--w:20%"></b></li><li style="--l:4;--i:2"><b class="" style="--w:52%"></b></li><li style="--l:5;--i:3"><b class="c" style="--w:20%"></b><b class="" style="--w:26%"></b></li><li style="--l:6;--i:2"><b class="o" style="--w:16%"></b></li><li style="--l:7;--i:1"><b class="" style="--w:38%"></b><b class="c" style="--w:16%"></b></li><li style="--l:8;--i:0"><b class="o" style="--w:12%"></b></li></ol></div>
+              <div class="fen fen-page flotte" style="--t:13s;--r:-5s"><div class="fen-barre"><i></i><i></i><i></i></div><div><u></u><u></u><u></u></div></div>
+              <div class="fen fen-graphe flotte" style="--t:11s;--r:-3s"><div class="barres"><i style="--h:46%;--t:5s;--r:-1s"></i><i style="--h:72%;--t:6s;--r:-3s"></i><i style="--h:58%;--t:4.6s;--r:-2s"></i><i style="--h:88%;--t:7s;--r:-5s"></i><i style="--h:100%;--t:5.4s;--r:-4s"></i></div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="pole p2" id="pole-2" aria-labelledby="pole-2-titre">
+        <div class="container">
+          <div class="p2-tete">
+            <span class="pole-n">02</span>
+            <h2 id="pole-2-titre">Cybersécurité &amp; confiance numérique</h2>
+            <p class="pole-texte">Nous contribuons au renforcement de la sécurité des environnements numériques en aidant les organisations à mieux comprendre leurs risques et à protéger leurs ressources numériques.</p>
+          </div>
+          <div class="p2-corps">
+            <ul class="services-2" aria-label="Services du pôle 02"><li style="--l:0">Audit de sécurité web</li><li style="--l:1">Analyse des vulnérabilités</li><li style="--l:2">Tests d'intrusion dans un cadre autorisé</li><li style="--l:3">Évaluation de la sécurité des applications web</li></ul>
+            <div class="garde" aria-hidden="true">
+              <span class="orbite pointille tourne" style="--e:0;--t:70s"></span>
+              <span class="orbite tourne" style="--e:12%;--a:0.45;--t:38s"></span>
+              <span class="radar tourne" style="--t:9s"></span>
+              <div class="bouclier"><svg viewBox="0 0 200 206"><path d="M100 14L176 42V98C176 146 143 178 100 192 57 178 24 146 24 98V42z" fill="#14110b" stroke="#f5a315" stroke-width="2.5" /><path d="M100 40L152 59V99C152 133 130 156 100 167 70 156 48 133 48 99V59z" fill="none" stroke="#f5a315" stroke-opacity="0.4" /><path d="M72 104l20 20 38-44" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+              <span class="balayage"></span>
+            </div>
+            <ul class="services-2" aria-label="Services du pôle 02"><li style="--l:4">Recommandations de sécurisation</li><li style="--l:5">Sensibilisation aux bonnes pratiques de sécurité numérique</li><li style="--l:6">Accompagnement en sécurité des sites et plateformes</li></ul>
+          </div>
+          <p class="p2-lien"><a class="lien" href="contact.html">Parler de votre sécurité numérique<svg class="trait" style="stroke-width:2.2" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a></p>
+        </div>
+      </article>
+
+      <article class="pole p3 sur-orange" id="pole-3" aria-labelledby="pole-3-titre">
+        <div class="mur" aria-hidden="true"><div class="mur-cadre"><div class="defile" style="--t:46s"><div class="tuile " style="--h:13rem"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet"><path d="M100 150C20 100 56 44 100 84c44-40 80 16 0 66z" fill="currentColor" /></svg></div><div class="tuile b" style="--h:19rem"><img src="../assets/hero/hero-strategie-m.webp" width="800" height="533" loading="lazy" decoding="async" alt="" /></div><div class="tuile b" style="--h:12rem"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet"><path d="M26 150C62 144 74 104 102 108S144 74 174 44" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" /><circle cx="174" cy="44" r="12" fill="currentColor" /></svg></div><div class="tuile " style="--h:13rem"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet"><path d="M100 150C20 100 56 44 100 84c44-40 80 16 0 66z" fill="currentColor" /></svg></div><div class="tuile b" style="--h:19rem"><img src="../assets/hero/hero-strategie-m.webp" width="800" height="533" loading="lazy" decoding="async" alt="" /></div><div class="tuile b" style="--h:12rem"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet"><path d="M26 150C62 144 74 104 102 108S144 74 174 44" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" /><circle cx="174" cy="44" r="12" fill="currentColor" /></svg></div></div><div class="defile" style="--t:56s"><div class="tuile b" style="--h:17rem"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet"><path d="M44 52h112a16 16 0 0 1 16 16v48a16 16 0 0 1-16 16H96l-30 26v-26H44a16 16 0 0 1-16-16V68a16 16 0 0 1 16-16z" fill="currentColor" /><g fill="#f5a315"><circle cx="70" cy="92" r="8" /><circle cx="100" cy="92" r="8" /><circle cx="130" cy="92" r="8" /></g></svg></div><div class="tuile " style="--h:12rem"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet"><path d="M52 82v38h24l60 34V46L76 82z" fill="currentColor" /><path d="M152 76a34 34 0 0 1 0 48" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" /></svg></div><div class="tuile c" style="--h:16rem"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet"><circle cx="72" cy="78" r="46" fill="currentColor" /><rect x="98" y="86" width="76" height="76" rx="8" fill="#f5a315" /></svg></div><div class="tuile b" style="--h:17rem"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet"><path d="M44 52h112a16 16 0 0 1 16 16v48a16 16 0 0 1-16 16H96l-30 26v-26H44a16 16 0 0 1-16-16V68a16 16 0 0 1 16-16z" fill="currentColor" /><g fill="#f5a315"><circle cx="70" cy="92" r="8" /><circle cx="100" cy="92" r="8" /><circle cx="130" cy="92" r="8" /></g></svg></div><div class="tuile " style="--h:12rem"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet"><path d="M52 82v38h24l60 34V46L76 82z" fill="currentColor" /><path d="M152 76a34 34 0 0 1 0 48" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" /></svg></div><div class="tuile c" style="--h:16rem"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet"><circle cx="72" cy="78" r="46" fill="currentColor" /><rect x="98" y="86" width="76" height="76" rx="8" fill="#f5a315" /></svg></div></div><div class="defile" style="--t:50s"><div class="tuile c" style="--h:12rem"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet"><circle cx="100" cy="100" r="26" fill="none" stroke="currentColor" stroke-width="11" /><path d="M126 74v36c0 26 34 20 34-12a60 60 0 1 0-24 50" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" /></svg></div><div class="tuile " style="--h:20rem"><img src="../assets/accueil/formation.webp" width="800" height="533" loading="lazy" decoding="async" alt="" /></div><div class="tuile b" style="--h:13rem"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet"><path d="M100 150C20 100 56 44 100 84c44-40 80 16 0 66z" fill="currentColor" /></svg></div><div class="tuile c" style="--h:12rem"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet"><circle cx="100" cy="100" r="26" fill="none" stroke="currentColor" stroke-width="11" /><path d="M126 74v36c0 26 34 20 34-12a60 60 0 1 0-24 50" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" /></svg></div><div class="tuile " style="--h:20rem"><img src="../assets/accueil/formation.webp" width="800" height="533" loading="lazy" decoding="async" alt="" /></div><div class="tuile b" style="--h:13rem"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet"><path d="M100 150C20 100 56 44 100 84c44-40 80 16 0 66z" fill="currentColor" /></svg></div></div></div></div>
+        <div class="container deux">
+          <div class="p3-vide"></div>
+          <div>
+            <span class="pole-n">03</span>
+            <h2 id="pole-3-titre">Communication &amp; marketing numérique</h2>
+            <p class="pole-texte">Nous accompagnons les organisations dans le développement de leur visibilité, la structuration de leur communication et la valorisation de leurs activités sur les plateformes numériques.</p>
+            <ul class="services-3" aria-label="Services du pôle 03"><li style="--l:0">Stratégie de communication numérique</li><li style="--l:1">Gestion des réseaux sociaux</li><li style="--l:2">Community management</li><li style="--l:3">Marketing numérique</li><li style="--l:4">Conception et gestion de campagnes publicitaires</li><li style="--l:5">Création de contenus de communication</li><li style="--l:6">Accompagnement en visibilité numérique</li></ul>
+            <a class="lien" href="services/marketing-digital.html">Voir le marketing digital<svg class="trait" style="stroke-width:2.2" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pole p4" id="pole-4" aria-labelledby="pole-4-titre">
+        <div class="ecran">
+          <img src="../assets/hero/hero-visibilite.webp" width="1280" height="853" loading="lazy" decoding="async" alt="Créatrice de contenu qui se filme avec un téléphone et un anneau lumineux" />
+          <span class="viseur" aria-hidden="true"></span>
+          <div class="container">
+            <span class="pole-n">04</span>
+            <h2 id="pole-4-titre">Production audiovisuelle &amp; création de contenus</h2>
+          </div>
+        </div>
+        <div class="container">
+          <div class="p4-texte">
+            <p class="pole-texte">Nous concevons des contenus visuels et audiovisuels destinés à valoriser les marques, les produits, les services et les activités des organisations.</p>
+            <a class="lien" href="services/graphisme-video.html">Voir la création graphique et vidéo<svg class="trait" style="stroke-width:2.2" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+          </div>
+          <div class="montage">
+            <ul aria-label="Services du pôle 04"><li class="plan o" style="--c:1 / 11;--m:0;--f:18">Production de spots publicitaires vidéo</li><li class="plan " style="--c:12 / 19;--m:34;--f:0">Montage vidéo</li><li class="plan " style="--c:4 / 15;--m:12;--f:6">Création de vidéos promotionnelles</li><li class="plan b" style="--c:16 / 25;--m:0;--f:30">Conception graphique</li><li class="plan " style="--c:1 / 10;--m:6;--f:14">Création de visuels publicitaires</li><li class="plan o" style="--c:11 / 24;--m:22;--f:0">Création de supports de communication</li><li class="plan " style="--c:6 / 25;--m:0;--f:0">Adaptation des contenus aux différents formats numériques</li></ul>
+            <span class="tete-lecture" aria-hidden="true"></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="pole p5" id="pole-5" aria-labelledby="pole-5-titre">
+        <div class="container p5-tete">
+          <div>
+            <span class="pole-n">05</span>
+            <h2 id="pole-5-titre">Digitalisation du commerce &amp; des opérations</h2>
+          </div>
+          <p class="pole-texte">Nous aidons les organisations à mieux exploiter les outils numériques pour structurer leurs activités commerciales, améliorer le suivi de leurs opérations et faciliter leur gestion quotidienne.</p>
+        </div>
+        <div class="flux" aria-hidden="true">
+          <span class="voie"><i class="colis" style="--t:22s"></i><i class="colis" style="--t:22s;--r:-7s"></i><i class="colis" style="--t:22s;--r:-15s"></i></span>
+          <span class="voie"><i class="colis" style="--t:28s"></i><i class="colis" style="--t:28s;--r:-9s"></i><i class="colis" style="--t:28s;--r:-19s"></i></span>
+          <div class="postes"><div class="poste flotte" style="--h:9rem;--t:8s;--r:-1s"><svg class="trait" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10h6l5 22h20l5-15H14" /><circle cx="20" cy="39" r="2.5" /><circle cx="34" cy="39" r="2.5" /></svg></div><div class="poste flotte" style="--h:12.5rem;--t:10s;--r:-4s"><svg class="trait" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l17 9v20l-17 9-17-9V14zM7 14l17 9 17-9M24 23v20" /></svg></div><div class="poste flotte" style="--h:16rem;--t:9s;--r:-2s"><svg class="trait" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42h36M12 36V24M20 36V14M28 36V20M36 36V8" /></svg></div><div class="poste flotte" style="--h:12.5rem;--t:11s;--r:-6s"><svg class="trait" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 5h26v38l-5-4-4 4-4-4-4 4-4-4-5 4zM17 15h14M17 23h14" /></svg></div><div class="poste flotte" style="--h:9rem;--t:8.5s;--r:-3s"><svg class="trait" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="16" r="8" /><path d="M8 42c2-11 8-15 16-15s14 4 16 15" /></svg></div></div>
+        </div>
+        <div class="container">
+          <ul class="services-5" aria-label="Services du pôle 05"><li style="--l:0">Solutions de gestion commerciale</li><li style="--l:1">Outils numériques de suivi des activités</li><li style="--l:2">Digitalisation des opérations</li><li style="--l:3">Solutions adaptées aux besoins des commerces</li><li style="--l:4">Outils de gestion et de suivi des opérations</li><li style="--l:5">Accompagnement à l'adoption des solutions numériques</li></ul>
+          <p class="p5-lien"><a class="lien" href="contact.html">Parler de vos opérations<svg class="trait" style="stroke-width:2.2" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a></p>
+        </div>
+      </article>
     </div>
-  </section>
 
-  <!-- ===== CONTENU PRINCIPAL ===== -->
-  <main class="py-5">
-    <div class="container">
-      
-      <!-- Boutons d'onglets -->
-      <div class="services-tabs" id="servicesTabs">
-        <!-- NOUVEL ONGLET "TOUS" -->
-        <button class="service-tab-btn active" data-target="vue-ensemble">
-          <span class="tab-num">🌟</span> Tous les pôles
-        </button>
-        <button class="service-tab-btn" data-target="pole1">
-          <span class="tab-num">01</span> Stratégie & Com.
-        </button>
-        <button class="service-tab-btn" data-target="pole2">
-          <span class="tab-num">02</span> Création & Audiovisuel
-        </button>
-        <button class="service-tab-btn" data-target="pole3">
-          <span class="tab-num">03</span> Développement Web
-        </button>
-        <button class="service-tab-btn" data-target="pole4">
-          <span class="tab-num">04</span> Automatisation
-        </button>
-        <button class="service-tab-btn" data-target="pole5">
-          <span class="tab-num">05</span> Intelligence Artificielle
-        </button>
-        <button class="service-tab-btn" data-target="pole6">
-          <span class="tab-num">06</span> Maintenance
-        </button>
-        <button class="service-tab-btn" data-target="pole7">
-          <span class="tab-num">07</span> Formation & Rédaction
-        </button>
+    <!-- ===== 4. INTELLIGENCE ARTIFICIELLE (transversale) ===== -->
+    <section class="ia" id="intelligence-artificielle" aria-labelledby="ia-titre">
+      <span class="halo" aria-hidden="true"></span><span class="halo" aria-hidden="true"></span>
+      <div class="container">
+        <div class="ia-haut">
+          <div>
+            <h2 id="ia-titre">L'intelligence artificielle au service de vos ambitions.</h2>
+            <p>L'intelligence artificielle ouvre de nouvelles perspectives pour les entreprises et les organisations. DH TECH AGENCY accompagne leur découverte et leur adoption à travers des outils, des assistants et des solutions intelligentes adaptés à leurs besoins.</p>
+          </div>
+          <div class="cerveau" aria-hidden="true"><canvas class="fond" id="reseau-ia"></canvas></div>
+        </div>
+        <ul class="ia-liste"><li style="--l:0">Conseil et accompagnement dans l'adoption de l'IA</li><li style="--l:1">Intégration d'outils d'intelligence artificielle</li><li style="--l:2">Conception et utilisation d'agents IA</li><li style="--l:3">Assistants intelligents</li><li style="--l:4">Chatbots et solutions conversationnelles</li><li style="--l:5">Accompagnement à l'utilisation des outils IA</li></ul>
+        <div class="fils" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 0C50 60 10 40 10 100" /><path d="M50 0C50 60 30 40 30 100" /><path d="M50 0C50 60 50 40 50 100" /><path d="M50 0C50 60 70 40 70 100" /><path d="M50 0C50 60 90 40 90 100" /><path class="flux-ia" style="--l:0" d="M50 0C50 60 10 40 10 100" /><path class="flux-ia" style="--l:1" d="M50 0C50 60 30 40 30 100" /><path class="flux-ia" style="--l:2" d="M50 0C50 60 50 40 50 100" /><path class="flux-ia" style="--l:3" d="M50 0C50 60 70 40 70 100" /><path class="flux-ia" style="--l:4" d="M50 0C50 60 90 40 90 100" /></svg></div>
+        <ul class="ia-poles" aria-label="Une expertise transversale qui enrichit les cinq pôles"><li><b>01</b><span>Solutions logicielles &amp; transformation numérique</span></li><li><b>02</b><span>Cybersécurité &amp; confiance numérique</span></li><li><b>03</b><span>Communication &amp; marketing numérique</span></li><li><b>04</b><span>Production audiovisuelle &amp; création de contenus</span></li><li><b>05</b><span>Digitalisation du commerce &amp; des opérations</span></li></ul>
       </div>
+    </section>
 
-      <!-- Contenu des onglets -->
-      <div class="services-content">
-
-        <!-- ================= ONGLET VUE D'ENSEMBLE ================= -->
-        <div id="vue-ensemble" class="service-tab-pane active">
-          <div class="text-center mb-5">
-            <h2 class="section-title">Notre écosystème d'expertises</h2>
-            <p class="section-sub">Cliquez sur un pôle pour découvrir le détail de nos prestations.</p>
-          </div>
-
-          <div class="overview-grid">
-            
-            <!-- Pôle 1 -->
-            <div class="overview-card">
-              <div class="overview-num">01</div>
-              <h3>Stratégie Digitale & Communication</h3>
-              <p>Audit, élaboration de stratégies, community management, publicité en ligne et référencement SEO.</p>
-              <button class="overview-link" data-target="pole1">Voir les détails →</button>
-            </div>
-
-            <!-- Pôle 2 -->
-            <div class="overview-card">
-              <div class="overview-num">02</div>
-              <h3>Création Graphique & Audiovisuelle</h3>
-              <p>Logos, identités visuelles, chartes graphiques, production vidéo et motion design.</p>
-              <button class="overview-link" data-target="pole2">Voir les détails →</button>
-            </div>
-
-            <!-- Pôle 3 -->
-            <div class="overview-card">
-              <div class="overview-num">03</div>
-              <h3>Développement Web & Logiciel</h3>
-              <p>Sites vitrines, e-commerce, applications web/mobile, logiciels sur mesure et UX/UI design.</p>
-              <button class="overview-link" data-target="pole3">Voir les détails →</button>
-            </div>
-
-            <!-- Pôle 4 -->
-            <div class="overview-card">
-              <div class="overview-num">04</div>
-              <h3>Transformation Numérique & Automatisation</h3>
-              <p>Digitalisation des processus, CRM (Business Connect), et gestion commerciale (Commerce Connect).</p>
-              <button class="overview-link" data-target="pole4">Voir les détails →</button>
-            </div>
-
-            <!-- Pôle 5 -->
-            <div class="overview-card">
-              <div class="overview-num">05</div>
-              <h3>Intelligence Artificielle & Innovation</h3>
-              <p>Assistants IA, automatisation des tâches, traitement documentaire et gouvernance de l'IA.</p>
-              <button class="overview-link" data-target="pole5">Voir les détails →</button>
-            </div>
-
-            <!-- Pôle 6 -->
-            <div class="overview-card">
-              <div class="overview-num">06</div>
-              <h3>Maintenance & Performance</h3>
-              <p>Maintenance technique (Digital Care), optimisation des performances et assistance continue.</p>
-              <button class="overview-link" data-target="pole6">Voir les détails →</button>
-            </div>
-
-            <!-- Pôle 7 -->
-            <div class="overview-card">
-              <div class="overview-num">07</div>
-              <h3>Formation & Rédaction</h3>
-              <p>Formations professionnelles (Marketing, Dev, IA), rédaction de documents et assistance administrative.</p>
-              <button class="overview-link" data-target="pole7">Voir les détails →</button>
-            </div>
-
-          </div>
+    <!-- ===== 5. UNE APPROCHE ADAPTÉE ===== -->
+    <section class="adaptation" id="approche" aria-labelledby="approche-titre">
+      <div class="container">
+        <div class="adaptation-tete">
+          <h2 id="approche-titre">Des expertises qui s'adaptent à vos réalités.</h2>
+          <p>Chaque organisation possède ses propres besoins, ses ressources et ses objectifs. Notre approche consiste à comprendre ces réalités afin d'orienter chaque projet vers des solutions numériques pertinentes et adaptées.</p>
         </div>
-
-        <!-- ================= PÔLE 1 ================= -->
-        <div id="pole1" class="service-tab-pane">
-          <div class="row g-5 align-items-center">
-            <div class="col-lg-5">
-              <img src="../assets/images/Marketing.png" alt="Stratégie Digitale" class="service-image-large" />
-            </div>
-            <div class="col-lg-7">
-              <span class="eyebrow">Pôle 1</span>
-              <h2 class="section-title">Stratégie Digitale & Communication</h2>
-              <p class="text-muted mb-4">Nous accompagnons les organisations dans la définition et la mise en œuvre de leur stratégie de communication et de développement numérique.</p>
-              
-              <div class="prestation-grid">
-                <div class="prestation-item">Audit de présence numérique</div>
-                <div class="prestation-item">Élaboration de stratégies digitales</div>
-                <div class="prestation-item">Community management</div>
-                <div class="prestation-item">Marketing digital & publicité</div>
-                <div class="prestation-item">Référencement SEO & visibilité</div>
-                <div class="prestation-item">Campagnes Google Ads & Meta Ads</div>
-              </div>
-              
-              <div class="mt-4">
-                <a href="devis.html" class="btn btn-primary">Discuter de ma stratégie</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ================= PÔLE 2 ================= -->
-        <div id="pole2" class="service-tab-pane">
-          <div class="row g-5 align-items-center">
-            <div class="col-lg-5 order-lg-2">
-              <img src="../assets/images/Identité visuelle.png" alt="Création Graphique" class="service-image-large" />
-            </div>
-            <div class="col-lg-7 order-lg-1">
-              <span class="eyebrow">Pôle 2</span>
-              <h2 class="section-title">Création Graphique & Audiovisuelle</h2>
-              <p class="text-muted mb-4">Nous développons des identités visuelles cohérentes et produisons des contenus visuels et audiovisuels professionnels.</p>
-              
-              <div class="prestation-grid">
-                <div class="prestation-item">Création d'identité visuelle</div>
-                <div class="prestation-item">Charte graphique complète</div>
-                <div class="prestation-item">Design de supports print & digitaux</div>
-                <div class="prestation-item">Production vidéo & montage</div>
-                <div class="prestation-item">Motion design & animations</div>
-                <div class="prestation-item">Création de contenus réseaux sociaux</div>
-              </div>
-              
-              <div class="mt-4">
-                <a href="devis.html" class="btn btn-primary">Créer mon identité</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ================= PÔLE 3 ================= -->
-        <div id="pole3" class="service-tab-pane">
-          <div class="row g-5 align-items-center">
-            <div class="col-lg-5">
-              <img src="../assets/images/Developpement web.png" alt="Développement Web" class="service-image-large" />
-            </div>
-            <div class="col-lg-7">
-              <span class="eyebrow">Pôle 3</span>
-              <h2 class="section-title">Développement Web, Logiciel & Solutions</h2>
-              <p class="text-muted mb-4">Nous concevons et développons des plateformes, applications et outils numériques répondant aux besoins des organisations.</p>
-              
-              <div class="prestation-grid">
-                <div class="prestation-item">Sites vitrines & institutionnels</div>
-                <div class="prestation-item">Sites e-commerce</div>
-                <div class="prestation-item">Applications web & mobiles</div>
-                <div class="prestation-item">Logiciels sur mesure (ERP/CRM)</div>
-                <div class="prestation-item">UX/UI Design & maquettes</div>
-                <div class="prestation-item">Hébergement & déploiement</div>
-              </div>
-              
-              <div class="mt-4">
-                <a href="devis.html" class="btn btn-primary">Développer mon projet</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ================= PÔLE 4 ================= -->
-        <div id="pole4" class="service-tab-pane">
-          <div class="row g-5 align-items-center">
-            <div class="col-lg-5 order-lg-2">
-              <img src="../assets/images/Automatisation.png" alt="Transformation Numérique" class="service-image-large" />
-            </div>
-            <div class="col-lg-7 order-lg-1">
-              <span class="eyebrow">Pôle 4</span>
-              <h2 class="section-title">Transformation Numérique & Automatisation</h2>
-              <p class="text-muted mb-4">Nous modernisons vos processus, digitalisons vos opérations et intégrons des solutions dans votre fonctionnement quotidien.</p>
-              
-              <div class="dhtech-solution-box">
-                <h4>DH TECH DIGITAL OFFICE</h4>
-                <p>Digitalisation des processus administratifs et organisationnels.</p>
-                <ul>
-                  <li>Formulaires & demandes internes</li>
-                  <li>Circuits de validation</li>
-                  <li>Archives numériques</li>
-                  <li>Génération de documents</li>
-                </ul>
-              </div>
-
-              <div class="dhtech-solution-box mt-3">
-                <h4>DH TECH BUSINESS CONNECT</h4>
-                <p>Gestion numérique de la relation client et des activités commerciales.</p>
-                <ul>
-                  <li>Installation de CRM</li>
-                  <li>Centralisation des prospects</li>
-                  <li>Automatisation des relances</li>
-                  <li>Tableaux de bord commerciaux</li>
-                </ul>
-              </div>
-
-              <div class="mt-4">
-                <a href="devis.html" class="btn btn-primary">Digitaliser mon entreprise</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ================= PÔLE 5 ================= -->
-        <div id="pole5" class="service-tab-pane">
-          <div class="row g-5 align-items-center">
-            <div class="col-lg-5">
-              <img src="../assets/images/Chatbot.png" alt="Intelligence Artificielle" class="service-image-large" />
-            </div>
-            <div class="col-lg-7">
-              <span class="eyebrow">Pôle 5</span>
-              <h2 class="section-title">Intelligence Artificielle & Innovation</h2>
-              <p class="text-muted mb-4">Nous aidons les organisations à comprendre, adopter et exploiter les technologies d'intelligence artificielle dans leurs activités.</p>
-              
-              <div class="dhtech-solution-box">
-                <h4>DH TECH AI & WORKFLOW</h4>
-                <p>Intelligence artificielle et automatisation des processus professionnels.</p>
-                <ul>
-                  <li>Assistants IA professionnels</li>
-                  <li>Automatisation des tâches</li>
-                  <li>Traitement de documents</li>
-                  <li>Conception de workflows</li>
-                  <li>Formation à l'usage de l'IA</li>
-                </ul>
-              </div>
-
-              <div class="prestation-grid mt-4">
-                <div class="prestation-item">Diagnostic des usages IA</div>
-                <div class="prestation-item">Assistants conversationnels</div>
-                <div class="prestation-item">Gouvernance des données</div>
-                <div class="prestation-item">Sensibilisation aux bonnes pratiques</div>
-              </div>
-
-              <div class="mt-4">
-                <a href="devis.html" class="btn btn-primary">Intégrer l'IA</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ================= PÔLE 6 ================= -->
-        <div id="pole6" class="service-tab-pane">
-          <div class="row g-5 align-items-center">
-            <div class="col-lg-5 order-lg-2">
-              <img src="../assets/images/Site.png" alt="Maintenance & Performance" class="service-image-large" />
-            </div>
-            <div class="col-lg-7 order-lg-1">
-              <span class="eyebrow">Pôle 6</span>
-              <h2 class="section-title">Accompagnement Technique & Maintenance</h2>
-              <p class="text-muted mb-4">Nous assurons la continuité, la fiabilité et l'amélioration des solutions numériques mises en place auprès de nos clients.</p>
-              
-              <div class="dhtech-solution-box">
-                <h4>DH TECH DIGITAL CARE</h4>
-                <p>Maintenance et accompagnement numérique continu.</p>
-                <ul>
-                  <li>Maintenance de sites web</li>
-                  <li>Mises à jour techniques</li>
-                  <li>Sauvegardes périodiques</li>
-                  <li>Surveillance de disponibilité</li>
-                  <li>Assistance technique</li>
-                </ul>
-              </div>
-
-              <div class="prestation-grid mt-4">
-                <div class="prestation-item">Analyse du trafic web</div>
-                <div class="prestation-item">Suivi des conversions</div>
-                <div class="prestation-item">Rapports de performance</div>
-                <div class="prestation-item">Recommandations d'optimisation</div>
-              </div>
-
-              <div class="mt-4">
-                <a href="devis.html" class="btn btn-primary">Maintenir mes outils</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ================= PÔLE 7 ================= -->
-        <div id="pole7" class="service-tab-pane">
-          <div class="row g-5 align-items-center">
-            <div class="col-lg-5">
-              <img src="../assets/images/Formationn.png" alt="Formation & Rédaction" class="service-image-large" />
-            </div>
-            <div class="col-lg-7">
-              <span class="eyebrow">Pôle 7</span>
-              <h2 class="section-title">Formation & Assistance Documentaire</h2>
-              <p class="text-muted mb-4">Nous développons les compétences numériques de vos équipes et vous accompagnons dans la production de vos documents professionnels.</p>
-              
-              <div class="row mt-4">
-                <div class="col-md-6 mb-4">
-                  <h4 class="h6 fw-bold text-dark mb-3">Formations Professionnelles</h4>
-                  <ul class="check-list" style="font-size: 0.9rem;">
-                    <li>Marketing digital & Community Management</li>
-                    <li>Développement Web & Technologies</li>
-                    <li>Intelligence Artificielle & Outils génératifs</li>
-                    <li>Design graphique & Montage vidéo</li>
-                    <li>Formations intra-entreprise & ateliers</li>
-                  </ul>
-                </div>
-                <div class="col-md-6 mb-4">
-                  <h4 class="h6 fw-bold text-dark mb-3">Rédaction & Documents</h4>
-                  <ul class="check-list" style="font-size: 0.9rem;">
-                    <li>Rédaction de lettres & rapports</li>
-                    <li>Mise en forme Word & PowerPoint</li>
-                    <li>Conception de modèles de documents</li>
-                    <li>Assistance documentaire numérique</li>
-                    <li>Automatisation de documents</li>
-                  </ul>
-                </div>
-              </div>
-
-              <div class="mt-2">
-                <a href="devis.html" class="btn btn-primary">Demander une formation</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
+        <ol class="cercles">
+          <li class="cercle"><span class="orbite pointille tourne" style="--t:46s" aria-hidden="true"></span><b aria-hidden="true">1</b><h3>Comprendre vos besoins</h3><p>Identifier les enjeux, les priorités et les objectifs.</p></li>
+          <li class="cercle"><span class="orbite pointille tourne" style="--t:60s" aria-hidden="true"></span><b aria-hidden="true">2</b><h3>Proposer des solutions adaptées</h3><p>Tenir compte des réalités et des ressources disponibles.</p></li>
+          <li class="cercle"><span class="orbite pointille tourne" style="--t:52s" aria-hidden="true"></span><b aria-hidden="true">3</b><h3>Accompagner votre évolution</h3><p>Contribuer à la mise en œuvre et à l'évolution des solutions retenues.</p></li>
+        </ol>
       </div>
-    </div>
+    </section>
+
+    <!-- ===== 6. APPEL À L'ACTION ===== -->
+    <section class="final" id="projet" aria-labelledby="final-titre">
+      <span class="halo" aria-hidden="true"></span>
+      <canvas class="fond" id="fils-final" aria-hidden="true"></canvas>
+      <div class="container">
+        <h2 id="final-titre">Votre prochain projet mérite une expertise adaptée.</h2>
+        <p>Vous avez un projet numérique, un besoin de communication, une problématique de sécurité ou une ambition de digitalisation&nbsp;? Échangeons sur vos objectifs et étudions ensemble les solutions adaptées à votre organisation.</p>
+        <div class="final-boutons">
+          <a href="contact.html" class="btn btn-primary btn-lg">Parler de votre projet</a>
+          <a href="devis.html" class="btn btn-outline-light btn-lg">Demander un devis</a>
+        </div>
+      </div>
+    </section>
   </main>
-
-  <!-- ===== SECTION SOLUTIONS INTÉGRÉES ===== -->
-  <section class="solutions-section py-5">
-    <div class="container">
-      <div class="text-center mb-5">
-        <span class="eyebrow">Offres Packagées</span>
-        <h2 class="section-title">Nos 3 Solutions Intégrées</h2>
-        <p class="section-sub">Pour aller plus loin, nous combinons nos expertises en offres clés en main adaptées à vos objectifs.</p>
-      </div>
-
-      <div class="row g-4">
-        <!-- Solution A -->
-        <div class="col-md-4">
-          <div class="solution-card">
-            <h3>DH TECH Business Digitalisation</h3>
-            <p><strong>Objectif :</strong> Moderniser l'organisation et les processus internes.</p>
-            <ul>
-              <li>Conseil en transformation</li>
-              <li>Digital Office</li>
-              <li>AI & Workflow</li>
-              <li>Logiciels métiers</li>
-              <li>Formation des équipes</li>
-            </ul>
-            <div class="mt-4">
-              <a href="devis.html" class="btn btn-outline-dark w-100">Demander une étude</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Solution B -->
-        <div class="col-md-4">
-          <div class="solution-card" style="border-top-color: #e63946;">
-            <h3>DH TECH Business Growth</h3>
-            <p><strong>Objectif :</strong> Développer la visibilité et améliorer la relation client.</p>
-            <ul>
-              <li>Stratégie & Marketing digital</li>
-              <li>Community Management</li>
-              <li>Site web & E-commerce</li>
-              <li>Business Connect (CRM)</li>
-              <li>Commerce Connect</li>
-            </ul>
-            <div class="mt-4">
-              <a href="devis.html" class="btn btn-outline-dark w-100">Demander une étude</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Solution C -->
-        <div class="col-md-4">
-          <div class="solution-card" style="border-top-color: #28a745;">
-            <h3>DH TECH Digital Continuity</h3>
-            <p><strong>Objectif :</strong> Maintenir, accompagner et faire évoluer vos outils.</p>
-            <ul>
-              <li>Digital Care (Maintenance)</li>
-              <li>Assistance technique</li>
-              <li>Optimisation des performances</li>
-              <li>Formation complémentaire</li>
-              <li>Évolutions techniques</li>
-            </ul>
-            <div class="mt-4">
-              <a href="devis.html" class="btn btn-outline-dark w-100">Demander une étude</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== SECTION CTA ===== -->
-  <section class="py-5">
-    <div class="container">
-      <div class="cta-band">
-        <div class="row align-items-center">
-          <div class="col-lg-8">
-            <h2>Un projet spécifique ?</h2>
-            <p>Nos experts analysent votre besoin et vous proposent la solution la plus adaptée.</p>
-          </div>
-          <div class="col-lg-4 text-lg-end">
-            <a href="devis.html" class="btn btn-dark btn-lg">Demander un devis gratuit</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ===== FOOTER ===== -->
   <footer class="site-footer">
@@ -912,52 +750,292 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/main.js"></script>
   
-  <!-- Script pour les onglets et la vue d'ensemble -->
   <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const tabBtns = document.querySelectorAll('.service-tab-btn');
-      const tabPanes = document.querySelectorAll('.service-tab-pane');
-      const overviewLinks = document.querySelectorAll('.overview-link');
+    /* Page Nos expertises : animations sans bibliothèque */
+    (function () {
+      const page = document.querySelector('.ex');
+      const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const petit = matchMedia('(max-width: 767px)').matches;
+      const souris = matchMedia('(hover: hover) and (pointer: fine)').matches && !calme;
+      let enPause = false;
 
-      // Fonction pour changer d'onglet
-      function switchTab(targetId) {
-        // Retirer la classe active de tous les boutons et panneaux
-        tabBtns.forEach(b => b.classList.remove('active'));
-        tabPanes.forEach(p => p.classList.remove('active'));
+      /* ---------- Scènes dessinées (canvas) ----------
+         Une seule boucle pour toutes ; elle s'arrête quand aucune scène n'est visible,
+         quand l'onglet est caché ou quand le visiteur met les animations en pause. */
+      const scenes = [];
+      let boucle = 0;
+      let dernier = 0;
+      let horloge = 0;
 
-        // Ajouter la classe active au bouton correspondant
-        const targetBtn = document.querySelector(`.service-tab-btn[data-target="${targetId}"]`);
-        if (targetBtn) targetBtn.classList.add('active');
-
-        // Afficher le panneau correspondant
-        const targetPane = document.getElementById(targetId);
-        if (targetPane) targetPane.classList.add('active');
-        
-        // Scroll vers le haut de la section si on clique depuis la vue d'ensemble
-        if(targetId !== 'vue-ensemble') {
-             window.scrollTo({
-                top: document.getElementById('servicesTabs').offsetTop - 100,
-                behavior: 'smooth'
-            });
-        }
+      function ajouter(toile, creer) {
+        const ctx = toile.getContext('2d');
+        const scene = { visible: false, ctx, dessiner: null };
+        new ResizeObserver(() => {
+          const l = toile.clientWidth;
+          const h = toile.clientHeight;
+          if (!l || !h) return;
+          const dpr = Math.min(devicePixelRatio || 1, petit ? 1.25 : 1.5);
+          toile.width = Math.round(l * dpr);
+          toile.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          scene.dessiner = creer(ctx, l, h);
+          scene.dessiner(horloge);
+        }).observe(toile);
+        new IntersectionObserver((e) => { scene.visible = e[e.length - 1].isIntersecting; relancer(); }).observe(toile);
+        scenes.push(scene);
       }
 
-      // Écouteur sur les boutons d'onglets du haut
-      tabBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const targetId = btn.getAttribute('data-target');
-          switchTab(targetId);
+      function relancer() {
+        if (boucle || calme || enPause || document.hidden || !scenes.some((s) => s.visible)) return;
+        dernier = performance.now();
+        boucle = requestAnimationFrame(tourner);
+      }
+      function tourner(t) {
+        boucle = 0;
+        if (enPause || document.hidden || !scenes.some((s) => s.visible)) return;
+        // Environ 40 images par seconde suffisent à des mouvements lents
+        if (t - dernier >= 23) {
+          horloge += Math.min(t - dernier, 60) / 1000;
+          dernier = t;
+          scenes.forEach((s) => { if (s.visible && s.dessiner) s.dessiner(horloge); });
+        }
+        boucle = requestAnimationFrame(tourner);
+      }
+      document.addEventListener('visibilitychange', relancer);
+
+      // Cinq fils lumineux, un par pôle, et des particules en suspension
+      const vise = { x: 0, y: 0 };
+      function fils(final) {
+        return (ctx, l, h) => {
+          const pas = petit ? 26 : 34;
+          const grains = Array.from({ length: petit ? 16 : 38 }, (_, i) => ({ x: (i * 0.618) % 1, y: (i * 0.7549) % 1, r: 0.7 + (i % 4) * 0.45, v: 0.006 + (i % 5) * 0.003 }));
+          const degrade = ctx.createLinearGradient(0, 0, l, 0);
+          (final ? [[0, 0.7], [0.5, 1], [1, 0.7]] : [[0, 0.03], [0.4, 0.22], [1, 0.95]]).forEach(([p, a]) => degrade.addColorStop(p, 'rgba(245,163,21,' + a + ')'));
+          let mx = 0;
+          let my = 0;
+          const y = (i, u, t) => {
+            const ecart = i - 2;
+            if (final) {
+              const o = Math.abs(u - 0.5) * 2; // les fils se rejoignent au centre
+              return h * 0.86 + ecart * o * o * h * 0.13 + Math.sin(u * 5 + t * 0.5 + i * 0.7) * h * 0.035 * o;
+            }
+            return h * (0.52 - u * 0.12) + ecart * u * h * 0.105
+              + Math.sin(u * 4.2 - t * 0.42 + i * 0.55) * h * (0.05 + u * 0.07)
+              + Math.sin(u * 9 + t * 0.27 + i) * h * 0.014 + my * u * 14;
+          };
+          return (t) => {
+            mx += (vise.x - mx) * 0.05;
+            my += (vise.y - my) * 0.05;
+            ctx.clearRect(0, 0, l, h);
+            ctx.strokeStyle = degrade;
+            for (let i = 0; i < 5; i++) {
+              ctx.globalAlpha = i === 2 ? 1 : 0.62;
+              ctx.lineWidth = i === 2 ? 2.4 : 1.4;
+              ctx.beginPath();
+              for (let k = 0; k <= pas; k++) ctx.lineTo(k / pas * l, y(i, k / pas, t));
+              ctx.stroke();
+              // Impulsion qui parcourt le fil
+              const u = (t * (0.05 + i * 0.007) + i * 0.23) % 1;
+              const force = final ? Math.sin(u * Math.PI) : u;
+              ctx.fillStyle = '#ffd27a';
+              [0, 1, 2, 3, 4, 5].forEach((q) => {
+                const v = u - q * 0.007;
+                if (v < 0) return;
+                ctx.globalAlpha = force * (1 - q / 6);
+                ctx.beginPath();
+                ctx.arc(v * l, y(i, v, t), 3.2 - q * 0.42, 0, 7);
+                ctx.fill();
+              });
+            }
+            ctx.fillStyle = '#f5a315';
+            grains.forEach((g, i) => {
+              const gy = 1 - ((g.y + t * g.v) % 1);
+              ctx.globalAlpha = Math.sin(gy * Math.PI) * (0.25 + 0.4 * Math.abs(Math.sin(t * 0.5 + i)));
+              ctx.beginPath();
+              ctx.arc((g.x + Math.sin(t * 0.2 + i) * 0.012) * l + mx * g.r * 9, gy * h + my * g.r * 9, g.r, 0, 7);
+              ctx.fill();
+            });
+            ctx.globalAlpha = 1;
+          };
+        };
+      }
+
+      // Réseau neuronal : sphère de points reliés à leurs voisins, parcourue d'impulsions
+      function reseau(ctx, l, h) {
+        const n = petit ? 50 : 92;
+        const pts = Array.from({ length: n }, (_, i) => {
+          const y = 1 - (i + 0.5) / n * 2;
+          const r = Math.sqrt(1 - y * y);
+          const a = i * 2.39996;
+          const k = i % 5 === 0 ? 0.7 : 1;
+          return [Math.cos(a) * r * k, y * k, Math.sin(a) * r * k];
         });
+        const liens = [];
+        pts.forEach((p, i) => pts
+          .map((q, j) => [Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]), j])
+          .sort((a, b) => a[0] - b[0]).slice(1, 6)
+          .forEach(([, j]) => { if (i < j || !liens.some(([a, b]) => a === j && b === i)) liens.push([i, j]); }));
+        const R = Math.min(l, h) * 0.39;
+        const lueur = ctx.createRadialGradient(l / 2, h / 2, 0, l / 2, h / 2, R * 0.62);
+        lueur.addColorStop(0, 'rgba(255,196,92,0.75)');
+        lueur.addColorStop(0.18, 'rgba(245,163,21,0.32)');
+        lueur.addColorStop(1, 'rgba(245,163,21,0)');
+        return (t) => {
+          ctx.clearRect(0, 0, l, h);
+          const a = t * 0.16 + vise.x * 0.25;
+          const b = 0.32 + Math.sin(t * 0.13) * 0.16 + vise.y * 0.15;
+          const [ca, sa, cb, sb] = [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b)];
+          const s = R * (1 + Math.sin(t * 0.7) * 0.018);
+          const v = pts.map(([x, y, z]) => {
+            const x1 = x * ca + z * sa;
+            const z1 = z * ca - x * sa;
+            const y1 = y * cb - z1 * sb;
+            const z2 = z1 * cb + y * sb;
+            const f = 1 / (1.25 - z2 * 0.25);
+            return [l / 2 + x1 * s * f, h / 2 + y1 * s * f, (z2 + 1) / 2];
+          });
+          ctx.globalAlpha = 0.75 + Math.sin(t * 0.9) * 0.25;
+          ctx.fillStyle = lueur;
+          ctx.fillRect(0, 0, l, h);
+          ctx.strokeStyle = '#f5a315';
+          ctx.lineWidth = 1;
+          liens.forEach(([i, j]) => {
+            ctx.globalAlpha = 0.06 + (v[i][2] + v[j][2]) * 0.22;
+            ctx.beginPath();
+            ctx.moveTo(v[i][0], v[i][1]);
+            ctx.lineTo(v[j][0], v[j][1]);
+            ctx.stroke();
+          });
+          v.forEach(([x, y, z], i) => {
+            ctx.fillStyle = i % 5 ? '#f5a315' : '#ffffff';
+            ctx.globalAlpha = 0.25 + z * 0.75;
+            ctx.beginPath();
+            ctx.arc(x, y, 1.1 + z * 2.1, 0, 7);
+            ctx.fill();
+          });
+          ctx.fillStyle = '#fff1d0';
+          for (let k = 0; k < (petit ? 7 : 14); k++) {
+            const avance = t * 0.5 + k * 0.37;
+            const [i, j] = liens[(k * 13 + Math.floor(avance) * 7) % liens.length];
+            const p = avance % 1;
+            ctx.globalAlpha = Math.sin(p * Math.PI);
+            ctx.beginPath();
+            ctx.arc(v[i][0] + (v[j][0] - v[i][0]) * p, v[i][1] + (v[j][1] - v[i][1]) * p, 2.4, 0, 7);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        };
+      }
+      if ('ResizeObserver' in window) {
+        ajouter(document.getElementById('fils-intro'), fils(false));
+        ajouter(document.getElementById('reseau-ia'), reseau);
+        ajouter(document.getElementById('fils-final'), fils(true));
+      }
+
+      /* ---------- Repère de progression des cinq pôles ---------- */
+      const poles = [...document.querySelectorAll('.pole')];
+      const reperes = [...document.querySelectorAll('.reperes a')];
+      const zone = document.querySelector('.poles-detail');
+      let image = 0;
+      function situer() {
+        image = 0;
+        const ligne = innerHeight * 0.45;
+        poles.forEach((pole, i) => {
+          const c = pole.getBoundingClientRect();
+          const p = Math.max(0, Math.min(1, (ligne - c.top) / c.height));
+          reperes[i].style.setProperty('--p', p.toFixed(3));
+          if (p > 0 && p < 1) reperes[i].setAttribute('aria-current', 'true');
+          else reperes[i].removeAttribute('aria-current');
+        });
+      }
+      const planifier = () => { if (!image) image = requestAnimationFrame(situer); };
+      new IntersectionObserver((e) => {
+        if (e[e.length - 1].isIntersecting) addEventListener('scroll', planifier, { passive: true });
+        else removeEventListener('scroll', planifier);
+        planifier();
+      }).observe(zone);
+
+      if (calme) return;
+
+      /* ---------- Mouvements continus : seulement dans les sections visibles ---------- */
+      const veille = new IntersectionObserver((e) => e.forEach((x) => x.target.classList.toggle('actif', x.isIntersecting)), { rootMargin: '80px 0px' });
+      page.querySelectorAll('section:not(.poles-detail), .pole').forEach((s) => veille.observe(s));
+      const pause = document.querySelector('.bouton-pause');
+      pause.addEventListener('click', () => {
+        enPause = !enPause;
+        pause.setAttribute('aria-pressed', String(enPause));
+        page.classList.toggle('en-pause', enPause);
+        relancer();
       });
 
-      // Écouteur sur les liens de la vue d'ensemble
-      overviewLinks.forEach(link => {
-        link.addEventListener('click', () => {
-          const targetId = link.getAttribute('data-target');
-          switchTab(targetId);
+      /* ---------- Apparitions au défilement ---------- */
+      const effets = [
+        ['.ecran', 'rideau'],
+        ['.ex h2', 'titre'],
+        ['.apercu', 'carte'],
+        ['.pole-n, .pole-texte, .adaptation-tete p, .ia-haut p, .final p, .p5-lien, .p2-lien, .deux .lien, .p4-texte .lien, .ia-poles li', 'monte'],
+        ['.services-1 li, .services-2:last-child li', 'droite'],
+        ['.services-2:first-child li, .services-3 li', 'gauche'],
+        ['.atelier, .mur, .flux, .cerveau, .fils, .montage, .final-boutons', 'fondu'],
+        ['.plan', 'clip'],
+        ['.services-5 li, .ia-liste li', 'monte'],
+        ['.cercle', 'carte']
+      ];
+      const guetteur = new IntersectionObserver((entrees) => {
+        let rang = 0;
+        entrees.forEach((e) => {
+          if (e.isIntersecting) {
+            guetteur.unobserve(e.target);
+            e.target.style.setProperty('--d', Math.min(rang++, 7) * 0.09 + 's');
+            e.target.classList.add('vu');
+          } else if (e.boundingClientRect.bottom < 0) terminer(e.target);
         });
+      }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+      function terminer(el) {
+        guetteur.unobserve(el);
+        el.classList.remove('a', 'vu');
+      }
+      effets.forEach(([selecteur, effet]) => document.querySelectorAll(selecteur).forEach((el) => {
+        el.classList.add('a', 'a-' + effet);
+        guetteur.observe(el);
+      }));
+      document.addEventListener('animationend', (e) => {
+        if (!e.pseudoElement && e.target.classList.contains('vu') && e.animationName === getComputedStyle(e.target).getPropertyValue('--effet').trim()) terminer(e.target);
       });
-    });
+      document.addEventListener('focusin', (e) => {
+        for (let el = e.target; el && el !== document.body; el = el.parentElement) if (el.classList.contains('a')) terminer(el);
+      });
+
+      /* ---------- Souris : inclinaison des pôles et profondeur ---------- */
+      if (souris) {
+        let evt = null;
+        page.addEventListener('pointermove', (e) => {
+          if (!evt) requestAnimationFrame(() => {
+            const { target, clientX, clientY } = evt;
+            evt = null;
+            if (enPause) return;
+            vise.x = clientX / innerWidth * 2 - 1;
+            vise.y = clientY / innerHeight * 2 - 1;
+            const carte = target.closest('.apercu');
+            if (carte) {
+              const c = carte.getBoundingClientRect();
+              carte.style.setProperty('--ry', (((clientX - c.left) / c.width - 0.5) * 7).toFixed(2) + 'deg');
+              carte.style.setProperty('--rx', ((0.5 - (clientY - c.top) / c.height) * 5).toFixed(2) + 'deg');
+            }
+            if (target.closest('.p1')) {
+              const atelier = document.querySelector('.atelier-3d');
+              atelier.style.setProperty('--mx', vise.x.toFixed(3));
+              atelier.style.setProperty('--my', vise.y.toFixed(3));
+            }
+          });
+          evt = e;
+        }, { passive: true });
+        document.querySelectorAll('.apercu').forEach((c) => c.addEventListener('pointerleave', () => {
+          c.style.removeProperty('--rx');
+          c.style.removeProperty('--ry');
+        }));
+      }
+    })();
   </script>
 </body>
 </html>
