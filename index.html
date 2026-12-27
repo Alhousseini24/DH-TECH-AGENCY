@@ -533,10 +533,8 @@
     /* Notre méthode de travail (Accueil) */
     .methode-titre { max-width: 760px; margin-bottom: 3rem; text-wrap: balance; }
     .methode-parcours { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin: 0; padding: 0; list-style: none; }
-    .methode-parcours.reveal { opacity: 1; transform: none; }
     .methode-parcours::before, .methode-parcours::after { content: ''; position: absolute; top: 29px; left: 0; right: 0; height: 2px; background: var(--color-gray-300); }
-    .methode-parcours::after { background: var(--color-orange); transform: scaleX(0); transform-origin: left; transition: transform 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.15s; }
-    .methode-parcours.visible::after { transform: scaleX(1); }
+    .methode-parcours::after { background: var(--color-orange); transform: scaleX(var(--p, 1)); transform-origin: left; }
     .methode-parcours li { position: relative; z-index: 1; }
     .methode-num { width: 60px; height: 60px; display: grid; place-items: center; margin-bottom: 1.5rem; border-radius: 50%; background: var(--color-black); color: var(--color-orange); box-shadow: 0 0 0 10px #f8f9fa; font-family: var(--font-heading); font-size: 1.2rem; font-weight: 800; }
     .methode-parcours h3 { font-size: 1.15rem; line-height: 1.35; margin-bottom: 0.6rem; }
@@ -673,8 +671,7 @@
       .methode-parcours li { padding-left: 84px; min-height: 60px; }
       .methode-num { position: absolute; left: 0; top: 0; margin: 0; box-shadow: 0 0 0 6px #f8f9fa; }
       .methode-parcours::before, .methode-parcours::after { top: 0; bottom: 0; left: 29px; right: auto; width: 2px; height: auto; }
-      .methode-parcours::after { transform: scaleY(0); transform-origin: top; }
-      .methode-parcours.visible::after { transform: scaleY(1); }
+      .methode-parcours::after { transform: scaleY(var(--p, 1)); transform-origin: top; }
     }
     @media (max-width: 575px) {
       .ia-scene { gap: 1.75rem; }
@@ -691,13 +688,162 @@
       .appel-boutons .btn, .apropos-liens .btn, .projets-tete .btn { width: 100%; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .methode-parcours::after, .projet-image img, .formations-cta a, .formations-cta svg { transition: none; }
+      .projet-image img, .formations-cta a, .formations-cta svg { transition: none; }
       .projet:hover .projet-image img { transform: none; }
       .client-logo-item { width: 140px; }
       .client-logo-item[aria-hidden] { display: none; }
     }
+
+    /* Chiffres clés (Accueil) */
+    .chiffres { padding: 0; background: var(--color-black); }
+    .chiffres-liste { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; }
+    .chiffre { position: relative; padding: 3.25rem 1.5rem 3.5rem 2rem; }
+    .chiffre:first-child { padding-left: 0; }
+    /* Filet horizontal, puis séparateur vertical */
+    .chiffre::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, var(--color-orange), rgba(245, 163, 21, 0.12)); transform-origin: left; }
+    .chiffre + .chiffre::after { content: ''; position: absolute; left: 0; top: 3.25rem; bottom: 3.5rem; width: 1px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent); transform-origin: top; }
+    .chiffre-valeur { display: flex; align-items: baseline; font-family: var(--font-heading); font-size: clamp(3rem, 5.6vw, 4.75rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; color: var(--color-white); }
+    .chiffre-suffixe { color: var(--color-orange); font-size: 0.62em; margin-left: 0.08em; letter-spacing: 0; }
+    .chiffre-libelle { display: block; margin-top: 0.6rem; color: rgba(255, 255, 255, 0.72); font-size: 1rem; line-height: 1.45; }
+    .rouleau { position: relative; display: inline-block; overflow: hidden; height: 1.1em; vertical-align: bottom; }
+    .rouleau > span:first-child { visibility: hidden; }
+    .rouleau-bande { position: absolute; top: 0; left: 50%; translate: -50% 0; white-space: pre; text-align: center; }
+    @media (max-width: 767px) {
+      .chiffres-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0.75rem 0 1.25rem; }
+      .chiffre, .chiffre:first-child { padding: 1.6rem 0.5rem 1.6rem 1.1rem; }
+      .chiffre:nth-child(odd) { padding-left: 0; }
+      .chiffre + .chiffre::after { top: 1.6rem; bottom: 1.6rem; }
+      .chiffre:nth-child(odd)::after { display: none; }
+      .chiffre:nth-child(-n + 2)::before { display: none; }
+      .chiffre-libelle { font-size: 0.92rem; }
+    }
+
+    /* ===== ANIMATIONS DE L'ACCUEIL =====
+       Le script en bas de page pose .a (en attente) puis .vu (joué une seule fois), et retire tout à la fin.
+       Sans JavaScript ou en mouvement réduit, rien n'est masqué. */
+    .a { opacity: 0; }
+    .a.vu { animation: var(--effet) var(--duree, 0.95s) cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) both; }
+    .a-monte { --effet: aMonte; }
+    .a-titre { --effet: aTitre; --duree: 1.1s; }
+    .a-fondu { --effet: aFondu; --duree: 1.2s; }
+    .a-relief { --effet: aRelief; --duree: 1.15s; }
+    .a-rideau { --effet: aRideau; --duree: 1.25s; }
+    .a-volet { --effet: aVolet; --duree: 1.2s; }
+    .a-zoom { --effet: aZoom; --duree: 1.05s; }
+    .a-glisse { --effet: aGlisse; }
+    @keyframes aMonte { from { opacity: 0; transform: translateY(38px); } to { opacity: 1; transform: none; } }
+    @keyframes aTitre { from { opacity: 0; clip-path: inset(-5% -2% 100% -2%); transform: translateY(45%); } to { opacity: 1; clip-path: inset(-5% -2% -20% -2%); transform: none; } }
+    @keyframes aFondu { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes aRelief { from { opacity: 0; transform: perspective(1100px) translateY(60px) rotateX(-14deg); } to { opacity: 1; transform: perspective(1100px); } }
+    @keyframes aRideau { from { opacity: 1; clip-path: inset(100% 0 0 0 round 12px); } to { opacity: 1; clip-path: inset(0 0 0 0 round 12px); } }
+    @keyframes aVolet { from { opacity: 1; clip-path: inset(0 50% 0 50% round 12px); } to { opacity: 1; clip-path: inset(0 0 0 0 round 12px); } }
+    @keyframes aZoom { from { opacity: 0; transform: scale(0.86); } to { opacity: 1; transform: none; } }
+    @keyframes aGlisse { from { opacity: 0; transform: translateX(32px); } to { opacity: 1; transform: none; } }
+    @keyframes aDezoom { from { scale: 1.22; } }
+    @keyframes aTrace { from { stroke-dasharray: 1 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+    @keyframes aLigneX { from { transform: scaleX(0); } }
+    @keyframes aLigneY { from { transform: scaleY(0); } }
+    @keyframes aPose { from { opacity: 0; transform: scale(0.4); } }
+    .a-rideau.vu img, .a-volet.vu img { animation: aDezoom 1.6s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) backwards; }
+
+    /* Pictogrammes qui se dessinent */
+    .trace :is(.icon, .pole-icone) path, .trace.formations-domaine path { animation: aTrace 1.3s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--d, 0s) + 0.25s) backwards; }
+    .trace .solution-num { animation: aPose 0.7s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--d, 0s) + 0.35s) backwards; }
+
+    /* Chiffres clés */
+    .chiffre.vu::before { animation: aLigneX 1.4s cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0s) backwards; }
+    .chiffre.vu::after { animation: aLigneY 1.1s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--d, 0s) + 0.3s) backwards; }
+
+    /* Intelligence artificielle : réseau, puis impulsion le long du circuit */
+    .ia { position: relative; overflow: hidden; }
+    .ia-scene { position: relative; }
+    .ia-reseau { position: absolute; right: -60px; top: -30px; width: min(720px, 90vw); color: var(--color-orange); opacity: 0.2; translate: calc(var(--mx, 0) * -14px) calc(var(--my, 0) * -14px); transition: translate 1s cubic-bezier(0.16, 1, 0.3, 1); }
+    .ia-reseau path { stroke: currentColor; stroke-width: 1.2; }
+    .ia-reseau circle { fill: currentColor; }
+    .ia-reseau.a { opacity: 0; }
+    .ia-reseau.vu { opacity: 0.2; animation: none; }
+    .ia-reseau.vu path { animation: aTrace 2.6s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
+    .ia-reseau.vu path:nth-of-type(2) { animation-delay: 0.35s; }
+    .ia-reseau.vu path:nth-of-type(3) { animation-delay: 0.7s; }
+    .ia-reseau.vu circle { transform-box: fill-box; transform-origin: center; animation: aPose 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(0.3s + var(--n, 0) * 0.2s) backwards; }
+    .ia-image { translate: calc(var(--mx, 0) * 8px) calc(var(--my, 0) * 8px); transition: translate 1s cubic-bezier(0.16, 1, 0.3, 1); }
+    .ia-circuit { position: relative; }
+    .ia-impulsion { position: absolute; z-index: 1; left: 4px; top: 1.1rem; bottom: 1.5rem; width: 8px; pointer-events: none; }
+    .ia-impulsion::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, #fff, var(--color-orange) 45%, transparent 70%) 0 0 / 8px 22px no-repeat; opacity: 0; }
+    .ia-impulsion.vu { opacity: 1; animation: none; }
+    .ia-impulsion.vu::before { animation: aImpulsion 2.6s cubic-bezier(0.45, 0, 0.55, 1) 1.1s 2; }
+    @keyframes aImpulsion { 0% { opacity: 0; transform: translateY(0); } 12%, 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(calc(100% - 22px)); } }
+
+    /* Méthode : la ligne suit le défilement et allume chaque étape */
+    .methode-num { transition: background-color 0.5s ease, color 0.5s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+    .methode-parcours h3, .methode-parcours p { transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+    .methode-parcours p { transition-delay: 0.1s; }
+    .methode-parcours.suivi li:not(.atteint) .methode-num { background: var(--color-gray-300); color: var(--color-gray-700); transform: scale(0.8); }
+    .methode-parcours.suivi li:not(.atteint) :is(h3, p) { opacity: 0; transform: translateY(22px); }
+
+    /* Lueur qui suit la souris sur les cartes */
+    .solution-carte::after, .formations-domaine::after, .avis .testimonial::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), rgba(245, 163, 21, 0.17), transparent 70%); opacity: 0; transition: opacity 0.45s ease; }
+    .formations-domaine, .avis .testimonial { position: relative; transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease; }
+    .formations-domaine svg { transition: color 0.3s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+    .solution-num { transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+    @media (hover: hover) {
+      :is(.solution-carte, .formations-domaine, .testimonial):hover::after { opacity: 1; }
+      .formations-domaine:hover, .avis .testimonial:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+      .formations-domaine:hover svg { color: var(--color-black); transform: scale(1.14); }
+      .solution-carte:hover .solution-num { transform: translateY(-4px); }
+      .projet:hover .projet-image { border-color: var(--color-orange); box-shadow: 0 22px 44px -20px rgba(5, 5, 5, 0.45); }
+      .apropos-equipe li:hover img { transform: translateY(-6px); border-color: var(--color-orange); }
+      .creation button:not(:disabled):hover { box-shadow: 0 20px 40px -18px rgba(5, 5, 5, 0.45); transform: translateY(-4px); }
+      .creation button:not(:disabled):hover span { background: var(--color-orange); color: var(--color-black); }
+      .spot a:hover .spot-lecture::after { animation: aOnde 0.9s ease-out; }
+      .appel-boutons .btn:hover { transform: translateY(-3px); box-shadow: 0 14px 28px -12px rgba(5, 5, 5, 0.55); }
+    }
+    .projet-image { transition: border-color 0.4s ease, box-shadow 0.5s ease; }
+    .apropos-equipe img { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease; }
+    .creation button { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease; }
+    .creation span { transition: background-color 0.3s ease, color 0.3s ease; }
+
+    /* Spots : bouton de lecture */
+    .spot-lecture::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--color-orange); opacity: 0; }
+    @keyframes aOnde { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(1.75); } }
+    .a-volet.vu .spot-lecture { animation: aPose 0.7s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--d, 0s) + 0.55s) backwards; }
+
+    /* À propos : filets des engagements */
+    .apropos-engagements li { position: relative; border-left: 0; }
+    .apropos-engagements li::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--color-orange); transform-origin: top; }
+    .apropos-engagements li.vu::before { animation: aLigneY 0.9s cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0s) backwards; }
+
+    /* Appel final : un seul reflet à l'arrivée, puis les boutons */
+    .appel .cta-band::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.5) 50%, transparent 62%); transform: translateX(-100%); }
+    .appel .cta-band.vu::after { animation: aReflet 1.5s cubic-bezier(0.45, 0, 0.55, 1) 0.55s backwards; }
+    @keyframes aReflet { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+    .appel .cta-band.vu .btn { animation: aMonte 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.45s backwards; }
+    .appel .cta-band.vu .btn + .btn { animation-delay: 0.58s; }
+    .appel-boutons .btn { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, background-color 0.3s ease, color 0.3s ease; }
+
+    /* Ouverture de la visionneuse */
+    .visionneuse[open] { animation: aOuvre 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+    .visionneuse[open]::backdrop { animation: aFondu 0.35s ease; }
+    @keyframes aOuvre { from { opacity: 0; transform: translateY(24px) scale(0.95); } }
+
+    /* Profondeur des grandes images au défilement (navigateurs compatibles) */
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+        .ia-image, .formations-photo, .projet-phare .projet-image { view-timeline: --cadre block; }
+        :is(.ia-image, .formations-photo, .projet-phare .projet-image) img { scale: 1.1; animation: aProfondeur linear both; animation-timeline: --cadre; }
+        .ia-image img { transform-origin: 0 50%; }
+      }
+    }
+    @keyframes aProfondeur { from { translate: 0 -4%; } to { translate: 0 4%; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .visionneuse[open], .visionneuse[open]::backdrop { animation: none; }
+      .chiffres *, .ia *, .formations-domaine, .formations-domaine svg, .testimonial, .solution-num, .apropos-equipe img, .creation button, .appel-boutons .btn { transition: none !important; }
+      .formations-domaine:hover, .formations-domaine:hover svg, .avis .testimonial:hover, .solution-carte:hover .solution-num, .apropos-equipe li:hover img, .creation button:not(:disabled):hover, .appel-boutons .btn:hover { transform: none !important; }
+      .spot a:hover .spot-lecture::after { animation: none; }
+    }
+    @media print { .a { opacity: 1; } }
   </style>
-  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
 
@@ -789,6 +935,37 @@
       </div>
     </div>
     <span class="scroll-hint">Défiler</span>
+  </section>
+
+  <!-- ===== CHIFFRES CLÉS =====
+       Seul endroit où modifier les statistiques de l'accueil. Pour chaque ligne, changer la valeur deux fois :
+       dans « visually-hidden » (lecteurs d'écran) et dans « data-compteur » (affichage animé).
+       Valeurs d'origine de la page d'accueil (versions Git cbe64b8 à 1fdf84f). -->
+  <section id="chiffres" class="chiffres" aria-label="Chiffres clés">
+    <div class="container">
+      <ul class="chiffres-liste">
+        <li class="chiffre">
+          <span class="visually-hidden">10+</span>
+          <span class="chiffre-valeur" aria-hidden="true"><span data-compteur>10</span><span class="chiffre-suffixe">+</span></span>
+          <span class="chiffre-libelle">Services digitaux</span>
+        </li>
+        <li class="chiffre">
+          <span class="visually-hidden">100+</span>
+          <span class="chiffre-valeur" aria-hidden="true"><span data-compteur>100</span><span class="chiffre-suffixe">+</span></span>
+          <span class="chiffre-libelle">Étudiants formés</span>
+        </li>
+        <li class="chiffre">
+          <span class="visually-hidden">50+</span>
+          <span class="chiffre-valeur" aria-hidden="true"><span data-compteur>50</span><span class="chiffre-suffixe">+</span></span>
+          <span class="chiffre-libelle">Projets réalisés et accompagnés</span>
+        </li>
+        <li class="chiffre">
+          <span class="visually-hidden">24/7</span>
+          <span class="chiffre-valeur" aria-hidden="true"><span data-compteur>24</span><span class="chiffre-suffixe">/7</span></span>
+          <span class="chiffre-libelle">Support &amp; accompagnement</span>
+        </li>
+      </ul>
+    </div>
   </section>
 
   <!-- ===== BESOINS ===== -->
@@ -1107,9 +1284,14 @@
 
   <!-- ===== INTELLIGENCE ARTIFICIELLE ===== -->
   <section id="intelligence-artificielle" class="ia" aria-labelledby="ia-titre">
+    <!-- Réseau décoratif : se dessine à l'arrivée sur la section -->
+    <svg class="ia-reseau" viewBox="0 0 640 420" fill="none" aria-hidden="true">
+      <path pathLength="1" d="M20 330L130 230L260 290L390 170L520 220L620 90" /><path pathLength="1" d="M130 230L210 90L390 170L460 40L620 90" /><path pathLength="1" d="M260 290L340 390L520 220" />
+      <g><circle cx="20" cy="330" r="4" /><circle cx="130" cy="230" r="6" /><circle cx="210" cy="90" r="4" /><circle cx="260" cy="290" r="5" /><circle cx="340" cy="390" r="4" /><circle cx="390" cy="170" r="7" /><circle cx="460" cy="40" r="4" /><circle cx="520" cy="220" r="5" /><circle cx="620" cy="90" r="6" /></g>
+    </svg>
     <div class="container ia-scene">
       <!-- Visuel remplaçable : assets/accueil/ia-assistant.webp (1000 x 900) -->
-      <div class="ia-image reveal"><img src="assets/accueil/ia-assistant.webp" width="1000" height="900" loading="lazy" decoding="async" alt="Assistant intelligent en conversation avec un client sur un smartphone"></div>
+      <div class="ia-image"><img src="assets/accueil/ia-assistant.webp" width="1000" height="900" loading="lazy" decoding="async" alt="Assistant intelligent en conversation avec un client sur un smartphone"></div>
       <div>
         <h2 class="section-title" id="ia-titre">L'intelligence artificielle au service de votre activité</h2>
         <p class="ia-intro">L'intelligence artificielle ouvre de nouvelles possibilités pour les entreprises et les organisations. DH TECH AGENCY vous accompagne dans la découverte, l'adoption et l'intégration de solutions IA adaptées à vos besoins.</p>
@@ -1170,7 +1352,7 @@
   <section id="methode" class="bg-light" aria-labelledby="methode-titre">
     <div class="container">
       <h2 class="section-title methode-titre" id="methode-titre">Une approche structurée, de l'idée à la réalisation</h2>
-      <ol class="methode-parcours reveal">
+      <ol class="methode-parcours">
         <li>
           <span class="methode-num" aria-hidden="true">01</span>
           <h3>Écoute et compréhension du besoin</h3>
@@ -1206,35 +1388,35 @@
         <a href="pages/realisations.html" class="btn btn-outline-dark">Voir toutes nos réalisations</a>
       </div>
       <div class="projets">
-        <article class="projet projet-phare reveal">
+        <article class="projet projet-phare">
           <div class="projet-image"><img src="assets/accueil/projet-maria-shop.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Site de Maria Shop affiché sur un ordinateur portable et un smartphone"></div>
           <span class="projet-domaine">Site e-commerce</span>
           <h3 id="projet-1-titre">Maria Shop</h3>
           <p>Boutique en ligne pour une marque de mode et de beauté africaines à Bamako.</p>
           <a href="https://www.mariashop.ml" class="pole-lien" target="_blank" rel="noopener" id="projet-1-lien" aria-labelledby="projet-1-lien projet-1-titre">Voir le projet<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
         </article>
-        <article class="projet reveal">
+        <article class="projet">
           <div class="projet-image"><img src="assets/accueil/projet-royal-boubou.webp" width="800" height="500" loading="lazy" decoding="async" alt="Site de Royal Boubou affiché sur un ordinateur portable et un smartphone"></div>
           <span class="projet-domaine">Site e-commerce</span>
           <h3 id="projet-2-titre">Royal Boubou</h3>
           <p>Boutique en ligne de boubous et de prêt-à-porter à Bamako.</p>
           <a href="https://www.royalboubou.com" class="pole-lien" target="_blank" rel="noopener" id="projet-2-lien" aria-labelledby="projet-2-lien projet-2-titre">Voir le projet<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
         </article>
-        <article class="projet reveal">
+        <article class="projet">
           <div class="projet-image"><img src="assets/accueil/projet-ajftpe.webp" width="800" height="500" loading="lazy" decoding="async" alt="Site de l'AJFTPE affiché sur ordinateur, tablette et smartphone"></div>
           <span class="projet-domaine">Site vitrine</span>
           <h3 id="projet-3-titre">AJFTPE</h3>
           <p>Site de l'Action des Jeunes Femmes de Tombouctou pour la Préservation de l'Environnement.</p>
           <a href="https://www.ajftpe.org" class="pole-lien" target="_blank" rel="noopener" id="projet-3-lien" aria-labelledby="projet-3-lien projet-3-titre">Voir le projet<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
         </article>
-        <article class="projet reveal">
+        <article class="projet">
           <div class="projet-image"><img src="assets/accueil/projet-vehicules.webp" width="800" height="500" loading="lazy" decoding="async" alt="Plateforme de véhicules affichée sur ordinateur, tablette et smartphone"></div>
           <span class="projet-domaine">Plateforme web</span>
           <h3 id="projet-4-titre">Location et achat de véhicules</h3>
           <p>Plateforme avec recherche et filtrage des véhicules.</p>
           <a href="https://parc-auto-webdesign.vercel.app/" class="pole-lien" target="_blank" rel="noopener" id="projet-4-lien" aria-labelledby="projet-4-lien projet-4-titre">Voir le projet<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
         </article>
-        <article class="projet reveal">
+        <article class="projet">
           <div class="projet-image"><img src="assets/accueil/projet-thiam-service.webp" width="800" height="500" loading="lazy" decoding="async" alt="Logo de Thiam Service"></div>
           <span class="projet-domaine">Identité visuelle</span>
           <h3 id="projet-5-titre">Thiam Service</h3>
@@ -1340,56 +1522,56 @@
         <p>Découvrez quelques productions audiovisuelles conçues pour valoriser des produits, promouvoir des services et renforcer la communication des marques et des organisations.</p>
       </div>
       <ul class="spots-galerie">
-        <li class="spot spot-paysage reveal">
+        <li class="spot spot-paysage">
           <a href="https://www.youtube.com/watch?v=w9LpADpJQQM" target="_blank" rel="noopener" data-video="w9LpADpJQQM" data-format="paysage">
             <span class="spot-vignette"><img src="https://i.ytimg.com/vi/w9LpADpJQQM/sddefault.jpg" width="640" height="480" loading="lazy" decoding="async" alt=""><span class="spot-lecture" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z" /></svg></span></span>
             <h3><span class="visually-hidden">Regarder le spot : </span>Bu Nafama Production de Grand Moulins du Mali</h3>
           </a>
           <p>Pour une bonne santé de vos animaux, commander Bu Nafama chez Dily Distribution. <span class="spot-duree">(1:03)</span></p>
         </li>
-        <li class="spot spot-paysage reveal">
+        <li class="spot spot-paysage">
           <a href="https://www.youtube.com/watch?v=S-ombC3VEbA" target="_blank" rel="noopener" data-video="S-ombC3VEbA" data-format="paysage">
             <span class="spot-vignette"><img src="https://i.ytimg.com/vi/S-ombC3VEbA/sddefault.jpg" width="640" height="480" loading="lazy" decoding="async" alt=""><span class="spot-lecture" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z" /></svg></span></span>
             <h3><span class="visually-hidden">Regarder le spot : </span>Façasy Prestation &amp; Service</h3>
           </a>
           <p>Pour une bonne formation certifiée, contacter Façasy. <span class="spot-duree">(0:54)</span></p>
         </li>
-        <li class="spot spot-paysage reveal">
+        <li class="spot spot-paysage">
           <a href="https://www.youtube.com/watch?v=TG5uglA0m4w" target="_blank" rel="noopener" data-video="TG5uglA0m4w" data-format="paysage">
             <span class="spot-vignette"><img src="https://i.ytimg.com/vi/TG5uglA0m4w/sddefault.jpg" width="640" height="480" loading="lazy" decoding="async" alt=""><span class="spot-lecture" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z" /></svg></span></span>
             <h3><span class="visually-hidden">Regarder le spot : </span>Kids Driver Bamako</h3>
           </a>
           <p>Les enfants ont droit à la protection, sécurité et surveillance permanente. <span class="spot-duree">(1:02)</span></p>
         </li>
-        <li class="spot spot-carre reveal">
+        <li class="spot spot-carre">
           <a href="https://www.youtube.com/watch?v=W6cpj7VIl9M" target="_blank" rel="noopener" data-video="W6cpj7VIl9M" data-format="carre">
             <span class="spot-vignette"><img src="https://i.ytimg.com/vi/W6cpj7VIl9M/sddefault.jpg" width="640" height="480" loading="lazy" decoding="async" alt=""><span class="spot-lecture" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z" /></svg></span></span>
             <h3><span class="visually-hidden">Regarder le spot : </span>Lit et matelas orthopédiques</h3>
           </a>
           <p>Spot publicitaire pour de la literie. <span class="spot-duree">(1:12)</span></p>
         </li>
-        <li class="spot spot-carre reveal">
+        <li class="spot spot-carre">
           <a href="https://www.youtube.com/watch?v=-C-djkJXafE" target="_blank" rel="noopener" data-video="-C-djkJXafE" data-format="carre">
             <span class="spot-vignette"><img src="https://i.ytimg.com/vi/-C-djkJXafE/sddefault.jpg" width="640" height="480" loading="lazy" decoding="async" alt=""><span class="spot-lecture" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z" /></svg></span></span>
             <h3><span class="visually-hidden">Regarder le spot : </span>Abacoste Okay</h3>
           </a>
           <p>Spot publicitaire pour une tenue abacost. <span class="spot-duree">(1:00)</span></p>
         </li>
-        <li class="spot spot-carre reveal">
+        <li class="spot spot-carre">
           <a href="https://www.youtube.com/watch?v=Gdz4Ry2HkwM" target="_blank" rel="noopener" data-video="Gdz4Ry2HkwM" data-format="carre">
             <span class="spot-vignette"><img src="https://i.ytimg.com/vi/Gdz4Ry2HkwM/sddefault.jpg" width="640" height="480" loading="lazy" decoding="async" alt=""><span class="spot-lecture" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z" /></svg></span></span>
             <h3><span class="visually-hidden">Regarder le spot : </span>Ada Services</h3>
           </a>
           <p>Spot publicitaire pour Ada Services. <span class="spot-duree">(1:00)</span></p>
         </li>
-        <li class="spot spot-carre reveal">
+        <li class="spot spot-carre">
           <a href="https://www.youtube.com/watch?v=cSdhkU3cbf4" target="_blank" rel="noopener" data-video="cSdhkU3cbf4" data-format="carre">
             <span class="spot-vignette"><img src="https://i.ytimg.com/vi/cSdhkU3cbf4/sddefault.jpg" width="640" height="480" loading="lazy" decoding="async" alt=""><span class="spot-lecture" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z" /></svg></span></span>
             <h3><span class="visually-hidden">Regarder le spot : </span>Montre Poedagar</h3>
           </a>
           <p>Spot publicitaire pour une montre. <span class="spot-duree">(1:00)</span></p>
         </li>
-        <li class="spot spot-carre reveal">
+        <li class="spot spot-carre">
           <a href="https://www.youtube.com/watch?v=_RG-nwTKbxc" target="_blank" rel="noopener" data-video="_RG-nwTKbxc" data-format="carre">
             <span class="spot-vignette"><img src="https://i.ytimg.com/vi/_RG-nwTKbxc/sddefault.jpg" width="640" height="480" loading="lazy" decoding="async" alt=""><span class="spot-lecture" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z" /></svg></span></span>
             <h3><span class="visually-hidden">Regarder le spot : </span>Promotion audit gratuit</h3>
@@ -1612,6 +1794,164 @@
       fenetre.querySelector('button').addEventListener('click', () => fenetre.close());
       fenetre.addEventListener('click', (e) => { if (e.target === fenetre) fenetre.close(); });
       fenetre.addEventListener('close', () => media.replaceChildren()); // arrête la vidéo
+    })();
+  </script>
+  <!-- Animations de l'accueil (sans bibliothèque) -->
+  <script>
+    (function () {
+      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      // [sélecteur, effet] : un caractère différent par section
+      const scenes = [
+        ['.chiffre', 'fondu'],
+        ['main > section:not(.hero) h2', 'titre'],
+        ['.besoins .row > div', 'monte'],
+        ['.poles-tete p, .solutions-tete p, .formations-tete p, .projets-tete .btn, .spots-tete p, .creations-tete p, .ia-intro, .apropos-texte p', 'monte'],
+        ['#expertises .row > div', 'relief'],
+        ['#solutions .row > div', 'monte'],
+        ['.ia-reseau, .ia-impulsion', 'fondu'],
+        ['.ia-image, .formations-photo, .projet-image', 'rideau'],
+        ['.ia-axes li', 'glisse'],
+        ['.formations-domaine, .formations-cta', 'monte'],
+        ['.formations-formats li', 'glisse'],
+        ['.projet > :not(.projet-image), .avis > h3', 'fondu'],
+        ['.avis .row > div', 'monte'],
+        ['.clients-carousel-wrapper', 'fondu'],
+        ['.spot-vignette', 'volet'],
+        ['.spot h3, .spot p', 'fondu'],
+        ['.creation', 'zoom'],
+        ['.apropos-engagements li', 'glisse'],
+        ['.apropos-equipe li', 'relief'],
+        ['.apropos-liens', 'monte'],
+        ['.appel .cta-band', 'zoom']
+      ];
+
+      const axes = document.querySelector('.ia-axes');
+      const circuit = document.createElement('div');
+      const impulsion = document.createElement('div');
+      circuit.className = 'ia-circuit';
+      impulsion.className = 'ia-impulsion';
+      axes.replaceWith(circuit);
+      circuit.append(axes, impulsion);
+      document.querySelectorAll('.ia-reseau circle').forEach((c, i) => c.style.setProperty('--n', i));
+      document.querySelectorAll('.besoins .icon path, .pole-icone path, .formations-domaine path').forEach((p) => p.setAttribute('pathLength', '1'));
+
+      function montrer(el, rang) {
+        guetteur.unobserve(el);
+        el.style.setProperty('--d', Math.min(rang, 6) * 0.09 + 's');
+        el.classList.add('vu', 'trace');
+        const compteur = el.querySelector('[data-compteur]');
+        if (compteur) compter(compteur, rang * 90);
+      }
+
+      // Les éléments qui entrent ensemble se suivent ; ceux déjà dépassés apparaissent sans attendre
+      const guetteur = new IntersectionObserver((entrees) => {
+        let rang = 0;
+        entrees.forEach((e) => {
+          if (e.isIntersecting) montrer(e.target, rang++);
+          else if (e.boundingClientRect.bottom < 0) terminer(e.target);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+
+      function terminer(el) {
+        guetteur.unobserve(el);
+        el.classList.remove('a', 'vu', 'trace');
+      }
+
+      scenes.forEach(([selecteur, effet]) => document.querySelectorAll(selecteur).forEach((el) => {
+        el.classList.add('a', 'a-' + effet);
+        guetteur.observe(el);
+      }));
+      // Animation finie : l'élément retrouve ses propres styles et survols
+      document.addEventListener('animationend', (e) => {
+        const el = e.target;
+        if (!el.classList.contains('vu') || e.pseudoElement || !/^a(Monte|Titre|Fondu|Relief|Rideau|Volet|Zoom|Glisse)$/.test(e.animationName)) return;
+        el.classList.remove('a');
+        setTimeout(() => el.classList.remove('vu', 'trace'), 2400);
+      });
+      // Au clavier, un élément atteint n'est jamais masqué
+      document.addEventListener('focusin', (e) => {
+        for (let el = e.target; el && el !== document.body; el = el.parentElement) if (el.classList.contains('a')) terminer(el);
+      });
+
+      /* Compteurs : chaque chiffre défile sur un rouleau jusqu'à sa valeur, une seule fois */
+      function preparer(el) {
+        const texte = el.textContent;
+        el.replaceChildren(...[...texte].map((c, i) => {
+          const rouleau = document.createElement('span');
+          const place = document.createElement('span');
+          const bande = document.createElement('span');
+          rouleau.className = 'rouleau';
+          bande.className = 'rouleau-bande';
+          place.textContent = c;
+          const pas = (i + (texte.length > 1 ? 0 : 1)) * 10 + Number(c); // un tour complet de plus par rang
+          bande.textContent = Array.from({ length: pas + 1 }, (_, n) => n % 10).join('\n');
+          bande.dataset.pas = pas;
+          rouleau.append(place, bande);
+          return rouleau;
+        }));
+        el.dataset.compteur = texte;
+      }
+      function compter(el, attente) {
+        const bandes = [...el.querySelectorAll('.rouleau-bande')];
+        Promise.all(bandes.map((bande, i) => bande.animate(
+          [{ transform: 'none' }, { transform: 'translateY(' + -1.1 * bande.dataset.pas + 'em)' }],
+          { duration: 1900 + i * 350, delay: attente + 150, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' }
+        ).finished)).then(() => { el.textContent = el.dataset.compteur; });
+      }
+      document.querySelectorAll('[data-compteur]').forEach(preparer);
+
+      /* Méthode : progression liée au défilement, sans retour en arrière */
+      const parcours = document.querySelector('.methode-parcours');
+      const etapes = [...parcours.children];
+      let avance = 0;
+      let image = 0;
+      parcours.classList.add('suivi');
+      parcours.style.setProperty('--p', 0);
+      function suivre() {
+        image = 0;
+        const cadre = parcours.getBoundingClientRect();
+        const h = innerHeight;
+        const vertical = innerWidth < 992;
+        const p = vertical ? (h * 0.78 - cadre.top) / cadre.height : (h * 0.86 - cadre.top) / (h * 0.42);
+        avance = Math.max(avance, Math.min(1, p));
+        parcours.style.setProperty('--p', avance.toFixed(4));
+        etapes.forEach((etape, i) => {
+          const seuil = vertical ? etape.offsetTop / cadre.height : i / etapes.length;
+          if (avance > seuil + 0.02) etape.classList.add('atteint');
+        });
+        if (avance >= 1) removeEventListener('scroll', planifier);
+      }
+      function planifier() { if (!image) image = requestAnimationFrame(suivre); }
+      new IntersectionObserver((entrees, o) => {
+        if (!entrees.some((e) => e.isIntersecting || e.boundingClientRect.bottom < 0)) return;
+        o.disconnect();
+        addEventListener('scroll', planifier, { passive: true });
+        suivre();
+      }).observe(parcours);
+
+      /* Souris : lueur des cartes et profondeur de la section IA */
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        const ia = document.querySelector('.ia');
+        let dernier = null;
+        document.querySelector('main').addEventListener('pointermove', (e) => {
+          if (!dernier) requestAnimationFrame(() => {
+            const { target, clientX, clientY } = dernier;
+            dernier = null;
+            const carte = target.closest('.solution-carte, .formations-domaine, .testimonial');
+            if (carte) {
+              const c = carte.getBoundingClientRect();
+              carte.style.setProperty('--x', clientX - c.left + 'px');
+              carte.style.setProperty('--y', clientY - c.top + 'px');
+            } else if (ia.contains(target)) {
+              const c = ia.getBoundingClientRect();
+              ia.style.setProperty('--mx', ((clientX - c.left) / c.width * 2 - 1).toFixed(3));
+              ia.style.setProperty('--my', ((clientY - c.top) / c.height * 2 - 1).toFixed(3));
+            }
+          });
+          dernier = e;
+        }, { passive: true });
+      }
     })();
   </script>
 </body>
