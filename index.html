@@ -383,47 +383,76 @@
       margin-top: 0.5rem;
     }
 
-    /* Cartes des Solutions Intégrées (Accueil) */
-    .solution-home-card {
+    /* Nos solutions numériques (Accueil) */
+    .solutions-tete { max-width: 760px; margin-bottom: 2.5rem; }
+    .solutions-tete .section-sub { margin: 0; }
+    .solution-carte {
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
       background: var(--color-white);
       border: 1px solid var(--color-gray-200);
       border-radius: var(--radius-lg);
-      padding: 2.5rem 2rem;
-      height: 100%;
-      transition: var(--transition);
-      position: relative;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      transition: var(--transition);
     }
-    .solution-home-card::before {
+    .solution-carte::before {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
+      z-index: 1;
+      inset: 0 0 auto;
       height: 4px;
       background: var(--color-orange);
       transform: scaleX(0);
       transform-origin: left;
       transition: transform 0.4s ease;
     }
-    .solution-home-card:hover::before { transform: scaleX(1); }
-    .solution-home-card:hover {
-      transform: translateY(-8px);
-      box-shadow: var(--shadow-lg);
-      border-color: transparent;
+    /* Zone image 16:10 ; le fond neutre reste visible tant que l'image n'existe pas */
+    .solution-image {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(5, 5, 5, 0.04) 1px, transparent 1px) 0 0 / 32px 32px,
+        linear-gradient(90deg, rgba(5, 5, 5, 0.04) 1px, transparent 1px) 0 0 / 32px 32px,
+        var(--color-gray-200);
     }
-    .solution-home-card h3 {
+    .solution-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+    .solution-image img[hidden] { display: none; }
+    .solution-corps { flex: 1; display: flex; flex-direction: column; padding: 0 1.75rem 1.5rem; }
+    .solution-num {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      margin: -28px 0 1rem;
+      display: grid;
+      place-items: center;
+      border: 4px solid var(--color-white);
+      border-radius: 16px;
+      background: var(--color-black);
+      color: var(--color-orange);
+      font-family: var(--font-heading);
       font-size: 1.25rem;
-      margin-bottom: 1rem;
-      color: var(--color-black);
+      font-weight: 800;
     }
-    .solution-home-card p {
-      color: var(--color-gray-500);
-      font-size: 0.95rem;
-      flex: 1;
-      margin-bottom: 1.5rem;
+    .solution-carte h3 { font-size: 1.2rem; line-height: 1.35; margin-bottom: 0.6rem; text-wrap: balance; }
+    .solution-carte p { color: var(--color-gray-500); font-size: 0.95rem; margin-bottom: 1.25rem; }
+    .solution-exemples { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.25rem; padding: 0; }
+    .solution-exemples li { padding: 0.35rem 0.75rem; border-radius: var(--radius-sm); background: var(--color-gray-100); color: var(--color-gray-700); font-size: 0.85rem; line-height: 1.4; }
+    .solution-carte:hover { transform: translateY(-5px); border-color: transparent; box-shadow: var(--shadow-md); }
+    .solution-carte:hover::before { transform: scaleX(1); }
+    .solution-carte:hover .solution-image img { transform: scale(1.04); }
+    .solution-carte:hover .pole-lien svg { transform: translateX(4px); }
+    @media (max-width: 575px) {
+      .solutions-tete { margin-bottom: 1.75rem; }
+      .solution-image { aspect-ratio: 16 / 9; }
+      .solution-corps { padding: 0 1.25rem 1.25rem; }
+      .solution-num { width: 50px; height: 50px; margin: -25px 0 0.85rem; }
+      .solution-carte h3 { font-size: 1.12rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .solution-carte, .solution-carte::before, .solution-image img { transition: none; }
+      .solution-carte:hover, .solution-carte:hover .solution-image img, .solution-carte:hover .pole-lien svg { transform: none; }
     }
 
     /* Nos cinq pôles d'expertise (Accueil) */
@@ -695,73 +724,6 @@
     </div>
   </section>
 
-  <!-- ===== SECTION 3 SOLUTIONS INTÉGRÉES (NOUVEAU) ===== -->
-  <section id="solutions" class="bg-light py-5">
-    <div class="container">
-      <div class="text-center mb-5">
-        <span class="eyebrow">Offres clés en main</span>
-        <h2 class="section-title">Nos Solutions Intégrées</h2>
-        <p class="section-sub">Pour répondre à vos enjeux, nous avons structuré nos expertises en 3 solutions globales et évolutives.</p>
-      </div>
-      
-      <div class="row g-4">
-        <!-- Solution A -->
-        <div class="col-md-6 col-lg-4">
-          <div class="solution-home-card">
-            <div class="d-flex justify-content-between align-items-start mb-3">
-              <h3>Business Digitalisation</h3>
-              <span class="badge bg-primary" style="background-color: rgba(245, 163, 21, 0.1) !important; color: var(--color-orange) !important; padding: 0.4rem 0.8rem; border-radius: 50px; font-weight: 700;">Solution A</span>
-            </div>
-            <p><strong>Objectif :</strong> Moderniser l'organisation et les processus internes.</p>
-            <ul class="check-list mb-4" style="font-size: 0.9rem;">
-              <li>Conseil en transformation</li>
-              <li>Digital Office (Processus)</li>
-              <li>AI & Workflow (Automatisation)</li>
-              <li>Logiciels métiers (ERP/CRM)</li>
-            </ul>
-            <a href="pages/services.html" class="btn btn-outline-dark mt-auto">Découvrir</a>
-          </div>
-        </div>
-
-        <!-- Solution B -->
-        <div class="col-md-6 col-lg-4">
-          <div class="solution-home-card" style="--color-orange: #e63946;">
-            <div class="d-flex justify-content-between align-items-start mb-3">
-              <h3>Business Growth</h3>
-              <span class="badge" style="background-color: rgba(230, 57, 70, 0.1) !important; color: #e63946 !important; padding: 0.4rem 0.8rem; border-radius: 50px; font-weight: 700;">Solution B</span>
-            </div>
-            <p><strong>Objectif :</strong> Développer la visibilité et améliorer la relation client.</p>
-            <ul class="check-list mb-4" style="font-size: 0.9rem;">
-              <li>Stratégie & Marketing digital</li>
-              <li>Community Management</li>
-              <li>Site web & E-commerce</li>
-              <li>Business Connect (CRM)</li>
-            </ul>
-            <a href="pages/services.html" class="btn btn-outline-dark mt-auto">Découvrir</a>
-          </div>
-        </div>
-
-        <!-- Solution C -->
-        <div class="col-md-6 col-lg-4">
-          <div class="solution-home-card" style="--color-orange: #28a745;">
-            <div class="d-flex justify-content-between align-items-start mb-3">
-              <h3>Digital Continuity</h3>
-              <span class="badge" style="background-color: rgba(40, 167, 69, 0.1) !important; color: #28a745 !important; padding: 0.4rem 0.8rem; border-radius: 50px; font-weight: 700;">Solution C</span>
-            </div>
-            <p><strong>Objectif :</strong> Maintenir, accompagner et faire évoluer vos outils.</p>
-            <ul class="check-list mb-4" style="font-size: 0.9rem;">
-              <li>Digital Care (Maintenance)</li>
-              <li>Assistance technique</li>
-              <li>Optimisation des performances</li>
-              <li>Formation complémentaire</li>
-            </ul>
-            <a href="pages/services.html" class="btn btn-outline-dark mt-auto">Découvrir</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ===== NOS CINQ PÔLES D'EXPERTISE ===== -->
   <section id="expertises" aria-labelledby="expertises-titre">
     <div class="container">
@@ -883,6 +845,144 @@
 
       <div class="text-center mt-5">
         <a href="pages/services.html" class="btn btn-primary btn-lg">Voir le détail de nos services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NOS SOLUTIONS NUMÉRIQUES ===== -->
+  <section id="solutions" class="bg-light" aria-labelledby="solutions-titre">
+    <div class="container">
+      <div class="solutions-tete">
+        <h2 class="section-title" id="solutions-titre">Nos solutions numériques</h2>
+        <p class="section-sub">Nous concevons et proposons des solutions numériques adaptées aux besoins des entreprises et des organisations pour développer leurs activités, améliorer leur gestion et renforcer leur efficacité.</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Solution 01 -->
+        <div class="col-md-6 col-lg-4">
+          <article class="solution-carte">
+            <div class="solution-image">
+              <img src="assets/solutions/solution-01-sites-web.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Site web professionnel affiché sur un ordinateur et un smartphone" onerror="this.hidden=true">
+            </div>
+            <div class="solution-corps">
+              <span class="solution-num">01</span>
+              <h3 id="solution-1-titre">Sites web professionnels</h3>
+              <p>Des sites web modernes, responsives et adaptés à l'image de votre organisation pour renforcer votre présence en ligne.</p>
+              <ul class="solution-exemples" aria-label="Exemples">
+                <li>Sites vitrines</li>
+                <li>Sites institutionnels</li>
+                <li>Sites professionnels</li>
+                <li>Refonte de sites existants</li>
+              </ul>
+              <a href="pages/services/creation-site-web.html" class="pole-lien" id="solution-1-lien" aria-labelledby="solution-1-lien solution-1-titre">Découvrir<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+            </div>
+          </article>
+        </div>
+        <!-- Solution 02 -->
+        <div class="col-md-6 col-lg-4">
+          <article class="solution-carte">
+            <div class="solution-image">
+              <img src="assets/solutions/solution-02-applications.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Interface d'une application affichée sur plusieurs appareils" onerror="this.hidden=true">
+            </div>
+            <div class="solution-corps">
+              <span class="solution-num">02</span>
+              <h3 id="solution-2-titre">Applications web et mobiles</h3>
+              <p>Des applications conçues pour répondre à des besoins spécifiques et faciliter l'accès à vos services.</p>
+              <ul class="solution-exemples" aria-label="Exemples">
+                <li>Applications web sur mesure</li>
+                <li>Applications mobiles</li>
+                <li>Plateformes interactives</li>
+                <li>Applications métier</li>
+              </ul>
+              <a href="pages/services/applications-web.html" class="pole-lien" id="solution-2-lien" aria-labelledby="solution-2-lien solution-2-titre">Découvrir<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+            </div>
+          </article>
+        </div>
+        <!-- Solution 03 -->
+        <div class="col-md-6 col-lg-4">
+          <article class="solution-carte">
+            <div class="solution-image">
+              <img src="assets/solutions/solution-03-logiciels-gestion.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Tableau de bord d'un logiciel de gestion" onerror="this.hidden=true">
+            </div>
+            <div class="solution-corps">
+              <span class="solution-num">03</span>
+              <h3 id="solution-3-titre">Logiciels de gestion</h3>
+              <p>Des outils numériques permettant de structurer et de simplifier la gestion quotidienne de vos activités.</p>
+              <ul class="solution-exemples" aria-label="Exemples">
+                <li>Logiciels métier</li>
+                <li>Outils de gestion interne</li>
+                <li>Gestion administrative</li>
+                <li>Suivi des activités</li>
+              </ul>
+              <a href="pages/services/applications-web.html" class="pole-lien" id="solution-3-lien" aria-labelledby="solution-3-lien solution-3-titre">Découvrir<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+            </div>
+          </article>
+        </div>
+        <!-- Solution 04 -->
+        <div class="col-md-6 col-lg-4">
+          <article class="solution-carte">
+            <div class="solution-image">
+              <img src="assets/solutions/solution-04-plateformes.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Plateforme numérique et ses différentes fonctionnalités" onerror="this.hidden=true">
+            </div>
+            <div class="solution-corps">
+              <span class="solution-num">04</span>
+              <h3 id="solution-4-titre">Plateformes numériques</h3>
+              <p>Des plateformes adaptées à vos projets pour centraliser les informations, les services et les interactions.</p>
+              <ul class="solution-exemples" aria-label="Exemples">
+                <li>Portails professionnels</li>
+                <li>Plateformes de services</li>
+                <li>Espaces utilisateurs</li>
+                <li>Plateformes de mise en relation</li>
+              </ul>
+              <a href="pages/services/creation-site-web.html" class="pole-lien" id="solution-4-lien" aria-labelledby="solution-4-lien solution-4-titre">Découvrir<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+            </div>
+          </article>
+        </div>
+        <!-- Solution 05 -->
+        <div class="col-md-6 col-lg-4">
+          <article class="solution-carte">
+            <div class="solution-image">
+              <img src="assets/solutions/solution-05-gestion-commerciale.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Interface de gestion des ventes, des stocks et des commandes" onerror="this.hidden=true">
+            </div>
+            <div class="solution-corps">
+              <span class="solution-num">05</span>
+              <h3 id="solution-5-titre">Solutions de gestion commerciale</h3>
+              <p>Des outils pour mieux organiser vos opérations commerciales et disposer d'une meilleure visibilité sur votre activité.</p>
+              <ul class="solution-exemples" aria-label="Exemples">
+                <li>Gestion des ventes</li>
+                <li>Gestion des stocks</li>
+                <li>Suivi des commandes</li>
+                <li>Gestion de la relation client</li>
+                <li>Outils de caisse</li>
+              </ul>
+              <a href="pages/solutions.html" class="pole-lien" id="solution-5-lien" aria-labelledby="solution-5-lien solution-5-titre">Découvrir<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+            </div>
+          </article>
+        </div>
+        <!-- Solution 06 -->
+        <div class="col-md-6 col-lg-4">
+          <article class="solution-carte">
+            <div class="solution-image">
+              <img src="assets/solutions/solution-06-intelligence-artificielle.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Interface d'un assistant intelligent en conversation avec un utilisateur" onerror="this.hidden=true">
+            </div>
+            <div class="solution-corps">
+              <span class="solution-num">06</span>
+              <h3 id="solution-6-titre">Solutions intégrant l'intelligence artificielle</h3>
+              <p>Des solutions intégrant l'intelligence artificielle pour enrichir vos services, faciliter certaines tâches et améliorer l'expérience utilisateur.</p>
+              <ul class="solution-exemples" aria-label="Exemples">
+                <li>Agents IA</li>
+                <li>Assistants intelligents</li>
+                <li>Chatbots</li>
+                <li>Intégration d'outils d'intelligence artificielle</li>
+              </ul>
+              <a href="pages/services/automatisation-ia.html" class="pole-lien" id="solution-6-lien" aria-labelledby="solution-6-lien solution-6-titre">Découvrir<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="text-center mt-5">
+        <a href="pages/solutions.html" class="btn btn-outline-dark">Découvrir nos solutions</a>
       </div>
     </div>
   </section>
