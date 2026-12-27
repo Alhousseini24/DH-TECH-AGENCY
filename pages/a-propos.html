@@ -51,6 +51,34 @@
     .intro-courbe path { fill: none; stroke: currentColor; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
     .intro-courbe path + path { fill: url(#ap-courbe); stroke: none; }
 
+    /* Ambiance de l'introduction : même langage que la page Nos expertises.
+       --jeu : les mouvements continus ne tournent que si la section est visible (.actif) et hors pause */
+    .intro { --jeu: paused; position: relative; }
+    .intro.actif { --jeu: running; }
+    .intro.actif.en-pause { --jeu: paused; }
+    .intro .container { position: relative; }
+    .intro-fils { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .intro-halo { position: absolute; right: -8rem; top: -14rem; width: 46rem; height: 46rem; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgba(245, 163, 21, 0.28), transparent); animation: apHalo 16s ease-in-out infinite alternate var(--jeu); }
+    .intro-halo + .intro-halo { right: auto; left: 8%; top: auto; bottom: -30rem; animation-duration: 21s; animation-direction: alternate-reverse; }
+    .intro-signature::after { content: ''; position: absolute; top: 0; left: 0; width: 5rem; height: 2px; background: linear-gradient(90deg, transparent, #fff, transparent); animation: apEclat 5s ease-in-out 2.4s infinite var(--jeu); }
+    /* Photo : lente prise de vue, déplacement à la souris et passage de lumière */
+    .ap .intro-visuel img { scale: 1.07; translate: calc(var(--mx, 0) * -14px) calc(var(--my, 0) * -9px); transition: translate 1.2s cubic-bezier(0.16, 1, 0.3, 1); animation: apDezoom 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.35s backwards, apCamera 20s ease-in-out 2.6s infinite alternate var(--jeu); }
+    .intro-lumiere { position: absolute; z-index: 1; inset: 0; background: linear-gradient(105deg, transparent 38%, rgba(255, 214, 140, 0.26) 50%, transparent 62%); transform: translateX(-100%); animation: apLumiere 9s ease-in-out 3s infinite var(--jeu); }
+    .intro-visuel .intro-fils { z-index: 1; top: auto; bottom: 0; height: 66%; }
+    .intro-pause { position: absolute; z-index: 2; left: 1.25rem; top: 1.25rem; display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 50%; background: rgba(5, 5, 5, 0.65); color: var(--color-white); transition: border-color 0.3s ease, color 0.3s ease; }
+    .intro-pause:hover { border-color: var(--color-orange); color: var(--color-orange); }
+    .intro-pause:focus-visible { outline: 3px solid var(--color-orange); outline-offset: 3px; }
+    .intro-pause .lecture, .intro-pause[aria-pressed="true"] .pause { display: none; }
+    .intro-pause[aria-pressed="true"] .lecture { display: block; }
+    @keyframes apHalo { from { transform: none; opacity: 0.7; } to { transform: translate(-8rem, 5rem) scale(1.22); opacity: 1; } }
+    @keyframes apCamera { from { transform: none; } to { transform: scale(1.1) translate(-1.6%, -1.2%); } }
+    @keyframes apLumiere { 0% { transform: translateX(-100%); } 45%, 100% { transform: translateX(100%); } }
+    @keyframes apEclat { 0% { opacity: 0; transform: translateX(-40%); } 20% { opacity: 1; } 45%, 100% { opacity: 0; transform: translateX(60%); } }
+    @media (max-width: 767px) {
+      .intro-halo { width: 30rem; height: 30rem; }
+      }
+    @media (prefers-reduced-motion: reduce) { .intro-pause { display: none; } }
+
     /* 2. Qui sommes-nous */
     .editorial { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.75rem, 6vw, 5.5rem); align-items: end; }
     .editorial-texte { display: grid; gap: 1.1rem; color: var(--color-gray-700); }
@@ -368,6 +396,8 @@
   <main class="ap">
     <!-- ===== 1. PRÉSENTATION GÉNÉRALE ===== -->
     <section class="intro" id="presentation">
+      <span class="intro-halo" aria-hidden="true"></span><span class="intro-halo" aria-hidden="true"></span>
+      <canvas class="intro-fils" aria-hidden="true"></canvas>
       <div class="container">
         <nav class="breadcrumb" aria-label="Fil d'Ariane">
           <a href="../index.html">Accueil</a>
@@ -390,6 +420,9 @@
               <path d="M0 88C22 84 30 70 46 66S74 44 100 6" />
               <path d="M0 88C22 84 30 70 46 66S74 44 100 6V100H0z" />
             </svg>
+            <span class="intro-lumiere" aria-hidden="true"></span>
+            <canvas class="intro-fils" aria-hidden="true"></canvas>
+            <button class="intro-pause" type="button" aria-pressed="false" aria-label="Mettre les animations en pause"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /><path class="lecture" d="M8 5l11 7-11 7z" /></svg></button>
           </div>
         </div>
       </div>
@@ -733,6 +766,180 @@
   <script src="../js/main.js"></script>
   
   <script>
+    /* Introduction : fils lumineux, particules et impulsions (même mécanisme que la page Nos expertises) */
+    (function () {
+      const intro = document.querySelector('.intro');
+      const [toile, toilePhoto] = intro.querySelectorAll('canvas');
+      const courbe = intro.querySelector('.intro-courbe path');
+      const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const petit = matchMedia('(max-width: 767px)').matches;
+      if (!('ResizeObserver' in window)) return;
+      const vise = { x: 0, y: 0 };
+      const scenes = [];
+      let enPause = false;
+      let visible = false;
+      let boucle = 0;
+      let dernier = 0;
+      let horloge = 0;
+
+      function ajouter(cible, creer) {
+        const ctx = cible.getContext('2d');
+        const scene = {};
+        new ResizeObserver(() => {
+          const l = cible.clientWidth;
+          const h = cible.clientHeight;
+          if (!l || !h) return;
+          const dpr = Math.min(devicePixelRatio || 1, petit ? 1.25 : 1.5);
+          cible.width = Math.round(l * dpr);
+          cible.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          scene.dessiner = creer(ctx, l, h);
+          scene.dessiner(horloge);
+        }).observe(cible);
+        scenes.push(scene);
+      }
+
+      // Traînée lumineuse le long d'un tracé : point(u) donne la position, u de 0 à 1
+      function impulsion(ctx, point, u, force, taille) {
+        ctx.fillStyle = '#ffd27a';
+        for (let q = 0; q < 7; q++) {
+          const v = u - q * 0.007;
+          if (v < 0) return;
+          const [x, y] = point(v);
+          ctx.globalAlpha = force * (1 - q / 7);
+          ctx.beginPath();
+          ctx.arc(x, y, taille * (1 - q * 0.12), 0, 7);
+          ctx.fill();
+        }
+      }
+
+      // Cinq fils qui s'élèvent derrière le titre et passent sous la photo
+      ajouter(toile, (ctx, l, h) => {
+        const pas = petit ? 26 : 34;
+        const grains = Array.from({ length: petit ? 18 : 42 }, (_, i) => ({ x: (i * 0.618) % 1, y: (i * 0.7549) % 1, r: 0.8 + (i % 4) * 0.5, v: 0.006 + (i % 5) * 0.003 }));
+        const degrade = ctx.createLinearGradient(0, 0, l, 0);
+        [[0, 0.03], [0.45, 0.24], [1, 0.95]].forEach(([p, a]) => degrade.addColorStop(p, 'rgba(245,163,21,' + a + ')'));
+        const [bas, haut, ecart, onde] = petit ? [0.24, 0.13, 0.034, 0.4] : [0.5, 0.27, 0.085, 1]; // sur mobile, les fils restent autour du titre
+        // Orbites en profondeur, en haut à droite : [rayon, tours par seconde, pointillé]
+        const [ox, oy, rayon] = petit ? [l - 10, 170, 150] : [l - 176, 256, 320];
+        const orbites = [[1, 1 / 64, false], [0.72, -1 / 48, true], [0.42, 1 / 36, false]];
+        let mx = 0;
+        let my = 0;
+        const y = (i, u, t) => h * (bas - u * (bas - haut)) + (i - 2) * u * h * ecart
+          + Math.sin(u * 4.2 - t * 0.42 + i * 0.55) * h * onde * (0.045 + u * 0.06)
+          + Math.sin(u * 9 + t * 0.27 + i) * h * 0.013 + my * u * 14;
+        return (t) => {
+          mx += (vise.x - mx) * 0.05;
+          my += (vise.y - my) * 0.05;
+          ctx.clearRect(0, 0, l, h);
+          orbites.forEach(([k, v, pointille], i) => {
+            const [cx, cy, a] = [ox - mx * 16, oy - my * 16, t * v * Math.PI * 2 + 1.6 + i * 0.5];
+            ctx.strokeStyle = ctx.fillStyle = '#f5a315';
+            ctx.lineWidth = 1;
+            ctx.globalAlpha = 0.3;
+            ctx.setLineDash(pointille ? [4, 5] : []);
+            ctx.beginPath();
+            ctx.arc(cx, cy, rayon * k, 0, Math.PI * 2);
+            ctx.stroke();
+            [[13, 0.1], [9, 0.18], [5, 1]].forEach(([r, o]) => {
+              ctx.globalAlpha = o;
+              ctx.beginPath();
+              ctx.arc(cx + Math.cos(a) * rayon * k, cy + Math.sin(a) * rayon * k, r, 0, 7);
+              ctx.fill();
+            });
+          });
+          ctx.setLineDash([]);
+          for (let i = 0; i < 5; i++) {
+            ctx.strokeStyle = degrade;
+            ctx.globalAlpha = i === 2 ? 1 : 0.62;
+            ctx.lineWidth = i === 2 ? 2.4 : 1.4;
+            ctx.beginPath();
+            for (let k = 0; k <= pas; k++) ctx.lineTo(k / pas * l, y(i, k / pas, t));
+            ctx.stroke();
+            const u = (t * (0.05 + i * 0.007) + i * 0.23) % 1;
+            impulsion(ctx, (v) => [v * l, y(i, v, t)], u, u, 3.3);
+          }
+          ctx.fillStyle = '#f5a315';
+          grains.forEach((g, i) => {
+            const gy = 1 - ((g.y + t * g.v) % 1);
+            ctx.globalAlpha = Math.sin(gy * Math.PI) * (0.3 + 0.45 * Math.abs(Math.sin(t * 0.5 + i)));
+            ctx.beginPath();
+            ctx.arc((g.x + Math.sin(t * 0.2 + i) * 0.012) * l + mx * g.r * 9, gy * h + my * g.r * 9, g.r, 0, 7);
+            ctx.fill();
+          });
+          ctx.globalAlpha = 1;
+        };
+      });
+
+      // Impulsions qui remontent la courbe de croissance posée sur la photo
+      const total = courbe.getTotalLength();
+      const reperes = Array.from({ length: 81 }, (_, i) => courbe.getPointAtLength(total * i / 80));
+      ajouter(toilePhoto, (ctx, l, h) => {
+        const point = (u) => {
+          const i = Math.min(79, Math.floor(u * 80));
+          const f = u * 80 - i;
+          const [a, b] = [reperes[i], reperes[i + 1]];
+          return [(a.x + (b.x - a.x) * f) / 100 * l, h * (0.04 / 0.66) + (a.y + (b.y - a.y) * f) / 100 * h * (0.62 / 0.66)];
+        };
+        return (t) => {
+          ctx.clearRect(0, 0, l, h);
+          const debut = Math.max(0, t - 3); // la courbe se trace d'abord
+          for (let k = 0; k < 3 && debut; k++) {
+            const u = debut * 0.13 - k / 3;
+            if (u > 0) impulsion(ctx, point, u % 1, Math.sin((u % 1) * Math.PI), 4.4);
+          }
+          ctx.globalAlpha = 1;
+        };
+      });
+
+      if (calme || !('IntersectionObserver' in window)) return;
+
+      function relancer() {
+        if (boucle || enPause || !visible || document.hidden) return;
+        dernier = performance.now();
+        boucle = requestAnimationFrame(tourner);
+      }
+      function tourner(t) {
+        boucle = 0;
+        if (enPause || !visible || document.hidden) return;
+        if (t - dernier >= 23) { // environ 40 images par seconde
+          horloge += Math.min(t - dernier, 60) / 1000;
+          dernier = t;
+          scenes.forEach((s) => s.dessiner && s.dessiner(horloge));
+        }
+        boucle = requestAnimationFrame(tourner);
+      }
+      document.addEventListener('visibilitychange', relancer);
+      new IntersectionObserver((e) => {
+        visible = e[e.length - 1].isIntersecting;
+        intro.classList.toggle('actif', visible);
+        relancer();
+      }).observe(intro);
+
+      const pause = intro.querySelector('.intro-pause');
+      pause.addEventListener('click', () => {
+        enPause = !enPause;
+        pause.setAttribute('aria-pressed', String(enPause));
+        intro.classList.toggle('en-pause', enPause);
+        relancer();
+      });
+
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        let evt = null;
+        intro.addEventListener('pointermove', (e) => {
+          if (!evt) requestAnimationFrame(() => {
+            vise.x = evt.clientX / innerWidth * 2 - 1;
+            vise.y = evt.clientY / innerHeight * 2 - 1;
+            evt = null;
+            if (enPause) return;
+            intro.style.setProperty('--mx', vise.x.toFixed(3));
+            intro.style.setProperty('--my', vise.y.toFixed(3));
+          });
+          evt = e;
+        }, { passive: true });
+      }
+    })();
+
     /* Animations de la page À propos (sans bibliothèque) */
     (function () {
       // Vision : les repères des trois ambitions se posent exactement sur la courbe
