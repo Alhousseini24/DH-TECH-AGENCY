@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="theme-color" content="#f5a315" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blog | Actualités & Conseils Digitaux | DH TECH AGENCY</title>
-  <meta name="description" content="Découvrez nos articles, conseils et actualités sur le marketing digital, le développement web, l'IA et la transformation digitale en Afrique." />
-  <meta name="keywords" content="blog digital Mali, conseils marketing, actualités tech Afrique, IA, développement web, DH TECH AGENCY" />
+  <title>Blog | DH TECH AGENCY</title>
+  <meta name="description" content="Analyses, conseils pratiques et ressources sur l'intelligence artificielle, la transformation numérique, la cybersécurité et la communication, par DH TECH AGENCY." />
+  <meta name="keywords" content="blog numérique Mali, intelligence artificielle, transformation numérique, cybersécurité, marketing numérique, développement logiciel, DH TECH AGENCY" />
   <meta name="author" content="DH TECH AGENCY" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.dhtechagency.com/pages/blog.html" />
@@ -16,7 +16,7 @@
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:site_name" content="DH TECH AGENCY" />
   <meta property="og:title" content="Blog | DH TECH AGENCY" />
-  <meta property="og:description" content="Conseils, actualités et ressources sur le digital en Afrique." />
+  <meta property="og:description" content="Analyses, conseils pratiques et ressources sur l'intelligence artificielle, la transformation numérique, la cybersécurité et la communication, par DH TECH AGENCY." />
   <meta property="og:url" content="https://www.dhtechagency.com/pages/blog.html" />
 
   <!-- Favicon -->
@@ -46,371 +46,246 @@
   </script>
 
   <style>
-    /* ============================================================
-       STYLES SPÉCIFIQUES PAGE BLOG
-       ============================================================ */
-    
-    /* Hero */
-    .blog-hero {
-      background: linear-gradient(135deg, #0a0a0a 0%, #1a0a2a 30%, #0a1a2a 60%, #0a0a0a 100%);
-      padding: calc(var(--header-height) + 3rem) 0 4rem;
-      position: relative;
-      overflow: hidden;
+    /* ===== PAGE BLOG ===== */
+    /* --jeu : les animations continues ne tournent que dans les zones visibles (classe .actif posée par le script) */
+    .bl section { --jeu: paused; position: relative; }
+    .bl .actif { --jeu: running; }
+    .bl.en-pause .actif { --jeu: paused; }
+    .bl h1, .bl h2, .bl h3 { margin: 0; text-wrap: balance; }
+    .bl p { margin: 0; }
+    .bl ul, .bl ol { list-style: none; margin: 0; padding: 0; }
+    .bl svg, .bl canvas { display: block; }
+    .bl section { padding: clamp(4.5rem, 9vw, 8.5rem) 0; }
+    .bl h2 { font-size: clamp(2rem, 5.4vw, 4.6rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.04em; }
+    .bl a:focus-visible, .bl button:focus-visible { outline: 3px solid var(--color-orange); outline-offset: 4px; }
+    .fond { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .halo { position: absolute; width: 44rem; height: 44rem; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgba(245, 163, 21, 0.26), transparent); animation: blHalo 16s ease-in-out infinite alternate var(--jeu); }
+    .bl .btn { position: relative; overflow: hidden; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+    .bl .btn-primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.55) 50%, transparent 60%); transform: translateX(-100%); animation: blReflet 6s ease-in-out infinite var(--jeu); }
+    .flotte { animation: blFlotte var(--t, 9s) ease-in-out var(--r, 0s) infinite alternate var(--jeu); }
+    .tourne { animation: blTourne var(--t, 40s) linear infinite var(--jeu); }
+    .respire { animation: blRespire var(--t, 6s) ease-in-out var(--r, 0s) infinite alternate var(--jeu); }
+    .bl svg :is(.flotte, .tourne, .respire, .ondule, .assemble) { transform-box: fill-box; transform-origin: center; }
+    .assemble { animation: blAssemble var(--t, 7s) cubic-bezier(0.6, 0, 0.3, 1) var(--r, 0s) infinite alternate var(--jeu); }
+    .ondule { animation: blOndule var(--t, 5s) ease-in-out var(--r, 0s) infinite alternate var(--jeu); }
+    .croit { animation: blCroit var(--t, 5s) ease-in-out var(--r, 0s) infinite alternate var(--jeu); }
+    .bl svg .croit { transform-box: fill-box; transform-origin: bottom; }
+    .ecrit { transform-box: fill-box; transform-origin: left; animation: blEcrit 9s cubic-bezier(0.3, 0, 0.2, 1) calc(var(--l) * 0.35s) infinite both var(--jeu); }
+    .trame { stroke-dasharray: 6 14; animation: blTrame 3s linear infinite var(--jeu); }
+    .plume { animation: blPlume 12s ease-in-out infinite var(--jeu); }
+
+    /* ----- 1. Introduction ----- */
+    .bl .intro { display: flex; align-items: flex-end; min-height: min(100svh, 60rem); padding: calc(var(--header-height) + 2rem) 0 clamp(2.5rem, 5vw, 4rem); overflow: hidden; background: var(--color-black); color: rgba(255, 255, 255, 0.8); }
+    .intro .halo { right: -4rem; top: 4rem; }
+    .intro .halo + .halo { right: auto; left: 10%; top: auto; bottom: -30rem; animation-duration: 22s; animation-direction: alternate-reverse; }
+    .intro .container { position: relative; }
+    .intro .breadcrumb { margin-bottom: clamp(1.25rem, 5vh, 3.5rem); }
+    .bl .intro h1 { font-size: clamp(2.1rem, 4.9vw, 4.6rem) !important; font-weight: 800; line-height: 1.04; letter-spacing: -0.045em; color: var(--color-white); }
+    .phrase { display: block; max-width: 8.6em; margin-bottom: 0.12em; animation: blPhrase 12s ease-in-out calc(var(--k) * 4s + 1.5s) infinite var(--jeu); }
+    .mot { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.05em 0.16em 0; margin: 0 -0.05em -0.16em 0; }
+    .mot > span { display: inline-block; animation: blMot 1.2s cubic-bezier(0.16, 1, 0.3, 1) calc(0.1s + var(--n) * 0.08s) backwards; }
+    .intro-bas { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.75rem 3rem; margin-top: clamp(1.25rem, 3.5vh, 2.25rem); }
+    .intro-bas > p { max-width: 36rem; font-size: 1.1rem; line-height: 1.7; animation: blMonte 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.85s backwards; }
+    .intro-actions { display: flex; align-items: center; gap: 1rem; animation: blMonte 1.1s cubic-bezier(0.16, 1, 0.3, 1) 1.05s backwards; }
+    .bouton-pause { display: grid; place-items: center; width: 50px; height: 50px; flex: none; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 50%; background: rgba(5, 5, 5, 0.5); color: var(--color-white); transition: border-color 0.3s ease, color 0.3s ease; }
+    .bouton-pause:hover { border-color: var(--color-orange); color: var(--color-orange); }
+    .bouton-pause .lecture, .bouton-pause[aria-pressed="true"] .pause { display: none; }
+    .bouton-pause[aria-pressed="true"] .lecture { display: block; }
+
+    /* ----- 2. Introduction éditoriale : le texte s'éclaire à la lecture ----- */
+    .bl .edito { background: var(--color-white); overflow: hidden; }
+    .edito h2 { max-width: 9.5em; color: var(--color-black); font-size: clamp(2.2rem, 6.4vw, 5.5rem); }
+    .edito-corps { display: grid; grid-template-columns: 3fr 9fr; gap: 3rem; margin-top: clamp(2rem, 5vw, 4rem); align-items: start; }
+    .edito-corps p { font: 600 clamp(1.3rem, 2.7vw, 2.35rem)/1.38 Sora, sans-serif; letter-spacing: -0.025em; color: var(--color-black); }
+    .edito-corps p span { transition: color 0.5s ease; }
+    .suit .edito-corps p span:not(.lu) { color: #827b6f; }
+    .edito-corps mark { padding: 0; background: linear-gradient(var(--color-orange), var(--color-orange)) no-repeat 0 92% / 100% 0.14em; color: inherit; }
+    .edito-dessin { width: 100%; max-width: 13rem; height: auto; overflow: visible; }
+
+    /* ----- Navigation entre les zones ----- */
+    .zones-nav { position: sticky; z-index: 6; top: calc(var(--header-height) + 0.75rem); display: flex; justify-content: center; height: 0; pointer-events: none; }
+    .zones-nav ul { position: relative; display: flex; height: max-content; padding: 0.4rem !important; border-radius: 40px; background: rgba(32, 28, 21, 0.95); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 16px 30px -12px rgba(0, 0, 0, 0.6); pointer-events: auto; }
+    .zones-nav a { position: relative; z-index: 1; display: block; padding: 0.7rem 1.4rem; border-radius: 30px; color: var(--color-white); font-weight: 600; line-height: 1.2; text-decoration: none; transition: color 0.35s ease; }
+    .zones-nav a[aria-current] { color: var(--color-black); }
+    .zones-nav:not(.curseur-pret) a[aria-current] { background: var(--color-orange); }
+    .zones-curseur { position: absolute; left: 0; top: 0.4rem; bottom: 0.4rem; width: 100px; border-radius: 30px; background: var(--color-orange); opacity: 0; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), width 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease; }
+    .curseur-pret .zones-curseur { opacity: 1; }
+    .bl .zones > section { padding-top: clamp(8.5rem, 12vw, 11rem); scroll-margin-top: 0; }
+
+    /* ----- 3. À la une ----- */
+    .bl .une { background: var(--color-black); color: rgba(255, 255, 255, 0.8); overflow: clip; }
+    .une > .halo { left: -12rem; top: 30%; }
+    .une h2 { color: var(--color-white); }
+    .une-corps { position: relative; margin-top: clamp(2rem, 4vw, 3.5rem); }
+    .une-vide { display: grid; grid-template-columns: 7fr 5fr; grid-template-rows: 1fr 1fr; gap: 1.2rem; }
+    .cadre { position: relative; overflow: hidden; min-height: 14rem; border-radius: 24px; background: #15120d; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
+    .cadre::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 38%, rgba(245, 163, 21, 0.16) 50%, transparent 62%); transform: translateX(-100%); animation: blBalaie 9s ease-in-out var(--r, 0s) infinite var(--jeu); pointer-events: none; }
+    .cadre svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .cadre-grand { grid-row: span 2; display: flex; flex-direction: column; justify-content: end; min-height: 34rem; padding: clamp(1.5rem, 3vw, 2.5rem); }
+    .cadre-grand svg { height: 66%; }
+    .cadre-grand h3 { position: relative; max-width: 17em; font-size: clamp(1.5rem, 2.9vw, 2.5rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.035em; color: var(--color-white); }
+    .cadre-grand p { position: relative; max-width: 34rem; margin-top: 0.8rem; line-height: 1.65; }
+
+    /* ----- 4. Thématiques ----- */
+    .bl .themes { background: var(--color-white); color: #45413a; }
+    .themes h2 { color: var(--color-black); }
+    .grille-themes { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.2rem; margin-top: clamp(2rem, 4vw, 3.5rem) !important; }
+    .theme { --rx: 0deg; --ry: 0deg; grid-column: span var(--e); perspective: 1100px; }
+    .theme > div { position: relative; display: flex; flex-direction: column; justify-content: end; height: 100%; min-height: var(--h, 25rem); padding: clamp(1.4rem, 2.4vw, 2rem); border-radius: 24px; overflow: hidden; background: var(--f); color: var(--t); transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+    .theme > div::before { content: ''; position: absolute; inset: 0; background: radial-gradient(24rem circle at var(--x, 50%) var(--y, 50%), var(--l), transparent 70%); opacity: 0; transition: opacity 0.5s ease; }
+    .theme .dessin { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% - 11.75rem); transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+    .theme canvas.dessin { height: 100%; }
+    .theme h3 { position: relative; max-width: 14em; font-size: clamp(1.35rem, 2.1vw, 1.95rem); font-weight: 800; line-height: 1.14; letter-spacing: -0.03em; color: var(--ti); }
+    .theme p { position: relative; max-width: 30rem; margin-top: 0.6rem; line-height: 1.55; }
+    .theme a, .theme button { position: relative; align-self: flex-start; display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.9rem; padding: 0 0 3px; border: 0; background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 100% 2px; color: var(--ti); font-weight: 700; text-align: left; text-decoration: none; }
+    .theme :is(a, button)::before { content: ''; position: absolute; inset: -60rem; z-index: 1; }
+    .theme :is(a, button) svg { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    .bl .theme :is(a, button):focus-visible { outline: 0; }
+    .theme:has(:focus-visible) > div { outline: 3px solid var(--color-orange); outline-offset: 4px; }
+    .theme-large > div { justify-content: center; }
+    .theme-large .dessin { left: auto; right: 0; width: 56%; height: 100%; }
+    .theme-large h3, .theme-large p { max-width: min(42%, 24rem); }
+
+    /* ----- 5. Dernières publications ----- */
+    .bl .publications { background: var(--color-orange); color: #1c1203; overflow: clip; }
+    .publications h2 { color: var(--color-black); }
+    .bl .publications a:focus-visible, .bl .publications button:focus-visible { outline-color: var(--color-black); }
+    .filets { position: absolute; right: -14rem; top: -8rem; width: 48rem; height: 48rem; pointer-events: none; }
+    .publications .container { position: relative; }
+    .publications-vide { display: grid; grid-template-columns: 5fr 7fr; gap: 3rem; align-items: center; }
+    .publications-vide p { max-width: 30rem; margin-top: 1.25rem; font-size: 1.15rem; line-height: 1.7; }
+    .publications-vide .btn { margin-top: 1.75rem; }
+    .liasse { position: relative; height: 31rem; perspective: 1200px; }
+    .feuille { position: absolute; left: 50%; top: 50%; width: 17rem; height: 22rem; margin: -11rem 0 0 -8.5rem; transform: translateX(calc((var(--i) - 2) * 5.6rem)) translateY(calc((var(--i) - 2) * (var(--i) - 2) * 0.9rem)) rotate(calc((var(--i) - 2) * 7deg)); transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+    .feuille svg { width: 100%; height: 100%; border-radius: 16px; box-shadow: 0 24px 40px -18px rgba(60, 35, 0, 0.6); animation: blTire 15s cubic-bezier(0.6, 0, 0.3, 1) calc(var(--i) * 3s) infinite var(--jeu); will-change: transform; }
+    .filtres { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+    .filtres button { padding: 0.65rem 1.2rem; border: 2px solid var(--color-black); border-radius: 30px; background: none; color: var(--color-black); font-weight: 600; transition: background-color 0.35s ease, color 0.35s ease; }
+    .filtres button[aria-pressed="true"] { background: var(--color-black); color: var(--color-white); }
+
+    /* ----- Cartes d'articles (construites depuis pages/blog/articles.json) ----- */
+    .liste { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2rem; margin-top: 2.25rem !important; }
+    .carte { position: relative; grid-column: span 4; display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: var(--color-white); color: #45413a; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease; }
+    .publications .carte:nth-child(5n + 1) { grid-column: span 8; }
+    .carte[hidden] { display: none; }
+    .carte-image { position: relative; height: 15rem; overflow: hidden; background: #1d1a15; }
+    .carte-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1); }
+    .carte-texte { display: flex; flex-direction: column; flex: 1; padding: 1.4rem 1.5rem 1.6rem; }
+    .carte-infos { font-size: 0.95rem; font-weight: 600; color: #7a4b00; }
+    .carte h3 { margin-top: 0.5rem; font-size: 1.4rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.025em; color: var(--color-black); }
+    .carte p.extrait { margin: 0.6rem 0 1.1rem; line-height: 1.6; }
+    .carte a { margin-top: auto; align-self: flex-start; font-weight: 700; color: var(--color-black); }
+    .carte a::after { content: ''; position: absolute; inset: 0; }
+    .carte:has(a:focus-visible) { outline: 3px solid var(--color-orange); outline-offset: 4px; }
+    .publications .carte:has(a:focus-visible) { outline-color: var(--color-black); }
+    .bl .carte a:focus-visible { outline: 0; }
+    .une .liste { grid-template-columns: 7fr 5fr; gap: 1.2rem; }
+    .une .carte { grid-column: auto; background: #15120d; color: rgba(255, 255, 255, 0.8); }
+    .une .carte:only-child { grid-column: 1 / -1; }
+    .une .carte:first-child:nth-last-child(3) { grid-row: span 2; }
+    .une .carte :is(h3, a) { color: var(--color-white); } .une .carte-infos { color: var(--color-orange); }
+    .une .carte:first-child .carte-image { flex: 1; min-height: 22rem; }
+    .une .carte:first-child .carte-texte { flex: none; } .une .carte:first-child h3 { font-size: clamp(1.5rem, 2.6vw, 2.3rem); }
+
+    /* ----- 6. Appel final ----- */
+    .bl .final { padding: clamp(6rem, 11vw, 10rem) 0 clamp(8rem, 15vw, 13rem); overflow: hidden; background: var(--color-black); color: rgba(255, 255, 255, 0.8); text-align: center; }
+    .final .halo { left: 50%; bottom: -24rem; margin-left: -22rem; }
+    .final .container { position: relative; }
+    .final h2 { max-width: 13em; margin: 0 auto; font-size: clamp(2.1rem, 5.8vw, 5rem); color: var(--color-white); }
+    .final p { max-width: 42rem; margin: 1.75rem auto 0; font-size: 1.1rem; line-height: 1.7; }
+    .final .btn-outline-light:not(:hover) { background: rgba(5, 5, 5, 0.85); }
+    .final-boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2.25rem; }
+
+    @media (hover: hover) {
+      .bl .btn:hover { transform: translateY(-3px); box-shadow: 0 16px 34px -14px rgba(5, 5, 5, 0.6); }
+      .zones-nav a:not([aria-current]):hover { color: var(--color-orange); }
+      .theme:hover > div::before { opacity: 1; }
+      .theme:hover .dessin { transform: scale(1.06); }
+      .theme:hover :is(a, button) svg { transform: translateX(6px); }
+      .liasse:hover .feuille { transform: translateX(calc((var(--i) - 2) * 7rem)) translateY(calc((var(--i) - 2) * (var(--i) - 2) * 1.1rem)) rotate(calc((var(--i) - 2) * 9deg)); }
+      .cadre:hover .leve { translate: 0 -8px; }
+      .filtres button:hover { background: var(--color-black); color: var(--color-white); }
+      .carte:hover { transform: translateY(-8px); box-shadow: 0 30px 50px -24px rgba(0, 0, 0, 0.65); }
+      .carte:hover .carte-image img { transform: scale(1.07); }
     }
-    
-    .blog-hero::before {
-      content: '';
-      position: absolute;
-      top: -30%;
-      right: -15%;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(245, 163, 21, 0.12), transparent 70%);
-      border-radius: 50%;
-      animation: blogPulse 5s ease-in-out infinite;
+    .leve { transition: translate 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+    @media (min-width: 992px) { .intro-bas { padding-right: 4.5rem; } }
+    @media (max-width: 1199px) {
+      .liasse { transform: scale(0.8); }
     }
-    
-    @keyframes blogPulse {
-      0%, 100% { transform: scale(1); opacity: 0.6; }
-      50% { transform: scale(1.2); opacity: 1; }
+    @media (max-width: 991px) {
+      .bl .intro { min-height: 0; padding-top: calc(var(--header-height) + 1.25rem); }
+      .intro .breadcrumb { margin-bottom: 23rem; }
+      .edito-corps { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+      .edito-dessin { max-width: 9rem; }
+      .une-vide { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .cadre-grand { grid-column: 1 / -1; grid-row: auto; min-height: 30rem; }
+      .theme:nth-child(n) { grid-column: span 6; }
+      .theme.theme-large, .theme:nth-child(5) { grid-column: 1 / -1; }
+      .filets { right: -26rem; top: -18rem; }
+      .publications-vide { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+      .liste .carte:nth-child(n) { grid-column: span 6; }
+      .une .liste { grid-template-columns: minmax(0, 1fr); } .une .liste .carte:nth-child(n) { grid-column: auto; grid-row: auto; }
     }
-    
-    /* Filtres de catégories */
-    .blog-filters {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.75rem;
-      margin-bottom: 3rem;
+    @media (max-width: 767px) {
+      .halo { width: 30rem; height: 30rem; }
+      .intro .breadcrumb { margin-bottom: 16.5rem; }
+      .intro-actions { width: 100%; padding-right: 4rem; } .intro-actions .btn { flex: 1; padding-left: 0.5rem; padding-right: 0.5rem; }
+      .bl .zones > section { padding-top: 10rem; }
+      .bl svg.filets { display: none; }
+      .bouton-pause { order: -1; }
+      .zones-nav a { padding: 0.65rem 0.8rem; font-size: 0.92rem; }
+      .une-vide { gap: 0.8rem; } .cadre { min-height: 9rem; border-radius: 18px; } .cadre-grand { min-height: 27rem; } .cadre-grand svg { height: 62%; }
+      .theme:nth-child(n) { grid-column: 1 / -1; }
+      .theme > div { min-height: 22rem; border-radius: 20px; }
+      .theme-large > div { justify-content: end; } .theme-large .dessin { left: 0; width: 100%; height: calc(100% - 13.5rem); }
+      .theme-large h3, .theme-large p { max-width: none; }
+      .liasse { height: 20rem; transform: scale(0.56); margin: -1rem -6rem; }
+      .publications-vide .btn { width: 100%; }
+      .liste .carte:nth-child(n) { grid-column: 1 / -1; }
+      .final-boutons .btn { width: 100%; }
     }
-    
-    .blog-filter-btn {
-      padding: 0.6rem 1.5rem;
-      border-radius: var(--radius-full);
-      border: 2px solid var(--color-gray-200);
-      background: var(--color-white);
-      color: var(--color-gray-700);
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* ===== APPARITIONS (même principe que les autres pages) ===== */
+    .a { opacity: 0; }
+    .a.vu { animation: var(--effet) var(--duree, 1.05s) cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) both; }
+    .a-monte { --effet: blMonte; }
+    .a-titre { --effet: blTitre; --duree: 1.25s; }
+    .a-fondu { --effet: blFondu; --duree: 1.5s; }
+    .a-gauche { --effet: blGauche; }
+    .a-droite { --effet: blDroite; }
+    .a-carte { --effet: blCarte; --duree: 1.3s; }
+    .a-rideau { --effet: blRideau; --duree: 1.5s; }
+    @keyframes blMonte { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+    @keyframes blTitre { from { opacity: 0; clip-path: inset(-5% -2% 100% -2%); transform: translateY(40%); } to { opacity: 1; clip-path: inset(-5% -2% -20% -2%); transform: none; } }
+    @keyframes blFondu { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes blGauche { from { opacity: 0; transform: translateX(-44px); } to { opacity: 1; transform: none; } }
+    @keyframes blDroite { from { opacity: 0; transform: translateX(44px); } to { opacity: 1; transform: none; } }
+    @keyframes blCarte { from { opacity: 0; transform: translateY(70px) scale(0.95); } to { opacity: 1; transform: none; } }
+    @keyframes blRideau { from { opacity: 1; clip-path: inset(50% 0 50% 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+    @keyframes blMot { from { transform: translateY(115%); } }
+    @keyframes blPose { from { opacity: 0; transform: translate3d(60px, 90px, 0) scale(0.8); } }
+
+    /* ===== MOUVEMENTS CONTINUS ===== */
+    @keyframes blHalo { from { transform: translate(0, 0) scale(1); opacity: 0.7; } to { transform: translate(-7rem, 5rem) scale(1.22); opacity: 1; } }
+    @keyframes blReflet { 0%, 55% { transform: translateX(-100%); } 85%, 100% { transform: translateX(100%); } }
+    @keyframes blFlotte { from { transform: translateY(-9px); } to { transform: translateY(11px); } }
+    @keyframes blTourne { to { transform: rotate(1turn); } }
+    @keyframes blRespire { from { opacity: 0.35; } to { opacity: 1; } }
+    @keyframes blAssemble { 0%, 12% { transform: translate(var(--ex), var(--ey)) rotate(var(--er, 0deg)); } 60%, 100% { transform: none; } }
+    @keyframes blOndule { from { transform: scale(0.82); } to { transform: scale(1.1); } }
+    @keyframes blCroit { from { transform: scaleY(0.55); } to { transform: none; } }
+    @keyframes blEcrit { 0% { transform: scaleX(0); opacity: 0; } 8% { opacity: 1; } 16%, 82% { transform: none; opacity: 1; } 92%, 100% { transform: none; opacity: 0; } }
+    @keyframes blPhrase { 0%, 34%, 100% { color: #fff; } 8%, 24% { color: var(--color-orange); } }
+    @keyframes blBalaie { 0%, 30% { transform: translateX(-100%); } 75%, 100% { transform: translateX(100%); } }
+    @keyframes blTire { 0%, 22%, 100% { transform: none; } 7%, 15% { transform: translateY(-34px) scale(1.03); } }
+    @keyframes blTrame { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
+    @keyframes blPlume { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(150px, 4px); } 30% { transform: translate(0, 34px); } 55% { transform: translate(190px, 38px); } 60% { transform: translate(0, 68px); } 85% { transform: translate(110px, 70px); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bl *, .bl *::before, .bl *::after { animation: none !important; transition: none !important; }
+      .bouton-pause { display: none; }
     }
-    
-    .blog-filter-btn:hover,
-    .blog-filter-btn.active {
-      background: var(--color-orange);
-      border-color: var(--color-orange);
-      color: var(--color-black);
-      transform: translateY(-3px);
-      box-shadow: 0 8px 25px rgba(245, 163, 21, 0.3);
-    }
-    
-    /* Carte article */
-    .blog-article-card {
-      position: relative;
-      background: var(--color-white);
-      border: 1px solid var(--color-gray-200);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      height: 100%;
-      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-      cursor: pointer;
-    }
-    
-    .blog-article-card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
-      border-color: var(--color-orange);
-    }
-    
-    /* Image de l'article */
-    .blog-article-image {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      background: linear-gradient(135deg, #1a0a2a, #0a1a2a);
-    }
-    
-    .blog-article-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    
-    .blog-article-card:hover .blog-article-image img {
-      transform: scale(1.1);
-    }
-    
-    /* Catégorie badge sur l'image */
-    .blog-category-badge {
-      position: absolute;
-      top: 15px;
-      left: 15px;
-      background: var(--color-orange);
-      color: var(--color-black);
-      padding: 0.35rem 0.9rem;
-      border-radius: var(--radius-full);
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      z-index: 2;
-      box-shadow: 0 4px 12px rgba(245, 163, 21, 0.4);
-    }
-    
-    /* Overlay au survol */
-    .blog-article-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
-      display: flex;
-      align-items: flex-end;
-      padding: 1.5rem;
-      opacity: 0;
-      transition: opacity 0.4s ease;
-    }
-    
-    .blog-article-card:hover .blog-article-overlay {
-      opacity: 1;
-    }
-    
-    .blog-article-overlay span {
-      color: var(--color-white);
-      font-weight: 600;
-      font-size: 0.9rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      transform: translateY(20px);
-      transition: transform 0.4s ease;
-    }
-    
-    .blog-article-card:hover .blog-article-overlay span {
-      transform: translateY(0);
-    }
-    
-    /* Corps de l'article */
-    .blog-article-body {
-      padding: 1.5rem;
-    }
-    
-    .blog-article-meta {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      font-size: 0.78rem;
-      color: var(--color-gray-500);
-      margin-bottom: 0.75rem;
-    }
-    
-    .blog-article-meta .date {
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
-    
-    .blog-article-meta .read-time {
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
-    
-    .blog-article-body h3 {
-      font-size: 1.15rem;
-      margin-bottom: 0.6rem;
-      line-height: 1.4;
-      transition: color 0.3s ease;
-    }
-    
-    .blog-article-card:hover .blog-article-body h3 {
-      color: var(--color-orange);
-    }
-    
-    .blog-article-body p {
-      color: var(--color-gray-500);
-      font-size: 0.9rem;
-      line-height: 1.6;
-      margin-bottom: 1rem;
-    }
-    
-    /* Lien lire plus */
-    .blog-read-more {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: var(--color-orange);
-      font-weight: 600;
-      font-size: 0.88rem;
-      transition: all 0.3s ease;
-    }
-    
-    .blog-article-card:hover .blog-read-more {
-      gap: 0.8rem;
-    }
-    
-    /* Article vedette */
-    .blog-featured-card {
-      position: relative;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      aspect-ratio: 16 / 9;
-      cursor: pointer;
-      margin-bottom: 3rem;
-    }
-    
-    .blog-featured-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.6s ease;
-    }
-    
-    .blog-featured-card:hover img {
-      transform: scale(1.05);
-    }
-    
-    .blog-featured-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.3), transparent);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 2.5rem;
-    }
-    
-    .blog-featured-overlay .featured-tag {
-      display: inline-block;
-      background: var(--color-orange);
-      color: var(--color-black);
-      padding: 0.3rem 0.9rem;
-      border-radius: var(--radius-full);
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-      width: fit-content;
-    }
-    
-    .blog-featured-overlay h2 {
-      color: var(--color-white);
-      font-size: clamp(1.5rem, 3vw, 2.2rem);
-      margin-bottom: 0.75rem;
-      max-width: 700px;
-    }
-    
-    .blog-featured-overlay p {
-      color: rgba(255, 255, 255, 0.8);
-      max-width: 600px;
-      margin-bottom: 1rem;
-    }
-    
-    .blog-featured-overlay .featured-meta {
-      color: rgba(255, 255, 255, 0.6);
-      font-size: 0.85rem;
-      display: flex;
-      gap: 1rem;
-    }
-    
-    /* Newsletter */
-    .blog-newsletter {
-      background: linear-gradient(135deg, var(--color-black) 0%, #1a0a2a 50%, #0a1a2a 100%);
-      border-radius: var(--radius-lg);
-      padding: 3rem;
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .blog-newsletter::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      right: -20%;
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, rgba(245, 163, 21, 0.15), transparent 70%);
-      border-radius: 50%;
-    }
-    
-    .blog-newsletter h3 {
-      color: var(--color-white);
-      font-size: 1.8rem;
-      margin-bottom: 1rem;
-    }
-    
-    .blog-newsletter p {
-      color: rgba(255, 255, 255, 0.7);
-      margin-bottom: 1.5rem;
-    }
-    
-    .blog-newsletter .form-control {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: var(--color-white);
-      padding: 0.9rem 1.25rem;
-      border-radius: var(--radius-full);
-    }
-    
-    .blog-newsletter .form-control::placeholder {
-      color: rgba(255, 255, 255, 0.5);
-    }
-    
-    .blog-newsletter .form-control:focus {
-      border-color: var(--color-orange);
-      box-shadow: 0 0 0 3px rgba(245, 163, 21, 0.2);
-      background: rgba(255, 255, 255, 0.15);
-    }
-    
-    /* Pagination */
-    .blog-pagination {
-      display: flex;
-      justify-content: center;
-      gap: 0.5rem;
-      margin-top: 3rem;
-    }
-    
-    .blog-pagination .page-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--color-gray-200);
-      background: var(--color-white);
-      color: var(--color-gray-700);
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-    
-    .blog-pagination .page-btn:hover,
-    .blog-pagination .page-btn.active {
-      background: var(--color-orange);
-      border-color: var(--color-orange);
-      color: var(--color-black);
-    }
-    
-    /* Responsive */
-    @media (max-width: 768px) {
-      .blog-featured-overlay {
-        padding: 1.5rem;
-      }
-      
-      .blog-newsletter {
-        padding: 2rem 1.5rem;
-      }
-      
-      .blog-filters {
-        gap: 0.5rem;
-      }
-      
-      .blog-filter-btn {
-        padding: 0.5rem 1rem;
-        font-size: 0.8rem;
-      }
-    }
+    @media print { .a { opacity: 1; } }
   </style>
 </head>
 <body>
@@ -458,222 +333,102 @@
     </div>
   </header>
 
-  <!-- ===== HERO ===== -->
-  <section class="blog-hero">
-    <div class="container">
-      <nav class="breadcrumb" aria-label="Fil d'ariane">
-        <a href="../index.html">Accueil</a> <span>/</span>
-        <span>Blog</span>
-      </nav>
-      <span class="eyebrow">Notre blog</span>
-      <h1 style="color: var(--color-white); font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 1rem;">
-        Actualités &amp; <span style="color: var(--color-orange);">Conseils Digitaux</span>
-      </h1>
-      <p style="color: rgba(255, 255, 255, 0.75); max-width: 600px; font-size: 1.1rem;">
-        Des articles, des guides et des ressources pour vous aider à réussir votre transformation digitale.
-      </p>
+  <main class="bl">
+    <!-- ===== 1. INTRODUCTION ===== -->
+    <section class="intro" id="introduction">
+      <span class="halo" aria-hidden="true"></span><span class="halo" aria-hidden="true"></span>
+      <canvas class="fond" id="livre" aria-hidden="true"></canvas>
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+          <a href="../index.html">Accueil</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Blog</span>
+        </nav>
+        <h1><span class="phrase" style="--k:0"><span class="mot"><span style="--n:0">Comprendre</span></span> <span class="mot"><span style="--n:1">le</span></span> <span class="mot"><span style="--n:2">numérique.</span></span></span> <span class="phrase" style="--k:1"><span class="mot"><span style="--n:3">Anticiper</span></span> <span class="mot"><span style="--n:4">les</span></span> <span class="mot"><span style="--n:5">évolutions.</span></span></span> <span class="phrase" style="--k:2"><span class="mot"><span style="--n:6">Avancer</span></span> <span class="mot"><span style="--n:7">avec</span></span> <span class="mot"><span style="--n:8">les</span></span> <span class="mot"><span style="--n:9">bonnes</span></span> <span class="mot"><span style="--n:10">idées.</span></span></span></h1>
+        <div class="intro-bas">
+          <p>Retrouvez nos analyses, conseils pratiques et ressources pour mieux comprendre les évolutions technologiques et exploiter les opportunités du numérique.</p>
+          <div class="intro-actions">
+            <a href="#thematiques" class="btn btn-primary btn-lg">Explorer les thématiques</a>
+            <button class="bouton-pause" type="button" aria-pressed="false" aria-label="Mettre les animations en pause"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /><path class="lecture" d="M8 5l11 7-11 7z" /></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. INTRODUCTION ÉDITORIALE ===== -->
+    <section class="edito" id="edito" aria-labelledby="edito-titre">
+      <div class="container">
+        <h2 id="edito-titre">Le numérique expliqué, partagé et mis en pratique.</h2>
+        <div class="edito-corps">
+          <svg class="edito-dessin" viewBox="0 0 200 260" aria-hidden="true"><path class="trame" d="M100 52V212" stroke="#050505" stroke-width="4" stroke-linecap="round" /><g class="flotte" style="--t:8s"><circle cx="100" cy="44" r="38" fill="#050505" /><path d="M100 24a14 14 0 0 1 8 25c-2 2-2 4-2 6H94c0-2 0-4-2-6a14 14 0 0 1 8-25zM95 61h10" fill="none" stroke="#f5a315" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g><g class="flotte" style="--t:9s;--r:-3s"><circle cx="146" cy="132" r="38" fill="#f5a315" /><path d="M134 132l24-14M134 132l24 14" stroke="#050505" stroke-width="5" /><g fill="#050505"><circle cx="132" cy="132" r="8" /><circle cx="160" cy="117" r="8" /><circle cx="160" cy="147" r="8" /></g></g><g class="flotte" style="--t:10s;--r:-6s"><circle cx="84" cy="216" r="38" fill="#f3eee4" stroke="#050505" stroke-width="4" /><path d="M66 217l12 12 24-26" fill="none" stroke="#050505" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /></g><path class="trame" d="M100 82C104 100 112 108 122 112M132 168C124 184 116 190 108 194" fill="none" stroke="#f5a315" stroke-width="4" stroke-linecap="round" /></svg>
+          <p><span>DH</span> <span>TECH</span> <span>AGENCY</span> <span>fait</span> <span>de</span> <span>ce</span> <span>blog</span> <span>un</span> <span>espace</span> <span>de</span> <mark><span>partage</span> <span>de</span> <span>connaissances</span><span>,</span></mark> <span>de</span> <mark><span>vulgarisation</span> <span>technologique</span></mark> <span>et</span> <span>de</span> <mark><span>conseils</span> <span>pratiques</span><span>,</span></mark> <span>destiné</span> <span>aux</span> <span>entreprises,</span> <span>aux</span> <span>professionnels</span> <span>et</span> <span>à</span> <span>toutes</span> <span>les</span> <span>personnes</span> <span>intéressées</span> <span>par</span> <span>le</span> <span>numérique.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="zones">
+      <nav class="zones-nav" aria-label="Parcourir le blog"><ul><li class="zones-curseur" aria-hidden="true"></li><li><a href="#a-la-une" aria-current="true">À la une</a></li><li><a href="#thematiques">Thématiques</a></li><li><a href="#publications">Publications</a></li></ul></nav>
+      <p class="visually-hidden" id="annonce" role="status"></p>
+
+      <!-- ===== 3. ARTICLES À LA UNE =====
+           Remplie par pages/blog/articles.json (articles marqués "une": true, trois au plus).
+           Sans article, l'emplacement d'attente ci-dessous reste affiché. -->
+      <section class="une" id="a-la-une" aria-labelledby="une-titre">
+        <span class="halo" aria-hidden="true"></span>
+        <div class="container">
+          <h2 id="une-titre">Articles à la une</h2>
+          <div class="une-corps">
+            <div class="une-vide">
+              <div class="cadre cadre-grand"><svg class="leve" viewBox="0 0 720 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g class="flotte" style="--t:11s;--r:-4s"><rect x="150" y="70" width="210" height="270" rx="14" fill="#2a251b" transform="rotate(-9 255 205)" /></g><g class="flotte" style="--t:13s;--r:-8s"><rect x="470" y="60" width="200" height="260" rx="14" fill="#3b3427" transform="rotate(8 570 190)" /></g><g class="flotte" style="--t:9s"><rect x="280" y="30" width="330" height="350" rx="16" fill="#fff" /><rect x="306" y="56" width="70" height="70" rx="10" fill="#050505" /><path class="ondule" d="M341 72l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z" fill="#f5a315" /><path class="ecrit" style="--l:0" d="M404 110h150" stroke="#f5a315" stroke-width="11" stroke-linecap="round" /><path class="ecrit" style="--l:2" d="M404 146h176" stroke="#cfc8ba" stroke-width="8" stroke-linecap="round" /><path class="ecrit" style="--l:4" d="M404 178h116" stroke="#cfc8ba" stroke-width="8" stroke-linecap="round" /><path class="ecrit" style="--l:5" d="M312 220h266" stroke="#cfc8ba" stroke-width="8" stroke-linecap="round" /><path class="ecrit" style="--l:6" d="M312 250h240" stroke="#cfc8ba" stroke-width="8" stroke-linecap="round" /><path class="ecrit" style="--l:7" d="M312 280h266" stroke="#cfc8ba" stroke-width="8" stroke-linecap="round" /><path class="ecrit" style="--l:8" d="M312 310h170" stroke="#cfc8ba" stroke-width="8" stroke-linecap="round" /><g class="plume"><g transform="translate(404 110)"><path d="M0 0l10-30 44-44 20 20-44 44z" fill="#f5a315" stroke="#050505" stroke-width="3" stroke-linejoin="round" /><path d="M10-30l20 20" stroke="#050505" stroke-width="3" /></g></g></g></svg><h3>Cette place est réservée à nos prochaines publications.</h3><p>Les articles que nous choisirons de mettre en avant s'afficheront ici.</p></div>
+              <div class="cadre" style="--r:-3s" aria-hidden="true"><svg class="leve" viewBox="0 0 440 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g class="flotte" style="--t:10s"><rect x="70" y="52" width="136" height="136" rx="16" fill="#f5a315" /><g class="assemble" style="--ex:-8px;--ey:-8px;--er:0deg;--t:6s;--r:-0s"><circle cx="114" cy="100" r="17" fill="#050505" /></g><g class="assemble" style="--ex:0px;--ey:14px;--er:0deg;--t:8s;--r:-0s"><path d="M86 172l38-44 26 26 18-20 26 38z" fill="#050505" /></g></g><path class="ecrit" style="--l:1" d="M236 82h140" stroke="#f5a315" stroke-width="10" stroke-linecap="round" /><path class="ecrit" style="--l:2" d="M236 114h120" stroke="#8a7f69" stroke-width="10" stroke-linecap="round" /><path class="ecrit" style="--l:3" d="M236 146h140" stroke="#8a7f69" stroke-width="10" stroke-linecap="round" /><path class="ecrit" style="--l:4" d="M236 178h72" stroke="#8a7f69" stroke-width="10" stroke-linecap="round" /></svg></div>
+              <div class="cadre" style="--r:-6s" aria-hidden="true"><svg class="leve" viewBox="0 0 440 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="ecrit" style="--l:3" d="M70 82h120" stroke="#f5a315" stroke-width="10" stroke-linecap="round" /><path class="ecrit" style="--l:4" d="M70 114h140" stroke="#8a7f69" stroke-width="10" stroke-linecap="round" /><path class="ecrit" style="--l:5" d="M70 146h104" stroke="#8a7f69" stroke-width="10" stroke-linecap="round" /><path class="ecrit" style="--l:6" d="M70 178h132" stroke="#8a7f69" stroke-width="10" stroke-linecap="round" /><g class="flotte" style="--t:12s;--r:-5s"><rect x="240" y="52" width="136" height="136" rx="16" fill="#fff" /><rect class="croit" style="--t:4.0s;--r:-0.0s" x="262" y="128" width="17" height="36" rx="4" fill="#050505" /><rect class="croit" style="--t:4.7s;--r:-0.9s" x="287" y="106" width="17" height="58" rx="4" fill="#f5a315" /><rect class="croit" style="--t:5.4s;--r:-1.8s" x="312" y="118" width="17" height="46" rx="4" fill="#050505" /><rect class="croit" style="--t:6.1s;--r:-2.7s" x="337" y="80" width="17" height="84" rx="4" fill="#f5a315" /></g></svg></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 4. THÉMATIQUES ===== -->
+      <section class="themes" id="thematiques" aria-labelledby="themes-titre">
+        <div class="container">
+          <h2 id="themes-titre">Explorer les thématiques</h2>
+          <ul class="grille-themes">
+            <li class="theme" data-categorie="ia" style="--e:7;--h:29rem;--f:#0b0a08;--t:rgba(255,255,255,0.8);--ti:#fff;--l:rgba(245,163,21,0.22)"><div><canvas class="dessin" id="reseau-ia" aria-hidden="true"></canvas><h3>Intelligence artificielle et innovations</h3><p>Comprendre les outils d'intelligence artificielle et leurs usages concrets.</p><a href="services.html#intelligence-artificielle">Notre expertise en IA<span class="visually-hidden"> : Intelligence artificielle et innovations</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></a></div></li>
+            <li class="theme" data-categorie="transformation" style="--e:5;--h:29rem;--f:#f5a315;--t:#1c1203;--ti:#050505;--l:rgba(255,240,205,0.6)"><div><svg class="dessin" viewBox="0 0 420 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="trame" d="M150 130h120" stroke="#050505" stroke-width="5" stroke-linecap="round" /><g class="flotte" style="--t:9s"><path d="M52 62h62l28 28v110H52z" fill="#fff" /><path d="M114 62v28h28" fill="#ffdf9f" /><path d="M68 112h54M68 132h54M68 152h36" stroke="#050505" stroke-opacity="0.4" stroke-width="7" stroke-linecap="round" /></g><g class="assemble" style="--ex:-34px;--ey:-30px;--er:-45deg;--t:6s;--r:-0.0s"><rect x="282" y="82" width="28" height="28" rx="6" fill="#050505" /></g><g class="assemble" style="--ex:3px;--ey:23px;--er:2deg;--t:7s;--r:-0.6s"><rect x="314" y="82" width="28" height="28" rx="6" fill="#fff" /></g><g class="assemble" style="--ex:-20px;--ey:12px;--er:-41deg;--t:8s;--r:-1.2s"><rect x="346" y="82" width="28" height="28" rx="6" fill="#050505" /></g><g class="assemble" style="--ex:17px;--ey:1px;--er:6deg;--t:6s;--r:-1.7999999999999998s"><rect x="282" y="114" width="28" height="28" rx="6" fill="#050505" /></g><g class="assemble" style="--ex:-6px;--ey:-10px;--er:-37deg;--t:7s;--r:-2.4s"><rect x="314" y="114" width="28" height="28" rx="6" fill="#050505" /></g><g class="assemble" style="--ex:-29px;--ey:-21px;--er:10deg;--t:8s;--r:-3.0s"><rect x="346" y="114" width="28" height="28" rx="6" fill="#fff" /></g><g class="assemble" style="--ex:8px;--ey:32px;--er:-33deg;--t:6s;--r:-3.5999999999999996s"><rect x="282" y="146" width="28" height="28" rx="6" fill="#fff" /></g><g class="assemble" style="--ex:-15px;--ey:21px;--er:14deg;--t:7s;--r:-4.2s"><rect x="314" y="146" width="28" height="28" rx="6" fill="#050505" /></g><g class="assemble" style="--ex:22px;--ey:10px;--er:-29deg;--t:8s;--r:-4.8s"><rect x="346" y="146" width="28" height="28" rx="6" fill="#050505" /></g></svg><h3>Transformation numérique</h3><p>Faire évoluer ses méthodes, ses outils et son organisation.</p><a href="services.html#pole-1">Notre expertise liée<span class="visually-hidden"> : Transformation numérique</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></a></div></li>
+            <li class="theme" data-categorie="cybersecurite" style="--e:4;--h:27rem;--f:#f3eee4;--t:#45413a;--ti:#050505;--l:rgba(245,163,21,0.3)"><div><svg class="dessin" viewBox="0 0 420 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle class="tourne" style="--t:28s" cx="210" cy="136" r="62" fill="none" stroke="#050505" stroke-width="6.0" stroke-dasharray="70 20" stroke-linecap="round" /><circle class="tourne" style="--t:40s;animation-direction:reverse" cx="210" cy="136" r="80" fill="none" stroke="#050505" stroke-width="4.4" stroke-dasharray="52 28" stroke-linecap="round" /><circle class="tourne" style="--t:52s" cx="210" cy="136" r="98" fill="none" stroke="#050505" stroke-width="2.8" stroke-dasharray="34 36" stroke-linecap="round" /><g class="flotte" style="--t:7s"><path d="M188 128v-16a22 22 0 0 1 44 0v16" fill="none" stroke="#050505" stroke-width="9" /><rect x="176" y="126" width="68" height="52" rx="10" fill="#f5a315" stroke="#050505" stroke-width="5" /><circle cx="210" cy="151" r="7" fill="#050505" /></g></svg><h3>Cybersécurité et sécurité numérique</h3><p>Reconnaître les risques et adopter les bons réflexes.</p><a href="services.html#pole-2">Notre expertise liée<span class="visually-hidden"> : Cybersécurité et sécurité numérique</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></a></div></li>
+            <li class="theme" data-categorie="communication" style="--e:4;--h:27rem;--f:#ffdf9f;--t:#3c3018;--ti:#050505;--l:rgba(255,255,255,0.6)"><div><svg class="dessin" viewBox="0 0 420 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g class="flotte" style="--t:8s"><path d="M70 62h150a20 20 0 0 1 20 20v64a20 20 0 0 1-20 20h-84l-32 28v-28H70a20 20 0 0 1-20-20V82a20 20 0 0 1 20-20z" fill="#050505" /><circle class="respire" style="--t:1.8s;--r:-0.0s" cx="108" cy="114" r="10" fill="#f5a315" /><circle class="respire" style="--t:1.8s;--r:-0.6s" cx="145" cy="114" r="10" fill="#f5a315" /><circle class="respire" style="--t:1.8s;--r:-1.2s" cx="182" cy="114" r="10" fill="#f5a315" /></g><g class="flotte" style="--t:10s;--r:-4s"><path d="M264 122h84a18 18 0 0 1 18 18v44a18 18 0 0 1-18 18h-10v24l-28-24h-46a18 18 0 0 1-18-18v-44a18 18 0 0 1 18-18z" fill="#fff" stroke="#050505" stroke-width="5" /><path d="M306 184c-26-18-14-38 0-24 14-14 26 6 0 24z" fill="#f5a315" /></g><path class="respire" style="--t:3s;--r:-0.0s" d="M290 62a34 34 0 0 1 40 38" fill="none" stroke="#050505" stroke-width="6" stroke-linecap="round" /><path class="respire" style="--t:3s;--r:-0.8s" d="M310 48a56 56 0 0 1 48 48" fill="none" stroke="#050505" stroke-width="6" stroke-linecap="round" /><path class="respire" style="--t:3s;--r:-1.6s" d="M330 34a78 78 0 0 1 56 58" fill="none" stroke="#050505" stroke-width="6" stroke-linecap="round" /></svg><h3>Communication et marketing numérique</h3><p>Mieux communiquer et gagner en visibilité en ligne.</p><a href="services.html#pole-3">Notre expertise liée<span class="visually-hidden"> : Communication et marketing numérique</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></a></div></li>
+            <li class="theme" data-categorie="outils" style="--e:4;--h:27rem;--f:#1d1a15;--t:rgba(255,255,255,0.8);--ti:#fff;--l:rgba(245,163,21,0.22)"><div><svg class="dessin" viewBox="0 0 420 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M96 74h228" stroke="#fff" stroke-opacity="0.22" stroke-width="30" stroke-linecap="round" /><g class="assemble" style="--ex:-228px;--ey:0px;--t:7s"><circle cx="324" cy="74" r="21" fill="#f5a315" /><path d="M316 75l6 6 11-13" fill="none" stroke="#050505" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g><path d="M96 136h228" stroke="#fff" stroke-opacity="0.22" stroke-width="30" stroke-linecap="round" /><g class="assemble" style="--ex:-90px;--ey:0px;--t:9s"><circle cx="210" cy="136" r="21" fill="#fff" /><path d="M202 137l6 6 11-13" fill="none" stroke="#050505" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g><path d="M96 198h228" stroke="#fff" stroke-opacity="0.22" stroke-width="30" stroke-linecap="round" /><g class="assemble" style="--ex:-160px;--ey:0px;--t:8s"><circle cx="324" cy="198" r="21" fill="#f5a315" /><path d="M316 199l6 6 11-13" fill="none" stroke="#050505" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g></svg><h3>Outils numériques et productivité</h3><p>Choisir et maîtriser les outils du quotidien.</p><a href="services/formations.html">Nos formations<span class="visually-hidden"> : Outils numériques et productivité</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></a></div></li>
+            <li class="theme theme-large" data-categorie="developpement" style="--e:12;--h:24rem;--f:#14110c;--t:rgba(255,255,255,0.8);--ti:#fff;--l:rgba(245,163,21,0.2)"><div><svg class="dessin" viewBox="0 0 620 360" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g class="flotte" style="--t:12s"><rect x="34" y="24" width="440" height="312" rx="20" fill="#2b261c" stroke="rgba(255,255,255,0.18)" stroke-width="2" /><circle cx="62" cy="50" r="6" fill="#f5a315" /><circle cx="82" cy="50" r="6" fill="rgba(255,255,255,0.5)" /><circle cx="102" cy="50" r="6" fill="rgba(255,255,255,0.5)" /><path class="ecrit" style="--l:0" d="M74 96h70" stroke="#f5a315" stroke-width="13" stroke-linecap="round" /><path class="ecrit" style="--l:1.1" d="M174 96h120" stroke="rgba(255,255,255,0.5)" stroke-width="13" stroke-linecap="round" /><path class="ecrit" style="--l:2.2" d="M108 134h60" stroke="rgba(255,255,255,0.5)" stroke-width="13" stroke-linecap="round" /><path class="ecrit" style="--l:3.3000000000000003" d="M198 134h140" stroke="#fff" stroke-width="13" stroke-linecap="round" /><path class="ecrit" style="--l:4.4" d="M368 134h40" stroke="#f5a315" stroke-width="13" stroke-linecap="round" /><path class="ecrit" style="--l:5.5" d="M108 172h90" stroke="#fff" stroke-width="13" stroke-linecap="round" /><path class="ecrit" style="--l:6.6" d="M228 172h170" stroke="rgba(255,255,255,0.5)" stroke-width="13" stroke-linecap="round" /><path class="ecrit" style="--l:7.699999999999999" d="M142 210h110" stroke="#f5a315" stroke-width="13" stroke-linecap="round" /><path class="ecrit" style="--l:8.799999999999999" d="M282 210h80" stroke="rgba(255,255,255,0.5)" stroke-width="13" stroke-linecap="round" /><path class="ecrit" style="--l:9.899999999999999" d="M108 248h50" stroke="rgba(255,255,255,0.5)" stroke-width="13" stroke-linecap="round" /><path class="ecrit" style="--l:10.999999999999998" d="M74 286h36" stroke="#f5a315" stroke-width="13" stroke-linecap="round" /></g><g class="flotte" style="--t:9s;--r:-4s"><rect x="418" y="160" width="170" height="130" rx="20" fill="#f5a315" /><path d="M474 194l-26 30 26 30M532 194l26 30-26 30M514 188l-22 74" fill="none" stroke="#050505" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /></g></svg><h3>Technologies et développement logiciel</h3><p>Sites, applications et logiciels : comprendre ce qui se cache derrière l'écran.</p><a href="services.html#pole-1">Notre expertise liée<span class="visually-hidden"> : Technologies et développement logiciel</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></a></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== 5. DERNIÈRES PUBLICATIONS =====
+           Remplie par pages/blog/articles.json. Mode d'emploi : pages/blog/_modele-article.html -->
+      <section class="publications" id="publications" aria-labelledby="publications-titre">
+        <svg class="filets" viewBox="0 0 600 600" aria-hidden="true"><circle class="tourne" style="--t:70s" cx="300" cy="300" r="120" fill="none" stroke="#050505" stroke-opacity="0.2" stroke-width="2.5" stroke-dasharray="90 30" /><circle class="tourne" style="--t:96s;animation-direction:reverse" cx="300" cy="300" r="176" fill="none" stroke="#050505" stroke-opacity="0.2" stroke-width="2.5" stroke-dasharray="130 40" /><circle class="tourne" style="--t:122s" cx="300" cy="300" r="232" fill="none" stroke="#050505" stroke-opacity="0.2" stroke-width="2.5" stroke-dasharray="170 50" /><circle class="tourne" style="--t:148s;animation-direction:reverse" cx="300" cy="300" r="288" fill="none" stroke="#050505" stroke-opacity="0.2" stroke-width="2.5" stroke-dasharray="210 60" /></svg>
+        <div class="container">
+          <div class="publications-vide">
+            <div>
+              <h2 id="publications-titre">Dernières publications</h2>
+              <p>Aucun article n'est encore publié. Les prochains s'afficheront ici, du plus récent au plus ancien.</p>
+              <a href="contact.html" class="btn btn-dark btn-lg">Proposer un sujet</a>
+            </div>
+            <div class="liasse" aria-hidden="true"><div class="feuille" style="--i:0"><svg viewBox="0 0 272 352"><rect width="272" height="352" fill="#fff" /><rect x="26" y="26" width="220" height="112" rx="10" fill="#050505" /><path class="ecrit" style="--l:0" d="M32 172h150" stroke="#050505" stroke-width="11" stroke-linecap="round" /><path class="ecrit" style="--l:1" d="M32 206h206" stroke="#cfc8ba" stroke-width="8" stroke-linecap="round" /><path class="ecrit" style="--l:2" d="M32 234h184" stroke="#cfc8ba" stroke-width="8" stroke-linecap="round" /><path class="ecrit" style="--l:3" d="M32 262h206" stroke="#cfc8ba" stroke-width="8" stroke-linecap="round" /><path class="ecrit" style="--l:4" d="M32 290h110" stroke="#cfc8ba" stroke-width="8" stroke-linecap="round" /></svg></div><div class="feuille" style="--i:1"><svg viewBox="0 0 272 352"><rect width="272" height="352" fill="#050505" /><rect x="26" y="26" width="220" height="112" rx="10" fill="#f5a315" /><path class="ecrit" style="--l:1" d="M32 172h150" stroke="#f5a315" stroke-width="11" stroke-linecap="round" /><path class="ecrit" style="--l:2" d="M32 206h206" stroke="#6d6553" stroke-width="8" stroke-linecap="round" /><path class="ecrit" style="--l:3" d="M32 234h184" stroke="#6d6553" stroke-width="8" stroke-linecap="round" /><path class="ecrit" style="--l:4" d="M32 262h206" stroke="#6d6553" stroke-width="8" stroke-linecap="round" /><path class="ecrit" style="--l:5" d="M32 290h110" stroke="#6d6553" stroke-width="8" stroke-linecap="round" /></svg></div><div class="feuille" style="--i:2"><svg viewBox="0 0 272 352"><rect width="272" height="352" fill="#ffe2ab" /><rect x="26" y="26" width="220" height="112" rx="10" fill="#050505" /><path class="ecrit" style="--l:2" d="M32 172h150" stroke="#050505" stroke-width="11" stroke-linecap="round" /><path class="ecrit" style="--l:3" d="M32 206h206" stroke="#d3a95a" stroke-width="8" stroke-linecap="round" /><path class="ecrit" style="--l:4" d="M32 234h184" stroke="#d3a95a" stroke-width="8" stroke-linecap="round" /><path class="ecrit" style="--l:5" d="M32 262h206" stroke="#d3a95a" stroke-width="8" stroke-linecap="round" /><path class="ecrit" style="--l:6" d="M32 290h110" stroke="#d3a95a" stroke-width="8" stroke-linecap="round" /></svg></div><div class="feuille" style="--i:3"><svg viewBox="0 0 272 352"><rect width="272" height="352" fill="#fff" /><rect x="26" y="26" width="220" height="112" rx="10" fill="#f5a315" /><path class="ecrit" style="--l:3" d="M32 172h150" stroke="#f5a315" stroke-width="11" stroke-linecap="round" /><path class="ecrit" style="--l:4" d="M32 206h206" stroke="#cfc8ba" stroke-width="8" stroke-linecap="round" /><path class="ecrit" style="--l:5" d="M32 234h184" stroke="#cfc8ba" stroke-width="8" stroke-linecap="round" /><path class="ecrit" style="--l:6" d="M32 262h206" stroke="#cfc8ba" stroke-width="8" stroke-linecap="round" /><path class="ecrit" style="--l:7" d="M32 290h110" stroke="#cfc8ba" stroke-width="8" stroke-linecap="round" /></svg></div><div class="feuille" style="--i:4"><svg viewBox="0 0 272 352"><rect width="272" height="352" fill="#1d1a15" /><rect x="26" y="26" width="220" height="112" rx="10" fill="#f5a315" /><path class="ecrit" style="--l:4" d="M32 172h150" stroke="#f5a315" stroke-width="11" stroke-linecap="round" /><path class="ecrit" style="--l:5" d="M32 206h206" stroke="#6d6553" stroke-width="8" stroke-linecap="round" /><path class="ecrit" style="--l:6" d="M32 234h184" stroke="#6d6553" stroke-width="8" stroke-linecap="round" /><path class="ecrit" style="--l:7" d="M32 262h206" stroke="#6d6553" stroke-width="8" stroke-linecap="round" /><path class="ecrit" style="--l:8" d="M32 290h110" stroke="#6d6553" stroke-width="8" stroke-linecap="round" /></svg></div></div>
+          </div>
+        </div>
+      </section>
     </div>
-  </section>
 
-  <main>
-    <!-- ===== SECTION FILTRES ===== -->
-    <section class="py-4">
+    <!-- ===== 6. APPEL FINAL ===== -->
+    <section class="final" id="echange" aria-labelledby="final-titre">
+      <span class="halo" aria-hidden="true"></span>
+      <canvas class="fond" id="echanges" aria-hidden="true"></canvas>
       <div class="container">
-        <div class="blog-filters">
-          <button class="blog-filter-btn active" data-filter="all">Tous</button>
-          <button class="blog-filter-btn" data-filter="marketing">📈 Marketing</button>
-          <button class="blog-filter-btn" data-filter="web">💻 Développement Web</button>
-          <button class="blog-filter-btn" data-filter="ia">🤖 IA &amp; Tech</button>
-          <button class="blog-filter-btn" data-filter="reseaux">📱 Réseaux Sociaux</button>
-          <button class="blog-filter-btn" data-filter="business">💼 Business</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== ARTICLE VEDETTE ===== -->
-    <section class="py-3">
-      <div class="container">
-        <div class="blog-featured-card">
-          <img src="../assets/images/Tandance.png" alt="Article vedette - Transformation digitale en Afrique" loading="lazy" />
-          <div class="blog-featured-overlay">
-            <span class="featured-tag">⭐ Article vedette</span>
-            <h2>La transformation digitale en Afrique : 10 tendances à suivre en 2026</h2>
-            <p>Découvrez les grandes tendances qui façonnent l'avenir du digital sur le continent africain.</p>
-            <div class="featured-meta">
-              <span>📅 15 Sept 2026</span>
-              <span>⏱️ 8 min de lecture</span>
-              <span>👤 Par DH TECH AGENCY</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== LISTE DES ARTICLES ===== -->
-    <section class="py-4">
-      <div class="container">
-        <div class="row g-4" id="blogArticlesContainer">
-          
-          <!-- Article 1 -->
-          <div class="col-md-6 col-lg-4" data-category="marketing">
-            <article class="blog-article-card">
-              <div class="blog-article-image">
-                <span class="blog-category-badge">Marketing</span>
-                <img src="../assets/images/blog_marketing.png" alt="Stratégie marketing digital" loading="lazy" />
-                <div class="blog-article-overlay">
-                  <span>📖 Lire l'article →</span>
-                </div>
-              </div>
-              <div class="blog-article-body">
-                <div class="blog-article-meta">
-                  <span class="date">📅 12 Jan 2026</span>
-                  <span class="read-time">⏱️ 5 min</span>
-                </div>
-                <h3>Comment créer une stratégie marketing digital efficace en 2025</h3>
-                <p>Les étapes clés pour bâtir une stratégie marketing qui génère des résultats mesurables.</p>
-                <a href="../pages/services/marketing-digital.html Hop handball" class="blog-read-more">Lire la suite →</a>
-              </div>
-            </article>
-          </div>
-          
-          <!-- Article 2 -->
-          <div class="col-md-6 col-lg-4" data-category="web">
-            <article class="blog-article-card">
-              <div class="blog-article-image">
-                <span class="blog-category-badge">Développement</span>
-                <img src="../assets/images/blog_dev.png" alt="Développement web" loading="lazy" />
-                <div class="blog-article-overlay">
-                  <span>📖 Lire l'article →</span>
-                </div>
-              </div>
-              <div class="blog-article-body">
-                <div class="blog-article-meta">
-                  <span class="date">📅 8 Juin 2026</span>
-                  <span class="read-time">⏱️ 7 min</span>
-                </div>
-                <h3>Pourquoi votre entreprise a besoin d'un site web professionnel</h3>
-                <p>Les avantages d'un site web bien conçu pour votre crédibilité et vos ventes.</p>
-                <a href="../pages/services/creation-site-web.html" class="blog-read-more">Lire la suite →</a>
-              </div>
-            </article>
-          </div>
-          
-          <!-- Article 3 -->
-          <div class="col-md-6 col-lg-4" data-category="ia">
-            <article class="blog-article-card">
-              <div class="blog-article-image">
-                <span class="blog-category-badge">IA &amp; Tech</span>
-                <img src="../assets/images/blog_ia.png" alt="Intelligence artificielle" loading="lazy" />
-                <div class="blog-article-overlay">
-                  <span>📖 Lire l'article →</span>
-                </div>
-              </div>
-              <div class="blog-article-body">
-                <div class="blog-article-meta">
-                  <span class="date">📅 5 Sept 2026</span>
-                  <span class="read-time">⏱️ 6 min</span>
-                </div>
-                <h3>Comment l'IA transforme les entreprises africaines</h3>
-                <p>Chatbots, automatisation et analyse de données : l'IA au service des PME.</p>
-                <a href="../pages/services/automatisation-ia.html Mange les savages" class="blog-read-more">Lire la suite →</a>
-              </div>
-            </article>
-          </div>
-          
-          <!-- Article 4 -->
-          <div class="col-md-6 col-lg-4" data-category="reseaux">
-            <article class="blog-article-card">
-              <div class="blog-article-image">
-                <span class="blog-category-badge">Réseaux Sociaux</span>
-                <img src="../assets/images/blog_reseaux.png" alt="Réseaux sociaux" loading="lazy" />
-                <div class="blog-article-overlay">
-                  <span>📖 Lire l'article →</span>
-                </div>
-              </div>
-              <div class="blog-article-body">
-                <div class="blog-article-meta">
-                  <span class="date">📅 2 Sept 2026</span>
-                  <span class="read-time">⏱️ 4 min</span>
-                </div>
-                <h3>5 stratégies pour booster votre engagement sur Instagram</h3>
-                <p>Des techniques éprouvées pour développer votre communauté sur Instagram.</p>
-                <a href="../pages/services/reseaux-sociaux.html" class="blog-read-more">Lire la suite →</a>
-              </div>
-            </article>
-          </div>
-          
-          <!-- Article 5 -->
-          <div class="col-md-6 col-lg-4" data-category="business">
-            <article class="blog-article-card">
-              <div class="blog-article-image">
-                <span class="blog-category-badge">Business</span>
-                <img src="../assets/images/blog_business.png" alt="Business digital" loading="lazy" />
-                <div class="blog-article-overlay">
-                  <span>📖 Lire l'article →</span>
-                </div>
-              </div>
-              <div class="blog-article-body">
-                <div class="blog-article-meta">
-                  <span class="date">📅 28 Août 2026</span>
-                  <span class="read-time">⏱️ 5 min</span>
-                </div>
-                <h3>Digitaliser votre PME : par où commencer ?</h3>
-                <p>Un guide pratique pour réussir la transformation digitale de votre entreprise.</p>
-                <a href="../pages/services/applications-web.html" class="blog-read-more">Lire la suite →</a>
-              </div>
-            </article>
-          </div>
-          
-          <!-- Article 6 -->
-          <div class="col-md-6 col-lg-4" data-category="marketing">
-            <article class="blog-article-card">
-              <div class="blog-article-image">
-                <span class="blog-category-badge">Marketing</span>
-                <img src="../assets/images/blog_seo.png" alt="SEO" loading="lazy" />
-                <div class="blog-article-overlay">
-                  <span>📖 Lire l'article →</span>
-                </div>
-              </div>
-              <div class="blog-article-body">
-                <div class="blog-article-meta">
-                  <span class="date">📅 20 Sept 2026</span>
-                  <span class="read-time">⏱️ 8 min</span>
-                </div>
-                <h3>SEO : 10 astuces pour apparaître en tête des résultats Google</h3>
-                <p>Optimisez votre site web pour gagner en visibilité sur les moteurs de recherche.</p>
-                <a href="../pages/services/marketing-digital.html" class="blog-read-more">Lire la suite →</a>
-              </div>
-            </article>
-          </div>
-          
-        </div>
-        
-        <!-- Pagination -->
-        <div class="blog-pagination">
-          <button class="page-btn active">1</button>
-          <button class="page-btn">2</button>
-          <button class="page-btn">3</button>
-          <button class="page-btn">→</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== NEWSLETTER ===== -->
-    <section class="py-5">
-      <div class="container">
-        <div class="blog-newsletter">
-          <div class="row align-items-center g-4">
-            <div class="col-lg-7">
-              <h3>📬 Restez informé</h3>
-              <p>Recevez nos derniers articles, conseils et actualités directement dans votre boîte mail.</p>
-            </div>
-            <div class="col-lg-5">
-              <form class="d-flex gap-2">
-                <input type="email" class="form-control" placeholder="Votre email" required />
-                <button type="submit" class="btn btn-primary">S'abonner</button>
-              </form>
-            </div>
-          </div>
+        <h2 id="final-titre">Une question sur votre transformation numérique&nbsp;? Échangeons ensemble.</h2>
+        <p>Vous souhaitez mieux comprendre une technologie, développer un projet numérique ou bénéficier d'un accompagnement adapté&nbsp;? Notre équipe est à votre écoute.</p>
+        <div class="final-boutons">
+          <a href="contact.html" class="btn btn-primary btn-lg">Parler de votre projet</a>
+          <a href="services.html" class="btn btn-outline-light btn-lg">Découvrir nos expertises</a>
         </div>
       </div>
     </section>
@@ -745,35 +500,464 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/main.js"></script>
   <script src="../js/analytics.js"></script>
-  
-  <!-- Script de filtrage des articles -->
   <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const filterBtns = document.querySelectorAll('.blog-filter-btn');
-      const articles = document.querySelectorAll('[data-category]');
-      
-      filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          // Retirer la classe active de tous les boutons
-          filterBtns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          
-          const filter = btn.getAttribute('data-filter');
-          
-          articles.forEach(article => {
-            if (filter === 'all') {
-              article.style.display = 'block';
-            } else {
-              if (article.getAttribute('data-category') === filter) {
-                article.style.display = 'block';
-              } else {
-                article.style.display = 'none';
-              }
+    /* Page Blog : animations sans bibliothèque */
+    (function () {
+      const page = document.querySelector('.bl');
+      const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const petit = matchMedia('(max-width: 767px)').matches;
+      const souris = matchMedia('(hover: hover) and (pointer: fine)').matches && !calme;
+      let enPause = false;
+
+      /* ---------- Scènes dessinées (canvas) ----------
+         Une seule boucle pour toutes ; elle s'arrête quand aucune scène n'est visible,
+         quand l'onglet est caché ou quand le visiteur met les animations en pause. */
+      const scenes = [];
+      let boucle = 0;
+      let dernier = 0;
+      let horloge = 0;
+
+      function ajouter(toile, creer) {
+        const ctx = toile.getContext('2d');
+        const scene = { visible: false, ctx, dessiner: null };
+        new ResizeObserver(() => {
+          const l = toile.clientWidth;
+          const h = toile.clientHeight;
+          if (!l || !h) return;
+          const dpr = Math.min(devicePixelRatio || 1, petit ? 1.25 : 1.5);
+          toile.width = Math.round(l * dpr);
+          toile.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          scene.dessiner = creer(ctx, l, h);
+          scene.dessiner(horloge);
+        }).observe(toile);
+        new IntersectionObserver((e) => { scene.visible = e[e.length - 1].isIntersecting; relancer(); }).observe(toile);
+        scenes.push(scene);
+      }
+
+      function relancer() {
+        if (boucle || calme || enPause || document.hidden || !scenes.some((s) => s.visible)) return;
+        dernier = performance.now();
+        boucle = requestAnimationFrame(tourner);
+      }
+      function tourner(t) {
+        boucle = 0;
+        if (enPause || document.hidden || !scenes.some((s) => s.visible)) return;
+        // Environ 40 images par seconde suffisent à des mouvements lents
+        if (t - dernier >= 23) {
+          horloge += Math.min(t - dernier, 60) / 1000;
+          dernier = t;
+          scenes.forEach((s) => { if (s.visible && s.dessiner) s.dessiner(horloge); });
+        }
+        boucle = requestAnimationFrame(tourner);
+      }
+      document.addEventListener('visibilitychange', relancer);
+
+      // Un livre ouvert : ses pages tournent sans fin, les idées s'en échappent
+      const vise = { x: 0, y: 0 };
+      function livre(ctx, l, h) {
+        const etroit = l < 992;
+        const cx = etroit ? l / 2 : l * 0.735;
+        const cy = etroit ? (petit ? 292 : 372) : h * 0.62;
+        const R = etroit ? (petit ? Math.min(128, l * 0.36) : 205) : Math.min(l * 0.2, h * 0.36);
+        const signes = ['A', '{ }', '?', 'é', '@', '%', '</>', '01', '&', '#', 'i', '+'];
+        const idees = Array.from({ length: petit ? 12 : 22 }, (_, i) => ({ s: signes[i % signes.length], d: (i * 0.618) % 1, a: ((i * 0.7549) % 1 - 0.5) * 2, t: 13 + (i % 4) * 5, v: 0.05 + (i % 5) * 0.008 }));
+        const grains = Array.from({ length: petit ? 14 : 34 }, (_, i) => ({ x: (i * 0.618) % 1, y: (i * 0.7549) % 1, r: 0.7 + (i % 4) * 0.45, v: 0.006 + (i % 5) * 0.003 }));
+        const degrade = ctx.createLinearGradient(0, 0, cx, 0);
+        degrade.addColorStop(0, 'rgba(245,163,21,0.05)');
+        degrade.addColorStop(0.55, 'rgba(245,163,21,0.28)');
+        degrade.addColorStop(1, 'rgba(245,163,21,0.95)');
+        const lueur = ctx.createRadialGradient(cx, cy - R * 0.35, 0, cx, cy - R * 0.35, R * 1.5);
+        lueur.addColorStop(0, 'rgba(255,196,92,0.42)');
+        lueur.addColorStop(0.4, 'rgba(245,163,21,0.16)');
+        lueur.addColorStop(1, 'rgba(245,163,21,0)');
+        let mx = 0;
+        let my = 0;
+        // Point d'une page : s = distance à la reliure, z = profondeur, angle = 0 à droite, PI à gauche
+        const point = (s, z, angle, creux) => {
+          const x = Math.cos(angle) * s;
+          const y = Math.sin(angle) * s + Math.sin(s * Math.PI * 0.8) * creux;
+          const f = 1 + z * 0.16;
+          return [cx + (x * f + mx * 0.05 * y) * R, cy + (z * (0.4 + my * 0.04) - y * 0.92 * f) * R];
+        };
+        function page(angle, creux, lignes, force) {
+          ctx.beginPath();
+          for (let k = 0; k <= 9; k++) ctx.lineTo(...point(k / 9, -0.72, angle, creux));
+          for (let k = 9; k >= 0; k--) ctx.lineTo(...point(k / 9, 0.72, angle, creux));
+          ctx.closePath();
+          ctx.globalAlpha = 0.93;
+          ctx.fillStyle = '#17130c';
+          ctx.fill();
+          ctx.globalAlpha = force;
+          ctx.strokeStyle = '#f5a315';
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+          ctx.lineWidth = petit ? 1.4 : 2.2;
+          lignes.forEach(([z, fin], i) => {
+            ctx.strokeStyle = i ? '#cdb98f' : '#f5a315';
+            ctx.globalAlpha = force * (i ? 0.55 : 1);
+            ctx.beginPath();
+            for (let k = 0; k <= 7; k++) ctx.lineTo(...point(0.14 + (fin - 0.14) * k / 7, z, angle, creux));
+            ctx.stroke();
+          });
+        }
+        const L1 = [[-0.52, 0.6], [-0.28, 0.88], [-0.08, 0.82], [0.12, 0.88], [0.32, 0.7], [0.52, 0.84]];
+        const L2 = [[-0.52, 0.45], [-0.3, 0.86], [-0.12, 0.88], [0.28, 0.86], [0.48, 0.55]];
+        return (t) => {
+          mx += (vise.x - mx) * 0.05;
+          my += (vise.y - my) * 0.05;
+          ctx.clearRect(0, 0, l, h);
+          // Les fils arrivent de la gauche et nourrissent la reliure
+          ctx.strokeStyle = degrade;
+          for (let i = 0; i < 5; i++) {
+            const y = (u) => cy + R * 0.12 + (1 - u) * (1 - u) * h * 0.2 + (i - 2) * (1 - u) * h * 0.09 + Math.sin(u * 5 - t * 0.5 + i * 0.7) * h * 0.05 * Math.sin(u * Math.PI);
+            ctx.globalAlpha = i === 2 ? 1 : 0.55;
+            ctx.lineWidth = i === 2 ? 2.4 : 1.3;
+            ctx.beginPath();
+            for (let k = 0; k <= 30; k++) ctx.lineTo(k / 30 * cx, y(k / 30));
+            ctx.stroke();
+            const u = (t * (0.055 + i * 0.007) + i * 0.23) % 1;
+            ctx.fillStyle = '#ffd27a';
+            for (let q = 0; q < 6; q++) {
+              const v = u - q * 0.008;
+              if (v < 0) break;
+              ctx.globalAlpha = u * (1 - q / 6);
+              ctx.beginPath(); ctx.arc(v * cx, y(v), 3.2 - q * 0.42, 0, 7); ctx.fill();
+            }
+          }
+          const souffle = Math.sin(t * 0.7) * 0.02;
+          for (let k = 2; k >= 0; k--) { page(0.02 + k * -0.035, 0.2 + souffle, k ? [] : L1, k ? 0.45 : 0.95); page(Math.PI - 0.02 + k * 0.035, 0.2 + souffle, k ? [] : L2, k ? 0.45 : 0.95); }
+          // Trois feuilles en mouvement : la plus proche de la verticale passe devant
+          [0, 1, 2].map((k) => {
+            const p = (t * 0.085 + k / 3) % 1;
+            const e = p * p * (3 - 2 * p);
+            return { a: 0.05 + e * (Math.PI - 0.1), p };
+          }).sort((a, b) => Math.abs(b.a - Math.PI / 2) - Math.abs(a.a - Math.PI / 2))
+            .forEach(({ a, p }) => page(a, Math.sin(p * Math.PI) * -0.16 + 0.2 * Math.abs(Math.cos(a)), a < Math.PI / 2 ? L1 : L2, 0.35 + Math.sin(p * Math.PI) * 0.65));
+          ctx.globalAlpha = 0.8 + Math.sin(t * 0.9) * 0.2;
+          ctx.fillStyle = lueur;
+          ctx.fillRect(cx - R * 1.5, cy - R * 1.85, R * 3, R * 3);
+          ctx.textAlign = 'center';
+          idees.forEach((g, i) => {
+            const u = (g.d + t * g.v) % 1;
+            ctx.globalAlpha = Math.sin(u * Math.PI) * 0.9;
+            ctx.fillStyle = i % 3 ? '#f5a315' : '#ffffff';
+            ctx.font = '700 ' + (g.t * (petit ? 0.75 : 1) * (0.7 + u * 0.6)).toFixed(1) + 'px Sora, sans-serif';
+            ctx.fillText(g.s, cx + g.a * R * (0.12 + u * 1.05) + Math.sin(t * 0.6 + i) * 9 + mx * u * 26, cy - R * 0.1 - u * R * 1.5);
+          });
+          particules(ctx, grains, l, h, t, mx, my);
+        };
+      }
+      function particules(ctx, grains, l, h, t, mx, my) {
+        ctx.fillStyle = '#f5a315';
+        grains.forEach((g, i) => {
+          const gy = 1 - ((g.y + t * g.v) % 1);
+          ctx.globalAlpha = Math.sin(gy * Math.PI) * (0.25 + 0.4 * Math.abs(Math.sin(t * 0.5 + i)));
+          ctx.beginPath();
+          ctx.arc((g.x + Math.sin(t * 0.2 + i) * 0.012) * l + mx * g.r * 9, gy * h + my * g.r * 9, g.r, 0, 7);
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+      }
+      // Réseau neuronal : sphère de points reliés à leurs voisins, parcourue d'impulsions
+      function reseau(ctx, l, h) {
+        const n = petit ? 50 : 92;
+        const pts = Array.from({ length: n }, (_, i) => {
+          const y = 1 - (i + 0.5) / n * 2;
+          const r = Math.sqrt(1 - y * y);
+          const a = i * 2.39996;
+          const k = i % 5 === 0 ? 0.7 : 1;
+          return [Math.cos(a) * r * k, y * k, Math.sin(a) * r * k];
+        });
+        const liens = [];
+        pts.forEach((p, i) => pts
+          .map((q, j) => [Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]), j])
+          .sort((a, b) => a[0] - b[0]).slice(1, 6)
+          .forEach(([, j]) => { if (i < j || !liens.some(([a, b]) => a === j && b === i)) liens.push([i, j]); }));
+        const serre = l < 480;
+        const R = serre ? Math.min(l * 0.4, h * 0.24) : h * 0.37;
+        const cx = l * (serre ? 0.5 : 0.73);
+        const cy = h * (serre ? 0.28 : 0.42);
+        const lueur = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.62);
+        lueur.addColorStop(0, 'rgba(255,196,92,0.75)');
+        lueur.addColorStop(0.18, 'rgba(245,163,21,0.32)');
+        lueur.addColorStop(1, 'rgba(245,163,21,0)');
+        return (t) => {
+          ctx.clearRect(0, 0, l, h);
+          const a = t * 0.16 + vise.x * 0.25;
+          const b = 0.32 + Math.sin(t * 0.13) * 0.16 + vise.y * 0.15;
+          const [ca, sa, cb, sb] = [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b)];
+          const s = R * (1 + Math.sin(t * 0.7) * 0.018);
+          const v = pts.map(([x, y, z]) => {
+            const x1 = x * ca + z * sa;
+            const z1 = z * ca - x * sa;
+            const y1 = y * cb - z1 * sb;
+            const z2 = z1 * cb + y * sb;
+            const f = 1 / (1.25 - z2 * 0.25);
+            return [cx + x1 * s * f, cy + y1 * s * f, (z2 + 1) / 2];
+          });
+          ctx.globalAlpha = 0.75 + Math.sin(t * 0.9) * 0.25;
+          ctx.fillStyle = lueur;
+          ctx.fillRect(0, 0, l, h);
+          ctx.strokeStyle = '#f5a315';
+          ctx.lineWidth = 1;
+          liens.forEach(([i, j]) => {
+            ctx.globalAlpha = 0.06 + (v[i][2] + v[j][2]) * 0.22;
+            ctx.beginPath();
+            ctx.moveTo(v[i][0], v[i][1]);
+            ctx.lineTo(v[j][0], v[j][1]);
+            ctx.stroke();
+          });
+          v.forEach(([x, y, z], i) => {
+            ctx.fillStyle = i % 5 ? '#f5a315' : '#ffffff';
+            ctx.globalAlpha = 0.25 + z * 0.75;
+            ctx.beginPath();
+            ctx.arc(x, y, 1.1 + z * 2.1, 0, 7);
+            ctx.fill();
+          });
+          ctx.fillStyle = '#fff1d0';
+          for (let k = 0; k < (petit ? 7 : 14); k++) {
+            const avance = t * 0.5 + k * 0.37;
+            const [i, j] = liens[(k * 13 + Math.floor(avance) * 7) % liens.length];
+            const p = avance % 1;
+            ctx.globalAlpha = Math.sin(p * Math.PI);
+            ctx.beginPath();
+            ctx.arc(v[i][0] + (v[j][0] - v[i][0]) * p, v[i][1] + (v[j][1] - v[i][1]) * p, 2.4, 0, 7);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        };
+      }
+      // Final : les questions convergent en vagues vers un même point d'échange
+      function echanges(ctx, l, h) {
+        const grains = Array.from({ length: petit ? 14 : 34 }, (_, i) => ({ x: (i * 0.618) % 1, y: (i * 0.7549) % 1, r: 0.7 + (i % 4) * 0.45, v: 0.006 + (i % 5) * 0.003 }));
+        const cx = l / 2;
+        const cy = h * 0.88;
+        return (t) => {
+          ctx.clearRect(0, 0, l, h);
+          ctx.strokeStyle = '#f5a315';
+          const max = Math.max(l * 0.62, 340);
+          for (let i = 0; i < 9; i++) {
+            const u = (t * 0.045 + i / 9) % 1;
+            ctx.globalAlpha = Math.sin(u * Math.PI) * 0.6;
+            ctx.lineWidth = 1 + (1 - u) * 1.6;
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, u * max, u * max * 0.3, 0, 0, 7);
+            ctx.stroke();
+            const a = i * 2.4 + t * 0.25;
+            ctx.fillStyle = '#ffd27a';
+            ctx.beginPath();
+            ctx.arc(cx + Math.cos(a) * u * max, cy + Math.sin(a) * u * max * 0.3, 3.4, 0, 7);
+            ctx.fill();
+          }
+          particules(ctx, grains, l, h, t, vise.x, vise.y);
+        };
+      }
+      if ('ResizeObserver' in window) {
+        ajouter(document.getElementById('livre'), livre);
+        ajouter(document.getElementById('reseau-ia'), reseau);
+        ajouter(document.getElementById('echanges'), echanges);
+      }
+
+      /* ---------- Articles : lus dans pages/blog/articles.json ----------
+         Tant que la liste est vide, les emplacements d'attente restent affichés. */
+      const NOMS = { ia: 'Intelligence artificielle et innovations', transformation: 'Transformation numérique', cybersecurite: 'Cybersécurité et sécurité numérique', communication: 'Communication et marketing numérique', outils: 'Outils numériques et productivité', developpement: 'Technologies et développement logiciel' };
+      const annonce = document.getElementById('annonce');
+      function el(nom, classe, texte) {
+        const e = document.createElement(nom);
+        if (classe) e.className = classe;
+        if (texte) e.textContent = texte;
+        return e;
+      }
+      function carte(a) {
+        const li = el('li', 'carte');
+        li.dataset.categorie = a.categorie;
+        if (a.image) {
+          const cadre = el('div', 'carte-image');
+          const img = el('img');
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.alt = a.alt || '';
+          img.src = 'blog/' + a.image;
+          cadre.append(img);
+          li.append(cadre);
+        }
+        const texte = el('div', 'carte-texte');
+        const infos = el('p', 'carte-infos', NOMS[a.categorie] + ' · ');
+        const date = el('time', '', new Date(a.date + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }));
+        date.dateTime = a.date;
+        infos.append(date);
+        const lien = el('a', '', "Lire l'article");
+        lien.href = 'blog/' + a.lien;
+        lien.append(el('span', 'visually-hidden', ' : ' + a.titre));
+        texte.append(infos, el('h3', '', a.titre), el('p', 'extrait', a.extrait), lien);
+        li.append(texte);
+        return li;
+      }
+      let filtrer = () => {};
+      function publier(articles) {
+        const valides = articles.filter((a) => a.titre && a.extrait && NOMS[a.categorie] && /^[\w-]+\.html$/.test(a.lien) && !isNaN(new Date(a.date)))
+          .sort((a, b) => b.date.localeCompare(a.date));
+        if (!valides.length) return;
+        const une = valides.filter((a) => a.une).slice(0, 3);
+        if (une.length) {
+          const liste = el('ul', 'liste');
+          liste.append(...une.map(carte));
+          document.querySelector('.une-vide').replaceWith(liste);
+        }
+        const liste = el('ul', 'liste');
+        const cartes = valides.map(carte);
+        liste.append(...cartes);
+        const presentes = Object.keys(NOMS).filter((c) => valides.some((a) => a.categorie === c));
+        const filtres = el('div', 'filtres');
+        filtres.setAttribute('role', 'group');
+        filtres.setAttribute('aria-label', 'Filtrer les articles par thématique');
+        const boutons = ['', ...presentes].map((c) => {
+          const b = el('button', '', c ? NOMS[c] : 'Toutes les publications');
+          b.type = 'button';
+          b.dataset.filtre = c;
+          b.setAttribute('aria-pressed', String(!c));
+          b.addEventListener('click', () => filtrer(c));
+          return b;
+        });
+        filtres.append(...boutons);
+        filtrer = (c) => {
+          boutons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtre === c)));
+          const avant = new Map(cartes.filter((x) => !x.hidden).map((x) => [x, x.getBoundingClientRect()]));
+          let k = 0;
+          cartes.forEach((x) => { x.hidden = Boolean(c) && x.dataset.categorie !== c; if (!x.hidden) k++; });
+          annonce.textContent = k + (k > 1 ? ' articles affichés' : ' article affiché');
+          if (calme) return;
+          cartes.forEach((x, i) => {
+            if (x.hidden) return;
+            const p = avant.get(x);
+            const n = x.getBoundingClientRect();
+            x.animate([p ? { transform: 'translate(' + (p.left - n.left) + 'px,' + (p.top - n.top) + 'px)' } : { opacity: 0, transform: 'translateY(60px) scale(0.94)' }, { opacity: 1, transform: 'none' }], { duration: 750, delay: Math.min(i, 5) * 50, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' });
+          });
+        };
+        const vide = document.querySelector('.publications-vide');
+        const titre = vide.querySelector('h2');
+        vide.replaceWith(titre, filtres, liste);
+        // Les thématiques qui ont des articles y mènent directement
+        document.querySelectorAll('.theme').forEach((t) => {
+          const c = t.dataset.categorie;
+          const n = valides.filter((a) => a.categorie === c).length;
+          if (!n) return;
+          const lien = t.querySelector('a');
+          const b = el('button', '', n > 1 ? 'Lire les ' + n + ' articles' : "Lire l'article");
+          b.type = 'button';
+          b.append(lien.querySelector('svg'));
+          b.addEventListener('click', () => { filtrer(c); document.getElementById('publications').scrollIntoView({ behavior: calme ? 'instant' : 'smooth' }); });
+          lien.replaceWith(b);
+        });
+        if (!calme) document.querySelectorAll('.une .carte, .publications .carte').forEach((x) => reveler(x, 'carte'));
+      }
+      fetch('blog/articles.json').then((r) => (r.ok ? r.json() : { articles: [] })).then((d) => publier(d.articles || [])).catch(() => {});
+
+      /* ---------- Navigation entre les zones et lecture progressive ---------- */
+      const nav = document.querySelector('.zones-nav');
+      const liens = [...nav.querySelectorAll('a')];
+      const zones = liens.map((a) => document.querySelector(a.hash));
+      const curseur = nav.querySelector('.zones-curseur');
+      const edito = document.querySelector('.edito');
+      const mots = [...edito.querySelectorAll('.edito-corps p span')];
+      if (!calme) edito.classList.add('suit');
+      let image = 0;
+      function situer() {
+        image = 0;
+        const ligne = innerHeight * 0.5;
+        let k = zones.findIndex((z) => { const c = z.getBoundingClientRect(); return c.top <= ligne && c.bottom > ligne; });
+        if (k < 0) k = zones[0].getBoundingClientRect().top > ligne ? 0 : zones.length - 1;
+        liens.forEach((a, i) => { if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+        curseur.style.width = liens[k].offsetWidth + 'px';
+        curseur.style.transform = 'translateX(' + liens[k].parentNode.offsetLeft + 'px)';
+        nav.classList.add('curseur-pret');
+        const p = edito.querySelector('.edito-corps p').getBoundingClientRect();
+        const lus = Math.ceil((innerHeight * 0.82 - p.top) / (p.height + innerHeight * 0.18) * mots.length);
+        mots.forEach((m, i) => { if (i < lus) m.classList.add('lu'); });
+      }
+      const planifier = () => { if (!image) image = requestAnimationFrame(situer); };
+      addEventListener('scroll', planifier, { passive: true });
+      new ResizeObserver(planifier).observe(nav.firstElementChild);
+
+      // Pose l'effet d'apparition ; le guetteur le déclenche quand l'élément arrive à l'écran
+      function reveler(e, effet) {
+        e.classList.add('a', 'a-' + effet);
+        guetteur.observe(e);
+      }
+      if (calme) return;
+
+      /* ---------- Mouvements continus : seulement dans les sections visibles ---------- */
+      const veille = new IntersectionObserver((e) => e.forEach((x) => x.target.classList.toggle('actif', x.isIntersecting)), { rootMargin: '80px 0px' });
+      page.querySelectorAll('section').forEach((s) => veille.observe(s));
+      const pause = document.querySelector('.bouton-pause');
+      pause.addEventListener('click', () => {
+        enPause = !enPause;
+        pause.setAttribute('aria-pressed', String(enPause));
+        page.classList.toggle('en-pause', enPause);
+        relancer();
+      });
+
+      /* ---------- Apparitions au défilement ---------- */
+      const effets = [
+        ['.bl h2', 'titre'],
+        ['.edito-dessin', 'fondu'],
+        ['.cadre-grand', 'rideau'],
+        ['.une-vide .cadre:not(.cadre-grand)', 'droite'],
+        ['.theme:nth-child(odd)', 'gauche'],
+        ['.theme:nth-child(even)', 'droite'],
+        ['.publications-vide p, .publications-vide .btn, .final p', 'monte'],
+        ['.liasse', 'carte'],
+        ['.final-boutons', 'fondu']
+      ];
+      const guetteur = new IntersectionObserver((entrees) => {
+        let rang = 0;
+        entrees.forEach((e) => {
+          if (e.isIntersecting) {
+            guetteur.unobserve(e.target);
+            e.target.style.setProperty('--d', Math.min(rang++, 7) * 0.09 + 's');
+            e.target.classList.add('vu');
+          } else if (e.boundingClientRect.bottom < 0) terminer(e.target);
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+      function terminer(el) {
+        guetteur.unobserve(el);
+        el.classList.remove('a', 'vu');
+      }
+      effets.forEach(([selecteur, effet]) => document.querySelectorAll(selecteur).forEach((el) => reveler(el, effet)));
+      document.addEventListener('animationend', (e) => {
+        if (!e.pseudoElement && e.target.classList.contains('vu') && e.animationName === getComputedStyle(e.target).getPropertyValue('--effet').trim()) terminer(e.target);
+      });
+      document.addEventListener('focusin', (e) => {
+        for (let el = e.target; el && el !== document.body; el = el.parentElement) if (el.classList.contains('a')) terminer(el);
+      });
+
+      /* ---------- Souris : profondeur et lumière ---------- */
+      if (souris) {
+        let evt = null;
+        page.addEventListener('pointermove', (e) => {
+          if (!evt) requestAnimationFrame(() => {
+            const { target, clientX, clientY } = evt;
+            evt = null;
+            if (enPause) return;
+            vise.x = clientX / innerWidth * 2 - 1;
+            vise.y = clientY / innerHeight * 2 - 1;
+            const theme = target.closest('.theme');
+            if (theme) {
+              const c = theme.getBoundingClientRect();
+              const x = (clientX - c.left) / c.width;
+              const y = (clientY - c.top) / c.height;
+              theme.style.setProperty('--ry', ((x - 0.5) * 6).toFixed(2) + 'deg');
+              theme.style.setProperty('--rx', ((0.5 - y) * 5).toFixed(2) + 'deg');
+              theme.style.setProperty('--x', (x * 100).toFixed(1) + '%');
+              theme.style.setProperty('--y', (y * 100).toFixed(1) + '%');
             }
           });
-        });
-      });
-    });
+          evt = e;
+        }, { passive: true });
+        document.querySelectorAll('.theme').forEach((t) => t.addEventListener('pointerleave', () => { t.style.removeProperty('--rx'); t.style.removeProperty('--ry'); }));
+      }
+    })();
   </script>
 </body>
 </html>
