@@ -1,483 +1,443 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="theme-color" content="#f5a315" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rédaction de Documents Professionnels & Administratifs | DH TECH AGENCY</title>
-  <meta name="description" content="Rédaction professionnelle de CV, lettres de motivation, demandes administratives, documents juridiques et professionnels. Service rapide et confidentiel à Bamako, Mali." />
-  <meta name="keywords" content="rédaction CV Mali, lettre de motivation, documents administratifs, rédaction professionnelle, CV professionnel Bamako, DH TECH AGENCY" />
-  <meta name="author" content="DH TECH AGENCY" />
+  <title>Rédaction de documents professionnels et administratifs | DH TECH AGENCY</title>
+  <meta name="description" content="CV, lettres, demandes administratives, rapports, contrats et dossiers de financement : DH TECH AGENCY rédige et met en forme vos documents au Mali." />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://www.dhtechagency.com/pages/services/redaction-documents.html" />
-
-  <!-- Open Graph -->
+  <meta name="author" content="DH TECH AGENCY" />
+  <link rel="canonical" href="https://www.dhtechagency.com/pages/services/documents.html" />
+  <meta name="theme-color" content="#050505" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:site_name" content="DH TECH AGENCY" />
-  <meta property="og:title" content="Rédaction de Documents Professionnels & Administratifs | DH TECH AGENCY" />
-  <meta property="og:description" content="Rédaction professionnelle de CV, lettres de motivation, demandes administratives et documents professionnels. Service rapide et confidentiel." />
-  <meta property="og:url" content="https://www.dhtechagency.com/pages/services/redaction-documents.html" />
-  <meta property="og:image" content="https://www.dhtechagency.com/assets/og-image.jpg" />
+  <meta property="og:title" content="Rédaction de documents professionnels et administratifs | DH TECH AGENCY" />
+  <meta property="og:description" content="CV, lettres, demandes administratives, rapports, contrats et dossiers de financement : DH TECH AGENCY rédige et met en forme vos documents au Mali." />
+  <meta property="og:url" content="https://www.dhtechagency.com/pages/services/documents.html" />
 
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Rédaction de Documents Professionnels | DH TECH AGENCY" />
-  <meta name="twitter:description" content="CV, lettres de motivation, demandes administratives et documents professionnels rédigés par des experts." />
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="../../assets/logos/Logo .png" />
-  <link rel="apple-touch-icon" href="../../assets/icons/Logo .png" />
-
-  <!-- Fonts -->
+  <link rel="icon" type="image/png" href="../../assets/logos/Logo .png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Bootstrap 5 -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-
-  <!-- Styles -->
   <link rel="stylesheet" href="../../css/main.css" />
   <link rel="stylesheet" href="../../css/responsive.css" />
-  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/commun.css" />
+  <link rel="stylesheet" href="../../css/pages.css" />
 
-  <!-- Google Analytics GA4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true });
-  </script>
-
-  <!-- Schema.org BreadcrumbList -->
+  <!-- Données structurées -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.dhtechagency.com/" },
-      { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.dhtechagency.com/pages/services.html" },
-      { "@type": "ListItem", "position": 3, "name": "Rédaction de Documents", "item": "https://www.dhtechagency.com/pages/services/redaction-documents.html" }
-    ]
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://www.dhtechagency.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Nos expertises",
+          "item": "https://www.dhtechagency.com/pages/services.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Rédaction de documents",
+          "item": "https://www.dhtechagency.com/pages/services/documents.html"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Rédaction de documents",
+      "description": "CV, lettres, demandes administratives, rapports, contrats et dossiers de financement : DH TECH AGENCY rédige et met en forme vos documents au Mali.",
+      "areaServed": "Mali",
+      "provider": {
+        "@type": "Organization",
+        "name": "DH TECH AGENCY",
+        "url": "https://www.dhtechagency.com/"
+      }
+    }
+  ]
+}
   </script>
 
   <style>
-    /* ===== STYLES SPÉCIFIQUES PAGE RÉDACTION DE DOCUMENTS ===== */
-    
-    .documents-hero {
-      background: linear-gradient(135deg, var(--color-black) 0%, #1a1a1a 50%, var(--color-black) 100%);
-      padding: calc(var(--header-height) + 3rem) 0 4rem;
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .documents-hero::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      right: -20%;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(245, 163, 21, 0.12), transparent 70%);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-    
-    .doc-type-card {
-      background: var(--color-white);
-      border: 1px solid var(--color-gray-200);
-      border-radius: var(--radius-md);
-      padding: 2rem 1.5rem;
-      text-align: center;
-      height: 100%;
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .doc-type-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
-      border-color: var(--color-orange);
-    }
-    
-    .doc-type-icon {
-      width: 70px;
-      height: 70px;
-      border-radius: 50%;
-      background: rgba(245, 163, 21, 0.12);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 1.25rem;
-      font-size: 2rem;
-    }
-    
-    .doc-type-card h3 { font-size: 1.1rem; margin-bottom: 0.75rem; }
-    .doc-type-card p { color: var(--color-gray-500); font-size: 0.88rem; margin: 0; }
-    
-    .pricing-card {
-      background: var(--color-white);
-      border: 2px solid var(--color-gray-200);
-      border-radius: var(--radius-md);
-      padding: 2rem 1.5rem;
-      text-align: center;
-      height: 100%;
-      transition: all 0.4s ease;
-      position: relative;
-    }
-    
-    .pricing-card.featured {
-      border-color: var(--color-orange);
-      box-shadow: 0 10px 30px rgba(245, 163, 21, 0.2);
-    }
-    
-    .pricing-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
-    .pricing-card .price { font-size: 2.5rem; font-weight: 800; color: var(--color-orange); }
-    
-    .process-step { text-align: center; padding: 2rem 1.5rem; }
-    .process-step .step-number {
-      width: 60px; height: 60px; border-radius: 50%;
-      background: var(--color-orange); color: var(--color-black);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.5rem; font-weight: 800; margin: 0 auto 1rem;
-    }
-    
-    .faq-item { border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); margin-bottom: 0.75rem; overflow: hidden; }
-    .faq-question {
-      width: 100%; text-align: left; background: none; border: none;
-      padding: 1.1rem 1.25rem; font-weight: 600; cursor: pointer;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+    /* ===== DOCUMENTS : la feuille qui s'écrit, se plie et s'envole ===== */
+    .dc { --h1: clamp(2.4rem, 5.9vw, 5.8rem); }
+    .dc .intro h1 { max-width: 8.6em; color: #050505; } .dc .intro h1 em { color: #a35f00; } .dc .intro .container { z-index: 1; }
+
+    /* Les six chemises d'un classeur : une seule reste ouverte */
+    .classeur { margin-top: clamp(2.5rem, 5vw, 4.5rem); } .chemise { --c: #f5a315; --t: #2b1b02; position: relative; color: var(--t); } .chemise:nth-child(3n+2) { --c: #ffdf9f; } .chemise:nth-child(3n) { --c: #fff; }
+    .pg .chemise h3 { margin: 0; letter-spacing: 0; } .onglet { position: relative; z-index: 1; display: flex; align-items: center; gap: 1.2rem; width: 38%; min-height: 4.4rem; margin-left: calc(var(--n) * 12.4%); padding: 0.7rem 1.6rem 0.4rem; border: 0; border-radius: 20px 20px 0 0; background: var(--c); color: #050505; font: 800 clamp(1.05rem, 1.6vw, 1.4rem)/1.2 Sora, sans-serif; letter-spacing: -0.03em; text-align: left; transition: transform 0.5s var(--courbe); transform-origin: bottom; } .onglet svg { flex: none; margin-left: auto; transition: transform 0.6s var(--courbe); } .onglet:hover { transform: scaleY(1.08); } .onglet[aria-expanded="true"] svg { transform: rotate(135deg); }
+    .corps { display: grid; grid-template-rows: 0fr; margin-top: -1px; border-top: 0.9rem solid var(--c); border-radius: 0 0 0 0; background: var(--c); transition: grid-template-rows 0.8s var(--courbe); } .corps > div { overflow: hidden; visibility: hidden; transition: visibility 0.8s; } .chemise.ouverte .corps { grid-template-rows: 1fr; } .chemise.ouverte .corps > div { visibility: visible; }
+    .dedans { display: grid; grid-template-columns: 5fr 6fr; gap: 1.5rem clamp(2rem, 5vw, 5rem); padding: clamp(1.4rem, 3vw, 2.6rem) clamp(1.4rem, 4vw, 3.5rem) clamp(2rem, 4vw, 3.2rem); } .dedans p { font-size: 1.16rem; line-height: 1.65; } .dedans li { padding: 0.75rem 0; border-top: 1px solid rgba(5, 5, 5, 0.35); font-weight: 600; color: #050505; } .chemise:last-child .corps { border-radius: 0 0 26px 26px; }
+
+    /* La demande à cocher */
+    .bon { display: grid; grid-template-columns: 5fr 7fr; gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: start; } .bon .chapo { margin: 1.3rem 0 1.8rem; } .choix { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; border: 0; margin: 0; padding: 0; min-width: 0; } .choix legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .choix label { position: relative; display: flex; align-items: center; gap: 1rem; min-height: 5rem; padding: 0.9rem 1.2rem; border-radius: 18px; background: rgba(5, 5, 5, 0.09); color: #050505; font: 700 1.05rem/1.3 Sora, sans-serif; letter-spacing: -0.02em; cursor: pointer; transition: background-color 0.4s ease, color 0.4s ease, transform 0.5s var(--courbe); } .choix label:hover { transform: translateX(6px); } .choix input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .choix svg { flex: none; } .choix .trait { stroke-dasharray: 30; stroke-dashoffset: 30; transition: stroke-dashoffset 0.5s ease; } .choix label:has(:checked) { background: #050505; color: #fff; } .choix :checked ~ svg .trait { stroke-dashoffset: 0; } .choix label:has(:focus-visible) { outline: 3px solid #050505; outline-offset: 3px; } .bon [role="status"] { margin-top: 1.1rem; font-weight: 600; }
+
+    /* La manière de travailler */
+    .atelier { display: grid; grid-template-columns: 5fr 7fr; gap: 3rem clamp(2rem, 6vw, 6rem); align-items: center; } .atelier .photo { aspect-ratio: 4 / 5; --rayon: 4px; } .feuille { position: relative; } .feuille::before, .feuille::after { content: ''; position: absolute; inset: 0; background: #ffdf9f; transform: rotate(-5deg); } .feuille::after { background: var(--color-orange); transform: rotate(3.5deg); z-index: -1; } .feuille { z-index: 0; } .feuille::before { z-index: -1; }
+    .lignes { margin-top: 1.8rem !important; } .lignes li { display: grid; grid-template-columns: minmax(8rem, 11rem) 1fr; gap: 0.3rem 1.5rem; padding: 1.35rem 0; background: repeating-linear-gradient(90deg, #a96300 0 8px, transparent 8px 14px) 0 0 / 100% 2px no-repeat; line-height: 1.65; } .lignes h3 { font-size: 1.3rem; color: #050505; }
+
+    /* L'enveloppe */
+    .pli { display: grid; grid-template-columns: 7fr 5fr; gap: 2rem 4rem; align-items: center; } .pli > svg { width: 100%; max-width: 27rem; height: auto; overflow: visible; } .pli .lettre { animation: dcLettre 7s var(--courbe) infinite var(--jeu); } @keyframes dcLettre { 0%, 12% { transform: translateY(52px); } 38%, 78% { transform: none; } 100% { transform: translateY(52px); } }
+    @media (max-width: 991px) { .dedans, .bon, .atelier, .pli { grid-template-columns: 1fr; } .onglet { width: 62%; margin-left: calc(var(--n) * 7.6%); } .feuille { max-width: 26rem; margin: 0 1.5rem; } }
+    @media (max-width: 767px) { .dc .intro { align-items: flex-start; padding-bottom: 22rem; } .onglet { width: 84%; margin-left: calc(var(--n) * 3.2%); padding: 0.7rem 1rem 0.4rem; gap: 0.6rem; } .pli > svg { max-width: 16rem; } }
+    @media (max-width: 575px) { .choix { grid-template-columns: 1fr; gap: 0.5rem; } .choix label { min-height: 3.6rem; } .lignes li { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
 
-  <!-- ===== HEADER ===== -->
   <header class="site-header">
-    <div class="container">
-      <nav class="navbar" aria-label="Navigation principale">
-        <a href="../../index.html" class="brand" aria-label="DH TECH AGENCY - Accueil">
-          <img src="../../assets/logos/Logo .png" alt="DH TECH AGENCY" style="height: 40px; width: auto; border-radius: 8px;">
-          <span>DH TECH AGENCY<small>Le digital au service de votre croissance</small></span>
-        </a>
-        
-        <ul class="nav-links">
-          <li><a href="../../index.html">Accueil</a></li>
-          <li><a href="../a-propos.html">À propos</a></li>
-          <li><a href="../services.html" class="active">Services</a></li>
-          <li><a href="../realisations.html">Réalisations</a></li>
-          <li><a href="../etudes-de-cas.html">Études de cas</a></li>
-          <li><a href="../blog.html">Blog</a></li>
-          <li><a href="../contact.html">Contact</a></li>
-        </ul>
-        
-        <div class="nav-cta">
-          <a href="../devis.html" class="btn btn-primary btn-sm desktop-cta">Demander un devis</a>
-          <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
-            <span></span><span></span><span></span>
-          </button>
-        </div>
-      </nav>
-      
-      <!-- Menu mobile -->
-      <div class="nav-menu-mobile" id="mobileMenu">
-        <ul class="nav-links-mobile">
-          <li><a href="../../index.html">Accueil</a></li>
-          <li><a href="../a-propos.html">À propos</a></li>
-          <li><a href="../services.html" class="active">Services</a></li>
-          <li><a href="../realisations.html">Réalisations</a></li>
-          <li><a href="../etudes-de-cas.html">Études de cas</a></li>
-          <li><a href="../blog.html">Blog</a></li>
-          <li><a href="../contact.html">Contact</a></li>
-          <li class="mobile-cta">
-            <a href="../devis.html" class="btn btn-primary btn-block">Demander un devis</a>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <div class="container barre">
+      <a href="../../index.html" class="marque">
+        <img src="../../assets/logos/Logo .png" width="1100" height="768" alt="">
+        <span>DH TECH AGENCY<small><svg aria-hidden="true"><text y="0.8em" textLength="100%" lengthAdjust="spacingAndGlyphs">Le digital au service de votre croissance</text></svg><span class="visuellement-cache">Le digital au service de votre croissance</span></small></span>
+      </a>
+      <nav class="menu" id="menu" aria-label="Navigation principale">
+        <ul class="menu-liste">
+          <li><a href="../../index.html" class="menu-titre">Accueil</a></li>
+          <li class="menu-groupe">
+            <button type="button" class="menu-titre" aria-expanded="false" aria-controls="menu-agence">Agence<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <div class="volet-menu" id="menu-agence"><div class="volet-corps">
+              <a href="../../pages/a-propos.html" class="fiche"><b>À propos</b><span>Notre origine, notre vision, nos valeurs</span></a>
+              <a href="../../pages/equipe.html" class="fiche"><b>L'équipe</b><span>Les personnes derrière vos projets</span></a>
+              <a href="../../pages/faq.html" class="fiche"><b>Questions fréquentes</b><span>Les réponses avant de nous écrire</span></a>
+            </div></div>
+          </li>
+          <li class="menu-groupe large ici">
+            <button type="button" class="menu-titre" aria-expanded="false" aria-controls="menu-expertises">Expertises<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <div class="volet-menu" id="menu-expertises"><div class="volet-corps">
+              <div class="menu-poles">
+              <div class="menu-pole">
+                <a href="../../pages/services.html#pole-1" class="menu-pole-titre"><i aria-hidden="true">1</i>Solutions logicielles et transformation numérique</a>
+                <ul><li><a href="../../pages/services/creation-site-web.html">Sites web et logiciels</a></li><li><a href="../../pages/services/applications-web.html">Applications métier</a></li><li><a href="../../pages/services/maintenance.html">Maintenance</a></li></ul>
+              </div>
+              <div class="menu-pole">
+                <a href="../../pages/services.html#pole-2" class="menu-pole-titre"><i aria-hidden="true">2</i>Cybersécurité et confiance numérique</a>
+                <ul><li><a href="../../pages/services.html#pole-2">Audit et protection</a></li></ul>
+              </div>
+              <div class="menu-pole">
+                <a href="../../pages/services.html#pole-3" class="menu-pole-titre"><i aria-hidden="true">3</i>Communication et marketing numérique</a>
+                <ul><li><a href="../../pages/services/marketing-digital.html">Marketing digital</a></li><li><a href="../../pages/services/communication-digitale.html">Communication digitale</a></li><li><a href="../../pages/services/reseaux-sociaux.html">Réseaux sociaux</a></li><li><a href="../../pages/services/branding.html">Image de marque</a></li></ul>
+              </div>
+              <div class="menu-pole">
+                <a href="../../pages/services.html#pole-4" class="menu-pole-titre"><i aria-hidden="true">4</i>Production audiovisuelle et création de contenus</a>
+                <ul><li><a href="../../pages/services/graphisme-video.html">Graphisme et vidéo</a></li></ul>
+              </div>
+              <div class="menu-pole">
+                <a href="../../pages/services.html#pole-5" class="menu-pole-titre"><i aria-hidden="true">5</i>Digitalisation du commerce et des opérations</a>
+                <ul><li><a href="../../pages/solutions.html">Nos solutions</a></li></ul>
+              </div>
+              </div>
+              <div class="menu-suite">
+                <a href="../../pages/services.html" class="fiche"><b>Toutes nos expertises</b><span>Les cinq pôles en détail</span></a>
+                <a href="../../pages/services/automatisation-ia.html" class="fiche"><b>Intelligence artificielle</b><span>Au service des cinq pôles</span></a>
+                <a href="../../pages/services/documents.html" class="fiche" aria-current="page"><b>Rédaction de documents</b><span>Dossiers professionnels et administratifs</span></a>
+              </div>
+            </div></div>
+          </li>
+          <li class="menu-groupe">
+            <button type="button" class="menu-titre" aria-expanded="false" aria-controls="menu-realisations">Réalisations<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <div class="volet-menu" id="menu-realisations"><div class="volet-corps">
+              <a href="../../pages/realisations.html" class="fiche"><b>Nos réalisations</b><span>Sites, identité et spots publiés</span></a>
+              <a href="../../pages/etudes-de-cas.html" class="fiche"><b>Études de cas</b><span>Des projets expliqués pas à pas</span></a>
+            </div></div>
+          </li>
+          <li><a href="../../pages/services/formations.html" class="menu-titre">Formations</a></li>
+          <li><a href="../../pages/blog.html" class="menu-titre">Blog</a></li>
+          <li class="menu-groupe fin">
+            <button type="button" class="menu-titre" aria-expanded="false" aria-controls="menu-contact">Contact<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <div class="volet-menu" id="menu-contact"><div class="volet-corps">
+              <a href="../../pages/contact.html" class="fiche"><b>Nous contacter</b><span>Téléphone, WhatsApp, adresse, message</span></a>
+              <a href="../../pages/rendez-vous.html" class="fiche"><b>Prendre rendez-vous</b><span>Choisir un jour et un moment</span></a>
+            </div></div>
           </li>
         </ul>
-      </div>
+        <div class="menu-bas">
+          <a href="../../pages/devis.html" class="menu-devis">Demander un devis</a>
+          <a href="https://wa.me/22369023957" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a>
+          <a href="tel:+22369023957"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.8a12 12 0 0 0 5.7 5.7L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Appeler</a>
+        </div>
+      </nav>
+      <a href="../../pages/devis.html" class="barre-devis">Demander un devis</a>
+      <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu"><span class="visuellement-cache">Menu</span><i aria-hidden="true"></i></button>
     </div>
+    <div class="menu-voile"></div>
   </header>
 
-  <!-- ===== HERO ===== -->
-  <section class="documents-hero">
-    <div class="container">
-      <nav class="breadcrumb" aria-label="Fil d'ariane">
-        <a href="../../index.html">Accueil</a> <span>/</span>
-        <a href="../services.html">Services</a> <span>/</span>
-        <span>Rédaction de Documents</span>
-      </nav>
-      <div class="row align-items-center g-5">
-        <div class="col-lg-7">
-          <span class="eyebrow">Service de rédaction</span>
-          <h1 style="color: var(--color-white); font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem;">
-            Rédaction de Documents Professionnels &amp; Administratifs
-          </h1>
-          <p style="color: rgba(255, 255, 255, 0.75); font-size: 1.1rem; max-width: 600px; margin-bottom: 2rem;">
-            CV percutants, lettres de motivation convaincantes, demandes administratives impeccables. 
-            Nous rédigeons vos documents avec rigueur, confidentialité et professionnalisme.
-          </p>
-          <div class="d-flex flex-wrap gap-3">
-            <a href="../devis.html" class="btn btn-primary btn-lg">Demander un devis gratuit</a>
-            <a href="https://wa.me/22369023957?text=Bonjour%20DH%20TECH%20AGENCY%2C%20je%20souhaite%20un%20document%20professionnel." class="btn btn-outline-light btn-lg" target="_blank" rel="noopener">
-              Discuter sur WhatsApp
-            </a>
-          </div>
-        </div>
-        <div class="col-lg-5 text-center">
-          <div style="background: rgba(245, 163, 21, 0.1); border: 2px solid rgba(245, 163, 21, 0.3); border-radius: var(--radius-lg); padding: 2rem;">
-            <div style="font-size: 4rem; margin-bottom: 1rem;">📄</div>
-            <h3 style="color: var(--color-orange); margin-bottom: 1rem;">Service rapide &amp; confidentiel</h3>
-            <ul class="check-list check-list-orange" style="text-align: left;">
-              <li>Réponse sous 24-48h</li>
-              <li>Confidentialité garantie</li>
-              <li>Corrections illimitées</li>
-              <li>Formats Word &amp; PDF</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <main>
-    <!-- ===== TYPES DE DOCUMENTS ===== -->
-    <section class="py-5">
+  <main id="contenu" class="pg dc">
+    <section class="intro creme" id="introduction">
+      <canvas class="fond" id="feuilles" aria-hidden="true"></canvas>
       <div class="container">
-        <div class="text-center mb-5">
-          <span class="eyebrow">Nos prestations</span>
-          <h2 class="section-title">Types de documents que nous rédigeons</h2>
-          <p class="section-sub">Une gamme complète de documents pour répondre à tous vos besoins professionnels et administratifs.</p>
-        </div>
-        <div class="row g-4">
-          <div class="col-md-6 col-lg-4">
-            <div class="doc-type-card">
-              <div class="doc-type-icon">📋</div>
-              <h3>CV &amp; Lettres de Motivation</h3>
-              <p>CV professionnels modernes et lettres de motivation personnalisées.</p>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-4">
-            <div class="doc-type-card">
-              <div class="doc-type-icon">📝</div>
-              <h3>Demandes Administratives</h3>
-              <p>Demandes d'emploi, de stage, de formation, de bourse et courriers officiels.</p>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-4">
-            <div class="doc-type-card">
-              <div class="doc-type-icon">💼</div>
-              <h3>Documents Professionnels</h3>
-              <p>Rapports, comptes rendus, procès-verbaux et correspondance professionnelle.</p>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-4">
-            <div class="doc-type-card">
-              <div class="doc-type-icon">⚖️</div>
-              <h3>Documents Juridiques</h3>
-              <p>Statuts de société, contrats et documents légaux pour votre entreprise.</p>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-4">
-            <div class="doc-type-card">
-              <div class="doc-type-icon">📊</div>
-              <h3>Business Plans &amp; Études</h3>
-              <p>Business plans complets, études de faisabilité et dossiers de financement.</p>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-4">
-            <div class="doc-type-card">
-              <div class="doc-type-icon">🌍</div>
-              <h3>Documents Internationaux</h3>
-              <p>Traductions administratives et documents pour l'international.</p>
-            </div>
-          </div>
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="../../index.html">Accueil</a> <span aria-hidden="true">/</span> <a href="../../pages/services.html">Nos expertises</a> <span aria-hidden="true">/</span> <span aria-current="page">Rédaction de documents</span></nav>
+        <h1><span class="mot"><span style="--n:0">Les</span></span> <span class="mot"><span style="--n:1">bons</span></span> <span class="mot"><span style="--n:2">mots,</span></span> <span class="mot"><span style="--n:3">puis</span></span> <span class="mot"><span style="--n:4"><em>l'envol.</em></span></span></h1>
+        <p class="intro-texte">Un document clair ouvre des portes. Nous rédigeons, corrigeons et mettons en page vos écrits personnels, administratifs et professionnels.</p>
+        <div class="actions"><a class="b noir" href="#demande">Choisir mes documents<svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h19M14 1l6 6-6 6"/></svg></a><a class="b blanc" href="../../pages/devis.html">Demander un devis</a><button type="button" class="bouton-pause" aria-pressed="false" aria-label="Mettre les animations en pause"><svg class="pause" width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M1 1h4v14H1zM9 1h4v14H9z"/></svg><svg class="lecture" width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M1 1l12 7-12 7z"/></svg></button></div>
+      </div>
+    </section>
+
+    <section class="nuit" id="documents">
+      <div class="container">
+        <div class="tete"><h2>Ouvrez la bonne chemise</h2><p class="chapo">Six familles de documents. Appuyez sur un onglet pour voir ce qu'il contient.</p></div>
+        <div class="classeur">
+          <div class="chemise ouverte" style="--n:0"><h3><button type="button" class="onglet" aria-expanded="true" aria-controls="chemise-1">CV et lettres<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M9 2v14M2 9h14"/></svg></button></h3><div class="corps" id="chemise-1"><div><div class="dedans"><p>Mettre un parcours en valeur, sans le déformer.</p><ul><li>Curriculum vitae</li><li>Lettre de motivation</li><li>Lettre de recommandation</li></ul></div></div></div></div><div class="chemise" style="--n:1"><h3><button type="button" class="onglet" aria-expanded="false" aria-controls="chemise-2">Demandes administratives<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M9 2v14M2 9h14"/></svg></button></h3><div class="corps" id="chemise-2"><div><div class="dedans"><p>Une demande claire, au bon format, adressée à la bonne personne.</p><ul><li>Emploi et stage</li><li>Formation et bourse</li><li>Courriers officiels</li></ul></div></div></div></div><div class="chemise" style="--n:2"><h3><button type="button" class="onglet" aria-expanded="false" aria-controls="chemise-3">Documents professionnels<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M9 2v14M2 9h14"/></svg></button></h3><div class="corps" id="chemise-3"><div><div class="dedans"><p>Des écrits que vos collègues et partenaires lisent jusqu'au bout.</p><ul><li>Rapports et comptes rendus</li><li>Procès-verbaux de réunion</li><li>Correspondance d'entreprise</li></ul></div></div></div></div><div class="chemise" style="--n:3"><h3><button type="button" class="onglet" aria-expanded="false" aria-controls="chemise-4">Documents juridiques<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M9 2v14M2 9h14"/></svg></button></h3><div class="corps" id="chemise-4"><div><div class="dedans"><p>Une première rédaction soignée, à faire relire par un professionnel du droit si nécessaire.</p><ul><li>Statuts d'association ou d'entreprise</li><li>Contrats et conventions</li></ul></div></div></div></div><div class="chemise" style="--n:4"><h3><button type="button" class="onglet" aria-expanded="false" aria-controls="chemise-5">Projets et financement<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M9 2v14M2 9h14"/></svg></button></h3><div class="corps" id="chemise-5"><div><div class="dedans"><p>Des dossiers qui présentent une idée, ses besoins et son sérieux.</p><ul><li>Business plan</li><li>Étude de faisabilité</li><li>Demande de financement ou de subvention</li></ul></div></div></div></div><div class="chemise" style="--n:5"><h3><button type="button" class="onglet" aria-expanded="false" aria-controls="chemise-6">Documents internationaux<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M9 2v14M2 9h14"/></svg></button></h3><div class="corps" id="chemise-6"><div><div class="dedans"><p>Vos documents compris au-delà de nos frontières.</p><ul><li>Traduction de documents administratifs</li><li>Mise en forme pour un dossier à l'étranger</li></ul></div></div></div></div>
         </div>
       </div>
     </section>
 
-    <!-- ===== POURQUOI NOUS CHOISIR ===== -->
-    <section class="py-5 bg-light">
-      <div class="container">
-        <div class="row align-items-center g-5">
-          <div class="col-lg-6">
-            <span class="eyebrow">Pourquoi nous choisir ?</span>
-            <h2 class="section-title">L'excellence rédactionnelle à votre service</h2>
-            <ul class="check-list mt-4">
-              <li><strong>Confidentialité absolue</strong> — Vos informations restent strictement confidentielles</li>
-              <li><strong>Délai rapide</strong> — Livraison sous 24 à 48h selon la complexité</li>
-              <li><strong>Corrections illimitées</strong> — Nous ajustons jusqu'à votre satisfaction</li>
-              <li><strong>Formats professionnels</strong> — Word, PDF et formats compatibles</li>
-              <li><strong>Rédacteurs expérimentés</strong> — Expertise en rédaction administrative</li>
-            </ul>
-          </div>
-          <div class="col-lg-6">
-            <div class="p-4 rounded-4 shadow" style="background: var(--color-white); border: 2px solid var(--color-orange);">
-              <h3 class="mb-4 text-center">📋 Documents les plus demandés</h3>
-              <ul class="check-list">
-                <li>CV professionnel (moderne ou classique)</li>
-                <li>Lettre de motivation personnalisée</li>
-                <li>Demande d'emploi / de stage</li>
-                <li>Lettre de recommandation</li>
-                <li>Demande de financement / subvention</li>
-                <li>Rapport d'activité / compte rendu</li>
-                <li>Procès-verbal de réunion</li>
-                <li>Lettre administrative officielle</li>
-              </ul>
-              <div class="text-center mt-4">
-                <a href="../devis.html" class="btn btn-primary">Commander un document</a>
-              </div>
-            </div>
-          </div>
+    <section class="ambre" id="demande">
+      <div class="container bon">
+        <div>
+          <h2>Cochez, on s'en occupe</h2>
+          <p class="chapo">Les documents que l'on nous demande le plus souvent. Votre sélection est reprise dans un message WhatsApp que vous relisez avant de l'envoyer.</p>
+          <a class="b noir" id="envoi" href="https://wa.me/22369023957?text=Bonjour%20DH%20TECH%20AGENCY%2C%20j'ai%20besoin%20d'un%20document." target="_blank" rel="noopener">Demander sur WhatsApp<svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h19M14 1l6 6-6 6"/></svg></a>
+          <p role="status" id="compte">Aucun document coché pour le moment.</p>
+        </div>
+        <fieldset class="choix"><legend>Documents souhaités</legend>
+          <label><input type="checkbox" value="Curriculum vitae"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="currentColor" d="M27 14v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h13"/><path class="trait" stroke="#f5a315" stroke-width="4.5" d="M9 13l6 6L27 5"/></svg><span>Curriculum vitae</span></label><label><input type="checkbox" value="Lettre de motivation"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="currentColor" d="M27 14v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h13"/><path class="trait" stroke="#f5a315" stroke-width="4.5" d="M9 13l6 6L27 5"/></svg><span>Lettre de motivation</span></label><label><input type="checkbox" value="Demande d'emploi ou de stage"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="currentColor" d="M27 14v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h13"/><path class="trait" stroke="#f5a315" stroke-width="4.5" d="M9 13l6 6L27 5"/></svg><span>Demande d'emploi ou de stage</span></label><label><input type="checkbox" value="Lettre de recommandation"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="currentColor" d="M27 14v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h13"/><path class="trait" stroke="#f5a315" stroke-width="4.5" d="M9 13l6 6L27 5"/></svg><span>Lettre de recommandation</span></label><label><input type="checkbox" value="Demande de financement"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="currentColor" d="M27 14v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h13"/><path class="trait" stroke="#f5a315" stroke-width="4.5" d="M9 13l6 6L27 5"/></svg><span>Demande de financement</span></label><label><input type="checkbox" value="Rapport d'activité"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="currentColor" d="M27 14v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h13"/><path class="trait" stroke="#f5a315" stroke-width="4.5" d="M9 13l6 6L27 5"/></svg><span>Rapport d'activité</span></label><label><input type="checkbox" value="Procès-verbal de réunion"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="currentColor" d="M27 14v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h13"/><path class="trait" stroke="#f5a315" stroke-width="4.5" d="M9 13l6 6L27 5"/></svg><span>Procès-verbal de réunion</span></label><label><input type="checkbox" value="Lettre administrative"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="currentColor" d="M27 14v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h13"/><path class="trait" stroke="#f5a315" stroke-width="4.5" d="M9 13l6 6L27 5"/></svg><span>Lettre administrative</span></label>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="clair" id="methode">
+      <div class="container atelier">
+        <div class="feuille" data-a="tamis"><figure class="photo"><img src="../../assets/images/pages/documents/redaction.webp" width="800" height="1000" loading="lazy" alt="Un rédacteur annote un document à son bureau"></figure></div>
+        <div>
+          <h2>Votre histoire, bien racontée</h2>
+          <ul class="lignes">
+            <li data-a="monte"><h3>Écouter</h3><span>Vous nous dites à qui le document s'adresse et ce que vous en attendez. Une note vocale suffit.</span></li>
+            <li data-a="monte"><h3>Rédiger</h3><span>Un texte juste et sans jargon, avec les formules attendues par votre destinataire.</span></li>
+            <li data-a="monte"><h3>Relire ensemble</h3><span>Vous vérifiez chaque information. Nous corrigeons avec vous avant la version finale.</span></li>
+            <li data-a="monte"><h3>Remettre</h3><span>Un fichier Word pour le modifier, un PDF pour l'envoyer ou l'imprimer.</span></li>
+            <li data-a="monte"><h3>Protéger</h3><span>Vos informations restent confidentielles et ne servent qu'à votre document.</span></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- ===== TARIFS ===== -->
-    <section class="py-5">
-      <div class="container">
-        <div class="text-center mb-5">
-          <span class="eyebrow">Nos tarifs</span>
-          <h2 class="section-title">Des prix adaptés à vos besoins</h2>
+    <section class="brun" id="projet">
+      <div class="container pli">
+        <div>
+          <h2>Un document à préparer ?</h2>
+          <p class="chapo" style="margin-top:1.3rem">Envoyez-nous un brouillon, une photo de vos notes ou juste une explication.</p>
+          <div class="actions"><a class="b" href="../../pages/devis.html">Demander un devis<svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h19M14 1l6 6-6 6"/></svg></a><a class="b voile" href="../../pages/contact.html">Nous écrire</a></div>
         </div>
-        <div class="row g-4 justify-content-center">
-          <div class="col-md-6 col-lg-4">
-            <div class="pricing-card">
-              <h3>Simple</h3>
-              <div class="price">5 000 <small>FCFA</small></div>
-              <p class="text-muted">Par document simple</p>
-              <ul class="check-list">
-                <li>CV professionnel</li>
-                <li>Lettre de motivation</li>
-                <li>1 correction incluse</li>
-                <li>Livraison sous 48h</li>
-              </ul>
-              <a href="../devis.html" class="btn btn-outline-dark btn-block">Choisir</a>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-4">
-            <div class="pricing-card featured">
-              <h3>Professionnel ⭐</h3>
-              <div class="price">15 000 <small>FCFA</small></div>
-              <p class="text-muted">Pack documents complets</p>
-              <ul class="check-list">
-                <li>CV + Lettre de motivation</li>
-                <li>Lettre de recommandation</li>
-                <li>3 corrections incluses</li>
-                <li>Livraison sous 24h</li>
-              </ul>
-              <a href="../devis.html" class="btn btn-primary btn-block">Choisir</a>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-4">
-            <div class="pricing-card">
-              <h3>Business</h3>
-              <div class="price">Sur devis</div>
-              <p class="text-muted">Pour entreprises</p>
-              <ul class="check-list">
-                <li>Business plan complet</li>
-                <li>Statuts de société</li>
-                <li>Corrections illimitées</li>
-                <li>Accompagnement dédié</li>
-              </ul>
-              <a href="../devis.html" class="btn btn-outline-dark btn-block">Demander un devis</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== CTA ===== -->
-    <section class="py-5">
-      <div class="container">
-        <div class="cta-band">
-          <div class="row align-items-center">
-            <div class="col-lg-8">
-              <h2>Besoin d'un document professionnel ?</h2>
-              <p>Contactez-nous dès maintenant et recevez votre document sous 48h.</p>
-            </div>
-            <div class="col-lg-4 text-lg-end">
-              <a href="../devis.html" class="btn btn-dark btn-lg">Commander maintenant</a>
-            </div>
-          </div>
-        </div>
+        <svg viewBox="0 0 400 300" aria-hidden="true"><path d="M20 130L200 10l180 120v150H20z" fill="#7a4b00"/><g class="lettre"><rect x="62" y="24" width="276" height="210" rx="6" fill="#fff"/><path d="M92 62h120M92 92h216M92 116h216M92 140h150" stroke="#f5a315" stroke-width="9" stroke-linecap="round"/></g><path d="M20 130l180 105L380 130v160H20z" fill="#f5a315"/><path d="M20 290l150-128M380 290L230 162" stroke="#a96300" stroke-width="3"/></svg>
       </div>
     </section>
   </main>
 
-  <!-- ===== FOOTER ===== -->
   <footer class="site-footer">
     <div class="container">
-      <div class="row g-4">
-        <div class="col-lg-4">
-          <div class="footer-brand-logo">
-            <img src="../../assets/logos/Logo .png" alt="DH TECH AGENCY" style="height: 40px; width: auto;">
-            <div class="brand-text">
-              DH TECH AGENCY
-              <small>Le digital au service de votre croissance</small>
-            </div>
-          </div>
-          <p class="mb-3" style="font-size:0.92rem">Agence de transformation digitale et centre de formation numérique.</p>
-          <div class="footer-social">
-            <a href="#" aria-label="Facebook">📘</a>
-            <a href="#" aria-label="LinkedIn">💼</a>
-            <a href="https://wa.me/22369023957" aria-label="WhatsApp" target="_blank" rel="noopener">💬</a>
-            <a href="#" aria-label="Instagram">📸</a>
-          </div>
-        </div>
-        <div class="col-6 col-md-3 col-lg-2">
-          <h4>Services</h4>
+      <div class="pied-tete">
+        <a href="../../index.html" class="pied-marque">
+          <img src="../../assets/logos/Logo .png" width="1100" height="768" loading="lazy" alt="">
+          <span>DH TECH AGENCY<small><svg aria-hidden="true"><text y="0.8em" textLength="100%" lengthAdjust="spacingAndGlyphs">Le digital au service de votre croissance</text></svg><span class="visuellement-cache">Le digital au service de votre croissance</span></small></span>
+        </a>
+        <p>Votre partenaire pour concevoir, sécuriser et développer vos activités numériques.</p>
+      </div>
+      <div class="pied-grille">
+        <nav aria-label="Expertises">
+          <p class="pied-titre">Expertises</p>
           <ul>
-            <li><a href="marketing-digital.html">Marketing digital</a></li>
-            <li><a href="communication-digitale.html">Communication digitale</a></li>
-            <li><a href="reseaux-sociaux.html">Réseaux sociaux</a></li>
-            <li><a href="branding.html">Branding</a></li>
-            <li><a href="redaction-documents.html" class="active">Rédaction de documents</a></li>
-            <li><a href="../services.html">Tous les services</a></li>
+            <li><a href="../../pages/services.html#pole-1">Solutions logicielles et transformation numérique</a></li>
+            <li><a href="../../pages/services.html#pole-2">Cybersécurité et confiance numérique</a></li>
+            <li><a href="../../pages/services.html#pole-3">Communication et marketing numérique</a></li>
+            <li><a href="../../pages/services.html#pole-4">Production audiovisuelle et création de contenus</a></li>
+            <li><a href="../../pages/services.html#pole-5">Digitalisation du commerce et des opérations</a></li>
+            <li><a href="../../pages/services/automatisation-ia.html">Intelligence artificielle</a></li>
           </ul>
-        </div>
-        <div class="col-6 col-md-3 col-lg-2">
-          <h4>Entreprise</h4>
+        </nav>
+        <nav aria-label="Services">
+          <p class="pied-titre">Services</p>
           <ul>
-            <li><a href="../a-propos.html">À propos</a></li>
-            <li><a href="../equipe.html">Équipe</a></li>
-            <li><a href="../realisations.html">Réalisations</a></li>
-            <li><a href="../blog.html">Blog</a></li>
-            <li><a href="../faq.html">FAQ</a></li>
+            <li><a href="../../pages/services/creation-site-web.html">Sites web et logiciels</a></li>
+            <li><a href="../../pages/services/applications-web.html">Applications métier</a></li>
+            <li><a href="../../pages/services/marketing-digital.html">Marketing digital</a></li>
+            <li><a href="../../pages/services/communication-digitale.html">Communication digitale</a></li>
+            <li><a href="../../pages/services/reseaux-sociaux.html">Réseaux sociaux</a></li>
+            <li><a href="../../pages/services/branding.html">Image de marque</a></li>
+            <li><a href="../../pages/services/graphisme-video.html">Graphisme et vidéo</a></li>
+            <li><a href="../../pages/services/maintenance.html">Maintenance</a></li>
+            <li><a href="../../pages/services/documents.html" aria-current="page">Rédaction de documents</a></li>
           </ul>
-        </div>
-        <div class="col-12 col-md-3 col-lg-4">
-          <h4>Contact</h4>
+        </nav>
+        <nav aria-label="Agence">
+          <p class="pied-titre">Agence</p>
           <ul>
-            <li>Bamako, Mali</li>
-            <li><a href="tel:+22369023957">+223 69-02-39-57</a></li>
-            <li><a href="https://wa.me/22369023957" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="../../pages/a-propos.html">À propos</a></li>
+            <li><a href="../../pages/equipe.html">L'équipe</a></li>
+            <li><a href="../../pages/solutions.html">Nos solutions</a></li>
+            <li><a href="../../pages/realisations.html">Réalisations</a></li>
+            <li><a href="../../pages/etudes-de-cas.html">Études de cas</a></li>
+            <li><a href="../../pages/services/formations.html">Formations</a></li>
+            <li><a href="../../pages/blog.html">Blog</a></li>
+            <li><a href="../../pages/faq.html">Questions fréquentes</a></li>
+          </ul>
+        </nav>
+        <div class="pied-contact">
+          <p class="pied-titre">Nous joindre</p>
+          <ul>
+            <li><a class="pied-tel" href="tel:+22369023957">+223 69-02-39-57</a></li>
+            <li><a href="tel:+22370191624">+223 70-19-16-24</a></li>
             <li><a href="mailto:contact@dhtechagency.com">contact@dhtechagency.com</a></li>
-            <li><a href="../devis.html">Demander un devis</a></li>
+            <li>Bamako, Mali</li>
           </ul>
+          <div class="pied-actions">
+            <a href="https://wa.me/22369023957" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a>
+            <a href="../../pages/rendez-vous.html">Rendez-vous</a>
+            <a href="../../pages/devis.html">Demander un devis</a>
+            <a href="../../pages/contact.html">Nous contacter</a>
+          </div>
         </div>
       </div>
-      <div class="footer-bottom">
-        <span>© <span data-year>2025</span> DH TECH AGENCY. Tous droits réservés.</span>
-        <span>Le digital au service de votre croissance</span>
-        <span>
-          <a href="../mentions-legales.html">Mentions légales</a> ·
-          <a href="../politique-confidentialite.html">Confidentialité</a>
-        </span>
+      <div class="pied-reseaux">
+        <p class="pied-titre" id="pied-reseaux">Suivez-nous</p>
+        <ul aria-labelledby="pied-reseaux">
+          <li><a href="https://www.facebook.com/profile.php?id=100095090791357" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.500V6.700c0-.8.5-1 1-1h2V2.200L14.300 2C11 2 9.500 4 9.500 6.400v2.100H6.500V12h3v10H14V12h3l.6-3.500z"/></svg><b>Facebook</b></a></li>
+          <li><a href="https://www.linkedin.com/company/dh-tech-agency/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.200 9h4v12.500h-4zM5.200 2.700a2.300 2.300 0 1 1 0 4.600 2.300 2.300 0 0 1 0-4.600zM9.700 9h3.800v1.700h.1c.5-1 1.800-2 3.800-2 4 0 4.800 2.600 4.800 6v6.800h-4v-6c0-1.500 0-3.300-2-3.300s-2.400 1.600-2.400 3.200v6.100h-4z"/></svg><b>LinkedIn</b></a></li>
+          <li><span class="sans-lien"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.700 2h-3.500v13.300a2.900 2.900 0 1 1-2.900-2.900c.3 0 .6 0 .8.1V8.900a6.500 6.500 0 1 0 5.600 6.400V8.700a7.900 7.900 0 0 0 4.500 1.400V6.600a4.600 4.600 0 0 1-4.500-4.600z"/></svg><b>TikTok</b></span></li>
+          <li><span class="sans-lien"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.500 7.200a2.800 2.800 0 0 0-2-2C18.800 4.700 12 4.700 12 4.700s-6.800 0-8.500.5a2.800 2.800 0 0 0-2 2C1 8.900 1 12 1 12s0 3.100.5 4.800a2.800 2.800 0 0 0 2 2c1.700.5 8.500.5 8.500.5s6.800 0 8.500-.5a2.800 2.800 0 0 0 2-2c.5-1.700.5-4.800.5-4.800s0-3.100-.5-4.800zM9.800 15.300V8.700l5.700 3.300z"/></svg><b>YouTube</b></span></li>
+        </ul>
+      </div>
+      <div class="pied-bas">
+        <span>© <span data-annee>2027</span> DH TECH AGENCY. Tous droits réservés.</span>
+        <span class="pied-legal"><a href="../../pages/mentions-legales.html">Mentions légales</a><a href="../../pages/politique-confidentialite.html">Confidentialité</a><a href="../../pages/cgu.html">Conditions d'utilisation</a></span>
       </div>
     </div>
   </footer>
 
-  <!-- WhatsApp float -->
-  <a href="https://wa.me/22369023957?text=Bonjour%20DH%20TECH%20AGENCY%2C%20je%20souhaite%20un%20document%20professionnel." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>
-  </a>
+  <!-- Bouton WhatsApp flottant -->
+  <aside aria-label="WhatsApp"><a href="https://wa.me/22369023957?text=Bonjour%20DH%20TECH%20AGENCY%2C%20je%20souhaite%20discuter%20de%20mon%20projet." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>
+  </a></aside>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../../js/main.js"></script>
+  <script src="../../js/commun.js"></script>
   <script src="../../js/analytics.js"></script>
+  <script src="../../js/pages.js"></script>
+  <script>
+    /* Chaque feuille s'écrit, se plie en avion et s'envole */
+    DH.scene('#feuilles', (ctx, l, h) => {
+      const bas = l < 768;
+      const N = bas ? 3 : 5;
+      const T = bas ? 74 : Math.min(l * 0.088, 135);
+      const lerp = (a, b, k) => a + (b - a) * k;
+      const doux = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+      const zone = bas ? [0, h - 350, l, 340] : [l * 0.5, 90, l * 0.5, h - 110];
+      const place = bas ? [[0.26, 0.7], [0.72, 0.62], [0.5, 0.3]] : [[0.2, 0.7], [0.54, 0.38], [0.82, 0.72], [0.5, 0.86], [0.86, 0.24]];
+      const teintes = [['#fff', '#e9dcc3'], ['#f5a315', '#c47d06'], ['#fff', '#e9dcc3'], ['#17130c', '#050505'], ['#ffdf9f', '#eebf62']];
+      const face = (pts, c) => { ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); ctx.fillStyle = c; ctx.fill(); };
+      return (t) => {
+        ctx.clearRect(0, 0, l, h);
+        for (let i = 0; i < N; i++) {
+          const p = (t / 13 + i / N + 0.36) % 1;
+          const ecrit = doux((p - 0.04) / 0.36);
+          const f = doux((p - 0.46) / 0.14);
+          const v = Math.max(0, (p - 0.6) / 0.4);
+          const nait = doux(p / 0.08);
+          let x = zone[0] + zone[2] * place[i][0];
+          let y = zone[1] + zone[3] * place[i][1] + Math.sin(t * 0.8 + i * 2) * 8 + (1 - nait) * 60;
+          // Trajectoire : un piqué léger, puis une montée vers la droite
+          x += Math.pow(v, 1.7) * l * 0.95 - Math.sin(v * Math.PI) * 40;
+          y += Math.sin(Math.min(v * 2.2, 1) * Math.PI) * 46 - Math.pow(v, 2) * h * (bas ? 0.2 : 1.05);
+          const s = T * (1 + (i % 2) * 0.14) * (0.8 + nait * 0.2);
+          const rz = lerp((i % 2 ? 0.13 : -0.12) + Math.sin(t * 0.5 + i) * 0.04, 0.95, f) - Math.sin(Math.min(v * 2.2, 1) * Math.PI) * -0.35 - v * 0.35;
+          const rx = lerp(0.12 + DH.vise.y * 0.12, 0.95, f);
+          const ry = lerp(Math.sin(t * 0.6 + i) * 0.22 + DH.vise.x * 0.2, 0.5, f);
+          const P = (a) => {
+            let [X, Y, Z] = a;
+            let q = X * Math.cos(ry) + Z * Math.sin(ry); Z = Z * Math.cos(ry) - X * Math.sin(ry); X = q;
+            q = Y * Math.cos(rx) - Z * Math.sin(rx); Z = Y * Math.sin(rx) + Z * Math.cos(rx); Y = q;
+            const e = 5 / (5 - Z);
+            q = X * Math.cos(rz) - Y * Math.sin(rz); Y = X * Math.sin(rz) + Y * Math.cos(rz);
+            return [x + q * e * s, y + Y * e * s];
+          };
+          const w = 0.72;
+          const [c1, c2] = teintes[i];
+          ctx.globalAlpha = nait;
+          // Sillage pointillé
+          if (v > 0.02) {
+            ctx.save(); ctx.setLineDash([3, 13]); ctx.lineCap = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = '#c47d06'; ctx.beginPath();
+            for (let k = 0; k <= 16; k++) {
+              const u = v * k / 16;
+              const X = zone[0] + zone[2] * place[i][0] + Math.pow(u, 1.7) * l * 0.95 - Math.sin(u * Math.PI) * 40;
+              const Y = zone[1] + zone[3] * place[i][1] + Math.sin(Math.min(u * 2.2, 1) * Math.PI) * 46 - u * u * h * (bas ? 0.2 : 1.05);
+              if (k) ctx.lineTo(X, Y); else ctx.moveTo(X, Y);
+            }
+            ctx.stroke(); ctx.restore();
+          }
+          const A = [0, -1, 0];
+          const D = P([0, 1, lerp(0, -0.42, f)]);
+          const a = P(A);
+          ctx.shadowColor = 'rgba(80, 50, 0, 0.22)';
+          ctx.shadowBlur = 26; ctx.shadowOffsetY = 16;
+          [-1, 1].forEach((c) => {
+            const E = P([c * lerp(0, 0.09, f), 1, 0]);
+            const C = P([c * lerp(w, w * 1.05, f), 1, lerp(0, 0.06, f)]);
+            const B = P([c * lerp(w, w * 0.5, f), lerp(-1, 0, f), 0]);
+            face([a, E, D], c2);
+            face([a, B, C, E], c < 0 && f > 0.3 ? c2 : c1);
+          });
+          ctx.shadowColor = 'transparent';
+          // Le texte s'écrit ligne après ligne, puis disparaît dans les plis
+          if (f < 1) {
+            ctx.globalAlpha = nait * (1 - f);
+            ctx.lineCap = 'round';
+            const fonce = c1 === '#17130c';
+            for (let k = 0; k < 9; k++) {
+              const d = Math.max(0, Math.min(1, ecrit * 9 - k));
+              if (!d) break;
+              const Y = -0.72 + k * 0.185 + (k > 0 ? 0.06 : 0);
+              const larg = k === 0 ? 0.62 : [1.06, 1.0, 1.08, 0.7, 1.05, 1.08, 0.94, 0.45][k - 1];
+              const u = P([-0.54, Y, 0]);
+              const z = P([-0.54 + larg * d, Y, 0]);
+              ctx.strokeStyle = k === 0 ? (fonce || c1 !== '#f5a315' ? '#f5a315' : '#050505') : fonce ? 'rgba(255,255,255,0.55)' : 'rgba(5,5,5,0.32)';
+              ctx.lineWidth = (k === 0 ? 0.1 : 0.05) * s;
+              ctx.beginPath(); ctx.moveTo(u[0], u[1]); ctx.lineTo(z[0], z[1]); ctx.stroke();
+            }
+          }
+          ctx.globalAlpha = 1;
+        }
+      };
+    });
+
+    /* Le classeur : ouvrir une chemise referme les autres */
+    (function () {
+      const chemises = [...document.querySelectorAll('.chemise')];
+      chemises.forEach((c) => c.querySelector('.onglet').addEventListener('click', () => {
+        const ouvrir = !c.classList.contains('ouverte');
+        chemises.forEach((x) => { const o = x === c && ouvrir; x.classList.toggle('ouverte', o); x.querySelector('.onglet').setAttribute('aria-expanded', String(o)); });
+      }));
+    })();
+
+    /* La sélection prépare le message WhatsApp */
+    (function () {
+      const cases = [...document.querySelectorAll('.choix input')];
+      const envoi = document.getElementById('envoi');
+      const compte = document.getElementById('compte');
+      function maj() {
+        const pris = cases.filter((c) => c.checked).map((c) => c.value);
+        const texte = pris.length ? 'Bonjour DH TECH AGENCY, je souhaite faire rédiger : \n- ' + pris.join('\n- ') : 'Bonjour DH TECH AGENCY, j\'ai besoin d\'un document.';
+        envoi.href = 'https://wa.me/22369023957?text=' + encodeURIComponent(texte);
+        compte.textContent = pris.length ? pris.length + (pris.length > 1 ? ' documents repris' : ' document repris') + ' dans votre message.' : 'Aucun document coché pour le moment.';
+      }
+      cases.forEach((c) => c.addEventListener('change', maj));
+      maj();
+    })();
+  </script>
 </body>
 </html>

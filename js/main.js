@@ -1,37 +1,11 @@
 /* ============================================================
    DH TECH AGENCY — Main JavaScript
-   navigation, reveal-on-scroll, faq, counters
+   reveal-on-scroll, faq, counters
    ============================================================ */
 (function () {
   'use strict';
 
-  /* ---------- Sticky header shadow ---------- */
-  const header = document.querySelector('.site-header');
-  function onScroll() {
-    if (!header) return;
-    header.classList.toggle('scrolled', window.scrollY > 20);
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  /* ---------- Mobile navigation ---------- */
-  const toggle = document.querySelector('.nav-toggle');
-  const navLinks = document.querySelector('.nav-links');
-  if (toggle && navLinks) {
-    toggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      toggle.classList.toggle('open', isOpen);
-      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    });
-    // Close menu when a link is clicked
-    navLinks.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        toggle.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
+  /* Le menu et l'en-tête sont gérés par js/commun.js */
 
   /* ---------- Reveal on scroll ---------- */
   const reveals = document.querySelectorAll('.reveal');
@@ -91,40 +65,11 @@
     counters.forEach((el) => cio.observe(el));
   }
 
-  /* ---------- Active nav link highlight ---------- */
-  const path = window.location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.nav-links a').forEach((a) => {
-    const href = a.getAttribute('href');
-    if (href === path) a.classList.add('active');
-  });
-
 /* ---------- Footer year ---------- */
-  const yearEl = document.querySelector('[data-year]');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+  // 2027 est écrit dans les pages ; les années suivantes se mettent à jour seules
+  const yearEl = document.querySelector('[data-annee]');
+  if (yearEl) yearEl.textContent = Math.max(2027, new Date().getFullYear());
 
-
-  document.addEventListener('DOMContentLoaded', function() {
-  const navToggle = document.querySelector('.nav-toggle');
-  const navMenu = document.querySelector('.nav-menu-mobile');
-  
-  if (navToggle && navMenu) {
-    navToggle.addEventListener('click', function() {
-      this.classList.toggle('open');
-      navMenu.classList.toggle('open');
-      const isOpen = navMenu.classList.contains('open');
-      this.setAttribute('aria-expanded', isOpen);
-    });
-    
-    // Fermer le menu quand on clique sur un lien
-    document.querySelectorAll('.nav-links-mobile a').forEach(link => {
-      link.addEventListener('click', function() {
-        navToggle.classList.remove('open');
-        navMenu.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
-});
 
 /* ---------- Hero slider synchronisé (image + texte + CTA) ---------- */
   const heroEl = document.querySelector('#hero');

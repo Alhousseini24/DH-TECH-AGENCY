@@ -2,626 +2,347 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="theme-color" content="#f5a315" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Notre équipe | DH TECH AGENCY</title>
-  <meta name="description" content="Découvrez l'équipe de DH TECH AGENCY : développeurs, marketers, designers, formateurs et experts IA." />
-  <meta name="author" content="DH TECH AGENCY" />
+  <title>L&#x27;équipe : les visages de l&#x27;agence | DH TECH AGENCY</title>
+  <meta name="description" content="Fondateur, développeurs, graphiste, spécialistes du marketing et des réseaux sociaux : découvrez les sept personnes qui font DH TECH AGENCY à Bamako." />
   <meta name="robots" content="index, follow" />
+  <meta name="author" content="DH TECH AGENCY" />
   <link rel="canonical" href="https://www.dhtechagency.com/pages/equipe.html" />
-
-  <!-- Open Graph -->
+  <meta name="theme-color" content="#050505" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:site_name" content="DH TECH AGENCY" />
-  <meta property="og:title" content="Notre équipe | DH TECH AGENCY" />
-  <meta property="og:description" content="Découvrez l'équipe de DH TECH AGENCY : développeurs, marketers, designers, formateurs et experts IA." />
+  <meta property="og:title" content="L&#x27;équipe : les visages de l&#x27;agence | DH TECH AGENCY" />
+  <meta property="og:description" content="Fondateur, développeurs, graphiste, spécialistes du marketing et des réseaux sociaux : découvrez les sept personnes qui font DH TECH AGENCY à Bamako." />
   <meta property="og:url" content="https://www.dhtechagency.com/pages/equipe.html" />
-  <meta property="og:image" content="https://www.dhtechagency.com/assets/og-image.jpg" />
 
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Notre équipe | DH TECH AGENCY" />
-  <meta name="twitter:description" content="Découvrez l'équipe de DH TECH AGENCY : développeurs, marketers, designers, formateurs et experts IA." />
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="../assets/logos/Logo .png" />
-  <link rel="apple-touch-icon" href="../assets/icons/Logo .png" />
-
-  <!-- Fonts -->
+  <link rel="icon" type="image/png" href="../assets/logos/Logo .png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Bootstrap 5 -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-
-  <!-- Styles -->
   <link rel="stylesheet" href="../css/main.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
-  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/commun.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
 
-  <!-- Google Analytics GA4 (remplacez G-XXXXXXXXXX par votre ID) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true });
-  </script>
-
-  <!-- Schema.org BreadcrumbList -->
+  <!-- Données structurées -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.dhtechagency.com/" },
-      { "@type": "ListItem", "position": 2, "name": "Équipe", "item": "https://www.dhtechagency.com/pages/equipe.html" }
-    ]
-  }
-  </script>
-
-  <!-- Schema.org Person -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Alhousseiny Aboubacrine DICKO",
-    "jobTitle": "Fondateur & Directeur",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "DH TECH AGENCY"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://www.dhtechagency.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "L'équipe",
+          "item": "https://www.dhtechagency.com/pages/equipe.html"
+        }
+      ]
     }
-  }
+  ]
+}
   </script>
 
   <style>
-    /* ===== STYLES SPÉCIFIQUES PAGE ÉQUIPE ===== */
-    
-    /* Carte membre avec photo */
-    .team-card-photo {
-      position: relative;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      background: var(--color-white);
-      border: 1px solid var(--color-gray-200);
-      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-      height: 100%;
-      cursor: pointer;
-    }
-    
-    .team-card-photo:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
-      border-color: var(--color-orange);
-    }
-    
-    /* Conteneur photo */
-    .team-photo-wrapper {
-      position: relative;
-      aspect-ratio: 3 / 4;
-      overflow: hidden;
-      background: linear-gradient(135deg, var(--color-gray-900), var(--color-black));
-    }
-    
-    .team-photo-wrapper img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), filter 0.6s ease;
-    }
-    
-    .team-card-photo:hover .team-photo-wrapper img {
-      transform: scale(1.08);
-      filter: brightness(1.1);
-    }
-    
-    /* Overlay gradient sur la photo */
-    .team-photo-overlay {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 50%;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
-      opacity: 0;
-      transition: opacity 0.5s ease;
-      pointer-events: none;
-    }
-    
-    .team-card-photo:hover .team-photo-overlay {
-      opacity: 1;
-    }
-    
-    /* Réseaux sociaux sur la photo */
-    .team-social-links {
-      position: absolute;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      display: flex;
-      gap: 12px;
-      opacity: 0;
-      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-      z-index: 2;
-    }
-    
-    .team-card-photo:hover .team-social-links {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-    
-    .team-social-links a {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: var(--color-orange);
-      color: var(--color-black);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.3s ease;
-      font-size: 0.9rem;
-    }
-    
-    .team-social-links a:hover {
-      background: var(--color-white);
-      transform: scale(1.15);
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-    }
-    
-    /* Badge "Expert" sur la photo */
-    .team-badge {
-      position: absolute;
-      top: 15px;
-      right: 15px;
-      background: var(--color-orange);
-      color: var(--color-black);
-      padding: 0.4rem 0.8rem;
-      border-radius: var(--radius-full);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      z-index: 2;
-      box-shadow: 0 4px 12px rgba(245, 163, 21, 0.4);
-    }
-    
-    /* Corps de la carte */
-    .team-card-body {
-      padding: 1.5rem;
-      text-align: center;
-      position: relative;
-      background: var(--color-white);
-      transition: background 0.5s ease;
-    }
-    
-    .team-card-photo:hover .team-card-body {
-      background: var(--color-white);
-    }
-    
-    .team-card-body h3 {
-      font-size: 1.1rem;
-      margin-bottom: 0.4rem;
-      color: var(--color-black);
-      transition: color 0.3s ease;
-    }
-    
-    .team-card-photo:hover .team-card-body h3 {
-      color: var(--color-orange);
-    }
-    
-    .team-card-body .role {
-      display: inline-block;
-      color: var(--color-orange);
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 0.75rem;
-    }
-    
-    .team-card-body p {
-      color: var(--color-gray-500);
-      font-size: 0.88rem;
-      line-height: 1.6;
-      margin: 0;
-    }
-    
-    /* Ligne décorative sous le rôle */
-    .team-divider {
-      width: 40px;
-      height: 3px;
-      background: var(--color-orange);
-      margin: 0.75rem auto;
-      border-radius: 2px;
-      transition: width 0.4s ease;
-    }
-    
-    .team-card-photo:hover .team-divider {
-      width: 60px;
-    }
-    
-    /* Animations d'entrée */
-    .team-card-photo {
-      opacity: 0;
-      transform: translateY(40px);
-      transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.5s ease, border-color 0.5s ease;
-    }
-    
-    .team-card-photo.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    
-    /* Délai d'animation en cascade */
-    .team-card-photo:nth-child(1) { transition-delay: 0.1s; }
-    .team-card-photo:nth-child(2) { transition-delay: 0.2s; }
-    .team-card-photo:nth-child(3) { transition-delay: 0.3s; }
-    .team-card-photo:nth-child(4) { transition-delay: 0.4s; }
-    .team-card-photo:nth-child(5) { transition-delay: 0.5s; }
-    .team-card-photo:nth-child(6) { transition-delay: 0.6s; }
-    
-    /* Effet de brillance sur la photo */
-    .team-photo-wrapper::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 200%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-      transform: skewX(-25deg);
-      transition: left 0.8s ease;
-      pointer-events: none;
-    }
-    
-    .team-card-photo:hover .team-photo-wrapper::after {
-      left: 100%;
-    }
-    
-    /* Responsive */
-    @media (max-width: 768px) {
-      .team-photo-wrapper {
-        aspect-ratio: 1 / 1;
-      }
-      
-      .team-social-links {
-        bottom: 15px;
-      }
-      
-      .team-social-links a {
-        width: 32px;
-        height: 32px;
-      }
+    /* ===== ÉQUIPE : un rideau de portraits qui s'ouvre sur chacun ===== */
+    .eq { --h1: clamp(2.3rem, 4.8vw, 4.9rem); }
+    .eq .intro { padding-bottom: 0; align-items: stretch; } .eq .intro .container { display: grid; grid-template-columns: 5fr 7.4fr; gap: 2rem clamp(1.5rem, 3.5vw, 3.5rem); align-items: center; } .eq .intro h1 { max-width: 7em; }
+    .rideau { display: flex; gap: 0.5rem; align-self: end; height: min(72vh, 39rem); min-height: 28rem; margin-right: calc((min(100vw, 1920px) - 100%) * 0); } .rideau li { flex: 1 1 0; min-width: 0; transition: flex-grow 1.1s var(--courbe); animation: eqLeve 1.3s var(--courbe) calc(0.25s + var(--n) * 0.09s) backwards; } .rideau li:has([aria-pressed="true"]) { flex-grow: 6.4; } @keyframes eqLeve { from { transform: translateY(105%); } }
+    .rideau button { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 22px 22px 0 0; overflow: hidden; background: #2a2010; text-align: left; } .rideau img { position: absolute; left: 50%; bottom: 0; width: max(100%, 27rem); max-width: none; height: 100%; object-fit: cover; object-position: 50% 12%; transform: translateX(-50%); filter: grayscale(1) brightness(0.62); transition: filter 0.8s ease; } .rideau button:hover img { filter: grayscale(0.3) brightness(0.85); } .rideau [aria-pressed="true"] img { filter: none; }
+    .rideau .nom { position: absolute; left: 0; right: 0; bottom: 0; padding: 5rem 1.4rem 1.4rem; background: linear-gradient(transparent, rgba(5, 5, 5, 0.92) 62%); color: #fff; opacity: 0; transform: translateY(24px); transition: opacity 0.4s ease, transform 0.8s var(--courbe); } .rideau .nom strong { display: block; font: 800 clamp(1.15rem, 1.7vw, 1.55rem)/1.15 Sora, sans-serif; letter-spacing: -0.03em; } .rideau .nom span { display: block; margin-top: 0.35rem; color: #ffc04d; font-weight: 600; } .rideau [aria-pressed="true"] .nom { opacity: 1; transform: none; transition-delay: 0.35s; min-width: 17rem; }
+
+    /* La table : les bonnes personnes s'avancent */
+    .reunion { display: grid; grid-template-columns: 5fr 6fr; gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: center; } .besoins { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.8rem; } .besoins button { min-height: 3.2rem; padding: 0.6rem 1.25rem; border: 0; border-radius: 99px; background: rgba(5, 5, 5, 0.1); color: #050505; font: 700 1.02rem/1.25 Sora, sans-serif; letter-spacing: -0.02em; transition: background-color 0.4s ease, color 0.4s ease; } .besoins button:hover { background: rgba(5, 5, 5, 0.2); } .besoins [aria-pressed="true"] { background: #050505 !important; color: #fff; }
+    .tablee { --r: min(15.5rem, 36vw); position: relative; width: calc(var(--r) * 2 + 9rem); aspect-ratio: 1; margin: 0 auto; } .plateau { position: absolute; inset: 24%; display: grid; place-content: center; padding: 1rem; border-radius: 50%; background: #050505; color: #fff; text-align: center; box-shadow: 0 0 0 0.9rem rgba(5, 5, 5, 0.14); } .plateau strong { display: block; font: 800 clamp(1.05rem, 1.7vw, 1.45rem)/1.2 Sora, sans-serif; letter-spacing: -0.03em; } .plateau span { display: block; margin-top: 0.5rem; color: #ffdf9f; font-weight: 600; line-height: 1.5; }
+    .tablee li { --a: calc(var(--n) * 51.43deg + var(--rot, 0deg)); position: absolute; left: 50%; top: 50%; width: 7.2rem; height: 7.2rem; margin: -3.6rem; transform: rotate(var(--a)) translateY(calc(var(--r) * -1)) rotate(calc(var(--a) * -1)) scale(var(--e, 0.74)); transition: transform 1.3s var(--courbe); } .tablee li { overflow: hidden; border-radius: 50%; background: #050505; box-shadow: 0 0 0 0 #050505; } .tablee img { width: 100%; height: auto; border-radius: 0; box-shadow: none; transform: scale(1.75); transform-origin: 50% 11%; filter: grayscale(1) brightness(0.75); transition: filter 0.6s ease; } .tablee .la { --e: 1.12; z-index: 1; } .tablee .la img { filter: brightness(1.12); }
+
+    /* Les métiers : une ligne par personne */
+    .metiers { margin-top: clamp(1.8rem, 4vw, 3.2rem) !important; } .metiers li { position: relative; display: grid; grid-template-columns: 5fr 4fr 6fr; gap: 0.3rem 2rem; align-items: baseline; padding: 1.35rem 0; border-top: 2px solid #050505; } .metiers li::before { content: ''; position: absolute; inset: 0 -1.2rem; background: #ffdf9f; transform: scaleY(0); transform-origin: bottom; transition: transform 0.5s var(--courbe); } .metiers li:hover::before { transform: none; } .metiers li > * { position: relative; } .metiers h3 { font-size: clamp(1.25rem, 2vw, 1.7rem); color: #050505; } .metiers strong { color: #050505; } .metiers p { line-height: 1.6; }
+
+    /* Nous rencontrer */
+    .venir { display: grid; grid-template-columns: 7fr 5fr; gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: center; } .venir .reserve { --ratio: 16 / 10; } .horaires { margin: 1.5rem 0 0 !important; } .horaires li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.95rem 0; border-top: 1px solid rgba(255, 255, 255, 0.28); font-weight: 600; color: #fff; }
+    @media (max-width: 991px) { .eq .intro .container, .reunion, .venir { grid-template-columns: 1fr; } .eq .intro { padding-bottom: 0; } .rideau { height: 30rem; } .tablee { --r: min(15.5rem, 34vw); } .metiers li { grid-template-columns: 1fr 1fr; } .metiers p { grid-column: 1 / -1; } }
+    @media (max-width: 767px) {
+      .eq .intro { padding-bottom: 2.5rem; } .rideau { flex-direction: column; height: 41rem; gap: 0.4rem; } .rideau button { border-radius: 16px; } .rideau li { animation-name: pgGauche; min-height: 2.9rem; } .rideau li:has([aria-pressed="true"]) { flex-grow: 9; } .rideau img { width: 100%; height: max(100%, 20rem); bottom: auto; top: 50%; transform: translate(-50%, -34%); object-position: 50% 15%; } .rideau [aria-pressed="true"] img { transform: translate(-50%, -50%); }
+      .tablee { width: 100%; max-width: 26rem; --r: min(9.6rem, 37vw); } .tablee li { width: 5rem; height: 5rem; margin: -2.5rem; } .plateau { inset: 25%; padding: 0.4rem; box-shadow: none; } .plateau span { font-size: 0.9rem; margin-top: 0.25rem; } .plateau strong { font-size: 1rem; } .metiers li { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ===== HEADER ===== -->
   <header class="site-header">
-    <div class="container">
-      <nav class="navbar" aria-label="Navigation principale">
-        <a href="../index.html" class="brand" aria-label="DH TECH AGENCY - Accueil">
-          <img src="../assets/logos/Logo .png" alt="DH TECH AGENCY" style="height: 40px; width: auto; border-radius: 8px;">
-          <span>DH TECH AGENCY<small>Le digital au service de votre croissance</small></span>
-        </a>
-        <ul class="nav-links">
-          <li><a href="../index.html">Accueil</a></li>
-          <li><a href="a-propos.html">À propos</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="realisations.html">Réalisations</a></li>
-          <li><a href="etudes-de-cas.html">Études de cas</a></li>
-          <li><a href="blog.html">Blog</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-        <div class="nav-cta">
-          <a href="devis.html" class="btn btn-primary btn-sm desktop-cta">Demander un devis</a>
-          <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
-        </div>
-      </nav>
-      
-      <!-- Menu mobile -->
-      <div class="nav-menu-mobile" id="mobileMenu">
-        <ul class="nav-links-mobile">
-          <li><a href="../index.html">Accueil</a></li>
-          <li><a href="a-propos.html">À propos</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="realisations.html">Réalisations</a></li>
-          <li><a href="etudes-de-cas.html">Études de cas</a></li>
-          <li><a href="blog.html">Blog</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li class="mobile-cta">
-            <a href="devis.html" class="btn btn-primary btn-block">Demander un devis</a>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <div class="container barre">
+      <a href="../index.html" class="marque">
+        <img src="../assets/logos/Logo .png" width="1100" height="768" alt="">
+        <span>DH TECH AGENCY<small><svg aria-hidden="true"><text y="0.8em" textLength="100%" lengthAdjust="spacingAndGlyphs">Le digital au service de votre croissance</text></svg><span class="visuellement-cache">Le digital au service de votre croissance</span></small></span>
+      </a>
+      <nav class="menu" id="menu" aria-label="Navigation principale">
+        <ul class="menu-liste">
+          <li><a href="../index.html" class="menu-titre">Accueil</a></li>
+          <li class="menu-groupe ici">
+            <button type="button" class="menu-titre" aria-expanded="false" aria-controls="menu-agence">Agence<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <div class="volet-menu" id="menu-agence"><div class="volet-corps">
+              <a href="../pages/a-propos.html" class="fiche"><b>À propos</b><span>Notre origine, notre vision, nos valeurs</span></a>
+              <a href="../pages/equipe.html" class="fiche" aria-current="page"><b>L'équipe</b><span>Les personnes derrière vos projets</span></a>
+              <a href="../pages/faq.html" class="fiche"><b>Questions fréquentes</b><span>Les réponses avant de nous écrire</span></a>
+            </div></div>
+          </li>
+          <li class="menu-groupe large">
+            <button type="button" class="menu-titre" aria-expanded="false" aria-controls="menu-expertises">Expertises<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <div class="volet-menu" id="menu-expertises"><div class="volet-corps">
+              <div class="menu-poles">
+              <div class="menu-pole">
+                <a href="../pages/services.html#pole-1" class="menu-pole-titre"><i aria-hidden="true">1</i>Solutions logicielles et transformation numérique</a>
+                <ul><li><a href="../pages/services/creation-site-web.html">Sites web et logiciels</a></li><li><a href="../pages/services/applications-web.html">Applications métier</a></li><li><a href="../pages/services/maintenance.html">Maintenance</a></li></ul>
+              </div>
+              <div class="menu-pole">
+                <a href="../pages/services.html#pole-2" class="menu-pole-titre"><i aria-hidden="true">2</i>Cybersécurité et confiance numérique</a>
+                <ul><li><a href="../pages/services.html#pole-2">Audit et protection</a></li></ul>
+              </div>
+              <div class="menu-pole">
+                <a href="../pages/services.html#pole-3" class="menu-pole-titre"><i aria-hidden="true">3</i>Communication et marketing numérique</a>
+                <ul><li><a href="../pages/services/marketing-digital.html">Marketing digital</a></li><li><a href="../pages/services/communication-digitale.html">Communication digitale</a></li><li><a href="../pages/services/reseaux-sociaux.html">Réseaux sociaux</a></li><li><a href="../pages/services/branding.html">Image de marque</a></li></ul>
+              </div>
+              <div class="menu-pole">
+                <a href="../pages/services.html#pole-4" class="menu-pole-titre"><i aria-hidden="true">4</i>Production audiovisuelle et création de contenus</a>
+                <ul><li><a href="../pages/services/graphisme-video.html">Graphisme et vidéo</a></li></ul>
+              </div>
+              <div class="menu-pole">
+                <a href="../pages/services.html#pole-5" class="menu-pole-titre"><i aria-hidden="true">5</i>Digitalisation du commerce et des opérations</a>
+                <ul><li><a href="../pages/solutions.html">Nos solutions</a></li></ul>
+              </div>
+              </div>
+              <div class="menu-suite">
+                <a href="../pages/services.html" class="fiche"><b>Toutes nos expertises</b><span>Les cinq pôles en détail</span></a>
+                <a href="../pages/services/automatisation-ia.html" class="fiche"><b>Intelligence artificielle</b><span>Au service des cinq pôles</span></a>
+                <a href="../pages/services/documents.html" class="fiche"><b>Rédaction de documents</b><span>Dossiers professionnels et administratifs</span></a>
+              </div>
+            </div></div>
+          </li>
+          <li class="menu-groupe">
+            <button type="button" class="menu-titre" aria-expanded="false" aria-controls="menu-realisations">Réalisations<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <div class="volet-menu" id="menu-realisations"><div class="volet-corps">
+              <a href="../pages/realisations.html" class="fiche"><b>Nos réalisations</b><span>Sites, identité et spots publiés</span></a>
+              <a href="../pages/etudes-de-cas.html" class="fiche"><b>Études de cas</b><span>Des projets expliqués pas à pas</span></a>
+            </div></div>
+          </li>
+          <li><a href="../pages/services/formations.html" class="menu-titre">Formations</a></li>
+          <li><a href="../pages/blog.html" class="menu-titre">Blog</a></li>
+          <li class="menu-groupe fin">
+            <button type="button" class="menu-titre" aria-expanded="false" aria-controls="menu-contact">Contact<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <div class="volet-menu" id="menu-contact"><div class="volet-corps">
+              <a href="../pages/contact.html" class="fiche"><b>Nous contacter</b><span>Téléphone, WhatsApp, adresse, message</span></a>
+              <a href="../pages/rendez-vous.html" class="fiche"><b>Prendre rendez-vous</b><span>Choisir un jour et un moment</span></a>
+            </div></div>
           </li>
         </ul>
-      </div>
+        <div class="menu-bas">
+          <a href="../pages/devis.html" class="menu-devis">Demander un devis</a>
+          <a href="https://wa.me/22369023957" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a>
+          <a href="tel:+22369023957"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.8a12 12 0 0 0 5.7 5.7L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Appeler</a>
+        </div>
+      </nav>
+      <a href="../pages/devis.html" class="barre-devis">Demander un devis</a>
+      <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu"><span class="visuellement-cache">Menu</span><i aria-hidden="true"></i></button>
     </div>
+    <div class="menu-voile"></div>
   </header>
 
-  <main>
-    <!-- ===== PAGE HERO ===== -->
-    <section class="page-hero">
+  <main id="contenu" class="pg eq">
+    <section class="intro nuit" id="introduction">
       <div class="container">
-        <nav class="breadcrumb" aria-label="Fil d'ariane">
-          <a href="../index.html">Accueil</a> <span>/</span> <span>Équipe</span>
-        </nav>
-        <span class="eyebrow">Notre équipe</span>
-        <h1>Des experts passionnés du numérique</h1>
-        <p>Une équipe pluridisciplinaire au service de votre transformation digitale. Découvrez les talents qui font la force de DH TECH AGENCY.</p>
+        <div>
+          <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> <span aria-hidden="true">/</span> <span aria-current="page">L'équipe</span></nav>
+          <h1><span class="mot"><span style="--n:0">Sept</span></span> <span class="mot"><span style="--n:1">visages,</span></span> <span class="mot"><span style="--n:2">un</span></span> <span class="mot"><span style="--n:3">même</span></span> <span class="mot"><span style="--n:4"><em>élan.</em></span></span></h1>
+          <p class="intro-texte">Derrière chaque projet, il y a quelqu'un qui vous écoute, dessine, développe ou répond à vos messages. Faites connaissance.</p>
+          <div class="actions"><a class="b" href="../pages/rendez-vous.html">Nous rencontrer<svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h19M14 1l6 6-6 6"/></svg></a><button type="button" class="bouton-pause" aria-pressed="false" aria-label="Mettre les animations en pause"><svg class="pause" width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M1 1h4v14H1zM9 1h4v14H9z"/></svg><svg class="lecture" width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M1 1l12 7-12 7z"/></svg></button></div>
+        </div>
+        <ul class="rideau">
+          <li style="--n:0"><button type="button" aria-pressed="true"><img src="../assets/accueil/equipe-dicko.webp" width="480" height="600" alt=""><span class="nom"><strong>Alhousseini Aboubacrine DICKO</strong><span>Fondateur &amp; Directeur Général</span></span></button></li><li style="--n:1"><button type="button" aria-pressed="false"><img src="../assets/accueil/equipe-diarra.webp" width="480" height="600" alt=""><span class="nom"><strong>Boubacar DIARRA</strong><span>Développement &amp; Technique</span></span></button></li><li style="--n:2"><button type="button" aria-pressed="false"><img src="../assets/accueil/equipe-maiga.webp" width="480" height="600" alt=""><span class="nom"><strong>Halimatou MAÏGA</strong><span>Marketing &amp; Acquisition</span></span></button></li><li style="--n:3"><button type="button" aria-pressed="false"><img src="../assets/accueil/equipe-sacko.webp" width="480" height="600" alt=""><span class="nom"><strong>Ibrahima SACKO</strong><span>Design &amp; Identité visuelle</span></span></button></li><li style="--n:4"><button type="button" aria-pressed="false"><img src="../assets/accueil/equipe-traore.webp" width="480" height="600" alt=""><span class="nom"><strong>Aïssata TRAORE</strong><span>Réseaux sociaux</span></span></button></li><li style="--n:5"><button type="button" aria-pressed="false"><img src="../assets/accueil/equipe-cisse.webp" width="480" height="600" alt=""><span class="nom"><strong>Mariam CISSE</strong><span>Prospection - Relation client</span></span></button></li><li style="--n:6"><button type="button" aria-pressed="false"><img src="../assets/accueil/equipe-alassane.webp" width="480" height="600" alt=""><span class="nom"><strong>Mohamed ALASSANE</strong><span>Développeur IA</span></span></button></li>
+        </ul>
       </div>
     </section>
 
-    <!-- ===== SECTION ÉQUIPE ===== -->
-    <section class="py-5">
-      <div class="container">
-        <div class="row g-4 g-lg-5">
-          
-          <!-- Membre 1 : Fondateur -->
-          <div class="col-md-6 col-lg-4">
-            <article class="team-card-photo" data-aos="fade-up">
-              <div class="team-photo-wrapper">
-                <span class="team-badge">Fondateur</span>
-                <img src="../assets/team/alhousseiny-dicko.jpg" alt="Alhousseiny Aboubacrine DICKO - Fondateur & Directeur de DH TECH AGENCY" loading="lazy" />
-                <div class="team-photo-overlay"></div>
-                <div class="team-social-links">
-                  <a href="#" aria-label="LinkedIn" title="LinkedIn">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 0 0 2.5 6a2.5 2.5 0 0 0 2.48 2.5A2.5 2.5 0 0 0 7.5 6a2.5 2.5 0 0 0-2.52-2.5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4 0 4.75 2.6 4.75 6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>
-                  </a>
-                  <a href="#" aria-label="Twitter" title="Twitter">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                  </a>
-                  <a href="#" aria-label="Email" title="Email">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                  </a>
-                </div>
-              </div>
-              <div class="team-card-body">
-                <h3>Alhousseiny Aboubacrine DICKO</h3>
-                <span class="role">Fondateur &amp; Directeur</span>
-                <div class="team-divider"></div>
-                <p>Vision, stratégie et pilotage de l'agence. Passionné par la transformation numérique et l'innovation en Afrique.</p>
-              </div>
-            </article>
+    <section class="ambre" id="table">
+      <div class="container reunion">
+        <div>
+          <h2>Qui sera autour de la table ?</h2>
+          <p class="chapo" style="margin-top:1.2rem">Choisissez un besoin : les personnes concernées s'avancent. D'autres peuvent les rejoindre selon votre projet.</p>
+          <div class="besoins" role="group" aria-label="Votre besoin">
+            <button type="button" aria-pressed="true" data-q="5,0">Un premier conseil</button><button type="button" aria-pressed="false" data-q="1,3">Un site ou une application</button><button type="button" aria-pressed="false" data-q="2,4">Plus de visibilité</button><button type="button" aria-pressed="false" data-q="3,2">Une image de marque</button><button type="button" aria-pressed="false" data-q="4,3">Des réseaux sociaux vivants</button><button type="button" aria-pressed="false" data-q="6,1">Un outil d'intelligence artificielle</button>
           </div>
-
-          <!-- Membre 2 : Développeur -->
-          <div class="col-md-6 col-lg-4">
-            <article class="team-card-photo" data-aos="fade-up" data-aos-delay="100">
-              <div class="team-photo-wrapper">
-                <span class="team-badge">Expert Tech</span>
-                <img src="../assets/team/developpeur-web.jpg" alt="Développeur Web - Expert technique DH TECH AGENCY" loading="lazy" />
-                <div class="team-photo-overlay"></div>
-                <div class="team-social-links">
-                  <a href="#" aria-label="GitHub" title="GitHub">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                  </a>
-                  <a href="#" aria-label="LinkedIn" title="LinkedIn">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 0 0 2.5 6a2.5 2.5 0 0 0 2.48 2.5A2.5 2.5 0 0 0 7.5 6a2.5 2.5 0 0 0-2.52-2.5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4 0 4.75 2.6 4.75 6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>
-                  </a>
-                  <a href="#" aria-label="Email" title="Email">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                  </a>
-                </div>
-              </div>
-              <div class="team-card-body">
-                <h3>Développeur Web</h3>
-                <span class="role">Développement &amp; Technique</span>
-                <div class="team-divider"></div>
-                <p>Conception et développement de sites web, applications et solutions digitales performantes.</p>
-              </div>
-            </article>
-          </div>
-
-          <!-- Membre 3 : Marketing -->
-          <div class="col-md-6 col-lg-4">
-            <article class="team-card-photo" data-aos="fade-up" data-aos-delay="200">
-              <div class="team-photo-wrapper">
-                <span class="team-badge">Expert Marketing</span>
-                <img src="../assets/team/expert-marketing.jpg" alt="Expert Marketing Digital - DH TECH AGENCY" loading="lazy" />
-                <div class="team-photo-overlay"></div>
-                <div class="team-social-links">
-                  <a href="#" aria-label="LinkedIn" title="LinkedIn">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 0 0 2.5 6a2.5 2.5 0 0 0 2.48 2.5A2.5 2.5 0 0 0 7.5 6a2.5 2.5 0 0 0-2.52-2.5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4 0 4.75 2.6 4.75 6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>
-                  </a>
-                  <a href="#" aria-label="Email" title="Email">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                  </a>
-                </div>
-              </div>
-              <div class="team-card-body">
-                <h3>Expert Marketing Digital</h3>
-                <span class="role">Marketing &amp; Acquisition</span>
-                <div class="team-divider"></div>
-                <p>Stratégies d'acquisition, publicité en ligne et développement de la visibilité.</p>
-              </div>
-            </article>
-          </div>
-
-          <!-- Membre 4 : Designer -->
-          <div class="col-md-6 col-lg-4">
-            <article class="team-card-photo" data-aos="fade-up" data-aos-delay="300">
-              <div class="team-photo-wrapper">
-                <span class="team-badge">Créatif</span>
-                <img src="../assets/team/designer.jpg" alt="Designer - Identité visuelle DH TECH AGENCY" loading="lazy" />
-                <div class="team-photo-overlay"></div>
-                <div class="team-social-links">
-                  <a href="#" aria-label="Behance" title="Behance">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8.84 10.835c.908-.45 1.53-1.3 1.53-2.6 0-2.3-1.8-3.1-4.1-3.1H0v13.2h6.6c2.4 0 4.4-1.1 4.4-3.7 0-2-1.2-3.2-2.16-3.8zM3.4 7.6h2.5c1 0 1.9.4 1.9 1.5 0 1.2-1 1.6-2 1.6H3.4zm3 8.3H3.4v-3.5h3.1c1.2 0 2.1.6 2.1 1.8 0 1.2-1 1.7-2.2 1.7zm10.7-7.8c-2.2 0-3.9 1.3-3.9 4.1 0 2.9 1.8 4.4 4.1 4.4 1.9 0 3.2-.9 3.7-2.7h-2.2c-.2.6-.7.9-1.4.9-1 0-1.6-.6-1.6-1.6h5.5v-.6c.1-2.6-1.1-4.5-4.2-4.5zm-1.6 3.2c.1-1 .6-1.5 1.6-1.5 1 0 1.5.5 1.6 1.5zm-2.4 5.1h-6v-1.6h6zm6.7-5.2h-2.4v-1.5h2.4z"/></svg>
-                  </a>
-                  <a href="#" aria-label="Email" title="Email">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                  </a>
-                </div>
-              </div>
-              <div class="team-card-body">
-                <h3>Designer</h3>
-                <span class="role">Design &amp; Identité visuelle</span>
-                <div class="team-divider"></div>
-                <p>Création d'identités visuelles, de supports graphiques et d'expériences utilisateur.</p>
-              </div>
-            </article>
-          </div>
-
-          <!-- Membre 5 : Community Manager -->
-          <div class="col-md-6 col-lg-4">
-            <article class="team-card-photo" data-aos="fade-up" data-aos-delay="400">
-              <div class="team-photo-wrapper">
-                <span class="team-badge">Social Media</span>
-                <img src="../assets/team/community-manager.jpg" alt="Community Manager - Réseaux sociaux DH TECH AGENCY" loading="lazy" />
-                <div class="team-photo-overlay"></div>
-                <div class="team-social-links">
-                  <a href="#" aria-label="Instagram" title="Instagram">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
-                  </a>
-                  <a href="#" aria-label="Email" title="Email">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                  </a>
-                </div>
-              </div>
-              <div class="team-card-body">
-                <h3>Community Manager</h3>
-                <span class="role">Réseaux sociaux</span>
-                <div class="team-divider"></div>
-                <p>Animation des communautés, stratégie éditoriale et engagement sur les réseaux sociaux.</p>
-              </div>
-            </article>
-          </div>
-
-          <!-- Membre 6 : Expert IA -->
-          <div class="col-md-6 col-lg-4">
-            <article class="team-card-photo" data-aos="fade-up" data-aos-delay="500">
-              <div class="team-photo-wrapper">
-                <span class="team-badge">IA Expert</span>
-                <img src="../assets/team/expert-ia.jpg" alt="Expert Intelligence Artificielle - DH TECH AGENCY" loading="lazy" />
-                <div class="team-photo-overlay"></div>
-                <div class="team-social-links">
-                  <a href="#" aria-label="LinkedIn" title="LinkedIn">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 0 0 2.5 6a2.5 2.5 0 0 0 2.48 2.5A2.5 2.5 0 0 0 7.5 6a2.5 2.5 0 0 0-2.52-2.5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4 0 4.75 2.6 4.75 6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>
-                  </a>
-                  <a href="#" aria-label="Email" title="Email">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                  </a>
-                </div>
-              </div>
-              <div class="team-card-body">
-                <h3>Expert Intelligence Artificielle</h3>
-                <span class="role">IA &amp; Automatisation</span>
-                <div class="team-divider"></div>
-                <p>Chatbots, automatisation des processus et solutions IA adaptées aux besoins des entreprises.</p>
-              </div>
-            </article>
-          </div>
-
         </div>
+        <div class="tablee">
+          <div class="plateau" role="status"><strong>Un premier conseil</strong><span>Mariam et Alhousseini</span></div>
+          <ul aria-hidden="true"><li style="--n:0" data-p="Alhousseini" class=la><img src="../assets/accueil/equipe-dicko.webp" width="480" height="600" loading="lazy" alt=""></li><li style="--n:1" data-p="Boubacar"><img src="../assets/accueil/equipe-diarra.webp" width="480" height="600" loading="lazy" alt=""></li><li style="--n:2" data-p="Halimatou"><img src="../assets/accueil/equipe-maiga.webp" width="480" height="600" loading="lazy" alt=""></li><li style="--n:3" data-p="Ibrahima"><img src="../assets/accueil/equipe-sacko.webp" width="480" height="600" loading="lazy" alt=""></li><li style="--n:4" data-p="Aïssata"><img src="../assets/accueil/equipe-traore.webp" width="480" height="600" loading="lazy" alt=""></li><li style="--n:5" data-p="Mariam" class=la><img src="../assets/accueil/equipe-cisse.webp" width="480" height="600" loading="lazy" alt=""></li><li style="--n:6" data-p="Mohamed"><img src="../assets/accueil/equipe-alassane.webp" width="480" height="600" loading="lazy" alt=""></li></ul>
+        </div>
+      </div>
+    </section>
 
-        <!-- CTA -->
-        <div class="text-center mt-5">
-          <a href="devis.html" class="btn btn-primary btn-lg">Travailler avec notre équipe</a>
+    <section class="clair" id="metiers">
+      <div class="container">
+        <h2>À chacun son métier</h2>
+        <ul class="metiers">
+          <li data-a="monte"><h3>Alhousseini Aboubacrine DICKO</h3><strong>Fondateur &amp; Directeur Général</strong><p>La vision, la stratégie et le pilotage de l'agence.</p></li><li data-a="monte"><h3>Boubacar DIARRA</h3><strong>Développement &amp; Technique</strong><p>Les sites web, les applications et les solutions sur mesure.</p></li><li data-a="monte"><h3>Halimatou MAÏGA</h3><strong>Marketing &amp; Acquisition</strong><p>Les stratégies d'acquisition, la publicité en ligne et la visibilité.</p></li><li data-a="monte"><h3>Ibrahima SACKO</h3><strong>Design &amp; Identité visuelle</strong><p>Les identités visuelles, les supports graphiques et les interfaces.</p></li><li data-a="monte"><h3>Aïssata TRAORE</h3><strong>Réseaux sociaux</strong><p>L'animation des communautés et la ligne éditoriale.</p></li><li data-a="monte"><h3>Mariam CISSE</h3><strong>Prospection - Relation client</strong><p>Le premier échange, l'écoute de votre besoin et le suivi.</p></li><li data-a="monte"><h3>Mohamed ALASSANE</h3><strong>Développeur IA</strong><p>Les assistants, l'automatisation utile et les outils d'intelligence artificielle.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="brun" id="rencontre">
+      <div class="container venir">
+        <!-- Photo de groupe attendue : assets/images/pages/equipe/equipe-au-complet.webp (1600 × 1000).
+             Remplacer le <svg> par : <img src="../assets/images/pages/equipe/equipe-au-complet.webp" width="1600" height="1000" loading="lazy" alt="L'équipe de DH TECH AGENCY au complet dans ses locaux"> -->
+        <div class="reserve" data-a="volet"><svg viewBox="0 0 160 80" aria-hidden="true"><g fill="#2b1b02"><circle cx="34" cy="26" r="13"/><path d="M10 74a24 24 0 0 1 48 0z"/><circle cx="126" cy="26" r="13"/><path d="M102 74a24 24 0 0 1 48 0z"/></g><circle cx="80" cy="20" r="16" fill="#050505"/><path d="M50 78a30 30 0 0 1 60 0z" fill="#050505"/></svg></div>
+        <div>
+          <h2>On se voit à Bamako ?</h2>
+          <ul class="horaires"><li><span>Lundi au vendredi</span><span>8 h – 18 h</span></li><li><span>Samedi</span><span>9 h – 14 h</span></li></ul>
+          <div class="actions"><a class="b" href="../pages/rendez-vous.html">Choisir un moment<svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h19M14 1l6 6-6 6"/></svg></a><a class="b voile" href="../pages/contact.html">Nous écrire</a></div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ===== FOOTER ===== -->
   <footer class="site-footer">
     <div class="container">
-      <div class="row g-4">
-        <div class="col-lg-4">
-          <div class="footer-brand-logo">
-            <img src="../assets/logos/Logo .png" alt="DH TECH AGENCY" style="height: 40px; width: auto; border-radius: 8px;">
-            <div class="brand-text">
-              DH TECH AGENCY
-              <small>Le digital au service de votre croissance</small>
-            </div>
-          </div>
-          <p class="mb-3" style="font-size:0.92rem">Agence de transformation digitale et centre de formation numérique. Le digital au service de votre croissance.</p>
-          <div class="footer-social">
-            <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13 22v-8h3l.5-4H13V7.5c0-1 .3-1.7 1.8-1.7H17V2.2c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5V10H7v4h3v8z"/></svg></a>
-            <a href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 0 0 2.5 6a2.5 2.5 0 0 0 2.48 2.5A2.5 2.5 0 0 0 7.5 6a2.5 2.5 0 0 0-2.52-2.5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4 0 4.75 2.6 4.75 6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
-            <a href="https://wa.me/22369023957" aria-label="WhatsApp" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg></a>
-            <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
-          </div>
-        </div>
-        <div class="col-6 col-md-3 col-lg-2">
-          <h4>Services</h4>
+      <div class="pied-tete">
+        <a href="../index.html" class="pied-marque">
+          <img src="../assets/logos/Logo .png" width="1100" height="768" loading="lazy" alt="">
+          <span>DH TECH AGENCY<small><svg aria-hidden="true"><text y="0.8em" textLength="100%" lengthAdjust="spacingAndGlyphs">Le digital au service de votre croissance</text></svg><span class="visuellement-cache">Le digital au service de votre croissance</span></small></span>
+        </a>
+        <p>Votre partenaire pour concevoir, sécuriser et développer vos activités numériques.</p>
+      </div>
+      <div class="pied-grille">
+        <nav aria-label="Expertises">
+          <p class="pied-titre">Expertises</p>
           <ul>
-            <li><a href="services/marketing-digital.html">Marketing digital</a></li>
-            <li><a href="services/communication-digitale.html">Communication digitale</a></li>
-            <li><a href="services/reseaux-sociaux.html">Réseaux sociaux</a></li>
-            <li><a href="services/branding.html">Branding</a></li>
-            <li><a href="services/redaction-documents.html">Rédaction de documents</a></li>
-            <li><a href="services.html">Tous les services</a></li>
+            <li><a href="../pages/services.html#pole-1">Solutions logicielles et transformation numérique</a></li>
+            <li><a href="../pages/services.html#pole-2">Cybersécurité et confiance numérique</a></li>
+            <li><a href="../pages/services.html#pole-3">Communication et marketing numérique</a></li>
+            <li><a href="../pages/services.html#pole-4">Production audiovisuelle et création de contenus</a></li>
+            <li><a href="../pages/services.html#pole-5">Digitalisation du commerce et des opérations</a></li>
+            <li><a href="../pages/services/automatisation-ia.html">Intelligence artificielle</a></li>
           </ul>
-        </div>
-        <div class="col-6 col-md-3 col-lg-2">
-          <h4>Entreprise</h4>
+        </nav>
+        <nav aria-label="Services">
+          <p class="pied-titre">Services</p>
           <ul>
-            <li><a href="a-propos.html">À propos</a></li>
-            <li><a href="equipe.html">Équipe</a></li>
-            <li><a href="realisations.html">Réalisations</a></li>
-            <li><a href="etudes-de-cas.html">Études de cas</a></li>
-            <li><a href="blog.html">Blog</a></li>
-            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="../pages/services/creation-site-web.html">Sites web et logiciels</a></li>
+            <li><a href="../pages/services/applications-web.html">Applications métier</a></li>
+            <li><a href="../pages/services/marketing-digital.html">Marketing digital</a></li>
+            <li><a href="../pages/services/communication-digitale.html">Communication digitale</a></li>
+            <li><a href="../pages/services/reseaux-sociaux.html">Réseaux sociaux</a></li>
+            <li><a href="../pages/services/branding.html">Image de marque</a></li>
+            <li><a href="../pages/services/graphisme-video.html">Graphisme et vidéo</a></li>
+            <li><a href="../pages/services/maintenance.html">Maintenance</a></li>
+            <li><a href="../pages/services/documents.html">Rédaction de documents</a></li>
           </ul>
-        </div>
-        <div class="col-12 col-md-3 col-lg-4">
-          <h4>Contact</h4>
+        </nav>
+        <nav aria-label="Agence">
+          <p class="pied-titre">Agence</p>
           <ul>
-            <li>Bamako, Mali</li>
-            <li><a href="tel:+22369023957">+223 69-02-39-57</a></li>
-            <li><a href="https://wa.me/22369023957" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="../pages/a-propos.html">À propos</a></li>
+            <li><a href="../pages/equipe.html" aria-current="page">L'équipe</a></li>
+            <li><a href="../pages/solutions.html">Nos solutions</a></li>
+            <li><a href="../pages/realisations.html">Réalisations</a></li>
+            <li><a href="../pages/etudes-de-cas.html">Études de cas</a></li>
+            <li><a href="../pages/services/formations.html">Formations</a></li>
+            <li><a href="../pages/blog.html">Blog</a></li>
+            <li><a href="../pages/faq.html">Questions fréquentes</a></li>
+          </ul>
+        </nav>
+        <div class="pied-contact">
+          <p class="pied-titre">Nous joindre</p>
+          <ul>
+            <li><a class="pied-tel" href="tel:+22369023957">+223 69-02-39-57</a></li>
+            <li><a href="tel:+22370191624">+223 70-19-16-24</a></li>
             <li><a href="mailto:contact@dhtechagency.com">contact@dhtechagency.com</a></li>
-            <li><a href="contact.html">Nous contacter</a></li>
-            <li><a href="devis.html">Demander un devis</a></li>
+            <li>Bamako, Mali</li>
           </ul>
+          <div class="pied-actions">
+            <a href="https://wa.me/22369023957" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a>
+            <a href="../pages/rendez-vous.html">Rendez-vous</a>
+            <a href="../pages/devis.html">Demander un devis</a>
+            <a href="../pages/contact.html">Nous contacter</a>
+          </div>
         </div>
       </div>
-      <div class="footer-bottom">
-        <span>© <span data-year>2025</span> DH TECH AGENCY. Tous droits réservés.</span>
-        <span>Le digital au service de votre croissance</span>
-        <span>
-          <a href="mentions-legales.html">Mentions légales</a> ·
-          <a href="politique-confidentialite.html">Confidentialité</a> ·
-          <a href="cgu.html">CGU</a>
-        </span>
+      <div class="pied-reseaux">
+        <p class="pied-titre" id="pied-reseaux">Suivez-nous</p>
+        <ul aria-labelledby="pied-reseaux">
+          <li><a href="https://www.facebook.com/profile.php?id=100095090791357" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.500V6.700c0-.8.5-1 1-1h2V2.200L14.300 2C11 2 9.500 4 9.500 6.400v2.100H6.500V12h3v10H14V12h3l.6-3.500z"/></svg><b>Facebook</b></a></li>
+          <li><a href="https://www.linkedin.com/company/dh-tech-agency/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.200 9h4v12.500h-4zM5.200 2.700a2.300 2.300 0 1 1 0 4.600 2.300 2.300 0 0 1 0-4.600zM9.700 9h3.800v1.700h.1c.5-1 1.800-2 3.800-2 4 0 4.800 2.600 4.800 6v6.800h-4v-6c0-1.500 0-3.300-2-3.300s-2.400 1.600-2.400 3.200v6.100h-4z"/></svg><b>LinkedIn</b></a></li>
+          <li><span class="sans-lien"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.700 2h-3.500v13.300a2.900 2.900 0 1 1-2.900-2.900c.3 0 .6 0 .8.1V8.900a6.500 6.500 0 1 0 5.600 6.400V8.700a7.900 7.900 0 0 0 4.500 1.400V6.600a4.600 4.600 0 0 1-4.500-4.600z"/></svg><b>TikTok</b></span></li>
+          <li><span class="sans-lien"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.500 7.200a2.800 2.800 0 0 0-2-2C18.800 4.700 12 4.700 12 4.700s-6.800 0-8.500.5a2.800 2.800 0 0 0-2 2C1 8.900 1 12 1 12s0 3.100.5 4.800a2.800 2.800 0 0 0 2 2c1.700.5 8.500.5 8.500.5s6.800 0 8.500-.5a2.800 2.800 0 0 0 2-2c.5-1.700.5-4.800.5-4.800s0-3.100-.5-4.800zM9.800 15.300V8.700l5.700 3.300z"/></svg><b>YouTube</b></span></li>
+        </ul>
+      </div>
+      <div class="pied-bas">
+        <span>© <span data-annee>2027</span> DH TECH AGENCY. Tous droits réservés.</span>
+        <span class="pied-legal"><a href="../pages/mentions-legales.html">Mentions légales</a><a href="../pages/politique-confidentialite.html">Confidentialité</a><a href="../pages/cgu.html">Conditions d'utilisation</a></span>
       </div>
     </div>
   </footer>
 
-  <!-- WhatsApp floating button -->
-  <a href="https://wa.me/22369023957?text=Bonjour%20DH%20TECH%20AGENCY%2C%20je%20souhaite%20discuter%20de%20mon%20projet." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>
-  </a>
+  <!-- Bouton WhatsApp flottant -->
+  <aside aria-label="WhatsApp"><a href="https://wa.me/22369023957?text=Bonjour%20DH%20TECH%20AGENCY%2C%20je%20souhaite%20discuter%20de%20mon%20projet." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>
+  </a></aside>
 
-  <!-- Scripts -->
-  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script defer src="../js/main.js"></script>
-  <script defer src="../js/analytics.js"></script>
-  
-  <!-- Script d'animation au scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/commun.js"></script>
+  <script src="../js/analytics.js"></script>
+  <script src="../js/pages.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      // Intersection Observer pour les animations au scroll
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      }, {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
+    /* Le rideau : chaque portrait s'ouvre à son tour, ou au choix du visiteur */
+    (function () {
+      const rideau = document.querySelector('.rideau');
+      const boutons = [...rideau.querySelectorAll('button')];
+      let rang = 0;
+      let visible = true;
+      let touche = 0;
+      const ouvrir = (i) => { rang = i; boutons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); };
+      boutons.forEach((b, i) => {
+        const choix = () => { touche = Date.now(); ouvrir(i); };
+        b.addEventListener('click', choix);
+        b.addEventListener('focus', choix);
+        if (DH.souris) b.addEventListener('pointerenter', choix);
       });
-      
-      // Observer toutes les cartes d'équipe
-      document.querySelectorAll('.team-card-photo').forEach(card => {
-        observer.observe(card);
-      });
-    });
+      if (DH.calme) return;
+      new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(rideau);
+      setInterval(() => { if (visible && !DH.enPause && !document.hidden && Date.now() - touche > 9000) ouvrir((rang + 1) % boutons.length); }, 3400);
+    })();
+
+    /* La table tourne pour amener les bonnes personnes devant */
+    (function () {
+      const boutons = [...document.querySelectorAll('.besoins button')];
+      const places = [...document.querySelectorAll('.tablee li')];
+      const table = document.querySelector('.tablee ul');
+      const [titre, qui] = document.querySelector('.plateau').children;
+      let rot = 0;
+      function placer(b) {
+        const q = b.dataset.q.split(',').map(Number);
+        boutons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        places.forEach((p, i) => p.classList.toggle('la', q.includes(i)));
+        // La première personne vient en haut, par le chemin le plus court
+        const but = -q[0] * 360 / 7;
+        rot += ((but - rot) % 360 + 540) % 360 - 180;
+        table.style.setProperty('--rot', rot + 'deg');
+        titre.textContent = b.textContent;
+        qui.textContent = q.map((i) => places[i].dataset.p).join(' et ');
+      }
+      boutons.forEach((b) => b.addEventListener('click', () => placer(b)));
+      placer(boutons[0]);
+    })();
   </script>
 </body>
 </html>

@@ -2,211 +2,487 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="theme-color" content="#f5a315" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FAQ — Questions fréquentes | DH TECH AGENCY</title>
-  <meta name="description" content="Réponses à vos questions sur nos services : coût d'un site web, délais, maintenance, SEO, IA, automatisation et formations." />
-  <meta name="author" content="DH TECH AGENCY" />
+  <title>Questions fréquentes | DH TECH AGENCY</title>
+  <meta name="description" content="Coût, délais, maintenance, référencement, formations, rendez-vous : les réponses de DH TECH AGENCY aux questions que l&#x27;on nous pose le plus souvent." />
   <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://www.dhtechagency.com/pages/faq.html" />
-
-  <!-- Open Graph -->
+  <meta name="author" content="DH TECH AGENCY" />
+  <link rel="canonical" href="https://www.dhtechagency.com/pages/faq.html" />
+  <meta name="theme-color" content="#050505" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:site_name" content="DH TECH AGENCY" />
-  <meta property="og:title" content="FAQ — Questions fréquentes | DH TECH AGENCY" />
-  <meta property="og:description" content="Réponses à vos questions sur nos services : coût d'un site web, délais, maintenance, SEO, IA, automatisation et formations." />
+  <meta property="og:title" content="Questions fréquentes | DH TECH AGENCY" />
+  <meta property="og:description" content="Coût, délais, maintenance, référencement, formations, rendez-vous : les réponses de DH TECH AGENCY aux questions que l&#x27;on nous pose le plus souvent." />
   <meta property="og:url" content="https://www.dhtechagency.com/pages/faq.html" />
-  <meta property="og:image" content="https://www.dhtechagency.com/assets/og-image.jpg" />
 
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="FAQ — Questions fréquentes | DH TECH AGENCY" />
-  <meta name="twitter:description" content="Réponses à vos questions sur nos services : coût d'un site web, délais, maintenance, SEO, IA, automatisation et formations." />
-<link rel="icon" type="image/x-icon" href="../assets/logos/Logo .png" />
+  <link rel="icon" type="image/png" href="../assets/logos/Logo .png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="../css/main.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/commun.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+
+  <!-- Données structurées -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {"@type":"Question","name":"Combien coûte un site web ?","acceptedAnswer":{"@type":"Answer","text":"Le coût dépend de la complexité du projet (site vitrine, e-commerce, application). Contactez-nous pour un devis gratuit et personnalisé sous 48h."}},
-      {"@type":"Question","name":"Combien de temps faut-il pour créer un site ?","acceptedAnswer":{"@type":"Answer","text":"Un site vitrine peut être livré en 2 à 4 semaines. Les projets plus complexes (e-commerce, applications) nécessitent plus de temps. Nous définissons ensemble un planning clair."}},
-      {"@type":"Question","name":"Proposez-vous la maintenance ?","acceptedAnswer":{"@type":"Answer","text":"Oui, nous offrons des services de maintenance et d'accompagnement technique pour vos sites et applications."}},
-      {"@type":"Question","name":"Faites-vous du SEO ?","acceptedAnswer":{"@type":"Answer","text":"Oui, le SEO est une priorité absolue chez DH TECH AGENCY. Nous optimisons chaque site pour le référencement dès sa conception."}},
-      {"@type":"Question","name":"Travaillez-vous avec les PME ?","acceptedAnswer":{"@type":"Answer","text":"Oui, nous accompagnons les PME, startups, commerçants, ONG, institutions et entrepreneurs dans leur transformation digitale."}},
-      {"@type":"Question","name":"Proposez-vous des formations ?","acceptedAnswer":{"@type":"Answer","text":"Oui, nous proposons des formations pratiques aux métiers du numérique : marketing digital, développement web, IA, design, community management et plus."}},
-      {"@type":"Question","name":"Pouvez-vous automatiser nos processus ?","acceptedAnswer":{"@type":"Answer","text":"Oui, nous créons des solutions d'automatisation et des chatbots IA pour optimiser vos processus et votre relation client."}},
-      {"@type":"Question","name":"Comment démarrer un projet ?","acceptedAnswer":{"@type":"Answer","text":"Demandez un devis ou réservez un rendez-vous. Nous analysons votre besoin et vous proposons une solution adaptée."}}
-    ]
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://www.dhtechagency.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Questions fréquentes",
+          "item": "https://www.dhtechagency.com/pages/faq.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Combien coûte un site web ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le coût dépend de la complexité du projet : un site de présentation, une boutique en ligne et une application ne demandent pas le même travail. Décrivez-nous votre besoin, nous vous répondons avec un devis détaillé."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien de temps faut-il pour créer un site ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un site de présentation se réalise plus vite qu'une boutique ou une application. Le délai dépend aussi de vos textes et de vos images. Nous fixons ensemble un planning clair avant de commencer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment démarrer un projet ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Demandez un devis ou prenez un rendez-vous. Nous étudions votre besoin, puis nous vous proposons une solution adaptée."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Vous occupez-vous du référencement ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Nous préparons chaque site pour les moteurs de recherche dès sa conception : organisation des pages, contenus, données structurées et vitesse."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pouvez-vous automatiser nos tâches ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, lorsque c'est utile. Nous créons des automatisations et des assistants qui allègent les tâches répétitives et la relation avec vos clients."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Rédigez-vous des documents ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui : CV, lettres, demandes administratives, rapports, dossiers de financement. Vous les recevez en Word et en PDF, et vos informations restent confidentielles."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Proposez-vous la maintenance ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Nous assurons la maintenance et l'accompagnement technique de vos sites et de vos applications."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Travaillez-vous avec les petites entreprises ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Nous accompagnons les PME, les jeunes entreprises, les commerçants, les ONG, les institutions et les entrepreneurs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Peut-on se rencontrer ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui : à Bamako, par téléphone ou en visioconférence, du lundi au vendredi de 8 h à 18 h et le samedi de 9 h à 14 h."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Proposez-vous des formations ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, des formations pratiques aux métiers du numérique : marketing digital, développement web, intelligence artificielle, design graphique, community management et d'autres encore."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
-  <!-- Google Analytics GA4 (remplacez G-XXXXXXXXXX par votre ID) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true });
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.dhtechagency.com/" },
-      { "@type": "ListItem", "position": 2, "name": "FAQ", "item": "https://www.dhtechagency.com/pages/faq.html" }
-    ]
-  }
-  </script>
+
+  <style>
+    /* ===== QUESTIONS : une bille descend le point d'interrogation ===== */
+    .fq { --h1: clamp(2.6rem, 6.6vw, 6.6rem); }
+    .fq .intro h1 { max-width: 7.4em; } .fq .intro .container { z-index: 1; }
+    .chercher { position: relative; display: flex; max-width: 34rem; margin-top: 1.9rem; border-radius: 20px; background: #fff; animation: pgMonte 1.1s var(--courbe) 0.85s backwards; } .chercher input { flex: 1; min-width: 0; min-height: 4.2rem; padding: 0.8rem 0.6rem 0.8rem 1.5rem; border: 0; border-radius: 20px; background: none; color: #050505; font: 600 1.12rem Inter, sans-serif; } .chercher input::placeholder { color: #6b6458; font-weight: 500; opacity: 1; } .chercher button { display: grid; place-items: center; flex: none; width: 3.4rem; margin: 0.4rem; border: 0; border-radius: 15px; background: #050505; color: var(--color-orange); }
+
+    /* Les réponses */
+    .themes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.8rem; } .themes button { min-height: 2.9rem; padding: 0.5rem 1.2rem; border: 0; border-radius: 99px; background: rgba(255, 255, 255, 0.12); color: #fff; font: 700 1rem Sora, sans-serif; letter-spacing: -0.015em; transition: background-color 0.35s ease, color 0.35s ease; } .themes button:hover { background: rgba(255, 255, 255, 0.24); } .themes [aria-pressed="true"] { background: var(--color-orange) !important; color: #050505; }
+    .trouve { min-height: 1.6em; margin: 1.4rem 0 0.4rem !important; font-weight: 600; } .qr { border-top: 1px solid rgba(255, 255, 255, 0.24); } .qr:last-of-type { border-bottom: 1px solid rgba(255, 255, 255, 0.24); } .qr summary { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; padding: clamp(1.2rem, 2.2vw, 1.8rem) 0; color: #fff; font: 700 clamp(1.25rem, 2.7vw, 2.15rem)/1.2 Sora, sans-serif; letter-spacing: -0.035em; cursor: pointer; list-style: none; transition: color 0.3s ease, padding 0.6s var(--courbe); } .qr summary::-webkit-details-marker { display: none; } .qr summary:hover { color: var(--color-orange); padding-left: 0.8rem; } .qr[open] summary { color: var(--color-orange); }
+    .qr .rond { position: relative; width: 3rem; height: 3rem; border-radius: 50%; background: var(--color-orange); transition: transform 0.7s var(--courbe); } .qr .rond::before, .qr .rond::after { content: ''; position: absolute; left: 0.95rem; right: 0.95rem; top: calc(50% - 1.5px); height: 3px; border-radius: 2px; background: #050505; transition: transform 0.6s var(--courbe); } .qr .rond::after { transform: rotate(90deg); } .qr[open] .rond { transform: rotate(180deg); } .qr[open] .rond::after { transform: rotate(0); }
+    .qr .reponse { max-width: 46rem; padding: 0 0 2rem; font-size: 1.14rem; line-height: 1.75; animation: pgMonte 0.7s var(--courbe); } .qr .reponse .lien { display: inline-block; margin-top: 0.9rem; }
+
+    /* En un mot */
+    .mots-cles { margin-top: clamp(1.5rem, 3vw, 2.8rem) !important; } .mots-cles li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.4em; padding: 0.55em 0; border-bottom: 2px solid #050505; font: 700 clamp(1.35rem, 3.6vw, 3rem)/1.15 Sora, sans-serif; letter-spacing: -0.04em; color: #6b5a3a; } .mots-cles b { font-weight: 800; color: #050505; padding: 0 0.12em; background: linear-gradient(var(--color-orange), var(--color-orange)) 0 88% / 0 0.34em no-repeat; } .mots-cles .vu b, .mots-cles li:not(.a) b { background-size: 100% 0.34em; transition: background-size 0.9s var(--courbe) 0.5s; }
+
+    /* Poser sa propre question */
+    .poser { display: grid; grid-template-columns: 5fr 6fr; gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: center; } .bulle { position: relative; padding: clamp(1.3rem, 2.6vw, 2.2rem); border-radius: 30px 30px 30px 6px; background: #050505; } .bulle label { display: block; margin-bottom: 0.7rem; color: #fff; font: 700 1.2rem Sora, sans-serif; letter-spacing: -0.02em; } .bulle textarea { display: block; width: 100%; min-height: 9rem; padding: 1rem 1.1rem; border: 0; border-radius: 16px; background: #2a2010; color: #fff; font: 500 1.08rem/1.6 Inter, sans-serif; resize: vertical; } .bulle textarea::placeholder { color: #d8cdb8; opacity: 1; } .bulle .b { margin-top: 1rem; } .bulle p { margin-top: 0.9rem; color: rgba(255, 255, 255, 0.8); font-size: 0.98rem; }
+    @media (max-width: 991px) { .poser { grid-template-columns: 1fr; } }
+    @media (max-width: 767px) { .fq .intro { align-items: flex-start; padding-bottom: 24rem; } .qr .rond { width: 2.5rem; height: 2.5rem; } .qr .rond::before, .qr .rond::after { left: 0.75rem; right: 0.75rem; } }
+  </style>
 </head>
 <body>
 
   <header class="site-header">
-    <div class="container">
-      <nav class="navbar" aria-label="Navigation principale">
-        <a href="../index.html" class="brand" aria-label="DH TECH AGENCY - Accueil"><span class="brand-logo">DH</span><span>DH TECH AGENCY<small>Le digital au service de votre croissance</small></span></a>
-        <ul class="nav-links">
-          <li><a href="../index.html">Accueil</a></li>
-          <li><a href="a-propos.html">À propos</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="realisations.html">Réalisations</a></li>
-          <li><a href="etudes-de-cas.html">Études de cas</a></li>
-          <li><a href="blog.html">Blog</a></li>
-          <li><a href="contact.html">Contact</a></li>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <div class="container barre">
+      <a href="../index.html" class="marque">
+        <img src="../assets/logos/Logo .png" width="1100" height="768" alt="">
+        <span>DH TECH AGENCY<small><svg aria-hidden="true"><text y="0.8em" textLength="100%" lengthAdjust="spacingAndGlyphs">Le digital au service de votre croissance</text></svg><span class="visuellement-cache">Le digital au service de votre croissance</span></small></span>
+      </a>
+      <nav class="menu" id="menu" aria-label="Navigation principale">
+        <ul class="menu-liste">
+          <li><a href="../index.html" class="menu-titre">Accueil</a></li>
+          <li class="menu-groupe ici">
+            <button type="button" class="menu-titre" aria-expanded="false" aria-controls="menu-agence">Agence<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <div class="volet-menu" id="menu-agence"><div class="volet-corps">
+              <a href="../pages/a-propos.html" class="fiche"><b>À propos</b><span>Notre origine, notre vision, nos valeurs</span></a>
+              <a href="../pages/equipe.html" class="fiche"><b>L'équipe</b><span>Les personnes derrière vos projets</span></a>
+              <a href="../pages/faq.html" class="fiche" aria-current="page"><b>Questions fréquentes</b><span>Les réponses avant de nous écrire</span></a>
+            </div></div>
+          </li>
+          <li class="menu-groupe large">
+            <button type="button" class="menu-titre" aria-expanded="false" aria-controls="menu-expertises">Expertises<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <div class="volet-menu" id="menu-expertises"><div class="volet-corps">
+              <div class="menu-poles">
+              <div class="menu-pole">
+                <a href="../pages/services.html#pole-1" class="menu-pole-titre"><i aria-hidden="true">1</i>Solutions logicielles et transformation numérique</a>
+                <ul><li><a href="../pages/services/creation-site-web.html">Sites web et logiciels</a></li><li><a href="../pages/services/applications-web.html">Applications métier</a></li><li><a href="../pages/services/maintenance.html">Maintenance</a></li></ul>
+              </div>
+              <div class="menu-pole">
+                <a href="../pages/services.html#pole-2" class="menu-pole-titre"><i aria-hidden="true">2</i>Cybersécurité et confiance numérique</a>
+                <ul><li><a href="../pages/services.html#pole-2">Audit et protection</a></li></ul>
+              </div>
+              <div class="menu-pole">
+                <a href="../pages/services.html#pole-3" class="menu-pole-titre"><i aria-hidden="true">3</i>Communication et marketing numérique</a>
+                <ul><li><a href="../pages/services/marketing-digital.html">Marketing digital</a></li><li><a href="../pages/services/communication-digitale.html">Communication digitale</a></li><li><a href="../pages/services/reseaux-sociaux.html">Réseaux sociaux</a></li><li><a href="../pages/services/branding.html">Image de marque</a></li></ul>
+              </div>
+              <div class="menu-pole">
+                <a href="../pages/services.html#pole-4" class="menu-pole-titre"><i aria-hidden="true">4</i>Production audiovisuelle et création de contenus</a>
+                <ul><li><a href="../pages/services/graphisme-video.html">Graphisme et vidéo</a></li></ul>
+              </div>
+              <div class="menu-pole">
+                <a href="../pages/services.html#pole-5" class="menu-pole-titre"><i aria-hidden="true">5</i>Digitalisation du commerce et des opérations</a>
+                <ul><li><a href="../pages/solutions.html">Nos solutions</a></li></ul>
+              </div>
+              </div>
+              <div class="menu-suite">
+                <a href="../pages/services.html" class="fiche"><b>Toutes nos expertises</b><span>Les cinq pôles en détail</span></a>
+                <a href="../pages/services/automatisation-ia.html" class="fiche"><b>Intelligence artificielle</b><span>Au service des cinq pôles</span></a>
+                <a href="../pages/services/documents.html" class="fiche"><b>Rédaction de documents</b><span>Dossiers professionnels et administratifs</span></a>
+              </div>
+            </div></div>
+          </li>
+          <li class="menu-groupe">
+            <button type="button" class="menu-titre" aria-expanded="false" aria-controls="menu-realisations">Réalisations<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <div class="volet-menu" id="menu-realisations"><div class="volet-corps">
+              <a href="../pages/realisations.html" class="fiche"><b>Nos réalisations</b><span>Sites, identité et spots publiés</span></a>
+              <a href="../pages/etudes-de-cas.html" class="fiche"><b>Études de cas</b><span>Des projets expliqués pas à pas</span></a>
+            </div></div>
+          </li>
+          <li><a href="../pages/services/formations.html" class="menu-titre">Formations</a></li>
+          <li><a href="../pages/blog.html" class="menu-titre">Blog</a></li>
+          <li class="menu-groupe fin">
+            <button type="button" class="menu-titre" aria-expanded="false" aria-controls="menu-contact">Contact<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <div class="volet-menu" id="menu-contact"><div class="volet-corps">
+              <a href="../pages/contact.html" class="fiche"><b>Nous contacter</b><span>Téléphone, WhatsApp, adresse, message</span></a>
+              <a href="../pages/rendez-vous.html" class="fiche"><b>Prendre rendez-vous</b><span>Choisir un jour et un moment</span></a>
+            </div></div>
+          </li>
         </ul>
-        <div class="nav-cta">
-          <a href="devis.html" class="btn btn-primary btn-sm">Demander un devis</a>
-          <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <div class="menu-bas">
+          <a href="../pages/devis.html" class="menu-devis">Demander un devis</a>
+          <a href="https://wa.me/22369023957" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a>
+          <a href="tel:+22369023957"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.8a12 12 0 0 0 5.7 5.7L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Appeler</a>
         </div>
       </nav>
+      <a href="../pages/devis.html" class="barre-devis">Demander un devis</a>
+      <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu"><span class="visuellement-cache">Menu</span><i aria-hidden="true"></i></button>
     </div>
+    <div class="menu-voile"></div>
   </header>
 
-  <main>
-    <section class="page-hero">
+  <main id="contenu" class="pg fq">
+    <section class="intro ambre" id="introduction">
+      <canvas class="fond" id="bille" aria-hidden="true"></canvas>
       <div class="container">
-        <nav class="breadcrumb" aria-label="Fil d'ariane"><a href="../index.html">Accueil</a> <span>/</span> <span>FAQ</span></nav>
-        <span class="eyebrow">FAQ</span>
-        <h1>Questions fréquentes</h1>
-        <p>Retrouvez les réponses aux questions les plus courantes.</p>
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> <span aria-hidden="true">/</span> <span aria-current="page">Questions fréquentes</span></nav>
+        <h1><span class="mot"><span style="--n:0">Posez,</span></span> <span class="mot"><span style="--n:1">on</span></span> <span class="mot"><span style="--n:2"><em>répond.</em></span></span></h1>
+        <p class="intro-texte">Les questions que l'on nous pose le plus souvent, avec des réponses simples.</p>
+        <form class="chercher" role="search" id="chercher"><input type="search" id="q" aria-label="Chercher dans les questions" placeholder="Prix, délai, maintenance…" autocomplete="off"><button type="submit" aria-label="Voir les réponses"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.500 15.500L22 22"/></svg></button></form>
+        <div class="actions" style="margin-top:1rem"><button type="button" class="bouton-pause" aria-pressed="false" aria-label="Mettre les animations en pause"><svg class="pause" width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M1 1h4v14H1zM9 1h4v14H9z"/></svg><svg class="lecture" width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M1 1l12 7-12 7z"/></svg></button></div>
       </div>
     </section>
 
-    <section>
+    <section class="nuit" id="reponses">
       <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-8">
-            <div class="faq-list">
-              <div class="faq-item">
-                <button class="faq-q" aria-expanded="false">Combien coûte un site web ? <span class="chev">▾</span></button>
-                <div class="faq-a"><div class="faq-a-inner">Le coût dépend de la complexité du projet : site vitrine, e-commerce, application web. Contactez-nous pour un devis gratuit et personnalisé sous 48h.</div></div>
-              </div>
-              <div class="faq-item">
-                <button class="faq-q" aria-expanded="false">Combien de temps faut-il pour créer un site ? <span class="chev">▾</span></button>
-                <div class="faq-a"><div class="faq-a-inner">Un site vitrine peut être livré en 2 à 4 semaines. Les projets plus complexes (e-commerce, applications) nécessitent plus de temps. Nous définissons ensemble un planning clair.</div></div>
-              </div>
-              <div class="faq-item">
-                <button class="faq-q" aria-expanded="false">Proposez-vous la maintenance ? <span class="chev">▾</span></button>
-                <div class="faq-a"><div class="faq-a-inner">Oui, nous offrons des services de maintenance et d'accompagnement technique pour vos sites et applications.</div></div>
-              </div>
-              <div class="faq-item">
-                <button class="faq-q" aria-expanded="false">Faites-vous du SEO ? <span class="chev">▾</span></button>
-                <div class="faq-a"><div class="faq-a-inner">Oui, le SEO est une priorité absolue chez DH TECH AGENCY. Nous optimisons chaque site pour le référencement dès sa conception : architecture, contenu, données structurées, performance.</div></div>
-              </div>
-              <div class="faq-item">
-                <button class="faq-q" aria-expanded="false">Travaillez-vous avec les PME ? <span class="chev">▾</span></button>
-                <div class="faq-a"><div class="faq-a-inner">Oui, nous accompagnons les PME, startups, commerçants, ONG, institutions et entrepreneurs dans leur transformation digitale.</div></div>
-              </div>
-              <div class="faq-item">
-                <button class="faq-q" aria-expanded="false">Proposez-vous des formations ? <span class="chev">▾</span></button>
-                <div class="faq-a"><div class="faq-a-inner">Oui, nous proposons des formations pratiques aux métiers du numérique : marketing digital, développement web, intelligence artificielle, design graphique, community management et plus.</div></div>
-              </div>
-              <div class="faq-item">
-                <button class="faq-q" aria-expanded="false">Pouvez-vous automatiser nos processus ? <span class="chev">▾</span></button>
-                <div class="faq-a"><div class="faq-a-inner">Oui, nous créons des solutions d'automatisation et des chatbots IA pour optimiser vos processus internes et votre relation client.</div></div>
-              </div>
-              <div class="faq-item">
-                <button class="faq-q" aria-expanded="false">Comment démarrer un projet ? <span class="chev">▾</span></button>
-                <div class="faq-a"><div class="faq-a-inner">Demandez un devis ou réservez un rendez-vous. Nous analysons votre besoin et vous proposons une solution adaptée.</div></div>
-              </div>
-            </div>
+        <h2>Les réponses</h2>
+        <div class="themes" role="group" aria-label="Thèmes"><button type="button" data-t="tout" aria-pressed="true">Toutes</button><button type="button" data-t="projet" aria-pressed="false">Mon projet</button><button type="button" data-t="services" aria-pressed="false">Les services</button><button type="button" data-t="suivi" aria-pressed="false">L'accompagnement</button><button type="button" data-t="formations" aria-pressed="false">Les formations</button></div>
+        <p class="trouve" role="status">10 questions</p>
+        <details class="qr" data-t="projet" open><summary>Combien coûte un site web ?<span class="rond" aria-hidden="true"></span></summary><div class="reponse"><p>Le coût dépend de la complexité du projet : un site de présentation, une boutique en ligne et une application ne demandent pas le même travail. Décrivez-nous votre besoin, nous vous répondons avec un devis détaillé.</p><a href="../pages/devis.html" class="lien">Demander un devis</a></div></details><details class="qr" data-t="projet"><summary>Combien de temps faut-il pour créer un site ?<span class="rond" aria-hidden="true"></span></summary><div class="reponse"><p>Un site de présentation se réalise plus vite qu'une boutique ou une application. Le délai dépend aussi de vos textes et de vos images. Nous fixons ensemble un planning clair avant de commencer.</p><a href="../pages/services/creation-site-web.html" class="lien">Voir la création de sites</a></div></details><details class="qr" data-t="projet"><summary>Comment démarrer un projet ?<span class="rond" aria-hidden="true"></span></summary><div class="reponse"><p>Demandez un devis ou prenez un rendez-vous. Nous étudions votre besoin, puis nous vous proposons une solution adaptée.</p><a href="../pages/rendez-vous.html" class="lien">Prendre rendez-vous</a></div></details><details class="qr" data-t="services"><summary>Vous occupez-vous du référencement ?<span class="rond" aria-hidden="true"></span></summary><div class="reponse"><p>Oui. Nous préparons chaque site pour les moteurs de recherche dès sa conception : organisation des pages, contenus, données structurées et vitesse.</p><a href="../pages/services/marketing-digital.html" class="lien">Voir le marketing digital</a></div></details><details class="qr" data-t="services"><summary>Pouvez-vous automatiser nos tâches ?<span class="rond" aria-hidden="true"></span></summary><div class="reponse"><p>Oui, lorsque c'est utile. Nous créons des automatisations et des assistants qui allègent les tâches répétitives et la relation avec vos clients.</p><a href="../pages/services/automatisation-ia.html" class="lien">Voir l'intelligence artificielle</a></div></details><details class="qr" data-t="services"><summary>Rédigez-vous des documents ?<span class="rond" aria-hidden="true"></span></summary><div class="reponse"><p>Oui : CV, lettres, demandes administratives, rapports, dossiers de financement. Vous les recevez en Word et en PDF, et vos informations restent confidentielles.</p><a href="../pages/services/documents.html" class="lien">Voir la rédaction de documents</a></div></details><details class="qr" data-t="suivi"><summary>Proposez-vous la maintenance ?<span class="rond" aria-hidden="true"></span></summary><div class="reponse"><p>Oui. Nous assurons la maintenance et l'accompagnement technique de vos sites et de vos applications.</p><a href="../pages/services/maintenance.html" class="lien">Voir la maintenance</a></div></details><details class="qr" data-t="suivi"><summary>Travaillez-vous avec les petites entreprises ?<span class="rond" aria-hidden="true"></span></summary><div class="reponse"><p>Oui. Nous accompagnons les PME, les jeunes entreprises, les commerçants, les ONG, les institutions et les entrepreneurs.</p><a href="../pages/solutions.html" class="lien">Trouver ma solution</a></div></details><details class="qr" data-t="suivi"><summary>Peut-on se rencontrer ?<span class="rond" aria-hidden="true"></span></summary><div class="reponse"><p>Oui : à Bamako, par téléphone ou en visioconférence, du lundi au vendredi de 8 h à 18 h et le samedi de 9 h à 14 h.</p><a href="../pages/rendez-vous.html" class="lien">Choisir un moment</a></div></details><details class="qr" data-t="formations"><summary>Proposez-vous des formations ?<span class="rond" aria-hidden="true"></span></summary><div class="reponse"><p>Oui, des formations pratiques aux métiers du numérique : marketing digital, développement web, intelligence artificielle, design graphique, community management et d'autres encore.</p><a href="../pages/formations.html" class="lien">Voir les formations</a></div></details>
+      </div>
+    </section>
 
-            <div class="text-center mt-5">
-              <p class="text-muted mb-3">Vous n'avez pas trouvé votre réponse ?</p>
-              <a href="contact.html" class="btn btn-primary">Contactez-nous</a>
-            </div>
-          </div>
-        </div>
+    <section class="creme" id="en-un-mot">
+      <div class="container">
+        <h2>Et en un mot ?</h2>
+        <ul class="mots-cles">
+          <li data-a="gauche">Un devis avant de commencer ? <b>Toujours.</b></li>
+          <li data-a="gauche">Une petite entreprise ? <b>Bienvenue.</b></li>
+          <li data-a="gauche">Un projet encore flou ? <b>Parlons-en.</b></li>
+          <li data-a="gauche">Le même prix pour tous ? <b>Non, sur mesure.</b></li>
+          <li data-a="gauche">Et après la livraison ? <b>On reste là.</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="ambre" id="votre-question">
+      <div class="container poser">
+        <div><h2>Vous n'avez pas trouvé votre réponse ?</h2><p class="chapo" style="margin-top:1.2rem">Écrivez votre question ici : elle s'ouvre dans WhatsApp, prête à être envoyée. Vous préférez parler ? <a href="../pages/contact.html" class="lien">Contactez-nous</a>.</p></div>
+        <div class="bulle"><label for="ma-question">Votre question</label><textarea id="ma-question" maxlength="600" placeholder="Par exemple : pouvez-vous reprendre un site déjà commencé ?"></textarea><a class="b" id="poser" href="https://wa.me/22369023957" target="_blank" rel="noopener">Poser sur WhatsApp<svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h19M14 1l6 6-6 6"/></svg></a><p>Rien n'est envoyé tant que vous ne validez pas dans WhatsApp.</p></div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <div class="row g-4">
-        <div class="col-lg-4">
-          <div class="footer-brand"><span class="brand-logo">DH</span><span class="text-white fw-bold" style="font-family:var(--font-heading)">DH TECH AGENCY</span></div>
-          <p class="mb-3" style="font-size:0.92rem">Agence de transformation digitale et centre de formation numérique. Le digital au service de votre croissance.</p>
-          <div class="footer-social">
-            <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13 22v-8h3l.5-4H13V7.5c0-1 .3-1.7 1.8-1.7H17V2.2c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5V10H7v4h3v8z"/></svg></a>
-            <a href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 0 0 2.5 6a2.5 2.5 0 0 0 2.48 2.5A2.5 2.5 0 0 0 7.5 6a2.5 2.5 0 0 0-2.52-2.5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4 0 4.75 2.6 4.75 6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
-            <a href="https://wa.me/22369023957" aria-label="WhatsApp" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg></a>
-            <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+      <div class="pied-tete">
+        <a href="../index.html" class="pied-marque">
+          <img src="../assets/logos/Logo .png" width="1100" height="768" loading="lazy" alt="">
+          <span>DH TECH AGENCY<small><svg aria-hidden="true"><text y="0.8em" textLength="100%" lengthAdjust="spacingAndGlyphs">Le digital au service de votre croissance</text></svg><span class="visuellement-cache">Le digital au service de votre croissance</span></small></span>
+        </a>
+        <p>Votre partenaire pour concevoir, sécuriser et développer vos activités numériques.</p>
+      </div>
+      <div class="pied-grille">
+        <nav aria-label="Expertises">
+          <p class="pied-titre">Expertises</p>
+          <ul>
+            <li><a href="../pages/services.html#pole-1">Solutions logicielles et transformation numérique</a></li>
+            <li><a href="../pages/services.html#pole-2">Cybersécurité et confiance numérique</a></li>
+            <li><a href="../pages/services.html#pole-3">Communication et marketing numérique</a></li>
+            <li><a href="../pages/services.html#pole-4">Production audiovisuelle et création de contenus</a></li>
+            <li><a href="../pages/services.html#pole-5">Digitalisation du commerce et des opérations</a></li>
+            <li><a href="../pages/services/automatisation-ia.html">Intelligence artificielle</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Services">
+          <p class="pied-titre">Services</p>
+          <ul>
+            <li><a href="../pages/services/creation-site-web.html">Sites web et logiciels</a></li>
+            <li><a href="../pages/services/applications-web.html">Applications métier</a></li>
+            <li><a href="../pages/services/marketing-digital.html">Marketing digital</a></li>
+            <li><a href="../pages/services/communication-digitale.html">Communication digitale</a></li>
+            <li><a href="../pages/services/reseaux-sociaux.html">Réseaux sociaux</a></li>
+            <li><a href="../pages/services/branding.html">Image de marque</a></li>
+            <li><a href="../pages/services/graphisme-video.html">Graphisme et vidéo</a></li>
+            <li><a href="../pages/services/maintenance.html">Maintenance</a></li>
+            <li><a href="../pages/services/documents.html">Rédaction de documents</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Agence">
+          <p class="pied-titre">Agence</p>
+          <ul>
+            <li><a href="../pages/a-propos.html">À propos</a></li>
+            <li><a href="../pages/equipe.html">L'équipe</a></li>
+            <li><a href="../pages/solutions.html">Nos solutions</a></li>
+            <li><a href="../pages/realisations.html">Réalisations</a></li>
+            <li><a href="../pages/etudes-de-cas.html">Études de cas</a></li>
+            <li><a href="../pages/services/formations.html">Formations</a></li>
+            <li><a href="../pages/blog.html">Blog</a></li>
+            <li><a href="../pages/faq.html" aria-current="page">Questions fréquentes</a></li>
+          </ul>
+        </nav>
+        <div class="pied-contact">
+          <p class="pied-titre">Nous joindre</p>
+          <ul>
+            <li><a class="pied-tel" href="tel:+22369023957">+223 69-02-39-57</a></li>
+            <li><a href="tel:+22370191624">+223 70-19-16-24</a></li>
+            <li><a href="mailto:contact@dhtechagency.com">contact@dhtechagency.com</a></li>
+            <li>Bamako, Mali</li>
+          </ul>
+          <div class="pied-actions">
+            <a href="https://wa.me/22369023957" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a>
+            <a href="../pages/rendez-vous.html">Rendez-vous</a>
+            <a href="../pages/devis.html">Demander un devis</a>
+            <a href="../pages/contact.html">Nous contacter</a>
           </div>
         </div>
-        <div class="col-6 col-md-3 col-lg-2">
-          <h4>Services</h4>
-          <ul>
-            <li><a href="services/marketing-digital.html">Marketing digital</a></li>
-            <li><a href="services/creation-site-web.html">Création de sites</a></li>
-            <li><a href="services/automatisation-ia.html">IA &amp; Automatisation</a></li>
-            <li><a href="services/formations.html">Formations</a></li>
-            <li><a href="services/branding.html">Branding</a></li>
-            <li><a href="services.html">Tous les services</a></li>
-          </ul>
-        </div>
-        <div class="col-6 col-md-3 col-lg-2">
-          <h4>Entreprise</h4>
-          <ul>
-            <li><a href="a-propos.html">À propos</a></li>
-            <li><a href="equipe.html">Équipe</a></li>
-            <li><a href="realisations.html">Réalisations</a></li>
-            <li><a href="etudes-de-cas.html">Études de cas</a></li>
-            <li><a href="blog.html">Blog</a></li>
-            <li><a href="faq.html">FAQ</a></li>
-          </ul>
-        </div>
-        <div class="col-12 col-md-3 col-lg-4">
-          <h4>Contact</h4>
-          <ul>
-            <li>Bamako, Mali</li>
-            <li><a href="tel:+22369023957">+223 69-02-39-57</a></li>
-            <li><a href="https://wa.me/22369023957" target="_blank" rel="noopener">WhatsApp</a></li>
-            <li><a href="mailto:contact@dhtechagency.com">contact@dhtechagency.com</a></li>
-            <li><a href="contact.html">Nous contacter</a></li>
-            <li><a href="devis.html">Demander un devis</a></li>
-            <li><a href="rendez-vous.html">Prendre rendez-vous</a></li>
-          </ul>
-        </div>
       </div>
-      <div class="footer-bottom">
-        <span>© <span data-year>2025</span> DH TECH AGENCY. Tous droits réservés.</span>
-        <span>Le digital au service de votre croissance</span>
-        <span><a href="mentions-legales.html">Mentions légales</a> · <a href="politique-confidentialite.html">Confidentialité</a> · <a href="cgu.html">CGU</a></span>
+      <div class="pied-reseaux">
+        <p class="pied-titre" id="pied-reseaux">Suivez-nous</p>
+        <ul aria-labelledby="pied-reseaux">
+          <li><a href="https://www.facebook.com/profile.php?id=100095090791357" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.500V6.700c0-.8.5-1 1-1h2V2.200L14.300 2C11 2 9.500 4 9.500 6.400v2.100H6.500V12h3v10H14V12h3l.6-3.500z"/></svg><b>Facebook</b></a></li>
+          <li><a href="https://www.linkedin.com/company/dh-tech-agency/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.200 9h4v12.500h-4zM5.200 2.700a2.300 2.300 0 1 1 0 4.600 2.300 2.300 0 0 1 0-4.600zM9.700 9h3.800v1.700h.1c.5-1 1.800-2 3.800-2 4 0 4.800 2.600 4.800 6v6.800h-4v-6c0-1.500 0-3.300-2-3.300s-2.400 1.600-2.400 3.200v6.100h-4z"/></svg><b>LinkedIn</b></a></li>
+          <li><span class="sans-lien"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.700 2h-3.500v13.300a2.900 2.900 0 1 1-2.900-2.900c.3 0 .6 0 .8.1V8.900a6.500 6.500 0 1 0 5.600 6.400V8.700a7.900 7.900 0 0 0 4.500 1.400V6.600a4.600 4.600 0 0 1-4.500-4.600z"/></svg><b>TikTok</b></span></li>
+          <li><span class="sans-lien"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.500 7.200a2.800 2.800 0 0 0-2-2C18.800 4.700 12 4.700 12 4.700s-6.800 0-8.500.5a2.800 2.800 0 0 0-2 2C1 8.900 1 12 1 12s0 3.100.5 4.800a2.800 2.800 0 0 0 2 2c1.700.5 8.500.5 8.500.5s6.800 0 8.500-.5a2.800 2.800 0 0 0 2-2c.5-1.700.5-4.800.5-4.800s0-3.100-.5-4.800zM9.800 15.300V8.700l5.700 3.300z"/></svg><b>YouTube</b></span></li>
+        </ul>
+      </div>
+      <div class="pied-bas">
+        <span>© <span data-annee>2027</span> DH TECH AGENCY. Tous droits réservés.</span>
+        <span class="pied-legal"><a href="../pages/mentions-legales.html">Mentions légales</a><a href="../pages/politique-confidentialite.html">Confidentialité</a><a href="../pages/cgu.html">Conditions d'utilisation</a></span>
       </div>
     </div>
   </footer>
 
-  <a href="https://wa.me/22369023957?text=Bonjour%20DH%20TECH%20AGENCY%2C%20je%20souhaite%20discuter%20de%20mon%20projet." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>
-  </a>
+  <!-- Bouton WhatsApp flottant -->
+  <aside aria-label="WhatsApp"><a href="https://wa.me/22369023957?text=Bonjour%20DH%20TECH%20AGENCY%2C%20je%20souhaite%20discuter%20de%20mon%20projet." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>
+  </a></aside>
 
-  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script defer src="../js/main.js"></script>
-  <script defer src="../js/analytics.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/commun.js"></script>
+  <script src="../js/analytics.js"></script>
+  <script src="../js/pages.js"></script>
+  <script>
+    /* Une bille descend le point d'interrogation, tombe, rebondit et devient le point */
+    DH.scene('#bille', (ctx, l, h) => {
+      const bas = l < 768;
+      const e = bas ? 0.95 : Math.min(l / 1366 * 1.85, h / 800 * 1.72);
+      const cx = bas ? l * 0.5 : l * 0.78;
+      const cy = bas ? h - 205 : h * 0.5;
+      const trace = 'M-95 -62A95 95 0 1 1 42 25C6 45 0 62 0 100';
+      const chemin = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      chemin.setAttribute('d', trace);
+      const lg = chemin.getTotalLength();
+      const pts = Array.from({ length: 101 }, (_, i) => chemin.getPointAtLength(lg * i / 100));
+      const tube = new Path2D(trace);
+      const SOL = 178;
+      const T = 6.5;
+      const boule = (x, y, r, c, sx, sy) => { ctx.save(); ctx.translate(x, y); ctx.scale(sx || 1, sy || 1); ctx.fillStyle = c; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); ctx.restore(); };
+      // Hauteur au-dessus du sol après la sortie du tube : une chute, puis trois rebonds de plus en plus courts
+      const REBONDS = [[0, 0.32, 0], [0.32, 0.5, 46], [0.82, 0.34, 21], [1.16, 0.22, 8]];
+      const saut = (s) => {
+        if (s < 0.32) return (SOL - 100) * (1 - (s / 0.32) * (s / 0.32));
+        for (const [d, du, ht] of REBONDS) if (ht && s >= d && s < d + du) { const k = (s - d) / du; return 4 * ht * k * (1 - k); }
+        return 0;
+      };
+      return (t) => {
+        ctx.clearRect(0, 0, l, h);
+        ctx.save();
+        ctx.translate(cx + DH.vise.x * 14, cy + DH.vise.y * 10);
+        ctx.scale(e, e);
+        // Ondes au sol à l'impact
+        const u = (t + 3.4) % T;
+        const chute = 2.6;
+        const s = u - chute;
+        if (s > 0.32) {
+          const k = Math.min(1, (s - 0.32) / 1.4);
+          ctx.strokeStyle = 'rgba(5,5,5,' + 0.35 * (1 - k) + ')';
+          ctx.lineWidth = 5 * (1 - k) + 0.5;
+          ctx.beginPath(); ctx.ellipse(0, SOL + 32, 40 + k * 130, 9 + k * 24, 0, 0, 7); ctx.stroke();
+        }
+        // Le tube
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = 'rgba(120,70,0,0.28)'; ctx.lineWidth = 66; ctx.save(); ctx.translate(12, 14); ctx.stroke(tube); ctx.restore();
+        ctx.strokeStyle = '#050505'; ctx.lineWidth = 66; ctx.stroke(tube);
+        ctx.strokeStyle = '#2a2010'; ctx.lineWidth = 44; ctx.stroke(tube);
+        // Le point précédent s'efface en roulant quand la bille suivante arrive
+        const part = Math.max(0, Math.min(1, (u - 1.5) / 1));
+        if (u < chute && part < 1) boule(part * part * 260, SOL, 32, '#050505', 1 - part, 1 - part);
+        if (s < 0) {
+          // Dans le tube : la bille prend de la vitesse
+          const k = Math.pow(Math.max(0, u) / chute, 1.9);
+          for (let i = 5; i >= 0; i--) {
+            const p = pts[Math.max(0, Math.min(100, Math.round((k - i * 0.022 * (0.3 + k)) * 100)))];
+            const c = i ? 'rgba(255,192,77,' + (0.34 - i * 0.055) + ')' : '#ffdf9f';
+            boule(p.x, p.y, i ? 19 - i * 1.6 : 20 * Math.min(1, u * 4), c);
+          }
+        } else {
+          const y = saut(s);
+          const g = Math.min(1, s / 0.32);
+          const r = 20 + 12 * g;
+          const ecr = s > 0.3 && y < 5 ? 0.14 * Math.max(0, 1 - (s - 0.3) / 1.2) : 0;
+          const n = Math.min(1, Math.max(0, (s - 0.9) / 0.8));
+          boule(0, SOL - y + ecr * r, r, 'rgb(' + [255 - 250 * n, 223 - 218 * n, 159 - 154 * n].map(Math.round) + ')', 1 + ecr, 1 - ecr);
+        }
+        ctx.restore();
+      };
+    });
+
+    /* Recherche et thèmes */
+    (function () {
+      const qr = [...document.querySelectorAll('.qr')];
+      const themes = [...document.querySelectorAll('.themes button')];
+      const champ = document.getElementById('q');
+      const etat = document.querySelector('.trouve');
+      const net = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      // Mots proches : chercher « prix » doit trouver « coûte »
+      const PROCHES = { prix: 'cout', tarif: 'cout', cher: 'cout', combien: 'combien', duree: 'temps', delai: 'delai', seo: 'referencement', google: 'referencement', panne: 'maintenance', cours: 'formation', ia: 'intelligence', cv: 'cv', adresse: 'bamako', horaire: 'bamako', horaires: 'bamako' };
+      let theme = 'tout';
+      function filtrer() {
+        const cles = net(champ.value).split(/\s+/).filter(Boolean).map((m) => PROCHES[m] || m.replace(/s$/, ''));
+        let n = 0;
+        qr.forEach((d) => { const oui = (theme === 'tout' || d.dataset.t === theme) && cles.every((m) => net(d.textContent).includes(m)); d.hidden = !oui; if (oui) n++; });
+        etat.textContent = n ? n + (n > 1 ? ' questions' : ' question') : 'Aucune réponse trouvée. Essayez un autre mot, ou posez-nous votre question plus bas.';
+        return n;
+      }
+      champ.addEventListener('input', () => { theme = 'tout'; themes.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.t === 'tout'))); filtrer(); });
+      document.getElementById('chercher').addEventListener('submit', (e) => {
+        e.preventDefault();
+        filtrer();
+        const premier = qr.find((d) => !d.hidden);
+        if (premier && champ.value.trim()) premier.open = true;
+        document.getElementById('reponses').scrollIntoView({ behavior: DH.calme ? 'auto' : 'smooth' });
+        if (premier) premier.querySelector('summary').focus({ preventScroll: true });
+      });
+      themes.forEach((b) => b.addEventListener('click', () => {
+        theme = b.dataset.t;
+        champ.value = '';
+        themes.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        filtrer();
+      }));
+      // Une seule réponse ouverte à la fois
+      qr.forEach((d) => d.addEventListener('toggle', () => { if (d.open) qr.forEach((x) => { if (x !== d) x.open = false; }); }));
+    })();
+
+    /* La question écrite passe dans le message WhatsApp */
+    (function () {
+      const zone = document.getElementById('ma-question');
+      const lien = document.getElementById('poser');
+      zone.addEventListener('input', () => {
+        const q = zone.value.trim();
+        lien.href = 'https://wa.me/22369023957' + (q ? '?text=' + encodeURIComponent('Bonjour DH TECH AGENCY, j\'ai une question : ' + q) : '');
+      });
+    })();
+  </script>
 </body>
 </html>

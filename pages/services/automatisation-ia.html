@@ -2,874 +2,439 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="theme-color" content="#f5a315" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IA & Automatisation | Chatbots & Solutions Intelligentes | DH TECH AGENCY</title>
-  <meta name="description" content="Solutions d'intelligence artificielle et d'automatisation : chatbots intelligents, automatisation des processus, analyse de données. Optimisez vos opérations avec DH TECH AGENCY." />
-  <meta name="keywords" content="intelligence artificielle Mali, chatbot WhatsApp, automatisation entreprise, IA Bamako, analyse données, DH TECH AGENCY" />
-  <meta name="author" content="DH TECH AGENCY" />
+  <title>Intelligence artificielle au service de votre activité | DH TECH AGENCY</title>
+  <meta name="description" content="Assistants conversationnels, analyse de données, rédaction, tâches répétitives : l&#x27;intelligence artificielle au service des cinq pôles de DH TECH AGENCY." />
   <meta name="robots" content="index, follow" />
+  <meta name="author" content="DH TECH AGENCY" />
   <link rel="canonical" href="https://www.dhtechagency.com/pages/services/automatisation-ia.html" />
-
-  <!-- Open Graph -->
+  <meta name="theme-color" content="#050505" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:site_name" content="DH TECH AGENCY" />
-  <meta property="og:title" content="IA & Automatisation | DH TECH AGENCY" />
-  <meta property="og:description" content="Chatbots intelligents, automatisation des processus et solutions IA pour optimiser vos opérations." />
+  <meta property="og:title" content="Intelligence artificielle au service de votre activité | DH TECH AGENCY" />
+  <meta property="og:description" content="Assistants conversationnels, analyse de données, rédaction, tâches répétitives : l&#x27;intelligence artificielle au service des cinq pôles de DH TECH AGENCY." />
   <meta property="og:url" content="https://www.dhtechagency.com/pages/services/automatisation-ia.html" />
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="../../assets/logos/Logo .png" />
-  <link rel="apple-touch-icon" href="../../assets/icons/Logo .png" />
-
-  <!-- Fonts -->
+  <link rel="icon" type="image/png" href="../../assets/logos/Logo .png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Bootstrap 5 -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-
-  <!-- Styles -->
   <link rel="stylesheet" href="../../css/main.css" />
   <link rel="stylesheet" href="../../css/responsive.css" />
-  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/commun.css" />
+  <link rel="stylesheet" href="../../css/pages.css" />
 
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true });
+  <!-- Données structurées -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://www.dhtechagency.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Nos expertises",
+          "item": "https://www.dhtechagency.com/pages/services.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Intelligence artificielle",
+          "item": "https://www.dhtechagency.com/pages/services/automatisation-ia.html"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Intelligence artificielle",
+      "description": "Assistants conversationnels, analyse de données, rédaction, tâches répétitives : l'intelligence artificielle au service des cinq pôles de DH TECH AGENCY.",
+      "areaServed": "Mali",
+      "provider": {
+        "@type": "Organization",
+        "name": "DH TECH AGENCY",
+        "url": "https://www.dhtechagency.com/"
+      }
+    }
+  ]
+}
   </script>
 
   <style>
-    /* ============================================================
-       STYLES SPÉCIFIQUES PAGE IA & AUTOMATISATION
-       ============================================================ */
-    
-    /* Hero */
-    .ia-hero {
-      background: linear-gradient(135deg, #050510 0%, #0a0a2a 30%, #1a0a3a 60%, #050510 100%);
-      padding: calc(var(--header-height) + 3rem) 0 4rem;
-      position: relative;
-      overflow: hidden;
+    /* ===== INTELLIGENCE ARTIFICIELLE : du bruit des lettres naissent des mots ===== */
+    .ia { --h1: clamp(2.3rem, 5.6vw, 5.3rem); }
+    .ia .intro { min-height: min(100svh, 58rem); }
+    .ia .intro::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, #050505 28%, rgba(5, 5, 5, 0.8) 50%, transparent 68%), linear-gradient(0deg, #050505, transparent 22%); pointer-events: none; }
+    .ia .intro .container { z-index: 1; } .ia .intro h1 { max-width: 10.5em; }
+
+    /* Ce qu'elle sait faire : une démonstration par usage */
+    .usages { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(1.5rem, 4vw, 4.5rem); margin-top: clamp(2.2rem, 4.5vw, 4rem); align-items: stretch; }
+    .usages [role="tablist"] { position: relative; display: grid; grid-auto-rows: 1fr; gap: 0.5rem; }
+    .usages [role="tablist"]::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: calc((100% - 1.5rem) / 4); border-radius: 22px; background: #050505; transform: translateY(calc(var(--rang, 0) * (100% + 0.5rem))); transition: transform 0.65s var(--courbe); }
+    .usages [role="tab"] { position: relative; padding: 1.1rem 1.5rem; border: 0; border-radius: 22px; background: none; color: #45413a; text-align: left; line-height: 1.5; transition: color 0.4s ease; }
+    .usages [role="tab"] b { display: block; margin-bottom: 0.15rem; font: 800 clamp(1.3rem, 2vw, 1.75rem)/1.2 Sora, sans-serif; letter-spacing: -0.035em; color: #050505; transition: color 0.4s ease; }
+    .usages [aria-selected="true"] { color: rgba(255, 255, 255, 0.82); } .usages [aria-selected="true"] b { color: var(--color-orange); }
+    .demo { display: flex; flex-direction: column; justify-content: center; min-height: 31rem; padding: clamp(1.3rem, 3vw, 2.6rem); border-radius: 32px; background: #fff; color: #050505; box-shadow: 0 50px 70px -55px rgba(70, 40, 0, 0.7); }
+    .demo-note { margin-bottom: 1.4rem !important; color: #625c51; font-size: 0.98rem; }
+    .bulle { width: fit-content; max-width: 84%; margin-top: 0.8rem !important; padding: 0.9rem 1.2rem; border-radius: 20px 20px 20px 5px; background: #f4eee3; font-size: 1.05rem; line-height: 1.5; }
+    .bulle.eux { margin-left: auto; border-radius: 20px 20px 5px 20px; background: var(--color-orange); }
+    .demo .bulle, .demo .etape-flux, .demo .colonne, .demo .ligne-texte { animation: pgMonte 0.8s var(--courbe) calc(var(--n) * 0.32s + 0.2s) backwards; }
+    .flux { display: grid; gap: 1.5rem; } .etape-flux { position: relative; display: flex; align-items: center; gap: 1.1rem; padding: 1.1rem 1.3rem; border-radius: 18px; background: #f4eee3; font-size: 1.08rem; font-weight: 600; line-height: 1.4; }
+    .etape-flux i { display: grid; place-items: center; flex: none; width: 2.8rem; height: 2.8rem; border-radius: 14px; background: #050505; color: var(--color-orange); } .etape-flux:not(:last-child)::after { content: ''; position: absolute; left: 2.6rem; top: 100%; height: 1.5rem; border-left: 3px dotted #c47d06; } .etape-flux:last-child { background: var(--color-orange); }
+    .colonnes { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.7rem; align-items: end; height: 15rem; } .colonne { height: calc(var(--h) * 1%); border-radius: 12px; background: #ffdf9f; transform-origin: 50% 100%; } .colonne.pic { background: var(--color-orange); }
+    .constat { margin-top: 1.4rem !important; font: 700 1.2rem/1.4 Sora, sans-serif; letter-spacing: -0.02em; }
+    .feuille { padding: 1.5rem; border-radius: 20px; background: #f4eee3; } .feuille b { display: block; margin-bottom: 0.9rem; font: 700 1.2rem/1.3 Sora, sans-serif; } .ligne-texte { margin-top: 0.7rem !important; font-size: 1.05rem; line-height: 1.6; } .ligne-texte mark { padding: 0 0.2em; border-radius: 5px; background: #ffc04d; color: inherit; }
+
+    /* Un faisceau traverse les cinq pôles */
+    .faisceau { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.8rem; margin-top: clamp(2.5rem, 5vw, 4.5rem) !important; }
+    .faisceau li { position: relative; display: flex; flex-direction: column; min-height: 24rem; padding: 1.5rem 1.3rem; border-radius: 26px; background: #1b150b; transition: transform 0.7s var(--courbe), background-color 0.5s ease; }
+    .faisceau li:nth-child(even) { transform: translateY(2.2rem); } .faisceau li:hover { background: #2f2412; }
+    .faisceau h3 { min-height: 7.2rem; font-size: clamp(1.1rem, 1.4vw, 1.3rem); line-height: 1.3; }
+    .faisceau p { margin-top: auto; line-height: 1.6; }
+    .faisceau::before { content: ''; position: absolute; z-index: 1; left: -50vw; right: -50vw; top: 47%; height: 4px; background: linear-gradient(90deg, transparent, var(--color-orange) 30%, #fff 50%, var(--color-orange) 70%, transparent); box-shadow: 0 0 40px 6px rgba(245, 163, 21, 0.6); }
+    .faisceau::after { content: ''; position: absolute; z-index: 2; left: 0; top: 47%; width: 20%; height: 14px; margin-top: -5px; border-radius: 7px; background: radial-gradient(closest-side, #fff, transparent); animation: iaFaisceau 5s cubic-bezier(0.5, 0, 0.5, 1) infinite alternate var(--jeu); }
+    @keyframes iaFaisceau { to { transform: translateX(400%); } }
+
+    /* Secteurs */
+    .secteurs { margin-top: clamp(2rem, 4vw, 3rem) !important; }
+    .secteurs li { display: grid; grid-template-columns: 6fr 6fr; gap: 0.5rem 3rem; align-items: baseline; padding: clamp(1.1rem, 2.4vw, 2rem) 0; border-top: 2px solid rgba(5, 5, 5, 0.85); }
+    .secteurs h3 { font-size: clamp(2.2rem, 6.5vw, 5.8rem); line-height: 1; letter-spacing: -0.055em; color: #050505; transition: transform 0.7s var(--courbe); } .secteurs li:hover h3 { transform: translateX(0.2em); }
+    .secteurs p { font-size: 1.12rem; line-height: 1.6; }
+
+    /* Garde-fous */
+    .garde { display: grid; grid-template-columns: 5fr 6fr; gap: 2.5rem clamp(2rem, 5vw, 5.5rem); align-items: center; }
+    .garde .photo { --rayon: 32px; aspect-ratio: 10 / 9; }
+    .garde ol { display: grid; gap: 1.6rem; margin-top: 2.2rem !important; }
+    .garde li { position: relative; padding-left: 2rem; line-height: 1.65; } .garde li::before { content: ''; position: absolute; left: 0; top: 0.35rem; bottom: 0.35rem; width: 6px; border-radius: 3px; background: var(--color-orange); transform-origin: 50% 0; animation: iaGarde 3s ease-in-out calc(var(--n) * 0.6s) infinite alternate var(--jeu); } @keyframes iaGarde { from { transform: scaleY(0.45); } }
+    .garde h3 { font-size: 1.4rem; color: #050505; }
+
+    .methode-ia { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: clamp(2.2rem, 4vw, 3.5rem) 0 clamp(2.5rem, 5vw, 4rem) !important; }
+    .methode-ia li { position: relative; padding: 2.2rem 1.5rem 0 0; line-height: 1.6; } .methode-ia li::before { content: ''; position: absolute; left: 0; right: 0; top: 0.55rem; height: 2px; background: rgba(255, 255, 255, 0.3); } .methode-ia li::after { content: ''; position: absolute; left: 0; top: 0; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--color-orange); animation: iaPouls 4s ease-in-out calc(var(--n) * 1s) infinite var(--jeu); } @keyframes iaPouls { 0%, 30%, 100% { box-shadow: 0 0 0 0 rgba(245, 163, 21, 0.7); } 22% { box-shadow: 0 0 0 16px rgba(245, 163, 21, 0); } }
+    .methode-ia h3 { font-size: 1.35rem; }
+    @media (max-width: 1099px) { .faisceau { grid-template-columns: 1fr; gap: 0.7rem; } .faisceau li, .faisceau li:nth-child(even) { transform: none; min-height: 0; padding: 1.3rem 1.3rem 1.3rem 2.6rem; } .faisceau h3 { min-height: 0; } .faisceau p { margin-top: 0.3rem; } .faisceau::before { left: 1.1rem; right: auto; top: -2rem; bottom: -2rem; width: 4px; height: auto; background: linear-gradient(transparent, var(--color-orange), transparent); } .faisceau::after { display: none; } }
+    @media (max-width: 991px) { .usages, .garde { grid-template-columns: 1fr; } .demo { min-height: 28rem; } .methode-ia { grid-template-columns: 1fr 1fr; row-gap: 2rem; } }
+    @media (max-width: 767px) {
+      .ia .intro::after { background: linear-gradient(0deg, transparent 0, transparent 14%, rgba(5, 5, 5, 0.86) 40%); } .ia .intro { padding-bottom: 13rem; }
+      .usages [role="tablist"] { grid-template-columns: 1fr 1fr; } .usages [role="tablist"]::before { display: none; } .usages [role="tab"] { padding: 0.9rem 1rem; background: #fff; } .usages [role="tab"] span { display: none; } .usages [role="tab"] b { margin: 0; font-size: 1.08rem; } .usages [aria-selected="true"] { background: #050505; }
+      .secteurs li { grid-template-columns: 1fr; }
     }
-    
-    .ia-hero::before {
-      content: '';
-      position: absolute;
-      top: -30%;
-      right: -15%;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(245, 163, 21, 0.15), transparent 70%);
-      border-radius: 50%;
-      animation: iaPulse 4s ease-in-out infinite;
-    }
-    
-    .ia-hero::after {
-      content: '';
-      position: absolute;
-      bottom: -25%;
-      left: -10%;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(245, 163, 21, 0.1), transparent 70%);
-      border-radius: 50%;
-      animation: iaPulse 5s ease-in-out infinite reverse;
-    }
-    
-    @keyframes iaPulse {
-      0%, 100% { transform: scale(1); opacity: 0.7; }
-      50% { transform: scale(1.2); opacity: 1; }
-    }
-    
-    /* Particules flottantes */
-    .ia-particles {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-    }
-    
-    .ia-particle {
-      position: absolute;
-      width: 4px;
-      height: 4px;
-      background: var(--color-orange);
-      border-radius: 50%;
-      opacity: 0.5;
-      animation: particleFloat 6s ease-in-out infinite;
-    }
-    
-    .ia-particle:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
-    .ia-particle:nth-child(2) { top: 40%; left: 80%; animation-delay: 1s; }
-    .ia-particle:nth-child(3) { top: 60%; left: 30%; animation-delay: 2s; }
-    .ia-particle:nth-child(4) { top: 30%; left: 60%; animation-delay: 3s; }
-    .ia-particle:nth-child(5) { top: 70%; left: 70%; animation-delay: 4s; }
-    .ia-particle:nth-child(6) { top: 50%; left: 90%; animation-delay: 5s; }
-    
-    @keyframes particleFloat {
-      0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
-      50% { transform: translateY(-30px) scale(1.5); opacity: 0.8; }
-    }
-    
-    /* Cartes IA animées */
-    .ia-card {
-      position: relative;
-      background: var(--color-white);
-      border: 1px solid var(--color-gray-200);
-      border-radius: var(--radius-lg);
-      padding: 2.5rem 2rem;
-      height: 100%;
-      overflow: hidden;
-      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-      cursor: pointer;
-    }
-    
-    .ia-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: linear-gradient(135deg, #050510 0%, #0a0a2a 50%, #1a0a3a 100%);
-      opacity: 0;
-      transition: opacity 0.5s ease;
-      z-index: 1;
-    }
-    
-    .ia-card:hover::before {
-      opacity: 1;
-    }
-    
-    .ia-card::after {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle at 60% 40%, rgba(245, 163, 21, 0.1) 0%, transparent 50%);
-      opacity: 0;
-      transition: opacity 0.5s ease;
-      z-index: 1;
-      pointer-events: none;
-    }
-    
-    .ia-card:hover::after {
-      opacity: 1;
-      animation: iaGlow 3s ease-in-out infinite;
-    }
-    
-    @keyframes iaGlow {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      33% { transform: translate(5%, -5%) scale(1.1); }
-      66% { transform: translate(-5%, 5%) scale(1.05); }
-    }
-    
-    .ia-card-content {
-      position: relative;
-      z-index: 2;
-    }
-    
-    .ia-card:hover {
-      transform: translateY(-12px) scale(1.02);
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
-      border-color: var(--color-orange);
-    }
-    
-    /* Icône animée */
-    .ia-icon {
-      width: 85px;
-      height: 85px;
-      border-radius: 25px;
-      background: linear-gradient(135deg, rgba(245, 163, 21, 0.15), rgba(245, 163, 21, 0.05));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.8rem;
-      margin-bottom: 1.5rem;
-      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .ia-icon::before {
-      content: '';
-      position: absolute;
-      inset: -50%;
-      background: conic-gradient(from 0deg, transparent, rgba(245, 163, 21, 0.4), transparent, rgba(245, 163, 21, 0.4), transparent);
-      animation: iaIconSpin 3s linear infinite;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-    
-    .ia-card:hover .ia-icon::before {
-      opacity: 1;
-    }
-    
-    @keyframes iaIconSpin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-    
-    .ia-icon span {
-      position: relative;
-      z-index: 2;
-      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    
-    .ia-card:hover .ia-icon {
-      background: var(--color-orange);
-      transform: scale(1.1) rotate(-5deg);
-      box-shadow: 0 15px 40px rgba(245, 163, 21, 0.5);
-      border-radius: 50%;
-    }
-    
-    .ia-card:hover .ia-icon span {
-      transform: scale(1.3) rotate(5deg);
-    }
-    
-    /* Titre */
-    .ia-card h3 {
-      font-size: 1.35rem;
-      margin-bottom: 0.75rem;
-      transition: all 0.4s ease;
-    }
-    
-    .ia-card:hover h3 {
-      color: var(--color-orange);
-      transform: translateX(5px);
-    }
-    
-    .ia-card p {
-      color: var(--color-gray-500);
-      font-size: 0.93rem;
-      line-height: 1.7;
-      margin-bottom: 1.25rem;
-      transition: color 0.4s ease;
-    }
-    
-    .ia-card:hover p {
-      color: rgba(255, 255, 255, 0.75);
-    }
-    
-    /* Liste */
-    .ia-card ul {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 1.5rem;
-    }
-    
-    .ia-card ul li {
-      padding: 0.4rem 0;
-      color: var(--color-gray-600);
-      font-size: 0.88rem;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      transition: all 0.3s ease;
-    }
-    
-    .ia-card:hover ul li {
-      color: rgba(255, 255, 255, 0.7);
-      transform: translateX(8px);
-    }
-    
-    .ia-card ul li::before {
-      content: '🤖';
-      font-size: 0.75rem;
-      transition: all 0.3s ease;
-    }
-    
-    .ia-card:hover ul li::before {
-      transform: scale(1.4) rotate(15deg);
-    }
-    
-    /* Badge */
-    .ia-badge {
-      position: absolute;
-      top: 20px;
-      right: -30px;
-      background: var(--color-orange);
-      color: var(--color-black);
-      padding: 0.4rem 2rem;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      z-index: 3;
-      transform: rotate(45deg);
-      opacity: 0;
-      transition: all 0.5s ease;
-    }
-    
-    .ia-card:hover .ia-badge {
-      opacity: 1;
-      right: -20px;
-    }
-    
-    /* Statistiques */
-    .ia-stat {
-      text-align: center;
-      padding: 2rem;
-      background: var(--color-white);
-      border: 1px solid var(--color-gray-200);
-      border-radius: var(--radius-md);
-      transition: all 0.5s ease;
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .ia-stat::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 0;
-      height: 3px;
-      background: var(--color-orange);
-      transition: width 0.4s ease;
-    }
-    
-    .ia-stat:hover::before {
-      width: 100%;
-    }
-    
-    .ia-stat:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
-      border-color: var(--color-orange);
-    }
-    
-    .ia-stat .stat-value {
-      font-family: var(--font-heading);
-      font-size: 2.8rem;
-      font-weight: 800;
-      color: var(--color-orange);
-      line-height: 1;
-      margin-bottom: 0.5rem;
-      transition: transform 0.4s ease;
-    }
-    
-    .ia-stat:hover .stat-value {
-      transform: scale(1.2);
-    }
-    
-    /* Cas d'usage */
-    .use-case-card {
-      position: relative;
-      border-radius: var(--radius-md);
-      padding: 2rem 1.5rem;
-      text-align: center;
-      height: 100%;
-      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-      cursor: pointer;
-      overflow: hidden;
-      background: var(--color-white);
-      border: 1px solid var(--color-gray-200);
-    }
-    
-    .use-case-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(245, 163, 21, 0.05), rgba(245, 163, 21, 0.15));
-      opacity: 0;
-      transition: opacity 0.4s ease;
-    }
-    
-    .use-case-card:hover::before {
-      opacity: 1;
-    }
-    
-    .use-case-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
-      border-color: var(--color-orange);
-    }
-    
-    .use-case-icon {
-      font-size: 3rem;
-      margin-bottom: 1rem;
-      transition: all 0.5s ease;
-    }
-    
-    .use-case-card:hover .use-case-icon {
-      transform: scale(1.3) rotate(10deg);
-    }
-    
-    /* Processus */
-    .ia-process-step {
-      text-align: center;
-      padding: 2rem 1.5rem;
-    }
-    
-    .ia-process-step .step-circle {
-      width: 65px;
-      height: 65px;
-      border-radius: 50%;
-      background: var(--color-black);
-      border: 3px solid var(--color-orange);
-      color: var(--color-orange);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      font-weight: 800;
-      margin: 0 auto 1.25rem;
-      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    
-    .ia-process-step:hover .step-circle {
-      background: var(--color-orange);
-      color: var(--color-black);
-      transform: scale(1.15) rotate(360deg);
-      box-shadow: 0 0 0 12px rgba(245, 163, 21, 0.1);
-    }
-    
-    /* Responsive */
-    @media (max-width: 768px) {
-      .ia-card {
-        padding: 2rem 1.5rem;
-      }
-      
-      .ia-icon {
-        width: 65px;
-        height: 65px;
-        font-size: 2.2rem;
-      }
-      
-      .ia-stat .stat-value {
-        font-size: 2.2rem;
-      }
-    }
+    @media (max-width: 575px) { .methode-ia { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
 
-  <!-- ===== HEADER ===== -->
   <header class="site-header">
-    <div class="container">
-      <nav class="navbar" aria-label="Navigation principale">
-        <a href="../../index.html" class="brand" aria-label="DH TECH AGENCY - Accueil">
-          <img src="../../assets/logos/Logo .png" alt="DH TECH AGENCY" style="height: 40px; width: auto; border-radius: 8px;">
-          <span>DH TECH AGENCY<small>Le digital au service de votre croissance</small></span>
-        </a>
-        
-        <ul class="nav-links">
-          <li><a href="../../index.html">Accueil</a></li>
-          <li><a href="../a-propos.html">À propos</a></li>
-          <li><a href="../services.html" class="active">Services</a></li>
-          <li><a href="../realisations.html">Réalisations</a></li>
-          <li><a href="../etudes-de-cas.html">Études de cas</a></li>
-          <li><a href="../blog.html">Blog</a></li>
-          <li><a href="../contact.html">Contact</a></li>
-        </ul>
-        
-        <div class="nav-cta">
-          <a href="../devis.html" class="btn btn-primary btn-sm desktop-cta">Demander un devis</a>
-          <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
-            <span></span><span></span><span></span>
-          </button>
-        </div>
-      </nav>
-      
-      <div class="nav-menu-mobile" id="mobileMenu">
-        <ul class="nav-links-mobile">
-          <li><a href="../../index.html">Accueil</a></li>
-          <li><a href="../a-propos.html">À propos</a></li>
-          <li><a href="../services.html" class="active">Services</a></li>
-          <li><a href="../realisations.html">Réalisations</a></li>
-          <li><a href="../blog.html">Blog</a></li>
-          <li><a href="../contact.html">Contact</a></li>
-          <li class="mobile-cta">
-            <a href="../devis.html" class="btn btn-primary btn-block">Demander un devis</a>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <div class="container barre">
+      <a href="../../index.html" class="marque">
+        <img src="../../assets/logos/Logo .png" width="1100" height="768" alt="">
+        <span>DH TECH AGENCY<small><svg aria-hidden="true"><text y="0.8em" textLength="100%" lengthAdjust="spacingAndGlyphs">Le digital au service de votre croissance</text></svg><span class="visuellement-cache">Le digital au service de votre croissance</span></small></span>
+      </a>
+      <nav class="menu" id="menu" aria-label="Navigation principale">
+        <ul class="menu-liste">
+          <li><a href="../../index.html" class="menu-titre">Accueil</a></li>
+          <li class="menu-groupe">
+            <button type="button" class="menu-titre" aria-expanded="false" aria-controls="menu-agence">Agence<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <div class="volet-menu" id="menu-agence"><div class="volet-corps">
+              <a href="../../pages/a-propos.html" class="fiche"><b>À propos</b><span>Notre origine, notre vision, nos valeurs</span></a>
+              <a href="../../pages/equipe.html" class="fiche"><b>L'équipe</b><span>Les personnes derrière vos projets</span></a>
+              <a href="../../pages/faq.html" class="fiche"><b>Questions fréquentes</b><span>Les réponses avant de nous écrire</span></a>
+            </div></div>
+          </li>
+          <li class="menu-groupe large ici">
+            <button type="button" class="menu-titre" aria-expanded="false" aria-controls="menu-expertises">Expertises<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <div class="volet-menu" id="menu-expertises"><div class="volet-corps">
+              <div class="menu-poles">
+              <div class="menu-pole">
+                <a href="../../pages/services.html#pole-1" class="menu-pole-titre"><i aria-hidden="true">1</i>Solutions logicielles et transformation numérique</a>
+                <ul><li><a href="../../pages/services/creation-site-web.html">Sites web et logiciels</a></li><li><a href="../../pages/services/applications-web.html">Applications métier</a></li><li><a href="../../pages/services/maintenance.html">Maintenance</a></li></ul>
+              </div>
+              <div class="menu-pole">
+                <a href="../../pages/services.html#pole-2" class="menu-pole-titre"><i aria-hidden="true">2</i>Cybersécurité et confiance numérique</a>
+                <ul><li><a href="../../pages/services.html#pole-2">Audit et protection</a></li></ul>
+              </div>
+              <div class="menu-pole">
+                <a href="../../pages/services.html#pole-3" class="menu-pole-titre"><i aria-hidden="true">3</i>Communication et marketing numérique</a>
+                <ul><li><a href="../../pages/services/marketing-digital.html">Marketing digital</a></li><li><a href="../../pages/services/communication-digitale.html">Communication digitale</a></li><li><a href="../../pages/services/reseaux-sociaux.html">Réseaux sociaux</a></li><li><a href="../../pages/services/branding.html">Image de marque</a></li></ul>
+              </div>
+              <div class="menu-pole">
+                <a href="../../pages/services.html#pole-4" class="menu-pole-titre"><i aria-hidden="true">4</i>Production audiovisuelle et création de contenus</a>
+                <ul><li><a href="../../pages/services/graphisme-video.html">Graphisme et vidéo</a></li></ul>
+              </div>
+              <div class="menu-pole">
+                <a href="../../pages/services.html#pole-5" class="menu-pole-titre"><i aria-hidden="true">5</i>Digitalisation du commerce et des opérations</a>
+                <ul><li><a href="../../pages/solutions.html">Nos solutions</a></li></ul>
+              </div>
+              </div>
+              <div class="menu-suite">
+                <a href="../../pages/services.html" class="fiche"><b>Toutes nos expertises</b><span>Les cinq pôles en détail</span></a>
+                <a href="../../pages/services/automatisation-ia.html" class="fiche" aria-current="page"><b>Intelligence artificielle</b><span>Au service des cinq pôles</span></a>
+                <a href="../../pages/services/documents.html" class="fiche"><b>Rédaction de documents</b><span>Dossiers professionnels et administratifs</span></a>
+              </div>
+            </div></div>
+          </li>
+          <li class="menu-groupe">
+            <button type="button" class="menu-titre" aria-expanded="false" aria-controls="menu-realisations">Réalisations<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <div class="volet-menu" id="menu-realisations"><div class="volet-corps">
+              <a href="../../pages/realisations.html" class="fiche"><b>Nos réalisations</b><span>Sites, identité et spots publiés</span></a>
+              <a href="../../pages/etudes-de-cas.html" class="fiche"><b>Études de cas</b><span>Des projets expliqués pas à pas</span></a>
+            </div></div>
+          </li>
+          <li><a href="../../pages/services/formations.html" class="menu-titre">Formations</a></li>
+          <li><a href="../../pages/blog.html" class="menu-titre">Blog</a></li>
+          <li class="menu-groupe fin">
+            <button type="button" class="menu-titre" aria-expanded="false" aria-controls="menu-contact">Contact<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <div class="volet-menu" id="menu-contact"><div class="volet-corps">
+              <a href="../../pages/contact.html" class="fiche"><b>Nous contacter</b><span>Téléphone, WhatsApp, adresse, message</span></a>
+              <a href="../../pages/rendez-vous.html" class="fiche"><b>Prendre rendez-vous</b><span>Choisir un jour et un moment</span></a>
+            </div></div>
           </li>
         </ul>
-      </div>
+        <div class="menu-bas">
+          <a href="../../pages/devis.html" class="menu-devis">Demander un devis</a>
+          <a href="https://wa.me/22369023957" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a>
+          <a href="tel:+22369023957"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.8a12 12 0 0 0 5.7 5.7L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Appeler</a>
+        </div>
+      </nav>
+      <a href="../../pages/devis.html" class="barre-devis">Demander un devis</a>
+      <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu"><span class="visuellement-cache">Menu</span><i aria-hidden="true"></i></button>
     </div>
+    <div class="menu-voile"></div>
   </header>
 
-  <!-- ===== HERO ===== -->
-  <section class="ia-hero">
-    <!-- Particules flottantes -->
-    <div class="ia-particles">
-      <div class="ia-particle"></div>
-      <div class="ia-particle"></div>
-      <div class="ia-particle"></div>
-      <div class="ia-particle"></div>
-      <div class="ia-particle"></div>
-      <div class="ia-particle"></div>
-    </div>
-    
-    <div class="container">
-      <nav class="breadcrumb" aria-label="Fil d'ariane">
-        <a href="../../index.html">Accueil</a> <span>/</span>
-        <a href="../services.html">Services</a> <span>/</span>
-        <span>IA &amp; Automatisation</span>
-      </nav>
-      <div class="row align-items-center g-5">
-        <div class="col-lg-7">
-          <span class="eyebrow">Service intelligence artificielle</span>
-          <h1 style="color: var(--color-white); font-size: clamp(2.2rem, 4.5vw, 3.2rem); margin-bottom: 1.25rem; line-height: 1.15;">
-            IA &amp; <span style="color: var(--color-orange);">Automatisation</span>
-          </h1>
-          <p style="color: rgba(255, 255, 255, 0.75); font-size: 1.1rem; max-width: 600px; margin-bottom: 2rem;">
-            Nous intégrons des solutions d'intelligence artificielle et d'automatisation pour optimiser 
-            vos opérations, réduire vos coûts et améliorer votre efficacité.
-          </p>
-          <div class="d-flex flex-wrap gap-3">
-            <a href="../devis.html" class="btn btn-primary btn-lg">Demander un devis gratuit</a>
-            <a href="https://wa.me/22369023957?text=Bonjour%20DH%20TECH%20AGENCY%2C%20je%20souhaite%20automatiser%20mon%20entreprise." class="btn btn-outline-light btn-lg" target="_blank" rel="noopener">
-              Discuter sur WhatsApp
-            </a>
-          </div>
-        </div>
-        <div class="col-lg-5 text-center">
-          <div style="font-size: 8rem; animation: iaPulse 3s ease-in-out infinite;">🤖</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <main>
-    <!-- ===== SECTION CARTES PRINCIPALES ===== -->
-    <section class="py-5">
+  <main id="contenu" class="pg ia">
+    <section class="intro nuit" id="introduction">
+      <canvas class="fond" id="lettres" aria-hidden="true"></canvas>
       <div class="container">
-        <div class="text-center mb-5">
-          <span class="eyebrow">Nos solutions IA</span>
-          <h2 class="section-title">Des solutions intelligentes pour votre entreprise</h2>
-          <p class="section-sub">De l'automatisation simple aux systèmes IA complexes, nous transformons vos processus.</p>
-        </div>
-        
-        <div class="row g-4">
-          <!-- Carte 1 : Chatbots -->
-          <div class="col-md-6 col-lg-3">
-            <div class="ia-card">
-              <span class="ia-badge">24/7</span>
-              <div class="ia-card-content">
-                <div class="ia-icon"><span>💬</span></div>
-                <h3>Chatbots Intelligents</h3>
-                <p>Des assistants virtuels qui répondent à vos clients à toute heure, automatiquement.</p>
-                <ul>
-                  <li>Chatbot WhatsApp Business</li>
-                  <li>Assistant site web</li>
-                  <li>Réponses automatiques</li>
-                  <li>Intégration CRM</li>
-                </ul>
-                <a href="../devis.html" class="card-link">Demander un devis →</a>
-              </div>
-            </div>
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="../../index.html">Accueil</a> <span aria-hidden="true">/</span> <a href="../../pages/services.html">Nos expertises</a> <span aria-hidden="true">/</span> <span aria-current="page">Intelligence artificielle</span></nav>
+        <h1><span class="mot"><span style="--n:0">L'IA</span></span> <span class="mot"><span style="--n:1">met</span></span> <span class="mot"><span style="--n:2">de</span></span> <span class="mot"><span style="--n:3">l'ordre,</span></span> <span class="mot"><span style="--n:4"><em>vous&nbsp;gardez</em></span></span> <span class="mot"><span style="--n:5"><em>la&nbsp;main.</em></span></span></h1>
+        <p class="intro-texte">Répondre plus vite, retrouver une information, comprendre ses chiffres, préparer un texte : l'intelligence artificielle est utile quand elle sert un besoin précis. Elle accompagne nos cinq pôles d'expertise.</p>
+        <div class="actions"><a class="b" href="../../pages/devis.html">Parler de mon besoin<svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h19M14 1l6 6-6 6"/></svg></a><button type="button" class="bouton-pause" aria-pressed="false" aria-label="Mettre les animations en pause"><svg class="pause" width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M1 1h4v14H1zM9 1h4v14H9z"/></svg><svg class="lecture" width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M1 1l12 7-12 7z"/></svg></button></div>
+      </div>
+    </section>
+
+    <section class="creme" id="usages">
+      <div class="container">
+        <h2>Quatre façons de vous aider au quotidien</h2>
+        <div class="usages">
+          <div role="tablist" aria-label="Usages de l'intelligence artificielle" aria-orientation="vertical">
+            <button type="button" role="tab" id="u1" aria-controls="d1"><b>Répondre</b><span>Un assistant sur WhatsApp ou sur votre site pour les demandes courantes.</span></button>
+            <button type="button" role="tab" id="u2" aria-controls="d2"><b>Trier et transmettre</b><span>Les tâches répétitives passent d'une étape à l'autre sans ressaisie.</span></button>
+            <button type="button" role="tab" id="u3" aria-controls="d3"><b>Analyser</b><span>Vos données deviennent des tableaux et des tendances lisibles.</span></button>
+            <button type="button" role="tab" id="u4" aria-controls="d4"><b>Rédiger</b><span>Des premiers jets, des résumés et des traductions à relire.</span></button>
           </div>
-          
-          <!-- Carte 2 : Automatisation -->
-          <div class="col-md-6 col-lg-3">
-            <div class="ia-card">
-              <span class="ia-badge">Efficacité</span>
-              <div class="ia-card-content">
-                <div class="ia-icon"><span>⚡</span></div>
-                <h3>Automatisation des Processus</h3>
-                <p>Automatisez vos tâches répétitives et libérez du temps pour vos équipes.</p>
-                <ul>
-                  <li>Workflows automatisés</li>
-                  <li>Intégration d'outils</li>
-                  <li>Gestion documentaire</li>
-                  <li>Notifications automatiques</li>
-                </ul>
-                <a href="../devis.html" class="card-link">Demander un devis →</a>
-              </div>
-            </div>
-          </div>
-          
-          <!-- Carte 3 : Analyse de données -->
-          <div class="col-md-6 col-lg-3">
-            <div class="ia-card">
-              <span class="ia-badge">Insights</span>
-              <div class="ia-card-content">
-                <div class="ia-icon"><span>📊</span></div>
-                <h3>Analyse de Données</h3>
-                <p>Transformez vos données brutes en insights actionnables pour vos décisions.</p>
-                <ul>
-                  <li>Tableaux de bord</li>
-                  <li>Rapports automatisés</li>
-                  <li>Prédictions &amp; tendances</li>
-                  <li>Visualisation data</li>
-                </ul>
-                <a href="../devis.html" class="card-link">Demander un devis →</a>
-              </div>
-            </div>
-          </div>
-          
-          <!-- Carte 4 : IA Générative -->
-          <div class="col-md-6 col-lg-3">
-            <div class="ia-card">
-              <span class="ia-badge">Innovation</span>
-              <div class="ia-card-content">
-                <div class="ia-icon"><span>🧠</span></div>
-                <h3>IA Générative</h3>
-                <p>Générez automatiquement des contenus, des images et des réponses intelligentes.</p>
-                <ul>
-                  <li>Génération de textes</li>
-                  <li>Création d'images</li>
-                  <li>Traduction automatique</li>
-                  <li>Résumé de documents</li>
-                </ul>
-                <a href="../devis.html" class="card-link">Demander un devis →</a>
-              </div>
-            </div>
+          <div>
+            <div class="demo" role="tabpanel" id="d1" aria-labelledby="u1"><p class="demo-note">Exemple de conversation</p><p class="bulle eux" style="--n:0">Bonjour, êtes-vous ouverts samedi ?</p><p class="bulle" style="--n:1">Bonjour ! Oui, de 9 h à 14 h. Souhaitez-vous passer ou être rappelé ?</p><p class="bulle eux" style="--n:2">Être rappelé, si possible.</p><p class="bulle" style="--n:3">C'est noté. Une personne de l'équipe prend la suite.</p></div>
+            <div class="demo" role="tabpanel" id="d2" aria-labelledby="u2"><p class="demo-note">Exemple de circuit</p><div class="flux"><div class="etape-flux" style="--n:0"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 7l8 6 8-6"/></svg></i>Une demande arrive par message</div><div class="etape-flux" style="--n:1"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 8v6l-4 2v-8z"/></svg></i>Elle est classée selon son sujet</div><div class="etape-flux" style="--n:2"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></i>La bonne personne la reçoit</div><div class="etape-flux" style="--n:3"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i>Le client est informé du suivi</div></div></div>
+            <div class="demo" role="tabpanel" id="d3" aria-labelledby="u3"><p class="demo-note">Exemple de lecture, sur des données fictives</p><div class="colonnes" aria-hidden="true"><div class="colonne" style="--h:38;--n:0.00"></div><div class="colonne" style="--h:46;--n:0.35"></div><div class="colonne" style="--h:42;--n:0.70"></div><div class="colonne" style="--h:58;--n:1.05"></div><div class="colonne pic" style="--h:94;--n:1.40"></div><div class="colonne" style="--h:64;--n:1.75"></div><div class="colonne" style="--h:52;--n:2.10"></div></div><p class="constat">« Vos demandes sont plus nombreuses en milieu de semaine : prévoyez du renfort. »</p></div>
+            <div class="demo" role="tabpanel" id="d4" aria-labelledby="u4"><p class="demo-note">Exemple de premier jet</p><div class="feuille"><b>Réunion d'équipe : résumé</b><p class="ligne-texte" style="--n:0"><mark>Décision :</mark> le nouveau catalogue est validé.</p><p class="ligne-texte" style="--n:1"><mark>À faire :</mark> envoyer les photos manquantes.</p><p class="ligne-texte" style="--n:2"><mark>Prochaine étape :</mark> relecture avant publication.</p></div><p class="constat">Vous relisez, vous corrigez, vous validez.</p></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== SECTION CAS D'USAGE ===== -->
-    <section class="py-5 bg-light">
+    <section class="nuit" id="poles">
       <div class="container">
-        <div class="text-center mb-5">
-          <span class="eyebrow">Cas d'usage</span>
-          <h2 class="section-title">Comment l'IA transforme votre secteur</h2>
-          <p class="section-sub">Des solutions concrètes pour chaque type d'entreprise.</p>
-        </div>
-        
-        <div class="row g-4">
-          <div class="col-md-6 col-lg-3">
-            <div class="use-case-card">
-              <div class="use-case-icon">🏪</div>
-              <h3>Commerce</h3>
-              <p class="text-muted">Chatbot de vente, gestion de stock automatisée, recommandations produits.</p>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-3">
-            <div class="use-case-card">
-              <div class="use-case-icon">🏥</div>
-              <h3>Santé</h3>
-              <p class="text-muted">Prise de rendez-vous automatique, rappels patients, triage intelligent.</p>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-3">
-            <div class="use-case-card">
-              <div class="use-case-icon">🏦</div>
-              <h3>Finance</h3>
-              <p class="text-muted">Détection de fraude, analyse de crédit, reporting automatisé.</p>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-3">
-            <div class="use-case-card">
-              <div class="use-case-icon">🎓</div>
-              <h3>Éducation</h3>
-              <p class="text-muted">Correction automatique, tutorat IA, suivi personnalisé des étudiants.</p>
-            </div>
-          </div>
+        <div class="tete"><h2>Elle traverse nos cinq pôles</h2><p class="chapo">L'IA n'est pas un service à part. C'est un savoir-faire que nous ajoutons là où il apporte quelque chose.</p></div>
+        <ul class="faisceau">
+          <li><h3>Solutions logicielles et transformation numérique</h3><p>Une recherche plus intelligente et des saisies en moins dans vos outils.</p></li>
+          <li><h3>Cybersécurité et confiance numérique</h3><p>Une aide pour repérer ce qui sort de l'ordinaire.</p></li>
+          <li><h3>Communication et marketing numérique</h3><p>Des idées, des variantes et une lecture plus fine de vos résultats.</p></li>
+          <li><h3>Production audiovisuelle et création de contenus</h3><p>Des sous-titres, des transcriptions et des pistes visuelles.</p></li>
+          <li><h3>Digitalisation du commerce et des opérations</h3><p>Des stocks et des commandes mieux anticipés.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="ambre" id="secteurs">
+      <div class="container">
+        <h2>Quelques pistes par secteur</h2>
+        <ul class="secteurs">
+          <li data-a="gauche"><h3>Commerce</h3><p>Répondre aux questions sur les produits, suivre les stocks, proposer des articles qui vont ensemble.</p></li>
+          <li data-a="gauche"><h3>Santé</h3><p>Organiser les rendez-vous et envoyer des rappels. Les décisions médicales restent aux soignants.</p></li>
+          <li data-a="gauche"><h3>Finance</h3><p>Préparer les rapports et signaler les opérations inhabituelles à vérifier.</p></li>
+          <li data-a="gauche"><h3>Éducation</h3><p>Créer des exercices, reformuler une leçon, aider au suivi de chaque élève.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="clair" id="confiance">
+      <div class="container garde">
+        <figure class="photo" data-a="volet"><img src="../../assets/accueil/ia-assistant.webp" width="1000" height="900" loading="lazy" alt="Illustration : un assistant conversationnel sur téléphone, à côté d'un petit robot"></figure>
+        <div>
+          <h2>L'IA propose, vous décidez</h2>
+          <ol>
+            <li style="--n:0"><h3>Une personne valide</h3>Ce qui engage votre entreprise est relu avant d'être envoyé.</li>
+            <li style="--n:1"><h3>Vos données restent maîtrisées</h3>Nous définissons ensemble ce que l'outil peut lire, et ce qu'il ne doit jamais voir.</li>
+            <li style="--n:2"><h3>Un relais humain est prévu</h3>Quand l'assistant ne sait pas, il le dit et passe la main.</li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <!-- ===== SECTION STATISTIQUES ===== -->
-    <section class="py-5">
-      <div class="container">
-        <div class="text-center mb-5">
-          <span class="eyebrow">Notre impact</span>
-          <h2 class="section-title">Des résultats mesurables</h2>
-        </div>
-        <div class="row g-4">
-          <div class="col-6 col-md-3">
-            <div class="ia-stat">
-              <div class="stat-value">70%</div>
-              <div class="stat-label">Réduction des coûts</div>
-            </div>
-          </div>
-          <div class="col-6 col-md-3">
-            <div class="ia-stat">
-              <div class="stat-value">24/7</div>
-              <div class="stat-label">Disponibilité continue</div>
-            </div>
-          </div>
-          <div class="col-6 col-md-3">
-            <div class="ia-stat">
-              <div class="stat-value">5x</div>
-              <div class="stat-label">Productivité accrue</div>
-            </div>
-          </div>
-          <div class="col-6 col-md-3">
-            <div class="ia-stat">
-              <div class="stat-value">50+</div>
-              <div class="stat-label">Chatbots déployés</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== SECTION PROCESSUS ===== -->
-    <section class="py-5 bg-light">
-      <div class="container">
-        <div class="text-center mb-5">
-          <span class="eyebrow">Notre méthode</span>
-          <h2 class="section-title">Comment nous intégrons l'IA</h2>
-        </div>
-        <div class="row g-4">
-          <div class="col-md-3">
-            <div class="ia-process-step">
-              <div class="step-circle">1</div>
-              <h3>Audit</h3>
-              <p class="text-muted">Identification des processus à automatiser.</p>
-            </div>
-          </div>
-          <div class="col-md-3">
-            <div class="ia-process-step">
-              <div class="step-circle">2</div>
-              <h3>Conception</h3>
-              <p class="text-muted">Définition de la solution IA adaptée.</p>
-            </div>
-          </div>
-          <div class="col-md-3">
-            <div class="ia-process-step">
-              <div class="step-circle">3</div>
-              <h3>Déploiement</h3>
-              <p class="text-muted">Intégration et formation de vos équipes.</p>
-            </div>
-          </div>
-          <div class="col-md-3">
-            <div class="ia-process-step">
-              <div class="step-circle">4</div>
-              <h3>Optimisation</h3>
-              <p class="text-muted">Suivi des performances et amélioration continue.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== SECTION POURQUOI NOUS CHOISIR ===== -->
-    <section class="py-5">
-      <div class="container">
-        <div class="row align-items-center g-5">
-          <div class="col-lg-6">
-            <span class="eyebrow">Pourquoi nous choisir ?</span>
-            <h2 class="section-title">Votre partenaire en innovation</h2>
-            <ul class="check-list mt-4">
-              <li><strong>Expertise IA</strong> — Équipe spécialisée en intelligence artificielle</li>
-              <li><strong>Solutions sur mesure</strong> — Adaptées à votre contexte</li>
-              <li><strong>Intégration rapide</strong> — Déploiement en quelques semaines</li>
-              <li><strong>Formation incluse</strong> — Vos équipes sont accompagnées</li>
-              <li><strong>Support continu</strong> — Nous restons à vos côtés</li>
-              <li><strong>ROI garanti</strong> — Résultats mesurables dès les premiers mois</li>
-            </ul>
-          </div>
-          <div class="col-lg-6">
-            <div class="p-4 rounded-4 shadow" style="background: var(--color-white); border: 2px solid var(--color-orange);">
-              <h3 class="mb-4 text-center">🤖 Ce que nous automatisons</h3>
-              <ul class="check-list">
-                <li>Service client avec chatbot WhatsApp</li>
-                <li>Génération de factures automatiques</li>
-                <li>Rapports hebdomadaires automatisés</li>
-                <li>Réponses aux emails fréquents</li>
-                <li>Prise de rendez-vous en ligne</li>
-                <li>Gestion de stock intelligente</li>
-                <li>Analyse des avis clients</li>
-                <li>Prédiction des ventes</li>
-              </ul>
-              <div class="text-center mt-4">
-                <a href="../devis.html" class="btn btn-primary btn-lg">Automatiser mon entreprise</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== SECTION CTA ===== -->
-    <section class="py-5">
-      <div class="container">
-        <div class="cta-band">
-          <div class="row align-items-center">
-            <div class="col-lg-8">
-              <h2>Prêt à automatiser votre entreprise ?</h2>
-              <p>Contactez-nous et obtenez un audit IA gratuit sous 48h.</p>
-            </div>
-            <div class="col-lg-4 text-lg-end">
-              <a href="../devis.html" class="btn btn-dark btn-lg">Demander un devis</a>
-            </div>
-          </div>
-        </div>
+    <section class="nuit" id="projet">
+      <div class="halo" style="right:-8rem;top:-12rem"></div>
+      <div class="container" style="position:relative">
+        <h2>Commencer petit, vérifier, puis étendre</h2>
+        <ol class="methode-ia">
+          <li style="--n:0"><h3>Repérer</h3>La tâche où l'IA peut vraiment vous aider.</li>
+          <li style="--n:1"><h3>Concevoir</h3>Une solution limitée, avec des règles claires.</li>
+          <li style="--n:2"><h3>Déployer</h3>L'intégration et la prise en main par vos équipes.</li>
+          <li style="--n:3"><h3>Suivre</h3>Les réponses vérifiées et les réglages ajustés.</li>
+        </ol>
+        <div class="actions"><a class="b" href="../../pages/devis.html">Demander un devis<svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h19M14 1l6 6-6 6"/></svg></a><a class="b voile" href="../../pages/services/formations.html">Former mes équipes</a></div>
       </div>
     </section>
   </main>
 
-  <!-- ===== FOOTER ===== -->
   <footer class="site-footer">
     <div class="container">
-      <div class="row g-4">
-        <div class="col-lg-4">
-          <div class="footer-brand-logo">
-            <img src="../../assets/logos/Logo .png" alt="DH TECH AGENCY" style="height: 40px; width: auto;">
-            <div class="brand-text">
-              DH TECH AGENCY
-              <small>Le digital au service de votre croissance</small>
-            </div>
-          </div>
-          <p class="mb-3" style="font-size:0.92rem">Agence de transformation digitale et centre de formation numérique.</p>
-          <div class="footer-social">
-            <a href="#" aria-label="Facebook">📘</a>
-            <a href="#" aria-label="LinkedIn">💼</a>
-            <a href="https://wa.me/22369023957" aria-label="WhatsApp" target="_blank" rel="noopener">💬</a>
-            <a href="#" aria-label="Instagram">📸</a>
-          </div>
-        </div>
-        <div class="col-6 col-md-3 col-lg-2">
-          <h4>Services</h4>
+      <div class="pied-tete">
+        <a href="../../index.html" class="pied-marque">
+          <img src="../../assets/logos/Logo .png" width="1100" height="768" loading="lazy" alt="">
+          <span>DH TECH AGENCY<small><svg aria-hidden="true"><text y="0.8em" textLength="100%" lengthAdjust="spacingAndGlyphs">Le digital au service de votre croissance</text></svg><span class="visuellement-cache">Le digital au service de votre croissance</span></small></span>
+        </a>
+        <p>Votre partenaire pour concevoir, sécuriser et développer vos activités numériques.</p>
+      </div>
+      <div class="pied-grille">
+        <nav aria-label="Expertises">
+          <p class="pied-titre">Expertises</p>
           <ul>
-            <li><a href="marketing-digital.html">Marketing digital</a></li>
-            <li><a href="communication-digitale.html">Communication digitale</a></li>
-            <li><a href="reseaux-sociaux.html">Réseaux sociaux</a></li>
-            <li><a href="branding.html">Branding</a></li>
-            <li><a href="creation-sites-web.html">Développement web</a></li>
-            <li><a href="automatisation-ia.html" class="active">IA &amp; Automatisation</a></li>
-            <li><a href="../services.html">Tous les services</a></li>
+            <li><a href="../../pages/services.html#pole-1">Solutions logicielles et transformation numérique</a></li>
+            <li><a href="../../pages/services.html#pole-2">Cybersécurité et confiance numérique</a></li>
+            <li><a href="../../pages/services.html#pole-3">Communication et marketing numérique</a></li>
+            <li><a href="../../pages/services.html#pole-4">Production audiovisuelle et création de contenus</a></li>
+            <li><a href="../../pages/services.html#pole-5">Digitalisation du commerce et des opérations</a></li>
+            <li><a href="../../pages/services/automatisation-ia.html" aria-current="page">Intelligence artificielle</a></li>
           </ul>
-        </div>
-        <div class="col-6 col-md-3 col-lg-2">
-          <h4>Entreprise</h4>
+        </nav>
+        <nav aria-label="Services">
+          <p class="pied-titre">Services</p>
           <ul>
-            <li><a href="../a-propos.html">À propos</a></li>
-            <li><a href="../equipe.html">Équipe</a></li>
-            <li><a href="../realisations.html">Réalisations</a></li>
-            <li><a href="../blog.html">Blog</a></li>
-            <li><a href="../faq.html">FAQ</a></li>
+            <li><a href="../../pages/services/creation-site-web.html">Sites web et logiciels</a></li>
+            <li><a href="../../pages/services/applications-web.html">Applications métier</a></li>
+            <li><a href="../../pages/services/marketing-digital.html">Marketing digital</a></li>
+            <li><a href="../../pages/services/communication-digitale.html">Communication digitale</a></li>
+            <li><a href="../../pages/services/reseaux-sociaux.html">Réseaux sociaux</a></li>
+            <li><a href="../../pages/services/branding.html">Image de marque</a></li>
+            <li><a href="../../pages/services/graphisme-video.html">Graphisme et vidéo</a></li>
+            <li><a href="../../pages/services/maintenance.html">Maintenance</a></li>
+            <li><a href="../../pages/services/documents.html">Rédaction de documents</a></li>
           </ul>
-        </div>
-        <div class="col-12 col-md-3 col-lg-4">
-          <h4>Contact</h4>
+        </nav>
+        <nav aria-label="Agence">
+          <p class="pied-titre">Agence</p>
           <ul>
-            <li>Bamako, Mali</li>
-            <li><a href="tel:+22369023957">+223 69-02-39-57</a></li>
-            <li><a href="https://wa.me/22369023957" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="../../pages/a-propos.html">À propos</a></li>
+            <li><a href="../../pages/equipe.html">L'équipe</a></li>
+            <li><a href="../../pages/solutions.html">Nos solutions</a></li>
+            <li><a href="../../pages/realisations.html">Réalisations</a></li>
+            <li><a href="../../pages/etudes-de-cas.html">Études de cas</a></li>
+            <li><a href="../../pages/services/formations.html">Formations</a></li>
+            <li><a href="../../pages/blog.html">Blog</a></li>
+            <li><a href="../../pages/faq.html">Questions fréquentes</a></li>
+          </ul>
+        </nav>
+        <div class="pied-contact">
+          <p class="pied-titre">Nous joindre</p>
+          <ul>
+            <li><a class="pied-tel" href="tel:+22369023957">+223 69-02-39-57</a></li>
+            <li><a href="tel:+22370191624">+223 70-19-16-24</a></li>
             <li><a href="mailto:contact@dhtechagency.com">contact@dhtechagency.com</a></li>
-            <li><a href="../devis.html">Demander un devis</a></li>
+            <li>Bamako, Mali</li>
           </ul>
+          <div class="pied-actions">
+            <a href="https://wa.me/22369023957" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a>
+            <a href="../../pages/rendez-vous.html">Rendez-vous</a>
+            <a href="../../pages/devis.html">Demander un devis</a>
+            <a href="../../pages/contact.html">Nous contacter</a>
+          </div>
         </div>
       </div>
-      <div class="footer-bottom">
-        <span>© <span data-year>2025</span> DH TECH AGENCY. Tous droits réservés.</span>
-        <span>Le digital au service de votre croissance</span>
+      <div class="pied-reseaux">
+        <p class="pied-titre" id="pied-reseaux">Suivez-nous</p>
+        <ul aria-labelledby="pied-reseaux">
+          <li><a href="https://www.facebook.com/profile.php?id=100095090791357" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.500V6.700c0-.8.5-1 1-1h2V2.200L14.300 2C11 2 9.500 4 9.500 6.400v2.100H6.500V12h3v10H14V12h3l.6-3.500z"/></svg><b>Facebook</b></a></li>
+          <li><a href="https://www.linkedin.com/company/dh-tech-agency/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.200 9h4v12.500h-4zM5.200 2.700a2.300 2.300 0 1 1 0 4.600 2.300 2.300 0 0 1 0-4.600zM9.700 9h3.800v1.700h.1c.5-1 1.800-2 3.800-2 4 0 4.800 2.600 4.800 6v6.800h-4v-6c0-1.500 0-3.300-2-3.300s-2.400 1.600-2.400 3.200v6.100h-4z"/></svg><b>LinkedIn</b></a></li>
+          <li><span class="sans-lien"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.700 2h-3.500v13.300a2.900 2.900 0 1 1-2.900-2.900c.3 0 .6 0 .8.1V8.900a6.500 6.500 0 1 0 5.600 6.400V8.700a7.900 7.900 0 0 0 4.500 1.400V6.600a4.600 4.600 0 0 1-4.500-4.600z"/></svg><b>TikTok</b></span></li>
+          <li><span class="sans-lien"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.500 7.200a2.800 2.800 0 0 0-2-2C18.800 4.700 12 4.700 12 4.700s-6.800 0-8.500.5a2.800 2.800 0 0 0-2 2C1 8.900 1 12 1 12s0 3.100.5 4.800a2.800 2.800 0 0 0 2 2c1.700.5 8.500.5 8.500.5s6.800 0 8.500-.5a2.800 2.800 0 0 0 2-2c.5-1.700.5-4.800.5-4.800s0-3.100-.5-4.800zM9.800 15.300V8.700l5.700 3.300z"/></svg><b>YouTube</b></span></li>
+        </ul>
+      </div>
+      <div class="pied-bas">
+        <span>© <span data-annee>2027</span> DH TECH AGENCY. Tous droits réservés.</span>
+        <span class="pied-legal"><a href="../../pages/mentions-legales.html">Mentions légales</a><a href="../../pages/politique-confidentialite.html">Confidentialité</a><a href="../../pages/cgu.html">Conditions d'utilisation</a></span>
       </div>
     </div>
   </footer>
 
-  <!-- WhatsApp float -->
-  <a href="https://wa.me/22369023957?text=Bonjour%20DH%20TECH%20AGENCY%2C%20je%20souhaite%20automatiser%20mon%20entreprise." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>
-  </a>
+  <!-- Bouton WhatsApp flottant -->
+  <aside aria-label="WhatsApp"><a href="https://wa.me/22369023957?text=Bonjour%20DH%20TECH%20AGENCY%2C%20je%20souhaite%20discuter%20de%20mon%20projet." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>
+  </a></aside>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../../js/main.js"></script>
+  <script src="../../js/commun.js"></script>
   <script src="../../js/analytics.js"></script>
+  <script src="../../js/pages.js"></script>
+  <script>
+    /* Un champ de lettres au hasard ; une vague passe et des mots s'y forment */
+    DH.scene('#lettres', (ctx, l, h) => {
+      const c = l < 768 ? 27 : 34;
+      const cols = Math.ceil(l / c) + 1;
+      const rangs = Math.ceil(h / c) + 1;
+      const MOTS = ['COMPRENDRE', 'RÉPONDRE', 'ANALYSER', 'RÉSUMER', 'PRÉVOIR', 'TRADUIRE', 'CLASSER', 'PROPOSER'];
+      const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      const debutX = l < 768 ? 0 : Math.floor(cols * 0.56);
+      const debutY = l < 768 ? Math.floor(rangs * 0.72) : 3;
+      const cases = [];
+      for (let y = 0; y < rangs; y++) for (let x = l < 768 ? 0 : Math.floor(cols * 0.3); x < cols; x++) cases.push({ x, y, k: Math.floor(Math.random() * 36), v: 0.4 + Math.random() * 1.6, p: Math.random() * 6 });
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const CYCLE = 7;
+      return (t) => {
+        ctx.clearRect(0, 0, l, h);
+        const tour = Math.floor(t / CYCLE);
+        const u = (t % CYCLE) / CYCLE;
+        // Mots du tour : lignes réparties, décalages différents à chaque passage
+        const cibles = new Map();
+        const pas = l < 768 ? 2 : 3;
+        for (let i = 0, y = debutY + 1; y < rangs - 1; y += pas, i++) {
+          const m = MOTS[(tour * 3 + i) % MOTS.length];
+          const libre = cols - debutX - m.length - 1;
+          const x0 = debutX + Math.max(0, Math.floor(((Math.sin(tour * 7.3 + i * 4.1) + 1) / 2) * libre));
+          for (let j = 0; j < m.length; j++) cibles.set(y * 1000 + x0 + j, m[j]);
+        }
+        const front = (u * 2.2 - 0.3) * (cols + rangs * 0.5);
+        const ferme = u > 0.8 ? (u - 0.8) / 0.2 : 0;
+        ctx.font = '600 ' + c * 0.56 + 'px Sora, sans-serif';
+        const mots = [];
+        cases.forEach((a) => {
+          const x = a.x * c;
+          const y = a.y * c + c / 2;
+          const d = front - (a.x + a.y * 0.5);
+          const cible = cibles.get(a.y * 1000 + a.x);
+          const souris = DH.vise.px > 0 ? Math.max(0, 1 - Math.hypot(DH.vise.px - x, DH.vise.py - y) / 150) : 0;
+          if (cible && d > 0) { mots.push([cible, x, y, Math.min(1, d / 4) * (1 - ferme)]); if (ferme < 0.6) return; }
+          const g = Math.max(0, 1 - Math.abs(d) / 5);
+          ctx.globalAlpha = Math.min(1, 0.13 + Math.sin(t * a.v + a.p) * 0.06 + g * 0.5 + souris * 0.6);
+          ctx.fillStyle = g > 0.3 || souris > 0.2 ? '#ffc04d' : '#cdbf9f';
+          ctx.fillText(ABC[(a.k + Math.floor(t * a.v * (g > 0 || souris > 0 ? 9 : 0.7))) % 36], x, y);
+        });
+        ctx.font = '800 ' + c * 0.86 + 'px Sora, sans-serif';
+        mots.forEach(([m, x, y, o]) => { ctx.globalAlpha = o; ctx.fillStyle = '#f5a315'; ctx.fillText(m, x, y); });
+        ctx.globalAlpha = 1;
+      };
+    });
+  </script>
 </body>
 </html>

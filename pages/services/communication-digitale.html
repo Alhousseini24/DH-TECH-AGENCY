@@ -2,840 +2,350 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="theme-color" content="#f5a315" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Communication Digitale | Stratégies & Contenus | DH TECH AGENCY</title>
-  <meta name="description" content="Stratégies de communication digitale percutantes : relations presse en ligne, e-réputation, contenus engageants, campagnes d'influence. Renforcez votre image de marque." />
-  <meta name="keywords" content="communication digitale Mali, e-réputation, relations presse, stratégie communication, influence marketing, DH TECH AGENCY" />
-  <meta name="author" content="DH TECH AGENCY" />
+  <title>Communication digitale | DH TECH AGENCY</title>
+  <meta name="description" content="Stratégie, contenus, relations presse en ligne et réputation : DH TECH AGENCY aide votre organisation à dire l&#x27;essentiel, au bon endroit, avec régularité." />
   <meta name="robots" content="index, follow" />
+  <meta name="author" content="DH TECH AGENCY" />
   <link rel="canonical" href="https://www.dhtechagency.com/pages/services/communication-digitale.html" />
-
-  <!-- Open Graph -->
+  <meta name="theme-color" content="#050505" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:site_name" content="DH TECH AGENCY" />
-  <meta property="og:title" content="Communication Digitale | DH TECH AGENCY" />
-  <meta property="og:description" content="Stratégies de communication digitale percutantes : relations presse, e-réputation, contenus engageants." />
+  <meta property="og:title" content="Communication digitale | DH TECH AGENCY" />
+  <meta property="og:description" content="Stratégie, contenus, relations presse en ligne et réputation : DH TECH AGENCY aide votre organisation à dire l&#x27;essentiel, au bon endroit, avec régularité." />
   <meta property="og:url" content="https://www.dhtechagency.com/pages/services/communication-digitale.html" />
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="../../assets/logos/Logo .png" />
-  <link rel="apple-touch-icon" href="../../assets/icons/Logo .png" />
-
-  <!-- Fonts -->
+  <link rel="icon" type="image/png" href="../../assets/logos/Logo .png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Bootstrap 5 -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-
-  <!-- Styles -->
   <link rel="stylesheet" href="../../css/main.css" />
   <link rel="stylesheet" href="../../css/responsive.css" />
-  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/commun.css" />
+  <link rel="stylesheet" href="../../css/pages.css" />
 
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true });
+  <!-- Données structurées -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://www.dhtechagency.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Nos expertises",
+          "item": "https://www.dhtechagency.com/pages/services.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Communication digitale",
+          "item": "https://www.dhtechagency.com/pages/services/communication-digitale.html"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Communication digitale",
+      "description": "Stratégie, contenus, relations presse en ligne et réputation : DH TECH AGENCY aide votre organisation à dire l'essentiel, au bon endroit, avec régularité.",
+      "areaServed": "Mali",
+      "provider": {
+        "@type": "Organization",
+        "name": "DH TECH AGENCY",
+        "url": "https://www.dhtechagency.com/"
+      }
+    }
+  ]
+}
   </script>
 
   <style>
-    /* ============================================================
-       STYLES SPÉCIFIQUES PAGE COMMUNICATION DIGITALE
-       ============================================================ */
-    
-    /* Hero */
-    .com-hero {
-      background: linear-gradient(135deg, #0a0a0a 0%, #0a1a1a 30%, #1a2a2a 60%, #0a0a0a 100%);
-      padding: calc(var(--header-height) + 3rem) 0 4rem;
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .com-hero::before {
-      content: '';
-      position: absolute;
-      top: -30%;
-      left: -15%;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(245, 163, 21, 0.12), transparent 70%);
-      border-radius: 50%;
-      animation: comPulse 5s ease-in-out infinite;
-    }
-    
-    .com-hero::after {
-      content: '';
-      position: absolute;
-      bottom: -25%;
-      right: -10%;
-      width: 450px;
-      height: 450px;
-      background: radial-gradient(circle, rgba(245, 163, 21, 0.08), transparent 70%);
-      border-radius: 50%;
-      animation: comPulse 4s ease-in-out infinite reverse;
-    }
-    
-    @keyframes comPulse {
-      0%, 100% { transform: scale(1); opacity: 0.6; }
-      50% { transform: scale(1.2); opacity: 1; }
-    }
-    
-    /* Cartes communication animées */
-    .com-card {
-      position: relative;
-      background: var(--color-white);
-      border: 1px solid var(--color-gray-200);
-      border-radius: var(--radius-lg);
-      padding: 2.5rem 2rem;
-      height: 100%;
-      overflow: hidden;
-      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-      cursor: pointer;
-    }
-    
-    .com-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: linear-gradient(135deg, #0a0a0a 0%, #0a1a1a 50%, #1a2a2a 100%);
-      opacity: 0;
-      transition: opacity 0.5s ease;
-      z-index: 1;
-    }
-    
-    .com-card:hover::before {
-      opacity: 1;
-    }
-    
-    .com-card::after {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle at 30% 70%, rgba(245, 163, 21, 0.1) 0%, transparent 50%);
-      opacity: 0;
-      transition: opacity 0.5s ease;
-      z-index: 1;
-      pointer-events: none;
-    }
-    
-    .com-card:hover::after {
-      opacity: 1;
-      animation: comGlow 4s ease-in-out infinite;
-    }
-    
-    @keyframes comGlow {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      25% { transform: translate(3%, -3%) scale(1.05); }
-      50% { transform: translate(-3%, 3%) scale(1.1); }
-      75% { transform: translate(3%, 3%) scale(1.05); }
-    }
-    
-    .com-card-content {
-      position: relative;
-      z-index: 2;
-    }
-    
-    .com-card:hover {
-      transform: translateY(-12px);
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
-      border-color: var(--color-orange);
-    }
-    
-    /* Icône animée */
-    .com-icon {
-      width: 80px;
-      height: 80px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, rgba(245, 163, 21, 0.15), rgba(245, 163, 21, 0.05));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.5rem;
-      margin-bottom: 1.5rem;
-      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .com-icon::before {
-      content: '';
-      position: absolute;
-      inset: -50%;
-      background: conic-gradient(from 0deg, transparent, rgba(245, 163, 21, 0.35), transparent, rgba(245, 163, 21, 0.35), transparent);
-      animation: comIconSpin 3s linear infinite;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-    
-    .com-card:hover .com-icon::before {
-      opacity: 1;
-    }
-    
-    @keyframes comIconSpin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-    
-    .com-icon span {
-      position: relative;
-      z-index: 2;
-      transition: all 0.5s ease;
-    }
-    
-    .com-card:hover .com-icon {
-      background: var(--color-orange);
-      transform: scale(1.1) rotate(-8deg);
-      box-shadow: 0 15px 40px rgba(245, 163, 21, 0.5);
-      border-radius: 50%;
-    }
-    
-    .com-card:hover .com-icon span {
-      transform: scale(1.3) rotate(8deg);
-    }
-    
-    /* Titre */
-    .com-card h3 {
-      font-size: 1.3rem;
-      margin-bottom: 0.75rem;
-      transition: all 0.4s ease;
-    }
-    
-    .com-card:hover h3 {
-      color: var(--color-orange);
-      letter-spacing: 0.05em;
-    }
-    
-    .com-card p {
-      color: var(--color-gray-500);
-      font-size: 0.93rem;
-      line-height: 1.7;
-      margin-bottom: 1.25rem;
-      transition: color 0.4s ease;
-    }
-    
-    .com-card:hover p {
-      color: rgba(255, 255, 255, 0.75);
-    }
-    
-    /* Liste */
-    .com-card ul {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 1.5rem;
-    }
-    
-    .com-card ul li {
-      padding: 0.4rem 0;
-      color: var(--color-gray-600);
-      font-size: 0.88rem;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      transition: all 0.3s ease;
-    }
-    
-    .com-card:hover ul li {
-      color: rgba(255, 255, 255, 0.7);
-      transform: translateX(8px);
-    }
-    
-    .com-card ul li::before {
-      content: '💬';
-      font-size: 0.75rem;
-      transition: all 0.3s ease;
-    }
-    
-    .com-card:hover ul li::before {
-      transform: scale(1.4) rotate(10deg);
-    }
-    
-    /* Badge */
-    .com-badge {
-      position: absolute;
-      top: 15px;
-      right: 15px;
-      background: var(--color-orange);
-      color: var(--color-black);
-      padding: 0.35rem 0.9rem;
-      border-radius: var(--radius-full);
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      z-index: 3;
-      opacity: 0;
-      transform: scale(0) rotate(-180deg);
-      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    
-    .com-card:hover .com-badge {
-      opacity: 1;
-      transform: scale(1) rotate(0deg);
-    }
-    
-    /* Statistiques */
-    .com-stat {
-      text-align: center;
-      padding: 2rem;
-      background: var(--color-white);
-      border: 1px solid var(--color-gray-200);
-      border-radius: var(--radius-md);
-      transition: all 0.5s ease;
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .com-stat::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 0;
-      height: 3px;
-      background: var(--color-orange);
-      transition: width 0.4s ease;
-    }
-    
-    .com-stat:hover::before {
-      width: 100%;
-    }
-    
-    .com-stat:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
-      border-color: var(--color-orange);
-    }
-    
-    .com-stat .stat-value {
-      font-family: var(--font-heading);
-      font-size: 2.8rem;
-      font-weight: 800;
-      color: var(--color-orange);
-      line-height: 1;
-      margin-bottom: 0.5rem;
-      transition: transform 0.4s ease;
-    }
-    
-    .com-stat:hover .stat-value {
-      transform: scale(1.2);
-    }
-    
-    /* Types de contenus */
-    .content-type-card {
-      position: relative;
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      aspect-ratio: 16 / 10;
-      cursor: pointer;
-      transition: all 0.5s ease;
-    }
-    
-    .content-type-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.6s ease;
-    }
-    
-    .content-type-card:hover img {
-      transform: scale(1.1);
-    }
-    
-    .content-type-overlay {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: 2rem 1.5rem;
-      background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
-      color: var(--color-white);
-    }
-    
-    .content-type-overlay h3 {
-      font-size: 1.1rem;
-      margin-bottom: 0.3rem;
-      color: var(--color-white);
-    }
-    
-    .content-type-overlay span {
-      font-size: 0.8rem;
-      color: var(--color-orange);
-      font-weight: 600;
-    }
-    
-    /* Processus */
-    .com-process-step {
-      text-align: center;
-      padding: 2rem 1.5rem;
-    }
-    
-    .com-process-step .step-icon {
-      width: 65px;
-      height: 65px;
-      border-radius: 50%;
-      background: var(--color-black);
-      border: 3px solid var(--color-orange);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.8rem;
-      margin: 0 auto 1.25rem;
-      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    
-    .com-process-step:hover .step-icon {
-      background: var(--color-orange);
-      transform: scale(1.15) rotate(360deg);
-      box-shadow: 0 0 0 12px rgba(245, 163, 21, 0.1);
-    }
-    
-    /* Responsive */
-    @media (max-width: 768px) {
-      .com-card {
-        padding: 2rem 1.5rem;
-      }
-      
-      .com-icon {
-        width: 65px;
-        height: 65px;
-        font-size: 2rem;
-      }
-      
-      .com-stat .stat-value {
-        font-size: 2.2rem;
-      }
-    }
+    /* ===== COMMUNICATION DIGITALE : des bandes de mots qui se croisent, une page de journal ===== */
+    .cm { --h1: clamp(2.5rem, 5.9vw, 5.9rem); }
+    .cm .intro { display: block; min-height: min(100svh, 60rem); padding-bottom: clamp(19rem, 27vw, 26rem); background: #fff; } .cm .intro h1 { max-width: 10em; color: #050505; } .cm .intro h1 em { color: #a96300; }
+    .tete-intro { display: grid; grid-template-columns: 7fr 4fr; gap: 1.5rem 4rem; align-items: end; } .tete-intro .intro-texte { margin-top: 0; }
+    .bandes { position: absolute; left: -6vw; right: -6vw; bottom: 0; height: clamp(18rem, 25vw, 24rem); }
+    .bande { position: absolute; left: 0; right: 0; top: 50%; display: flex; width: max-content; padding: 0.12em 0; margin-top: -0.7em; background: var(--f); color: var(--c); font: 800 clamp(2.4rem, 5vw, 4.9rem)/1.2 Sora, sans-serif; letter-spacing: -0.045em; white-space: nowrap; }
+    .porte { position: absolute; inset: 0; transform: translateY(var(--dy)) rotate(var(--a)); }
+    .bande span { flex: none; padding-right: 0.45em; animation: cmBande var(--t) linear infinite var(--jeu); } .bande.inverse span { animation-direction: reverse; } @keyframes cmBande { to { transform: translateX(-100%); } }
+    .bande b { display: inline-block; width: 0.42em; height: 0.42em; margin: 0 0.28em 0.08em 0.4em; border-radius: 50%; background: var(--p); }
+
+    /* La une : quatre rubriques en colonnes */
+    .journal { background: #f4eee3; } .manchette { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 2rem; padding-bottom: 1.6rem; border-bottom: 6px double #050505; } .manchette h2 { max-width: none; font-size: clamp(2.6rem, 8.6vw, 8.2rem); }
+    .colonnes { display: grid; grid-template-columns: 5fr 4fr 3fr; } .colonnes > * { padding: 2rem; } .colonnes > :first-child { padding-left: 0; } .colonnes > :last-child { padding-right: 0; } .colonnes > * + * { border-left: 1px solid rgba(5, 5, 5, 0.4); }
+    .rubrique h3 { font-size: clamp(1.6rem, 2.5vw, 2.35rem); color: #050505; line-height: 1.08; } .rubrique p { margin-top: 0.7rem; font-size: 1.06rem; line-height: 1.7; } .rubrique ul { margin-top: 0.8rem !important; } .rubrique ul li { padding: 0.5rem 0; border-top: 1px solid rgba(5, 5, 5, 0.22); } .rubrique + .rubrique { margin-top: 2rem; padding-top: 1.8rem; border-top: 3px solid #050505; }
+    .colonnes .photo { --rayon: 4px; aspect-ratio: 16 / 10; margin-bottom: 1.4rem; } .colonnes .photo img { filter: saturate(0.9); object-position: 78% 50%; animation: cmZoom 16s ease-in-out infinite alternate var(--jeu); } @keyframes cmZoom { to { transform: scale(1.12); } }
+
+    /* Un message, plusieurs formats : le même texte change de forme */
+    .formes { display: grid; grid-template-columns: 5fr 7fr; gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: center; }
+    .formes [role="tablist"] { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; } .formes [role="tab"] { min-height: 3.2rem; padding: 0.6rem 1.3rem; border: 0; border-radius: 14px; background: rgba(255, 255, 255, 0.12); color: #fff; font: 700 1.05rem/1.2 Sora, sans-serif; transition: background-color 0.3s ease, color 0.3s ease; } .formes [aria-selected="true"] { background: var(--color-orange); color: #050505; }
+    .cadre-forme { display: grid; place-items: center; min-height: 32rem; }
+    .forme { width: min(100%, var(--l)); min-height: var(--h); display: flex; flex-direction: column; justify-content: flex-end; padding: 1.8rem; border-radius: 26px; background: var(--f); color: var(--c); } .forme strong { font: 800 clamp(1.5rem, 2.7vw, 2.4rem)/1.1 Sora, sans-serif; letter-spacing: -0.04em; } .forme p { margin-top: 0.7rem; line-height: 1.6; } .forme svg { margin-bottom: auto; width: 4.5rem; height: 4.5rem; }
+    .forme-onde { display: flex; align-items: center; gap: 0.35rem; height: 6rem; margin-bottom: 1.4rem; } .forme-onde i { flex: 1; height: 100%; border-radius: 6px; background: currentColor; animation: cmOnde 1.3s ease-in-out calc(var(--n) * -0.17s) infinite alternate var(--jeu); } @keyframes cmOnde { from { transform: scaleY(0.12); } to { transform: scaleY(var(--e)); } }
+    .barres-info { display: grid; gap: 0.6rem; margin-bottom: 1.4rem; } .barres-info i { height: 1.7rem; width: calc(var(--v) * 1%); border-radius: 8px; background: currentColor; transform-origin: 0 50%; animation: cmBarre 5s var(--courbe) infinite alternate var(--jeu); } @keyframes cmBarre { from { transform: scaleX(0.35); } }
+
+    /* Méthode : quatre temps sur un cadran */
+    .cadran { display: grid; grid-template-columns: 1fr minmax(15rem, 24rem) 1fr; grid-template-rows: auto auto; gap: 2.5rem 3rem; align-items: center; margin-top: clamp(2rem, 4vw, 3.5rem) !important; } .cadran > svg { grid-area: 1 / 2 / 3 / 3; width: 100%; height: auto; } .cadran li:nth-of-type(1) { grid-area: 1 / 3; } .cadran li:nth-of-type(2) { grid-area: 2 / 3; } .cadran li:nth-of-type(3) { grid-area: 2 / 1; text-align: right; } .cadran li:nth-of-type(4) { grid-area: 1 / 1; text-align: right; }
+    .cadran h3 { font-size: clamp(1.5rem, 2.3vw, 2.1rem); color: #050505; } .cadran p { margin-top: 0.35rem; line-height: 1.6; color: #2b1b02; } .aiguille { transform-origin: 150px 150px; animation: cmAiguille 16s cubic-bezier(0.7, 0, 0.2, 1) infinite var(--jeu); } @keyframes cmAiguille { 0%, 17% { transform: rotate(45deg); } 25%, 42% { transform: rotate(135deg); } 50%, 67% { transform: rotate(225deg); } 75%, 92% { transform: rotate(315deg); } 100% { transform: rotate(405deg); } }
+    .crise { display: grid; grid-template-columns: 7fr 5fr; gap: 1.5rem 4rem; align-items: center; }
+    @media (max-width: 991px) { .tete-intro, .formes, .crise { grid-template-columns: 1fr; } .colonnes { grid-template-columns: 1fr 1fr; } .colonnes > :first-child { grid-column: 1 / -1; padding: 2rem 0; } .colonnes > :nth-child(2) { padding-left: 0; border: 0; } .colonnes > :nth-child(n+2) { border-top: 3px solid #050505; } }
+    @media (max-width: 767px) { .colonnes { grid-template-columns: 1fr; } .colonnes > :nth-child(n) { padding: 1.8rem 0; border-left: 0; } .cadran { grid-template-columns: 1fr; gap: 1.5rem; } .cadran > svg { grid-area: auto; max-width: 17rem; margin: 0 auto; } .cadran li:nth-of-type(n) { grid-area: auto; text-align: left; } .cadre-forme { min-height: 27rem; } }
   </style>
 </head>
 <body>
 
-  <!-- ===== HEADER ===== -->
   <header class="site-header">
-    <div class="container">
-      <nav class="navbar" aria-label="Navigation principale">
-        <a href="../../index.html" class="brand" aria-label="DH TECH AGENCY - Accueil">
-          <img src="../../assets/logos/Logo .png" alt="DH TECH AGENCY" style="height: 40px; width: auto; border-radius: 8px;">
-          <span>DH TECH AGENCY<small>Le digital au service de votre croissance</small></span>
-        </a>
-        
-        <ul class="nav-links">
-          <li><a href="../../index.html">Accueil</a></li>
-          <li><a href="../a-propos.html">À propos</a></li>
-          <li><a href="../services.html" class="active">Services</a></li>
-          <li><a href="../realisations.html">Réalisations</a></li>
-          <li><a href="../etudes-de-cas.html">Études de cas</a></li>
-          <li><a href="../blog.html">Blog</a></li>
-          <li><a href="../contact.html">Contact</a></li>
-        </ul>
-        
-        <div class="nav-cta">
-          <a href="../devis.html" class="btn btn-primary btn-sm desktop-cta">Demander un devis</a>
-          <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
-            <span></span><span></span><span></span>
-          </button>
-        </div>
-      </nav>
-      
-      <div class="nav-menu-mobile" id="mobileMenu">
-        <ul class="nav-links-mobile">
-          <li><a href="../../index.html">Accueil</a></li>
-          <li><a href="../a-propos.html">À propos</a></li>
-          <li><a href="../services.html" class="active">Services</a></li>
-          <li><a href="../realisations.html">Réalisations</a></li>
-          <li><a href="../blog.html">Blog</a></li>
-          <li><a href="../contact.html">Contact</a></li>
-          <li class="mobile-cta">
-            <a href="../devis.html" class="btn btn-primary btn-block">Demander un devis</a>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <div class="container barre">
+      <a href="../../index.html" class="marque">
+        <img src="../../assets/logos/Logo .png" width="1100" height="768" alt="">
+        <span>DH TECH AGENCY<small><svg aria-hidden="true"><text y="0.8em" textLength="100%" lengthAdjust="spacingAndGlyphs">Le digital au service de votre croissance</text></svg><span class="visuellement-cache">Le digital au service de votre croissance</span></small></span>
+      </a>
+      <nav class="menu" id="menu" aria-label="Navigation principale">
+        <ul class="menu-liste">
+          <li><a href="../../index.html" class="menu-titre">Accueil</a></li>
+          <li class="menu-groupe">
+            <button type="button" class="menu-titre" aria-expanded="false" aria-controls="menu-agence">Agence<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <div class="volet-menu" id="menu-agence"><div class="volet-corps">
+              <a href="../../pages/a-propos.html" class="fiche"><b>À propos</b><span>Notre origine, notre vision, nos valeurs</span></a>
+              <a href="../../pages/equipe.html" class="fiche"><b>L'équipe</b><span>Les personnes derrière vos projets</span></a>
+              <a href="../../pages/faq.html" class="fiche"><b>Questions fréquentes</b><span>Les réponses avant de nous écrire</span></a>
+            </div></div>
+          </li>
+          <li class="menu-groupe large ici">
+            <button type="button" class="menu-titre" aria-expanded="false" aria-controls="menu-expertises">Expertises<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <div class="volet-menu" id="menu-expertises"><div class="volet-corps">
+              <div class="menu-poles">
+              <div class="menu-pole">
+                <a href="../../pages/services.html#pole-1" class="menu-pole-titre"><i aria-hidden="true">1</i>Solutions logicielles et transformation numérique</a>
+                <ul><li><a href="../../pages/services/creation-site-web.html">Sites web et logiciels</a></li><li><a href="../../pages/services/applications-web.html">Applications métier</a></li><li><a href="../../pages/services/maintenance.html">Maintenance</a></li></ul>
+              </div>
+              <div class="menu-pole">
+                <a href="../../pages/services.html#pole-2" class="menu-pole-titre"><i aria-hidden="true">2</i>Cybersécurité et confiance numérique</a>
+                <ul><li><a href="../../pages/services.html#pole-2">Audit et protection</a></li></ul>
+              </div>
+              <div class="menu-pole">
+                <a href="../../pages/services.html#pole-3" class="menu-pole-titre"><i aria-hidden="true">3</i>Communication et marketing numérique</a>
+                <ul><li><a href="../../pages/services/marketing-digital.html">Marketing digital</a></li><li><a href="../../pages/services/communication-digitale.html" aria-current="page">Communication digitale</a></li><li><a href="../../pages/services/reseaux-sociaux.html">Réseaux sociaux</a></li><li><a href="../../pages/services/branding.html">Image de marque</a></li></ul>
+              </div>
+              <div class="menu-pole">
+                <a href="../../pages/services.html#pole-4" class="menu-pole-titre"><i aria-hidden="true">4</i>Production audiovisuelle et création de contenus</a>
+                <ul><li><a href="../../pages/services/graphisme-video.html">Graphisme et vidéo</a></li></ul>
+              </div>
+              <div class="menu-pole">
+                <a href="../../pages/services.html#pole-5" class="menu-pole-titre"><i aria-hidden="true">5</i>Digitalisation du commerce et des opérations</a>
+                <ul><li><a href="../../pages/solutions.html">Nos solutions</a></li></ul>
+              </div>
+              </div>
+              <div class="menu-suite">
+                <a href="../../pages/services.html" class="fiche"><b>Toutes nos expertises</b><span>Les cinq pôles en détail</span></a>
+                <a href="../../pages/services/automatisation-ia.html" class="fiche"><b>Intelligence artificielle</b><span>Au service des cinq pôles</span></a>
+                <a href="../../pages/services/documents.html" class="fiche"><b>Rédaction de documents</b><span>Dossiers professionnels et administratifs</span></a>
+              </div>
+            </div></div>
+          </li>
+          <li class="menu-groupe">
+            <button type="button" class="menu-titre" aria-expanded="false" aria-controls="menu-realisations">Réalisations<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <div class="volet-menu" id="menu-realisations"><div class="volet-corps">
+              <a href="../../pages/realisations.html" class="fiche"><b>Nos réalisations</b><span>Sites, identité et spots publiés</span></a>
+              <a href="../../pages/etudes-de-cas.html" class="fiche"><b>Études de cas</b><span>Des projets expliqués pas à pas</span></a>
+            </div></div>
+          </li>
+          <li><a href="../../pages/services/formations.html" class="menu-titre">Formations</a></li>
+          <li><a href="../../pages/blog.html" class="menu-titre">Blog</a></li>
+          <li class="menu-groupe fin">
+            <button type="button" class="menu-titre" aria-expanded="false" aria-controls="menu-contact">Contact<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <div class="volet-menu" id="menu-contact"><div class="volet-corps">
+              <a href="../../pages/contact.html" class="fiche"><b>Nous contacter</b><span>Téléphone, WhatsApp, adresse, message</span></a>
+              <a href="../../pages/rendez-vous.html" class="fiche"><b>Prendre rendez-vous</b><span>Choisir un jour et un moment</span></a>
+            </div></div>
           </li>
         </ul>
-      </div>
+        <div class="menu-bas">
+          <a href="../../pages/devis.html" class="menu-devis">Demander un devis</a>
+          <a href="https://wa.me/22369023957" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a>
+          <a href="tel:+22369023957"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.8a12 12 0 0 0 5.7 5.7L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Appeler</a>
+        </div>
+      </nav>
+      <a href="../../pages/devis.html" class="barre-devis">Demander un devis</a>
+      <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu"><span class="visuellement-cache">Menu</span><i aria-hidden="true"></i></button>
     </div>
+    <div class="menu-voile"></div>
   </header>
 
-  <!-- ===== HERO ===== -->
-  <section class="com-hero">
-    <div class="container">
-      <nav class="breadcrumb" aria-label="Fil d'ariane">
-        <a href="../../index.html">Accueil</a> <span>/</span>
-        <a href="../services.html">Services</a> <span>/</span>
-        <span>Communication Digitale</span>
-      </nav>
-      <div class="row align-items-center g-5">
-        <div class="col-lg-7">
-          <span class="eyebrow">Service communication</span>
-          <h1 style="color: var(--color-white); font-size: clamp(2.2rem, 4.5vw, 3.2rem); margin-bottom: 1.25rem; line-height: 1.15;">
-            Communication Digitale &amp; <span style="color: var(--color-orange);">Image de Marque</span>
-          </h1>
-          <p style="color: rgba(255, 255, 255, 0.75); font-size: 1.1rem; max-width: 600px; margin-bottom: 2rem;">
-            Des stratégies de communication percutantes pour renforcer votre image de marque, 
-            gérer votre e-réputation et toucher efficacement votre audience cible.
-          </p>
-          <div class="d-flex flex-wrap gap-3">
-            <a href="../devis.html" class="btn btn-primary btn-lg">Demander un devis gratuit</a>
-            <a href="https://wa.me/22369023957?text=Bonjour%20DH%20TECH%20AGENCY%2C%20je%20souhaite%20une%20stratégie%20de%20communication." class="btn btn-outline-light btn-lg" target="_blank" rel="noopener">
-              Discuter sur WhatsApp
-            </a>
-          </div>
-        </div>
-        <div class="col-lg-5 text-center">
-          <div style="font-size: 8rem; animation: comPulse 3s ease-in-out infinite;">💬</div>
+  <main id="contenu" class="pg cm">
+    <section class="intro" id="introduction">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="../../index.html">Accueil</a> <span aria-hidden="true">/</span> <a href="../../pages/services.html">Nos expertises</a> <span aria-hidden="true">/</span> <span aria-current="page">Communication digitale</span></nav>
+        <div class="tete-intro">
+          <h1><span class="mot"><span style="--n:0">Dire</span></span> <span class="mot"><span style="--n:1">l'essentiel,</span></span> <span class="mot"><span style="--n:2"><em>au&nbsp;bon&nbsp;endroit.</em></span></span></h1>
+          <div><p class="intro-texte">Un message clair, des contenus réguliers, une réputation suivie : nous construisons avec vous une communication qui vous ressemble et que l'on retient.</p>
+          <div class="actions"><a class="b noir" href="../../pages/devis.html">Demander un devis<svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h19M14 1l6 6-6 6"/></svg></a><span class="clair" style="display:contents"><button type="button" class="bouton-pause" aria-pressed="false" aria-label="Mettre les animations en pause"><svg class="pause" width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M1 1h4v14H1zM9 1h4v14H9z"/></svg><svg class="lecture" width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M1 1l12 7-12 7z"/></svg></button></span></div></div>
         </div>
       </div>
-    </div>
-  </section>
+      <div class="bandes" aria-hidden="true" data-libre>
+        <div class="porte" style="--a:-6deg;--dy:-31%"><div class="bande inverse" style="--f:#ffdf9f;--c:#17130c;--p:#c47d06;--t:34s"><span>Informer<b></b>Convaincre<b></b>Rassurer<b></b>Rassembler<b></b></span><span>Informer<b></b>Convaincre<b></b>Rassurer<b></b>Rassembler<b></b></span><span>Informer<b></b>Convaincre<b></b>Rassurer<b></b>Rassembler<b></b></span></div></div>
+        <div class="porte" style="--a:4deg;--dy:33%"><div class="bande " style="--f:#050505;--c:#ffffff;--p:#f5a315;--t:40s"><span>Expliquer<b></b>Raconter<b></b>Répondre<b></b>Écouter<b></b></span><span>Expliquer<b></b>Raconter<b></b>Répondre<b></b>Écouter<b></b></span><span>Expliquer<b></b>Raconter<b></b>Répondre<b></b>Écouter<b></b></span></div></div>
+        <div class="porte" style="--a:-1.5deg;--dy:1%"><div class="bande inverse" style="--f:#f5a315;--c:#050505;--p:#050505;--t:30s"><span>Un message clair<b></b>Le bon canal<b></b>Le bon moment<b></b></span><span>Un message clair<b></b>Le bon canal<b></b>Le bon moment<b></b></span><span>Un message clair<b></b>Le bon canal<b></b>Le bon moment<b></b></span></div></div>
+      </div>
+    </section>
 
-  <main>
-    <!-- ===== SECTION CARTES PRINCIPALES ===== -->
-    <section class="py-5">
+    <section class="journal" id="prestations">
       <div class="container">
-        <div class="text-center mb-5">
-          <span class="eyebrow">Nos expertises</span>
-          <h2 class="section-title">Des solutions de communication complètes</h2>
-          <p class="section-sub">De la stratégie à l'exécution, nous construisons une image de marque forte et cohérente.</p>
-        </div>
-        
-        <div class="row g-4">
-          <!-- Carte 1 : Stratégie -->
-          <div class="col-md-6 col-lg-3">
-            <div class="com-card">
-              <span class="com-badge">Stratégie</span>
-              <div class="com-card-content">
-                <div class="com-icon"><span>🎯</span></div>
-                <h3>Stratégie de Communication</h3>
-                <p>Élaboration d'une stratégie de communication digitale cohérente et orientée résultats.</p>
-                <ul>
-                  <li>Positionnement de marque</li>
-                  <li>Plan de communication</li>
-                  <li>Analyse concurrentielle</li>
-                  <li>Définition des messages clés</li>
-                </ul>
-                <a href="../devis.html" class="card-link">Demander un devis →</a>
-              </div>
-            </div>
+        <div class="manchette"><h2>À la une</h2><p class="chapo">Quatre rubriques pour faire entendre votre organisation.</p></div>
+        <div class="colonnes">
+          <div data-a="monte">
+            <figure class="photo"><img src="../../assets/images/pages/communication-digitale/reunion-strategie.webp" width="1100" height="688" loading="lazy" alt="Une équipe réunie autour d'une table étudie une stratégie de communication projetée au mur"></figure>
+            <div class="rubrique"><h3>Stratégie de communication</h3><p>Avant de publier, savoir quoi dire, à qui et pourquoi. Nous définissons votre positionnement, vos messages clés et un plan que vos équipes peuvent suivre.</p></div>
           </div>
-          
-          <!-- Carte 2 : Relations Presse -->
-          <div class="col-md-6 col-lg-3">
-            <div class="com-card">
-              <span class="com-badge">Presse</span>
-              <div class="com-card-content">
-                <div class="com-icon"><span>📰</span></div>
-                <h3>Relations Presse En Ligne</h3>
-                <p>Développez votre visibilité médiatique et votre crédibilité auprès de votre audience.</p>
-                <ul>
-                  <li>Communiqués de presse</li>
-                  <li>Dossiers de presse</li>
-                  <li>Médias relations</li>
-                  <li>Veille médiatique</li>
-                </ul>
-                <a href="../devis.html" class="card-link">Demander un devis →</a>
-              </div>
-            </div>
+          <div data-a="monte">
+            <div class="rubrique"><h3>Création de contenus</h3><p>Des articles, des vidéos et des infographies pensés pour votre public.</p><ul><li>Articles et pages de blog</li><li>Vidéos et animations</li><li>Infographies</li><li>Récit de marque</li></ul></div>
           </div>
-          
-          <!-- Carte 3 : E-réputation -->
-          <div class="col-md-6 col-lg-3">
-            <div class="com-card">
-              <span class="com-badge">Réputation</span>
-              <div class="com-card-content">
-                <div class="com-icon"><span>🛡️</span></div>
-                <h3>E-Réputation</h3>
-                <p>Surveillez, gérez et améliorez votre réputation en ligne de manière proactive.</p>
-                <ul>
-                  <li>Veille des mentions</li>
-                  <li>Gestion des avis</li>
-                  <li>Communication de crise</li>
-                  <li>Amélioration de l'image</li>
-                </ul>
-                <a href="../devis.html" class="card-link">Demander un devis →</a>
-              </div>
-            </div>
-          </div>
-          
-          <!-- Carte 4 : Contenus -->
-          <div class="col-md-6 col-lg-3">
-            <div class="com-card">
-              <span class="com-badge">Contenus</span>
-              <div class="com-card-content">
-                <div class="com-icon"><span>✍️</span></div>
-                <h3>Création de Contenus</h3>
-                <p>Des contenus engageants qui captent l'attention et renforcent votre message.</p>
-                <ul>
-                  <li>Articles &amp; blogs</li>
-                  <li>Vidéos &amp; animations</li>
-                  <li>Infographies</li>
-                  <li>Storytelling de marque</li>
-                </ul>
-                <a href="../devis.html" class="card-link">Demander un devis →</a>
-              </div>
-            </div>
+          <div data-a="monte">
+            <div class="rubrique"><h3>Presse en ligne</h3><p>Communiqués, dossiers de presse et échanges avec les médias.</p></div>
+            <div class="rubrique"><h3>Réputation en ligne</h3><p>Suivre ce qui se dit de vous, répondre aux avis, corriger une information.</p></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== SECTION TYPES DE CONTENUS ===== -->
-    <section class="py-5 bg-light">
-      <div class="container">
-        <div class="text-center mb-5">
-          <span class="eyebrow">Nos contenus</span>
-          <h2 class="section-title">Des formats adaptés à chaque plateforme</h2>
-          <p class="section-sub">Nous créons des contenus optimisés pour chaque canal de communication.</p>
+    <section class="nuit" id="formats">
+      <div class="container formes">
+        <div>
+          <h2>Un même message change de forme</h2>
+          <p class="chapo" style="margin-top:1.3rem">Un texte long ne se copie pas dans une vidéo. Voyez comment une seule idée s'adapte à chaque format.</p>
+          <div role="tablist" aria-label="Formats de contenu"><button type="button" role="tab" id="f1" aria-controls="v1">Article</button><button type="button" role="tab" id="f2" aria-controls="v2">Vidéo courte</button><button type="button" role="tab" id="f3" aria-controls="v3">Infographie</button><button type="button" role="tab" id="f4" aria-controls="v4">Podcast</button></div>
         </div>
-        
-        <div class="row g-4">
-          <div class="col-md-6 col-lg-3">
-            <div class="content-type-card">
-              <img src="../../assets/images/contenu-video.jpg" alt="Contenu vidéo" loading="lazy" />
-              <div class="content-type-overlay">
-                <h3>Vidéos</h3>
-                <span>YouTube, TikTok, Reels</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-3">
-            <div class="content-type-card">
-              <img src="../../assets/images/contenu-article.jpg" alt="Articles de blog" loading="lazy" />
-              <div class="content-type-overlay">
-                <h3>Articles</h3>
-                <span>Blog, LinkedIn, Medium</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-3">
-            <div class="content-type-card">
-              <img src="../../assets/images/contenu-infographie.jpg" alt="Infographies" loading="lazy" />
-              <div class="content-type-overlay">
-                <h3>Infographies</h3>
-                <span>Pinterest, Instagram</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-3">
-            <div class="content-type-card">
-              <img src="../../assets/images/contenu-podcast.jpg" alt="Podcasts" loading="lazy" />
-              <div class="content-type-overlay">
-                <h3>Podcasts</h3>
-                <span>Spotify, Apple Podcasts</span>
-              </div>
-            </div>
-          </div>
+        <div class="cadre-forme">
+          <div class="forme" role="tabpanel" id="v1" aria-labelledby="f1" style="--l:36rem;--h:27rem;--f:#fff;--c:#17130c"><svg viewBox="0 0 48 48" fill="none" stroke="#a96300" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M8 6h24l8 8v28H8zM15 20h18M15 28h18M15 36h10"/></svg><strong>Pourquoi nous avons changé notre façon de livrer</strong><p>On prend le temps d'expliquer : le problème de départ, la décision, ce que cela change pour les clients. Pour un blog ou LinkedIn.</p></div>
+          <div class="forme" role="tabpanel" id="v2" aria-labelledby="f2" style="--l:18rem;--h:32rem;--f:linear-gradient(170deg,#ffc04d,#f5a315);--c:#050505"><svg class="flotte" viewBox="0 0 48 48" fill="#050505" aria-hidden="true"><path d="M24 2a22 22 0 1 0 0 44 22 22 0 0 0 0-44zm-5 13l15 9-15 9z"/></svg><strong>« Votre colis, suivi du dépôt à la porte. »</strong><p>Une phrase, un visage, un geste. Pour TikTok, Reels ou YouTube.</p></div>
+          <div class="forme" role="tabpanel" id="v3" aria-labelledby="f3" style="--l:27rem;--h:30rem;--f:#ffdf9f;--c:#17130c"><div class="barres-info" aria-hidden="true"><i style="--v:92"></i><i style="--v:64"></i><i style="--v:78"></i><i style="--v:40"></i></div><strong>La livraison en quatre étapes</strong><p>L'œil comprend avant de lire. Pour Instagram ou Pinterest.</p></div>
+          <div class="forme" role="tabpanel" id="v4" aria-labelledby="f4" style="--l:27rem;--h:27rem;--f:#2a2010;--c:#ffc04d"><div class="forme-onde" aria-hidden="true"><i style="--n:0;--e:0.4"></i><i style="--n:1;--e:0.7"></i><i style="--n:2;--e:1"></i><i style="--n:3;--e:0.55"></i><i style="--n:4;--e:0.85"></i><i style="--n:5;--e:0.35"></i><i style="--n:6;--e:0.95"></i><i style="--n:7;--e:0.6"></i><i style="--n:8;--e:0.8"></i><i style="--n:9;--e:0.45"></i><i style="--n:10;--e:1"></i><i style="--n:11;--e:0.5"></i></div><strong>« On vous raconte les coulisses. »</strong><p style="color:#fff">Une conversation à écouter en chemin.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- ===== SECTION STATISTIQUES ===== -->
-    <section class="py-5">
+    <section class="ambre" id="methode">
       <div class="container">
-        <div class="text-center mb-5">
-          <span class="eyebrow">Notre impact</span>
-          <h2 class="section-title">Des résultats mesurables</h2>
-        </div>
-        <div class="row g-4">
-          <div class="col-6 col-md-3">
-            <div class="com-stat">
-              <div class="stat-value">200+</div>
-              <div class="stat-label">Contenus créés</div>
-            </div>
-          </div>
-          <div class="col-6 col-md-3">
-            <div class="com-stat">
-              <div class="stat-value">50+</div>
-              <div class="stat-label">Campagnes lancées</div>
-            </div>
-          </div>
-          <div class="col-6 col-md-3">
-            <div class="com-stat">
-              <div class="stat-value">1M+</div>
-              <div class="stat-label">Personnes touchées</div>
-            </div>
-          </div>
-          <div class="col-6 col-md-3">
-            <div class="com-stat">
-              <div class="stat-value">98%</div>
-              <div class="stat-label">Clients satisfaits</div>
-            </div>
-          </div>
-        </div>
+        <h2>Une communication se règle dans la durée</h2>
+        <ol class="cadran">
+          <svg viewBox="0 0 300 300" fill="none" stroke="#050505" aria-hidden="true"><circle cx="150" cy="150" r="140" stroke-width="6"/><circle class="tourne" style="--t:80s" cx="150" cy="150" r="118" stroke-width="10" stroke-dasharray="2 13.45"/><path d="M150 10v280M10 150h280" stroke-width="1.5"/><g class="aiguille"><path d="M150 150V52" stroke-width="12" stroke-linecap="round"/><circle cx="150" cy="58" r="17" fill="#fff" stroke-width="6"/></g><circle cx="150" cy="150" r="20" fill="#050505"/></svg>
+          <li><h3>Analyser</h3><p>Votre image actuelle, votre public, ce que disent les autres.</p></li>
+          <li><h3>Décider</h3><p>Les messages, les canaux et le calendrier.</p></li>
+          <li><h3>Créer</h3><p>Des contenus adaptés à chaque canal.</p></li>
+          <li><h3>Mesurer</h3><p>Ce qui fonctionne, ce qu'il faut corriger, puis on recommence.</p></li>
+        </ol>
       </div>
     </section>
 
-    <!-- ===== SECTION PROCESSUS ===== -->
-    <section class="py-5 bg-light">
-      <div class="container">
-        <div class="text-center mb-5">
-          <span class="eyebrow">Notre méthode</span>
-          <h2 class="section-title">Comment nous construisons votre image</h2>
-        </div>
-        <div class="row g-4">
-          <div class="col-md-3">
-            <div class="com-process-step">
-              <div class="step-icon">🔍</div>
-              <h3>Analyse</h3>
-              <p class="text-muted">Audit de votre image actuelle et de votre positionnement.</p>
-            </div>
-          </div>
-          <div class="col-md-3">
-            <div class="com-process-step">
-              <div class="step-icon">💡</div>
-              <h3>Stratégie</h3>
-              <p class="text-muted">Définition des messages, des canaux et du calendrier.</p>
-            </div>
-          </div>
-          <div class="col-md-3">
-            <div class="com-process-step">
-              <div class="step-icon">🎨</div>
-              <h3>Création</h3>
-              <p class="text-muted">Production de contenus adaptés à chaque plateforme.</p>
-            </div>
-          </div>
-          <div class="col-md-3">
-            <div class="com-process-step">
-              <div class="step-icon">📊</div>
-              <h3>Mesure</h3>
-              <p class="text-muted">Suivi des performances et ajustement de la stratégie.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== SECTION POURQUOI NOUS CHOISIR ===== -->
-    <section class="py-5">
-      <div class="container">
-        <div class="row align-items-center g-5">
-          <div class="col-lg-6">
-            <span class="eyebrow">Pourquoi nous choisir ?</span>
-            <h2 class="section-title">Votre partenaire en communication digitale</h2>
-            <ul class="check-list mt-4">
-              <li><strong>Approche créative</strong> — Des campagnes qui se démarquent</li>
-              <li><strong>Cohérence de marque</strong> — Un message unifié sur tous les canaux</li>
-              <li><strong>Réactivité</strong> — Gestion rapide des opportunités et crises</li>
-              <li><strong>Expertise locale</strong> — Connaissance du marché malien</li>
-              <li><strong>Multicanal</strong> — Présence sur toutes les plateformes pertinentes</li>
-              <li><strong>Reporting clair</strong> — Suivi transparent des performances</li>
-            </ul>
-          </div>
-          <div class="col-lg-6">
-            <div class="p-4 rounded-4 shadow" style="background: var(--color-white); border: 2px solid var(--color-orange);">
-              <h3 class="mb-4 text-center">💡 Ce que nous pouvons faire</h3>
-              <ul class="check-list">
-                <li>Construire votre image de marque</li>
-                <li>Gérer votre e-réputation</li>
-                <li>Créer du contenu viral</li>
-                <li>Développer vos relations presse</li>
-                <li>Lancer une campagne d'influence</li>
-                <li>Gérer une communication de crise</li>
-                <li>Produire des vidéos professionnelles</li>
-                <li>Animer vos communautés</li>
-              </ul>
-              <div class="text-center mt-4">
-                <a href="../devis.html" class="btn btn-primary btn-lg">Améliorer mon image</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== SECTION CTA ===== -->
-    <section class="py-5">
-      <div class="container">
-        <div class="cta-band">
-          <div class="row align-items-center">
-            <div class="col-lg-8">
-              <h2>Prêt à renforcer votre image de marque ?</h2>
-              <p>Contactez-nous et obtenez un plan de communication gratuit sous 48h.</p>
-            </div>
-            <div class="col-lg-4 text-lg-end">
-              <a href="../devis.html" class="btn btn-dark btn-lg">Demander un devis</a>
-            </div>
-          </div>
-        </div>
+    <section class="brun" id="projet">
+      <div class="container crise">
+        <h2>Vous avez quelque chose à dire. Trouvons les mots.</h2>
+        <div><p class="chapo">Une annonce, un lancement, une situation délicate à expliquer : parlez-nous du contexte. Pour animer vos comptes au quotidien, voyez aussi <a href="../../pages/services/reseaux-sociaux.html" class="lien">les réseaux sociaux</a>.</p>
+        <div class="actions"><a class="b" href="../../pages/devis.html">Demander un devis<svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h19M14 1l6 6-6 6"/></svg></a><a class="b voile" href="../../pages/rendez-vous.html">Prendre rendez-vous</a></div></div>
       </div>
     </section>
   </main>
 
-  <!-- ===== FOOTER ===== -->
   <footer class="site-footer">
     <div class="container">
-      <div class="row g-4">
-        <div class="col-lg-4">
-          <div class="footer-brand-logo">
-            <img src="../../assets/logos/Logo .png" alt="DH TECH AGENCY" style="height: 40px; width: auto;">
-            <div class="brand-text">
-              DH TECH AGENCY
-              <small>Le digital au service de votre croissance</small>
-            </div>
-          </div>
-          <p class="mb-3" style="font-size:0.92rem">Agence de transformation digitale et centre de formation numérique.</p>
-          <div class="footer-social">
-            <a href="#" aria-label="Facebook">📘</a>
-            <a href="#" aria-label="LinkedIn">💼</a>
-            <a href="https://wa.me/22369023957" aria-label="WhatsApp" target="_blank" rel="noopener">💬</a>
-            <a href="#" aria-label="Instagram">📸</a>
-          </div>
-        </div>
-        <div class="col-6 col-md-3 col-lg-2">
-          <h4>Services</h4>
+      <div class="pied-tete">
+        <a href="../../index.html" class="pied-marque">
+          <img src="../../assets/logos/Logo .png" width="1100" height="768" loading="lazy" alt="">
+          <span>DH TECH AGENCY<small><svg aria-hidden="true"><text y="0.8em" textLength="100%" lengthAdjust="spacingAndGlyphs">Le digital au service de votre croissance</text></svg><span class="visuellement-cache">Le digital au service de votre croissance</span></small></span>
+        </a>
+        <p>Votre partenaire pour concevoir, sécuriser et développer vos activités numériques.</p>
+      </div>
+      <div class="pied-grille">
+        <nav aria-label="Expertises">
+          <p class="pied-titre">Expertises</p>
           <ul>
-            <li><a href="marketing-digital.html">Marketing digital</a></li>
-            <li><a href="communication-digitale.html" class="active">Communication digitale</a></li>
-            <li><a href="reseaux-sociaux.html">Réseaux sociaux</a></li>
-            <li><a href="branding.html">Branding</a></li>
-            <li><a href="creation-sites-web.html">Développement web</a></li>
-            <li><a href="../services.html">Tous les services</a></li>
+            <li><a href="../../pages/services.html#pole-1">Solutions logicielles et transformation numérique</a></li>
+            <li><a href="../../pages/services.html#pole-2">Cybersécurité et confiance numérique</a></li>
+            <li><a href="../../pages/services.html#pole-3">Communication et marketing numérique</a></li>
+            <li><a href="../../pages/services.html#pole-4">Production audiovisuelle et création de contenus</a></li>
+            <li><a href="../../pages/services.html#pole-5">Digitalisation du commerce et des opérations</a></li>
+            <li><a href="../../pages/services/automatisation-ia.html">Intelligence artificielle</a></li>
           </ul>
-        </div>
-        <div class="col-6 col-md-3 col-lg-2">
-          <h4>Entreprise</h4>
+        </nav>
+        <nav aria-label="Services">
+          <p class="pied-titre">Services</p>
           <ul>
-            <li><a href="../a-propos.html">À propos</a></li>
-            <li><a href="../equipe.html">Équipe</a></li>
-            <li><a href="../realisations.html">Réalisations</a></li>
-            <li><a href="../blog.html">Blog</a></li>
-            <li><a href="../faq.html">FAQ</a></li>
+            <li><a href="../../pages/services/creation-site-web.html">Sites web et logiciels</a></li>
+            <li><a href="../../pages/services/applications-web.html">Applications métier</a></li>
+            <li><a href="../../pages/services/marketing-digital.html">Marketing digital</a></li>
+            <li><a href="../../pages/services/communication-digitale.html" aria-current="page">Communication digitale</a></li>
+            <li><a href="../../pages/services/reseaux-sociaux.html">Réseaux sociaux</a></li>
+            <li><a href="../../pages/services/branding.html">Image de marque</a></li>
+            <li><a href="../../pages/services/graphisme-video.html">Graphisme et vidéo</a></li>
+            <li><a href="../../pages/services/maintenance.html">Maintenance</a></li>
+            <li><a href="../../pages/services/documents.html">Rédaction de documents</a></li>
           </ul>
-        </div>
-        <div class="col-12 col-md-3 col-lg-4">
-          <h4>Contact</h4>
+        </nav>
+        <nav aria-label="Agence">
+          <p class="pied-titre">Agence</p>
           <ul>
-            <li>Bamako, Mali</li>
-            <li><a href="tel:+22369023957">+223 69-02-39-57</a></li>
-            <li><a href="https://wa.me/22369023957" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="../../pages/a-propos.html">À propos</a></li>
+            <li><a href="../../pages/equipe.html">L'équipe</a></li>
+            <li><a href="../../pages/solutions.html">Nos solutions</a></li>
+            <li><a href="../../pages/realisations.html">Réalisations</a></li>
+            <li><a href="../../pages/etudes-de-cas.html">Études de cas</a></li>
+            <li><a href="../../pages/services/formations.html">Formations</a></li>
+            <li><a href="../../pages/blog.html">Blog</a></li>
+            <li><a href="../../pages/faq.html">Questions fréquentes</a></li>
+          </ul>
+        </nav>
+        <div class="pied-contact">
+          <p class="pied-titre">Nous joindre</p>
+          <ul>
+            <li><a class="pied-tel" href="tel:+22369023957">+223 69-02-39-57</a></li>
+            <li><a href="tel:+22370191624">+223 70-19-16-24</a></li>
             <li><a href="mailto:contact@dhtechagency.com">contact@dhtechagency.com</a></li>
-            <li><a href="../devis.html">Demander un devis</a></li>
+            <li>Bamako, Mali</li>
           </ul>
+          <div class="pied-actions">
+            <a href="https://wa.me/22369023957" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a>
+            <a href="../../pages/rendez-vous.html">Rendez-vous</a>
+            <a href="../../pages/devis.html">Demander un devis</a>
+            <a href="../../pages/contact.html">Nous contacter</a>
+          </div>
         </div>
       </div>
-      <div class="footer-bottom">
-        <span>© <span data-year>2025</span> DH TECH AGENCY. Tous droits réservés.</span>
-        <span>Le digital au service de votre croissance</span>
+      <div class="pied-reseaux">
+        <p class="pied-titre" id="pied-reseaux">Suivez-nous</p>
+        <ul aria-labelledby="pied-reseaux">
+          <li><a href="https://www.facebook.com/profile.php?id=100095090791357" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.500V6.700c0-.8.5-1 1-1h2V2.200L14.300 2C11 2 9.500 4 9.500 6.400v2.100H6.500V12h3v10H14V12h3l.6-3.500z"/></svg><b>Facebook</b></a></li>
+          <li><a href="https://www.linkedin.com/company/dh-tech-agency/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.200 9h4v12.500h-4zM5.200 2.700a2.300 2.300 0 1 1 0 4.600 2.300 2.300 0 0 1 0-4.600zM9.700 9h3.800v1.700h.1c.5-1 1.800-2 3.800-2 4 0 4.800 2.600 4.800 6v6.800h-4v-6c0-1.500 0-3.300-2-3.300s-2.400 1.600-2.400 3.200v6.100h-4z"/></svg><b>LinkedIn</b></a></li>
+          <li><span class="sans-lien"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.700 2h-3.500v13.300a2.900 2.900 0 1 1-2.900-2.900c.3 0 .6 0 .8.1V8.900a6.500 6.500 0 1 0 5.600 6.400V8.700a7.900 7.900 0 0 0 4.500 1.400V6.600a4.600 4.600 0 0 1-4.500-4.600z"/></svg><b>TikTok</b></span></li>
+          <li><span class="sans-lien"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.500 7.200a2.800 2.800 0 0 0-2-2C18.800 4.700 12 4.700 12 4.700s-6.800 0-8.500.5a2.800 2.800 0 0 0-2 2C1 8.900 1 12 1 12s0 3.100.5 4.800a2.800 2.800 0 0 0 2 2c1.700.5 8.500.5 8.500.5s6.800 0 8.500-.5a2.800 2.800 0 0 0 2-2c.5-1.700.5-4.800.5-4.800s0-3.100-.5-4.800zM9.800 15.300V8.700l5.700 3.300z"/></svg><b>YouTube</b></span></li>
+        </ul>
+      </div>
+      <div class="pied-bas">
+        <span>© <span data-annee>2027</span> DH TECH AGENCY. Tous droits réservés.</span>
+        <span class="pied-legal"><a href="../../pages/mentions-legales.html">Mentions légales</a><a href="../../pages/politique-confidentialite.html">Confidentialité</a><a href="../../pages/cgu.html">Conditions d'utilisation</a></span>
       </div>
     </div>
   </footer>
 
-  <!-- WhatsApp float -->
-  <a href="https://wa.me/22369023957?text=Bonjour%20DH%20TECH%20AGENCY%2C%20je%20souhaite%20une%20stratégie%20de%20communication." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>
-  </a>
+  <!-- Bouton WhatsApp flottant -->
+  <aside aria-label="WhatsApp"><a href="https://wa.me/22369023957?text=Bonjour%20DH%20TECH%20AGENCY%2C%20je%20souhaite%20discuter%20de%20mon%20projet." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>
+  </a></aside>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../../js/main.js"></script>
+  <script src="../../js/commun.js"></script>
   <script src="../../js/analytics.js"></script>
+  <script src="../../js/pages.js"></script>
 </body>
 </html>

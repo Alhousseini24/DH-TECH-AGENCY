@@ -2,249 +2,473 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="theme-color" content="#f5a315" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Prendre rendez-vous | DH TECH AGENCY</title>
-  <meta name="description" content="Réservez un rendez-vous avec un expert DH TECH AGENCY pour discuter de votre projet digital et de vos besoins." />
-  <meta name="author" content="DH TECH AGENCY" />
+  <meta name="description" content="Choisissez un jour, une heure et une façon d&#x27;échanger : en visioconférence, par téléphone ou à Bamako. DH TECH AGENCY étudie votre besoin avec vous." />
   <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://www.dhtechagency.com/pages/rendez-vous.html" />
-
-  <!-- Open Graph -->
+  <meta name="author" content="DH TECH AGENCY" />
+  <link rel="canonical" href="https://www.dhtechagency.com/pages/rendez-vous.html" />
+  <meta name="theme-color" content="#050505" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:site_name" content="DH TECH AGENCY" />
   <meta property="og:title" content="Prendre rendez-vous | DH TECH AGENCY" />
-  <meta property="og:description" content="Réservez un rendez-vous avec un expert DH TECH AGENCY pour discuter de votre projet digital et de vos besoins." />
+  <meta property="og:description" content="Choisissez un jour, une heure et une façon d&#x27;échanger : en visioconférence, par téléphone ou à Bamako. DH TECH AGENCY étudie votre besoin avec vous." />
   <meta property="og:url" content="https://www.dhtechagency.com/pages/rendez-vous.html" />
-  <meta property="og:image" content="https://www.dhtechagency.com/assets/og-image.jpg" />
 
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Prendre rendez-vous | DH TECH AGENCY" />
-  <meta name="twitter:description" content="Réservez un rendez-vous avec un expert DH TECH AGENCY pour discuter de votre projet digital et de vos besoins." />
-<link rel="icon" type="image/x-icon" href="../assets/logos/Logo .png" />
+  <link rel="icon" type="image/png" href="../assets/logos/Logo .png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-<link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/main.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/commun.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
 
-  <!-- Google Analytics GA4 (remplacez G-XXXXXXXXXX par votre ID) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true });
-  </script>
+  <!-- Données structurées -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.dhtechagency.com/" },
-      { "@type": "ListItem", "position": 2, "name": "Prendre rendez-vous", "item": "https://www.dhtechagency.com/pages/rendez-vous.html" }
-    ]
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://www.dhtechagency.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Prendre rendez-vous",
+          "item": "https://www.dhtechagency.com/pages/rendez-vous.html"
+        }
+      ]
+    }
+  ]
+}
   </script>
+
+  <style>
+    /* ===== RENDEZ-VOUS : un tableau de départs à palettes ===== */
+    .rv { --h1: clamp(2.4rem, 5.6vw, 5.5rem); }
+    .rv .intro { flex-direction: column; justify-content: space-between; align-items: stretch; gap: 2rem; padding-bottom: clamp(2rem, 4vw, 3.5rem); } .rv .intro .container { flex: none; } .rv .intro .haut { display: grid; grid-template-columns: 7fr 5fr; gap: 0.5rem 4rem; align-items: end; } .rv .intro .breadcrumb { grid-column: 1 / -1; margin-bottom: clamp(0.5rem, 2.5vh, 1.6rem); } .rv .intro h1 { max-width: 9em; color: #050505; } .rv .intro h1 em { color: #a35f00; } .rv .intro-texte { margin-top: 0; } .rv .intro .actions { margin-top: 1.3rem; }
+    .panneau { position: relative; flex: 1; min-height: 17rem; } .panneau canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+    /* Le calendrier et la demande */
+    .reserver { display: grid; grid-template-columns: 6fr 6fr; gap: 2rem clamp(1.5rem, 3.5vw, 3.5rem); align-items: start; margin-top: clamp(2rem, 4vw, 3.2rem); } .agenda { position: sticky; top: calc(var(--header-height) + 1rem); padding: clamp(1.1rem, 2.2vw, 1.8rem); border-radius: 30px; background: var(--color-orange); color: #2b1b02; } .mois { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.9rem; } .mois strong { font: 800 clamp(1.3rem, 2.2vw, 1.8rem)/1.1 Sora, sans-serif; letter-spacing: -0.035em; color: #050505; } .mois strong::first-letter { text-transform: uppercase; }
+    .mois div { display: flex; gap: 0.4rem; } .mois button { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border: 0; border-radius: 50%; background: #050505; color: #fff; transition: opacity 0.3s ease; } .mois button:disabled { opacity: 0.3; } .agenda table { width: 100%; border-collapse: separate; border-spacing: 0.25rem; table-layout: fixed; } .agenda th { padding: 0.3rem 0; font-size: 0.95rem; font-weight: 700; text-align: center; } .agenda td { padding: 0; } .jour { width: 100%; height: 3rem; padding: 0; border: 0; border-radius: 13px; background: rgba(255, 255, 255, 0.42); color: #050505; font: 700 1.05rem Sora, sans-serif; transition: background-color 0.3s ease, color 0.3s ease, transform 0.4s var(--courbe); } .jour:hover:not(:disabled) { background: #fff; transform: translateY(-2px); } .jour:disabled { background: none; color: rgba(43, 27, 2, 0.62); font-weight: 500; } .jour[aria-pressed="true"] { background: #050505 !important; color: #fff; }
+    .creneaux { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; margin-top: 1rem; } .creneaux button { min-height: 3rem; padding: 0.3rem; border: 0; border-radius: 13px; background: rgba(5, 5, 5, 0.1); color: #050505; font: 700 1rem Sora, sans-serif; transition: background-color 0.3s ease, color 0.3s ease; } .creneaux button:hover:not(:disabled) { background: #fff; } .creneaux button:disabled { background: none; color: rgba(43, 27, 2, 0.62); font-weight: 500; text-decoration: line-through; } .creneaux [aria-pressed="true"] { background: #050505 !important; color: #fff; } .agenda .note { margin-top: 1rem; font-weight: 600; line-height: 1.5; min-height: 3em; }
+    .demande { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1rem; } .demande .large { grid-column: 1 / -1; } .demande label { display: block; margin-bottom: 0.4rem; color: #fff; font-weight: 600; } .demande :is(input:not([type="checkbox"]), select, textarea) { display: block; width: 100%; min-height: 3.4rem; padding: 0.75rem 1rem; border: 1.500px solid #8f7a52; border-radius: 14px; background: #221a0d; color: #fff; font: 500 1.02rem Inter, sans-serif; color-scheme: dark; transition: border-color 0.3s ease, background-color 0.3s ease; } .demande :is(input, select, textarea):hover { border-color: #ffc04d; } .demande :is(input, select, textarea):focus { background: #2a2010; border-color: var(--color-orange); } .demande [aria-invalid="true"] { border-color: #ff8f7a !important; } .demande textarea { min-height: 7.5rem; resize: vertical; } .demande ::placeholder { color: #c9bda5; opacity: 1; }
+    .accord { display: flex; gap: 0.8rem; align-items: flex-start; } .accord input { flex: none; width: 1.6rem; height: 1.6rem; margin: 0.05rem 0 0; accent-color: var(--color-orange); } .demande .accord label { margin: 0; font-weight: 500; line-height: 1.55; } .demande .b { width: 100%; } .demande .fin { margin-top: 0.8rem; font-size: 0.98rem; } .demande > [role="status"] { grid-column: 1 / -1; }
+
+    /* Trois façons de se parler */
+    .facons { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(2rem, 4vw, 3.5rem) !important; border-radius: 34px; overflow: hidden; } .facons li { position: relative; display: flex; flex-direction: column; min-height: 26rem; padding: clamp(1.4rem, 2.6vw, 2.4rem); } .facons li:nth-child(1) { background: #050505; color: rgba(255, 255, 255, 0.82); } .facons li:nth-child(2) { background: #ffdf9f; } .facons li:nth-child(3) { background: #fff; } .facons svg { width: 9rem; height: 9rem; margin-bottom: auto; overflow: visible; } .facons h3 { margin-top: 2rem; font-size: clamp(1.5rem, 2.5vw, 2.2rem); color: #050505; } .facons li:nth-child(1) h3 { color: #fff; } .facons p { margin: 0.5rem 0 1.2rem; line-height: 1.65; } .facons button { align-self: flex-start; padding: 0.3rem 0; border: 0; border-bottom: 2px solid currentColor; background: none; color: #7a4b00; font: 700 1rem Inter, sans-serif; } .facons li:nth-child(1) button { color: var(--color-orange); } .rv .combine { transform-box: fill-box; transform-origin: 50% 60%; animation: rvSonne 3.4s ease-in-out infinite var(--jeu); } @keyframes rvSonne { 0%, 34%, 100% { transform: none; } 5%, 15%, 25% { transform: rotate(-13deg); } 10%, 20%, 30% { transform: rotate(11deg); } }
+
+    /* À préparer */
+    .prep { display: grid; grid-template-columns: 5fr 7fr; gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: center; } .carnet-rv { position: relative; padding: clamp(1.6rem, 3vw, 2.6rem) clamp(1.5rem, 3vw, 3rem) 1.4rem clamp(3.6rem, 6vw, 5.4rem) !important; border-radius: 10px 26px 26px 10px; background: linear-gradient(90deg, transparent clamp(2.6rem, 4.6vw, 4.2rem), #d98a6a clamp(2.6rem, 4.6vw, 4.2rem), #d98a6a calc(clamp(2.6rem, 4.6vw, 4.2rem) + 2px), transparent 0) , #fff; box-shadow: 0 40px 60px -44px rgba(80, 50, 0, 0.8); } .carnet-rv::before { content: ''; position: absolute; left: 0.9rem; top: 1.6rem; bottom: 1.6rem; width: 0.9rem; background: radial-gradient(circle, #f4eee3 0.42rem, transparent 0.45rem) 0 0 / 0.9rem 2.6rem; } .carnet-rv li { padding: 1rem 0; border-bottom: 1.500px solid #ffdf9f; font: 700 clamp(1.08rem, 1.8vw, 1.45rem)/1.35 Sora, sans-serif; letter-spacing: -0.025em; color: #050505; } .carnet-rv li:last-child { border: 0; } .carnet-rv span { display: block; margin-top: 0.2rem; font: 400 1rem/1.6 Inter, sans-serif; letter-spacing: 0; color: #45413a; }
+    @media (max-width: 991px) { .rv .intro .haut, .reserver, .prep { grid-template-columns: 1fr; } .rv .intro-texte { margin-top: 1rem; } .agenda { position: static; } }
+    @media (max-width: 767px) { .panneau { min-height: 19rem; } .facons { grid-template-columns: 1fr; } .facons li { min-height: 0; } .facons svg { width: 6.5rem; height: 6.5rem; } }
+    @media (max-width: 575px) { .demande { grid-template-columns: 1fr; } .creneaux { grid-template-columns: repeat(3, 1fr); } .agenda table { border-spacing: 0.15rem; } .jour { height: 2.75rem; border-radius: 10px; } }
+  </style>
 </head>
 <body>
 
   <header class="site-header">
-    <div class="container">
-      <nav class="navbar" aria-label="Navigation principale">
-        <a href="../index.html" class="brand" aria-label="DH TECH AGENCY - Accueil"><span class="brand-logo">DH</span><span>DH TECH AGENCY<small>Le digital au service de votre croissance</small></span></a>
-        <ul class="nav-links">
-          <li><a href="../index.html">Accueil</a></li>
-          <li><a href="a-propos.html">À propos</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="realisations.html">Réalisations</a></li>
-          <li><a href="etudes-de-cas.html">Études de cas</a></li>
-          <li><a href="blog.html">Blog</a></li>
-          <li><a href="contact.html">Contact</a></li>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <div class="container barre">
+      <a href="../index.html" class="marque">
+        <img src="../assets/logos/Logo .png" width="1100" height="768" alt="">
+        <span>DH TECH AGENCY<small><svg aria-hidden="true"><text y="0.8em" textLength="100%" lengthAdjust="spacingAndGlyphs">Le digital au service de votre croissance</text></svg><span class="visuellement-cache">Le digital au service de votre croissance</span></small></span>
+      </a>
+      <nav class="menu" id="menu" aria-label="Navigation principale">
+        <ul class="menu-liste">
+          <li><a href="../index.html" class="menu-titre">Accueil</a></li>
+          <li class="menu-groupe">
+            <button type="button" class="menu-titre" aria-expanded="false" aria-controls="menu-agence">Agence<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <div class="volet-menu" id="menu-agence"><div class="volet-corps">
+              <a href="../pages/a-propos.html" class="fiche"><b>À propos</b><span>Notre origine, notre vision, nos valeurs</span></a>
+              <a href="../pages/equipe.html" class="fiche"><b>L'équipe</b><span>Les personnes derrière vos projets</span></a>
+              <a href="../pages/faq.html" class="fiche"><b>Questions fréquentes</b><span>Les réponses avant de nous écrire</span></a>
+            </div></div>
+          </li>
+          <li class="menu-groupe large">
+            <button type="button" class="menu-titre" aria-expanded="false" aria-controls="menu-expertises">Expertises<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <div class="volet-menu" id="menu-expertises"><div class="volet-corps">
+              <div class="menu-poles">
+              <div class="menu-pole">
+                <a href="../pages/services.html#pole-1" class="menu-pole-titre"><i aria-hidden="true">1</i>Solutions logicielles et transformation numérique</a>
+                <ul><li><a href="../pages/services/creation-site-web.html">Sites web et logiciels</a></li><li><a href="../pages/services/applications-web.html">Applications métier</a></li><li><a href="../pages/services/maintenance.html">Maintenance</a></li></ul>
+              </div>
+              <div class="menu-pole">
+                <a href="../pages/services.html#pole-2" class="menu-pole-titre"><i aria-hidden="true">2</i>Cybersécurité et confiance numérique</a>
+                <ul><li><a href="../pages/services.html#pole-2">Audit et protection</a></li></ul>
+              </div>
+              <div class="menu-pole">
+                <a href="../pages/services.html#pole-3" class="menu-pole-titre"><i aria-hidden="true">3</i>Communication et marketing numérique</a>
+                <ul><li><a href="../pages/services/marketing-digital.html">Marketing digital</a></li><li><a href="../pages/services/communication-digitale.html">Communication digitale</a></li><li><a href="../pages/services/reseaux-sociaux.html">Réseaux sociaux</a></li><li><a href="../pages/services/branding.html">Image de marque</a></li></ul>
+              </div>
+              <div class="menu-pole">
+                <a href="../pages/services.html#pole-4" class="menu-pole-titre"><i aria-hidden="true">4</i>Production audiovisuelle et création de contenus</a>
+                <ul><li><a href="../pages/services/graphisme-video.html">Graphisme et vidéo</a></li></ul>
+              </div>
+              <div class="menu-pole">
+                <a href="../pages/services.html#pole-5" class="menu-pole-titre"><i aria-hidden="true">5</i>Digitalisation du commerce et des opérations</a>
+                <ul><li><a href="../pages/solutions.html">Nos solutions</a></li></ul>
+              </div>
+              </div>
+              <div class="menu-suite">
+                <a href="../pages/services.html" class="fiche"><b>Toutes nos expertises</b><span>Les cinq pôles en détail</span></a>
+                <a href="../pages/services/automatisation-ia.html" class="fiche"><b>Intelligence artificielle</b><span>Au service des cinq pôles</span></a>
+                <a href="../pages/services/documents.html" class="fiche"><b>Rédaction de documents</b><span>Dossiers professionnels et administratifs</span></a>
+              </div>
+            </div></div>
+          </li>
+          <li class="menu-groupe">
+            <button type="button" class="menu-titre" aria-expanded="false" aria-controls="menu-realisations">Réalisations<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <div class="volet-menu" id="menu-realisations"><div class="volet-corps">
+              <a href="../pages/realisations.html" class="fiche"><b>Nos réalisations</b><span>Sites, identité et spots publiés</span></a>
+              <a href="../pages/etudes-de-cas.html" class="fiche"><b>Études de cas</b><span>Des projets expliqués pas à pas</span></a>
+            </div></div>
+          </li>
+          <li><a href="../pages/services/formations.html" class="menu-titre">Formations</a></li>
+          <li><a href="../pages/blog.html" class="menu-titre">Blog</a></li>
+          <li class="menu-groupe fin ici">
+            <button type="button" class="menu-titre" aria-expanded="false" aria-controls="menu-contact">Contact<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <div class="volet-menu" id="menu-contact"><div class="volet-corps">
+              <a href="../pages/contact.html" class="fiche"><b>Nous contacter</b><span>Téléphone, WhatsApp, adresse, message</span></a>
+              <a href="../pages/rendez-vous.html" class="fiche" aria-current="page"><b>Prendre rendez-vous</b><span>Choisir un jour et un moment</span></a>
+            </div></div>
+          </li>
         </ul>
-        <div class="nav-cta">
-          <a href="devis.html" class="btn btn-primary btn-sm">Demander un devis</a>
-          <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <div class="menu-bas">
+          <a href="../pages/devis.html" class="menu-devis">Demander un devis</a>
+          <a href="https://wa.me/22369023957" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a>
+          <a href="tel:+22369023957"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.8a12 12 0 0 0 5.7 5.7L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Appeler</a>
         </div>
       </nav>
+      <a href="../pages/devis.html" class="barre-devis">Demander un devis</a>
+      <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu"><span class="visuellement-cache">Menu</span><i aria-hidden="true"></i></button>
     </div>
+    <div class="menu-voile"></div>
   </header>
 
-  <main>
-    <section class="page-hero">
+  <main id="contenu" class="pg rv">
+    <section class="intro clair" id="introduction">
+      <div class="container haut">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> <span aria-hidden="true">/</span> <span aria-current="page">Prendre rendez-vous</span></nav>
+        <h1><span class="mot"><span style="--n:0">Prochain</span></span> <span class="mot"><span style="--n:1">départ&nbsp;:</span></span> <span class="mot"><span style="--n:2"><em>votre&nbsp;projet.</em></span></span></h1>
+        <div><p class="intro-texte">Choisissez un jour, une heure et une façon d'échanger. Nous étudions votre besoin et répondons à vos questions.</p>
+        <div class="actions"><a class="b noir" href="#reserver">Choisir un moment<svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h19M14 1l6 6-6 6"/></svg></a><button type="button" class="bouton-pause" aria-pressed="false" aria-label="Mettre les animations en pause"><svg class="pause" width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M1 1h4v14H1zM9 1h4v14H9z"/></svg><svg class="lecture" width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M1 1l12 7-12 7z"/></svg></button></div></div>
+      </div>
+      <div class="panneau"><canvas id="palettes" aria-hidden="true"></canvas></div>
+    </section>
+
+    <section class="brun" id="reserver">
       <div class="container">
-        <nav class="breadcrumb" aria-label="Fil d'ariane"><a href="../index.html">Accueil</a> <span>/</span> <span>Prendre rendez-vous</span></nav>
-        <span class="eyebrow">Rendez-vous</span>
-        <h1>Réservez un rendez-vous avec un expert</h1>
-        <p>Discutons de votre projet lors d'un échange personnalisé.</p>
+        <div class="tete"><h2>Quel moment vous arrange ?</h2><p class="chapo">Votre demande s'ouvre dans WhatsApp. Nous vous confirmons ensuite le rendez-vous.</p></div>
+        <div class="reserver">
+          <div class="agenda" hidden>
+            <div class="mois"><strong id="mois" aria-live="polite"></strong><div><button type="button" id="avant" aria-label="Mois précédent"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2L4 7l5 5"/></svg></button><button type="button" id="apres" aria-label="Mois suivant"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2l5 5-5 5"/></svg></button></div></div>
+            <table aria-labelledby="mois"><thead><tr><th scope="col"><abbr title="Lundi" style="text-decoration:none">Lun</abbr></th><th scope="col"><abbr title="Mardi" style="text-decoration:none">Mar</abbr></th><th scope="col"><abbr title="Mercredi" style="text-decoration:none">Mer</abbr></th><th scope="col"><abbr title="Jeudi" style="text-decoration:none">Jeu</abbr></th><th scope="col"><abbr title="Vendredi" style="text-decoration:none">Ven</abbr></th><th scope="col"><abbr title="Samedi" style="text-decoration:none">Sam</abbr></th><th scope="col"><abbr title="Dimanche" style="text-decoration:none">Dim</abbr></th></tr></thead><tbody id="jours"></tbody></table>
+            <div class="creneaux" role="group" aria-label="Créneau horaire"><button type="button" aria-pressed="false" data-h="08:00 – 09:00" aria-label="De 8 h à 09 h">8 h</button><button type="button" aria-pressed="false" data-h="09:00 – 10:00" aria-label="De 9 h à 10 h">9 h</button><button type="button" aria-pressed="false" data-h="10:00 – 11:00" aria-label="De 10 h à 11 h">10 h</button><button type="button" aria-pressed="false" data-h="11:00 – 12:00" aria-label="De 11 h à 12 h">11 h</button><button type="button" aria-pressed="false" data-h="14:00 – 15:00" aria-label="De 14 h à 15 h">14 h</button><button type="button" aria-pressed="false" data-h="15:00 – 16:00" aria-label="De 15 h à 16 h">15 h</button><button type="button" aria-pressed="false" data-h="16:00 – 17:00" aria-label="De 16 h à 17 h">16 h</button><button type="button" aria-pressed="false" data-h="17:00 – 18:00" aria-label="De 17 h à 18 h">17 h</button></div>
+            <p class="note" role="status" id="resume">Choisissez un jour, puis une heure.</p>
+          </div>
+          <form id="rdv-form" class="demande" data-track-form="booking" novalidate>
+            <div><label for="r-nom">Nom *</label><input type="text" id="r-nom" name="nom" autocomplete="family-name" required></div>
+            <div><label for="r-prenom">Prénom *</label><input type="text" id="r-prenom" name="prenom" autocomplete="given-name" required></div>
+            <div><label for="r-email">Email *</label><input type="email" id="r-email" name="email" autocomplete="email" required></div>
+            <div><label for="r-tel">Téléphone *</label><input type="tel" id="r-tel" name="telephone" autocomplete="tel" required></div>
+            <div><label for="r-date">Date souhaitée *</label><input type="date" id="r-date" name="date" required></div>
+            <div><label for="r-heure">Créneau horaire</label><select id="r-heure" name="heure"><option value="">Sélectionnez</option><option>08:00 – 09:00</option><option>09:00 – 10:00</option><option>10:00 – 11:00</option><option>11:00 – 12:00</option><option>14:00 – 15:00</option><option>15:00 – 16:00</option><option>16:00 – 17:00</option><option>17:00 – 18:00</option></select></div>
+            <div><label for="r-service">Service *</label><select id="r-service" name="service" required><option value="">Sélectionnez</option><option>Marketing digital</option><option>Communication digitale</option><option>Réseaux sociaux</option><option>Branding / Identité visuelle</option><option>Création de site web</option><option>Applications web &amp; mobile</option><option>Automatisation &amp; IA</option><option>Maintenance informatique</option><option>Formation professionnelle</option></select></div>
+            <div><label for="r-type">Type de rendez-vous</label><select id="r-type" name="type"><option value="en-ligne">En ligne (visio)</option><option value="telephone">Téléphone</option><option value="presentiel">En présentiel</option></select></div>
+            <div class="large"><label for="r-message">Votre besoin</label><textarea id="r-message" name="message" placeholder="Décrivez brièvement votre projet"></textarea></div>
+            <div class="large accord"><input type="checkbox" id="r-consent" name="consent" required><label for="r-consent">J'accepte que mes données soient traitées pour gérer ce rendez-vous. <a href="../pages/politique-confidentialite.html" class="lien">Politique de confidentialité</a></label></div>
+            <div class="large"><button type="submit" class="b">Demander ce rendez-vous sur WhatsApp</button><p class="fin">WhatsApp s'ouvre avec votre demande déjà rédigée ; il vous reste à l'envoyer.</p></div>
+          </form>
+        </div>
       </div>
     </section>
 
-    <section>
+    <section class="ambre" id="facons">
       <div class="container">
-        <div class="row g-5">
-          <div class="col-lg-5">
-            <h2 class="h4 mb-3">Pourquoi prendre rendez-vous ?</h2>
-            <ul class="check-list mb-4">
-              <li>Un échange gratuit et sans engagement</li>
-              <li>Analyse de votre besoin</li>
-              <li>Recommandations personnalisées</li>
-              <li>Réponse à toutes vos questions</li>
-            </ul>
-            <div class="contact-card">
-              <h3>Besoin d'un rendez-vous rapide ?</h3>
-              <p class="mb-2">Contactez-nous directement.</p>
-              <a href="tel:+22369023957" class="btn btn-primary btn-sm me-2">Appeler</a>
-              <a href="https://wa.me/22369023957" class="btn btn-outline-dark btn-sm" target="_blank" rel="noopener">WhatsApp</a>
-            </div>
-          </div>
+        <h2>Où que vous soyez</h2>
+        <ul class="facons">
+          <li><svg viewBox="0 0 140 140" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="22" width="124" height="84" rx="12" stroke="#fff"/><path d="M48 124h44" stroke="#fff"/><circle cx="70" cy="56" r="13" fill="#f5a315"/><path d="M45 92a25 25 0 0 1 50 0z" fill="#f5a315"/><circle class="respire" style="--t:1.2s" cx="114" cy="40" r="5" fill="#ff7a5c"/></svg><h3>En visio</h3><p>Pour partager un écran et regarder ensemble ce qui existe déjà.</p><button type="button" data-type="en-ligne">Choisir la visio</button></li>
+          <li><svg viewBox="0 0 140 140" fill="none" stroke="#050505" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="combine" d="M40 24h20l10 27-14 9a62 62 0 0 0 26 26l9-14 27 10v20a12 12 0 0 1-12 12A78 78 0 0 1 28 36a12 12 0 0 1 12-12z" fill="#f5a315"/><path class="respire" style="--t:1.7s" d="M88 26a30 30 0 0 1 26 26M88 8a48 48 0 0 1 44 44"/></svg><h3>Au téléphone</h3><p>Une conversation simple, même avec une connexion faible.</p><button type="button" data-type="telephone">Choisir le téléphone</button></li>
+          <li><svg viewBox="0 0 140 140" fill="none" stroke="#050505" stroke-width="7" stroke-linejoin="round" aria-hidden="true"><ellipse class="onde" style="--t:2.8s" cx="70" cy="122" rx="38" ry="11" stroke="#c47d06" stroke-width="4"/><g class="flotte" style="--t:1.4s"><path d="M70 118C46 88 34 70 34 50a36 36 0 0 1 72 0c0 20-12 38-36 68z" fill="#f5a315"/><circle cx="70" cy="50" r="13" fill="#fff"/></g></svg><h3>À Bamako</h3><p>À l'Hippodrome, pour prendre le temps et rencontrer l'équipe.</p><button type="button" data-type="presentiel">Choisir de venir</button></li>
+        </ul>
+      </div>
+    </section>
 
-          <div class="col-lg-7">
-            <div class="p-4 p-md-5 border rounded-4" style="background:var(--color-gray-100)">
-              <h2 class="h4 mb-4">Réserver mon créneau</h2>
-<form id="rdv-form" data-track-form="booking" novalidate>
-                <div class="row g-3">
-                  <div class="col-md-6">
-                    <div class="form-group"><label for="r-nom">Nom *</label><input type="text" class="form-control" id="r-nom" name="nom" required /></div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="form-group"><label for="r-prenom">Prénom *</label><input type="text" class="form-control" id="r-prenom" name="prenom" required /></div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="form-group"><label for="r-email">Email *</label><input type="email" class="form-control" id="r-email" name="email" required /></div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="form-group"><label for="r-tel">Téléphone *</label><input type="tel" class="form-control" id="r-tel" name="telephone" required /></div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="form-group"><label for="r-service">Service *</label>
-                      <select class="form-control" id="r-service" name="service" required>
-                        <option value="">Sélectionnez</option>
-                        <option>Marketing digital</option>
-                        <option>Communication digitale</option>
-                        <option>Réseaux sociaux</option>
-                        <option>Branding / Identité visuelle</option>
-                        <option>Création de site web</option>
-                        <option>Applications web &amp; mobile</option>
-                        <option>Automatisation &amp; IA</option>
-                        <option>Maintenance informatique</option>
-                        <option>Formation professionnelle</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="form-group"><label for="r-date">Date souhaitée *</label><input type="date" class="form-control" id="r-date" name="date" required /></div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="form-group"><label for="r-heure">Créneau horaire</label>
-                      <select class="form-control" id="r-heure" name="heure">
-                        <option value="">Sélectionnez</option>
-                        <option>08:00 – 09:00</option>
-                        <option>09:00 – 10:00</option>
-                        <option>10:00 – 11:00</option>
-                        <option>11:00 – 12:00</option>
-                        <option>14:00 – 15:00</option>
-                        <option>15:00 – 16:00</option>
-                        <option>16:00 – 17:00</option>
-                        <option>17:00 – 18:00</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="form-group"><label for="r-type">Type de rendez-vous</label>
-                      <select class="form-control" id="r-type" name="type">
-                        <option value="en-ligne">En ligne (visio)</option>
-                        <option value="telephone">Téléphone</option>
-                        <option value="presentiel">En présentiel</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div class="col-12">
-                    <div class="form-group"><label for="r-message">Votre besoin</label><textarea class="form-control" id="r-message" name="message" placeholder="Décrivez brièvement votre projet"></textarea></div>
-                  </div>
-                  <div class="col-12">
-                    <div class="form-check">
-                      <input type="checkbox" id="r-consent" name="consent" required />
-                      <label for="r-consent">J'accepte que mes données soient traitées pour gérer ce rendez-vous. <a href="politique-confidentialite.html" class="text-orange">Politique de confidentialité</a></label>
-                    </div>
-                  </div>
-                  <div class="col-12">
-                    <button type="submit" class="btn btn-primary btn-lg">Demander ce rendez-vous sur WhatsApp</button>
-                    <p class="form-text mt-2 mb-0">WhatsApp s'ouvre avec votre demande déjà rédigée ; il vous reste à l'envoyer.</p>
-                  </div>
-                </div>
-              </form>
-            </div>
-          </div>
+    <section class="creme" id="preparer">
+      <div class="container prep">
+        <div>
+          <h2>Quatre notes, et c'est prêt</h2>
+          <p class="chapo" style="margin-top:1.2rem">Rien d'obligatoire. Ces quelques réponses rendent simplement l'échange plus utile.</p>
+          <div class="actions"><a class="b noir" href="tel:+22369023957">Appeler maintenant</a><a class="b" href="https://wa.me/22369023957" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>
         </div>
+        <ul class="carnet-rv">
+          <li data-a="monte">Ce que vous voulez changer<span>Un problème actuel, une idée, une envie.</span></li>
+          <li data-a="monte">À qui cela s'adresse<span>Vos clients, vos membres, votre équipe.</span></li>
+          <li data-a="monte">Ce qui existe déjà<span>Un site, une page, un logo, un cahier de commandes.</span></li>
+          <li data-a="monte">Votre échéance<span>Une date importante, s'il y en a une.</span></li>
+        </ul>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <div class="row g-4">
-        <div class="col-lg-4">
-          <div class="footer-brand"><span class="brand-logo">DH</span><span class="text-white fw-bold" style="font-family:var(--font-heading)">DH TECH AGENCY</span></div>
-          <p class="mb-3" style="font-size:0.92rem">Agence de transformation digitale et centre de formation numérique. Le digital au service de votre croissance.</p>
-          <div class="footer-social">
-            <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13 22v-8h3l.5-4H13V7.5c0-1 .3-1.7 1.8-1.7H17V2.2c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5V10H7v4h3v8z"/></svg></a>
-            <a href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 0 0 2.5 6a2.5 2.5 0 0 0 2.48 2.5A2.5 2.5 0 0 0 7.5 6a2.5 2.5 0 0 0-2.52-2.5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4 0 4.75 2.6 4.75 6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
-            <a href="https://wa.me/22369023957" aria-label="WhatsApp" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg></a>
-            <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+      <div class="pied-tete">
+        <a href="../index.html" class="pied-marque">
+          <img src="../assets/logos/Logo .png" width="1100" height="768" loading="lazy" alt="">
+          <span>DH TECH AGENCY<small><svg aria-hidden="true"><text y="0.8em" textLength="100%" lengthAdjust="spacingAndGlyphs">Le digital au service de votre croissance</text></svg><span class="visuellement-cache">Le digital au service de votre croissance</span></small></span>
+        </a>
+        <p>Votre partenaire pour concevoir, sécuriser et développer vos activités numériques.</p>
+      </div>
+      <div class="pied-grille">
+        <nav aria-label="Expertises">
+          <p class="pied-titre">Expertises</p>
+          <ul>
+            <li><a href="../pages/services.html#pole-1">Solutions logicielles et transformation numérique</a></li>
+            <li><a href="../pages/services.html#pole-2">Cybersécurité et confiance numérique</a></li>
+            <li><a href="../pages/services.html#pole-3">Communication et marketing numérique</a></li>
+            <li><a href="../pages/services.html#pole-4">Production audiovisuelle et création de contenus</a></li>
+            <li><a href="../pages/services.html#pole-5">Digitalisation du commerce et des opérations</a></li>
+            <li><a href="../pages/services/automatisation-ia.html">Intelligence artificielle</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Services">
+          <p class="pied-titre">Services</p>
+          <ul>
+            <li><a href="../pages/services/creation-site-web.html">Sites web et logiciels</a></li>
+            <li><a href="../pages/services/applications-web.html">Applications métier</a></li>
+            <li><a href="../pages/services/marketing-digital.html">Marketing digital</a></li>
+            <li><a href="../pages/services/communication-digitale.html">Communication digitale</a></li>
+            <li><a href="../pages/services/reseaux-sociaux.html">Réseaux sociaux</a></li>
+            <li><a href="../pages/services/branding.html">Image de marque</a></li>
+            <li><a href="../pages/services/graphisme-video.html">Graphisme et vidéo</a></li>
+            <li><a href="../pages/services/maintenance.html">Maintenance</a></li>
+            <li><a href="../pages/services/documents.html">Rédaction de documents</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Agence">
+          <p class="pied-titre">Agence</p>
+          <ul>
+            <li><a href="../pages/a-propos.html">À propos</a></li>
+            <li><a href="../pages/equipe.html">L'équipe</a></li>
+            <li><a href="../pages/solutions.html">Nos solutions</a></li>
+            <li><a href="../pages/realisations.html">Réalisations</a></li>
+            <li><a href="../pages/etudes-de-cas.html">Études de cas</a></li>
+            <li><a href="../pages/services/formations.html">Formations</a></li>
+            <li><a href="../pages/blog.html">Blog</a></li>
+            <li><a href="../pages/faq.html">Questions fréquentes</a></li>
+          </ul>
+        </nav>
+        <div class="pied-contact">
+          <p class="pied-titre">Nous joindre</p>
+          <ul>
+            <li><a class="pied-tel" href="tel:+22369023957">+223 69-02-39-57</a></li>
+            <li><a href="tel:+22370191624">+223 70-19-16-24</a></li>
+            <li><a href="mailto:contact@dhtechagency.com">contact@dhtechagency.com</a></li>
+            <li>Bamako, Mali</li>
+          </ul>
+          <div class="pied-actions">
+            <a href="https://wa.me/22369023957" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a>
+            <a href="../pages/rendez-vous.html" aria-current="page">Rendez-vous</a>
+            <a href="../pages/devis.html">Demander un devis</a>
+            <a href="../pages/contact.html">Nous contacter</a>
           </div>
         </div>
-        <div class="col-6 col-md-3 col-lg-2">
-          <h4>Services</h4>
-          <ul>
-            <li><a href="services/marketing-digital.html">Marketing digital</a></li>
-            <li><a href="services/creation-site-web.html">Création de sites</a></li>
-            <li><a href="services/automatisation-ia.html">IA &amp; Automatisation</a></li>
-            <li><a href="services/formations.html">Formations</a></li>
-            <li><a href="services/branding.html">Branding</a></li>
-            <li><a href="services.html">Tous les services</a></li>
-          </ul>
-        </div>
-        <div class="col-6 col-md-3 col-lg-2">
-          <h4>Entreprise</h4>
-          <ul>
-            <li><a href="a-propos.html">À propos</a></li>
-            <li><a href="equipe.html">Équipe</a></li>
-            <li><a href="realisations.html">Réalisations</a></li>
-            <li><a href="etudes-de-cas.html">Études de cas</a></li>
-            <li><a href="blog.html">Blog</a></li>
-            <li><a href="faq.html">FAQ</a></li>
-          </ul>
-        </div>
-        <div class="col-12 col-md-3 col-lg-4">
-          <h4>Contact</h4>
-          <ul>
-            <li>Bamako, Mali</li>
-            <li><a href="tel:+22369023957">+223 69-02-39-57</a></li>
-            <li><a href="https://wa.me/22369023957" target="_blank" rel="noopener">WhatsApp</a></li>
-            <li><a href="mailto:contact@dhtechagency.com">contact@dhtechagency.com</a></li>
-            <li><a href="contact.html">Nous contacter</a></li>
-            <li><a href="devis.html">Demander un devis</a></li>
-            <li><a href="rendez-vous.html">Prendre rendez-vous</a></li>
-          </ul>
-        </div>
       </div>
-      <div class="footer-bottom">
-        <span>© <span data-year>2025</span> DH TECH AGENCY. Tous droits réservés.</span>
-        <span>Le digital au service de votre croissance</span>
-        <span><a href="mentions-legales.html">Mentions légales</a> · <a href="politique-confidentialite.html">Confidentialité</a> · <a href="cgu.html">CGU</a></span>
+      <div class="pied-reseaux">
+        <p class="pied-titre" id="pied-reseaux">Suivez-nous</p>
+        <ul aria-labelledby="pied-reseaux">
+          <li><a href="https://www.facebook.com/profile.php?id=100095090791357" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.500V6.700c0-.8.5-1 1-1h2V2.200L14.300 2C11 2 9.500 4 9.500 6.400v2.100H6.500V12h3v10H14V12h3l.6-3.500z"/></svg><b>Facebook</b></a></li>
+          <li><a href="https://www.linkedin.com/company/dh-tech-agency/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.200 9h4v12.500h-4zM5.200 2.700a2.300 2.300 0 1 1 0 4.600 2.300 2.300 0 0 1 0-4.600zM9.700 9h3.800v1.700h.1c.5-1 1.800-2 3.800-2 4 0 4.800 2.600 4.800 6v6.800h-4v-6c0-1.500 0-3.300-2-3.300s-2.400 1.600-2.400 3.200v6.100h-4z"/></svg><b>LinkedIn</b></a></li>
+          <li><span class="sans-lien"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.700 2h-3.500v13.300a2.900 2.900 0 1 1-2.900-2.900c.3 0 .6 0 .8.1V8.900a6.500 6.500 0 1 0 5.600 6.400V8.700a7.900 7.900 0 0 0 4.500 1.400V6.600a4.600 4.600 0 0 1-4.500-4.600z"/></svg><b>TikTok</b></span></li>
+          <li><span class="sans-lien"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.500 7.200a2.800 2.800 0 0 0-2-2C18.800 4.700 12 4.700 12 4.700s-6.800 0-8.500.5a2.800 2.800 0 0 0-2 2C1 8.900 1 12 1 12s0 3.100.5 4.800a2.800 2.800 0 0 0 2 2c1.700.5 8.500.5 8.500.5s6.800 0 8.500-.5a2.800 2.800 0 0 0 2-2c.5-1.700.5-4.800.5-4.800s0-3.100-.5-4.800zM9.800 15.300V8.700l5.700 3.300z"/></svg><b>YouTube</b></span></li>
+        </ul>
+      </div>
+      <div class="pied-bas">
+        <span>© <span data-annee>2027</span> DH TECH AGENCY. Tous droits réservés.</span>
+        <span class="pied-legal"><a href="../pages/mentions-legales.html">Mentions légales</a><a href="../pages/politique-confidentialite.html">Confidentialité</a><a href="../pages/cgu.html">Conditions d'utilisation</a></span>
       </div>
     </div>
   </footer>
 
-  <a href="https://wa.me/22369023957?text=Bonjour%20DH%20TECH%20AGENCY%2C%20je%20souhaite%20discuter%20de%20mon%20projet." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>
-  </a>
+  <!-- Bouton WhatsApp flottant -->
+  <aside aria-label="WhatsApp"><a href="https://wa.me/22369023957?text=Bonjour%20DH%20TECH%20AGENCY%2C%20je%20souhaite%20discuter%20de%20mon%20projet." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>
+  </a></aside>
 
-<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script defer src="../js/main.js"></script>
-  <script defer src="../js/forms.js"></script>
-  <script defer src="../js/analytics.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/commun.js"></script>
+  <script src="../js/forms.js"></script>
+  <script src="../js/analytics.js"></script>
+  <script src="../js/pages.js"></script>
+  <script>
+    /* Le tableau à palettes : chaque case tourne jusqu'à sa lettre */
+    DH.scene('#palettes', (ctx, l, h) => {
+      const bas = l < 768;
+      const COL = bas ? 11 : 22;
+      const LIG = bas ? 5 : 4;
+      const ABC = ' ABCDEFGHIJKLMNOPQRSTUVWXYZÀÉ0123456789:-';
+      const PAGES = bas
+        ? [['LUNDI  9:00', 'EN VISIO', '', 'VOTRE SITE', 'À BIENTÔT'], ['MARDI 14:00', 'TÉLÉPHONE', '', 'VOTRE IMAGE', 'À BIENTÔT'], ['SAMEDI10:00', 'À BAMAKO', '', 'VOTRE IDÉE', 'À BIENTÔT']]
+        : [['LUNDI     9:00  VISIO', 'MARDI    14:00  BAMAKO', 'JEUDI    11:00  APPEL', 'SAMEDI   10:00  BAMAKO'], ['VOTRE SITE INTERNET', 'VOTRE IMAGE DE MARQUE', 'VOTRE APPLICATION', 'VOTRE IDÉE'], ['PARLONS DE CE QUI', 'COMPTE POUR VOUS', '', 'À BIENTÔT']];
+      const net = (c) => ({ Ô: 'O', '’': "'" }[c] || c);
+      const marge = bas ? 12 : Math.max(24, (l - 1500) / 2);
+      const gx = bas ? 3 : 5;
+      const cw = (l - marge * 2 - gx * (COL - 1)) / COL;
+      const ch = Math.min(cw * 1.55, (h - 30 - gx * (LIG - 1)) / LIG);
+      const oy = (h - ch * LIG - gx * (LIG - 1)) / 2;
+      if (cw < 4 || ch < 8) return () => {};
+      const cases = [];
+      for (let y = 0; y < LIG; y++) for (let x = 0; x < COL; x++) cases.push({ x: marge + x * (cw + gx), y: oy + y * (ch + gx), i: x, j: y, a: 0, b: 0, k: 1 });
+      const taille = Math.min(ch * 0.74, cw * 0.98);
+      // Lettres dessinées une seule fois, sur fond de palette
+      const S = 1.5;
+      let planche = {};
+      // La police du site peut arriver après le premier dessin
+      if (document.fonts) document.fonts.load('700 40px Sora').then(() => { planche = {}; });
+      const lettre = (c, or) => {
+        const cle = c + or;
+        if (planche[cle]) return planche[cle];
+        const o = document.createElement('canvas');
+        o.width = Math.ceil(cw * S); o.height = Math.ceil(ch * S);
+        const g = o.getContext('2d');
+        g.scale(S, S);
+        const d = g.createLinearGradient(0, 0, 0, ch);
+        if (or) { d.addColorStop(0, '#ffb531'); d.addColorStop(0.5, '#f5a315'); d.addColorStop(0.5, '#e0920c'); d.addColorStop(1, '#f5a315'); } else { d.addColorStop(0, '#2b2417'); d.addColorStop(0.5, '#1a150c'); d.addColorStop(0.5, '#0d0a05'); d.addColorStop(1, '#17130c'); }
+        g.fillStyle = d;
+        g.beginPath(); g.roundRect(0, 0, cw, ch, cw * 0.12); g.fill();
+        g.fillStyle = or ? '#050505' : '#fff';
+        g.font = '700 ' + taille + 'px Sora, sans-serif';
+        g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillText(c, cw / 2, ch * 0.53);
+        g.fillStyle = or ? 'rgba(5,5,5,0.5)' : '#000';
+        g.fillRect(0, ch / 2 - 0.7, cw, 1.4);
+        return (planche[cle] = o);
+      };
+      const moitie = (c, or, haut, x, y, e) => {
+        const o = lettre(c, or);
+        const m = o.height / 2;
+        const he = ch / 2 * e;
+        if (haut) ctx.drawImage(o, 0, 0, o.width, m, x, y + ch / 2 - he, cw, he);
+        else ctx.drawImage(o, 0, m, o.width, m, x, y + ch / 2, cw, he);
+      };
+      return (t, dt) => {
+        ctx.clearRect(0, 0, l, h);
+        const DUREE = 6.4;
+        const n = Math.floor(t / DUREE);
+        const texte = PAGES[n % PAGES.length];
+        const u = t - n * DUREE;
+        cases.forEach((c) => {
+          const but = Math.max(0, ABC.indexOf(net((texte[c.j] || '')[c.i] || ' ')));
+          if (DH.calme || dt === 0) { c.a = c.b = but; c.k = 1; } else if (c.k >= 1) {
+            c.a = c.b;
+            if (c.a !== but && u > (c.i * 0.045 + c.j * 0.16)) {
+              // Les palettes défilent dans l'ordre, puis ralentissent avant la bonne lettre
+              const reste = (but - c.a + ABC.length) % ABC.length;
+              c.b = (c.a + (reste > 7 ? reste - 7 : 1)) % ABC.length;
+              c.k = 0;
+              c.v = reste > 4 ? 15 : 7;
+            }
+          } else c.k = Math.min(1, c.k + dt * c.v);
+          const or = c.j === (bas ? 4 : n % LIG);
+          const A = ABC[c.a], B = ABC[c.b];
+          if (c.k >= 1) { moitie(B, or, true, c.x, c.y, 1); moitie(B, or, false, c.x, c.y, 1); return; }
+          moitie(B, or, true, c.x, c.y, 1);
+          moitie(A, or, false, c.x, c.y, 1);
+          if (c.k < 0.5) moitie(A, or, true, c.x, c.y, Math.cos(c.k * Math.PI)); else moitie(B, or, false, c.x, c.y, -Math.cos(c.k * Math.PI));
+        });
+      };
+    });
+
+    /* Calendrier : il remplit les champs « date » et « créneau » du formulaire */
+    (function () {
+      const date = document.getElementById('r-date');
+      const heure = document.getElementById('r-heure');
+      const type = document.getElementById('r-type');
+      const corps = document.getElementById('jours');
+      const titre = document.getElementById('mois');
+      const resume = document.getElementById('resume');
+      const [avant, apres] = ['avant', 'apres'].map((i) => document.getElementById(i));
+      const heures = [...document.querySelectorAll('.creneaux button')];
+      const auj = new Date();
+      auj.setHours(0, 0, 0, 0);
+      const iso = (d) => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+      const lire = (v) => { const p = v.split('-').map(Number); return p.length === 3 && p[0] ? new Date(p[0], p[1] - 1, p[2]) : null; };
+      let vu = new Date(auj.getFullYear(), auj.getMonth(), 1);
+      document.querySelector('.agenda').hidden = false;
+      // Horaires réels : lundi à vendredi 8 h – 18 h, samedi 9 h – 14 h, fermé le dimanche
+      const ouvert = (d, h) => {
+        const n = parseInt(h, 10);
+        if (!d) return true;
+        if (d.getDay() === 0 || d < auj) return false;
+        if (d.getDay() === 6 && (n < 9 || n > 13)) return false;
+        return iso(d) !== iso(auj) || n > new Date().getHours();
+      };
+      const jourOk = (d) => d >= auj && heures.some((b) => ouvert(d, b.dataset.h));
+      function dessiner() {
+        titre.textContent = vu.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+        avant.disabled = vu <= auj;
+        apres.disabled = (vu.getFullYear() - auj.getFullYear()) * 12 + vu.getMonth() - auj.getMonth() >= 5;
+        const debut = (vu.getDay() + 6) % 7;
+        const nb = new Date(vu.getFullYear(), vu.getMonth() + 1, 0).getDate();
+        corps.textContent = '';
+        let ligne;
+        for (let i = 0; i < Math.ceil((debut + nb) / 7) * 7; i++) {
+          if (i % 7 === 0) ligne = corps.insertRow();
+          const c = ligne.insertCell();
+          const n = i - debut + 1;
+          if (n < 1 || n > nb) continue;
+          const d = new Date(vu.getFullYear(), vu.getMonth(), n);
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'jour';
+          b.textContent = n;
+          b.disabled = !jourOk(d);
+          b.setAttribute('aria-label', d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }));
+          b.setAttribute('aria-pressed', String(date.value === iso(d)));
+          b.addEventListener('click', () => { date.value = iso(d); maj(); date.dispatchEvent(new Event('input', { bubbles: true })); const x = corps.querySelector('[aria-pressed="true"]'); if (x) x.focus(); });
+          c.append(b);
+        }
+      }
+      function maj() {
+        const d = lire(date.value);
+        date.setCustomValidity(d && !jourOk(d) ? (d.getDay() === 0 ? 'Nous sommes fermés le dimanche. Choisissez un autre jour.' : 'Ce jour n\'est plus disponible. Choisissez une autre date.') : '');
+        if (heure.value && !ouvert(d, heure.value)) heure.value = '';
+        [...heure.options].forEach((o) => { if (o.value) o.disabled = !ouvert(d, o.value); });
+        heures.forEach((b) => { b.disabled = !ouvert(d, b.dataset.h); b.setAttribute('aria-pressed', String(b.dataset.h === heure.value)); });
+        if (d && d >= auj && jourOk(d)) vu = new Date(d.getFullYear(), d.getMonth(), 1);
+        dessiner();
+        if (!d) { resume.textContent = heure.value ? 'Choisissez aussi un jour.' : 'Choisissez un jour, puis une heure.'; return; }
+        if (!jourOk(d)) { resume.textContent = date.validationMessage; return; }
+        const facon = { 'en-ligne': 'en visio', telephone: 'par téléphone', presentiel: 'à Bamako' }[type.value];
+        const j = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+        resume.textContent = j[0].toUpperCase() + j.slice(1) + (heure.value ? ', de ' + heure.value.replace(' – ', ' à ') + ', ' + facon + '.' : '. Il reste à choisir une heure.');
+      }
+      const mois = (n) => { vu = new Date(vu.getFullYear(), vu.getMonth() + n, 1); dessiner(); };
+      avant.addEventListener('click', () => mois(-1));
+      apres.addEventListener('click', () => mois(1));
+      heures.forEach((b) => b.addEventListener('click', () => { heure.value = heure.value === b.dataset.h ? '' : b.dataset.h; maj(); }));
+      [date, heure, type].forEach((c) => c.addEventListener('change', maj));
+      document.querySelectorAll('[data-type]').forEach((b) => b.addEventListener('click', () => {
+        type.value = b.dataset.type;
+        maj();
+        document.getElementById('reserver').scrollIntoView({ behavior: DH.calme ? 'auto' : 'smooth' });
+        type.focus({ preventScroll: true });
+      }));
+      maj();
+    })();
+  </script>
 </body>
 </html>

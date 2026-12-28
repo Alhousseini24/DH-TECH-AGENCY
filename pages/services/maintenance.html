@@ -2,194 +2,405 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="theme-color" content="#f5a315" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maintenance Informatique au Mali | DH TECH AGENCY</title>
-  <meta name="description" content="Maintenance et accompagnement technique de vos sites et applications au Mali : suivi, mises à jour, sécurité et optimisation." />
-  <meta name="author" content="DH TECH AGENCY" />
+  <title>Maintenance de sites et applications | DH TECH AGENCY</title>
+  <meta name="description" content="Mises à jour, sauvegardes, corrections, sécurité et performances : DH TECH AGENCY garde vos sites et applications en état de marche au Mali." />
   <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://www.dhtechagency.com/pages/services/maintenance.html" />
-
-  <!-- Open Graph -->
+  <meta name="author" content="DH TECH AGENCY" />
+  <link rel="canonical" href="https://www.dhtechagency.com/pages/services/maintenance.html" />
+  <meta name="theme-color" content="#050505" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:site_name" content="DH TECH AGENCY" />
-  <meta property="og:title" content="Maintenance Informatique au Mali | DH TECH AGENCY" />
-  <meta property="og:description" content="Maintenance et accompagnement technique de vos sites et applications au Mali : suivi, mises à jour, sécurité et optimisation." />
+  <meta property="og:title" content="Maintenance de sites et applications | DH TECH AGENCY" />
+  <meta property="og:description" content="Mises à jour, sauvegardes, corrections, sécurité et performances : DH TECH AGENCY garde vos sites et applications en état de marche au Mali." />
   <meta property="og:url" content="https://www.dhtechagency.com/pages/services/maintenance.html" />
-  <meta property="og:image" content="https://www.dhtechagency.com/assets/og-image.jpg" />
 
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Maintenance Informatique au Mali | DH TECH AGENCY" />
-  <meta name="twitter:description" content="Maintenance et accompagnement technique de vos sites et applications au Mali : suivi, mises à jour, sécurité et optimisation." />
-<link rel="icon" type="image/x-icon" href="../../assets/logos/Logo .png" />
+  <link rel="icon" type="image/png" href="../../assets/logos/Logo .png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="../../css/main.css" />
   <link rel="stylesheet" href="../../css/responsive.css" />
-  <!-- Google Analytics GA4 (remplacez G-XXXXXXXXXX par votre ID) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true });
-  </script>
+  <link rel="stylesheet" href="../../css/commun.css" />
+  <link rel="stylesheet" href="../../css/pages.css" />
+
+  <!-- Données structurées -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.dhtechagency.com/" },
-      { "@type": "ListItem", "position": 2, "name": "Maintenance", "item": "https://www.dhtechagency.com/pages/services/maintenance.html" }
-    ]
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://www.dhtechagency.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Nos expertises",
+          "item": "https://www.dhtechagency.com/pages/services.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Maintenance",
+          "item": "https://www.dhtechagency.com/pages/services/maintenance.html"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Maintenance",
+      "description": "Mises à jour, sauvegardes, corrections, sécurité et performances : DH TECH AGENCY garde vos sites et applications en état de marche au Mali.",
+      "areaServed": "Mali",
+      "provider": {
+        "@type": "Organization",
+        "name": "DH TECH AGENCY",
+        "url": "https://www.dhtechagency.com/"
+      }
+    }
+  ]
+}
   </script>
+
+  <style>
+    /* ===== MAINTENANCE : un train d'engrenages qui tourne rond ===== */
+    .mt { --h1: clamp(2.5rem, 6.2vw, 6rem); }
+    .mt .intro { background: #ffdf9f; color: #3d2c0c; } .mt .intro h1 { max-width: 8.5em; color: #050505; } .mt .intro h1 em { color: #8a5200; } .mt .intro .container { z-index: 1; }
+
+    /* Le tableau de bord : chaque voyant se règle */
+    .bord { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.9rem; margin-top: clamp(2.2rem, 4.5vw, 4rem); }
+    .voyant { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-height: 25rem; padding: 1.5rem 1.3rem; border: 0; border-radius: 26px; background: #1b150b; color: rgba(255, 255, 255, 0.82); text-align: left; line-height: 1.55; transition: background-color 0.6s ease, color 0.6s ease, transform 0.5s var(--courbe); } .voyant:hover { transform: translateY(-6px); }
+    .lampe { position: relative; width: 4.6rem; height: 4.6rem; border-radius: 50%; background: #c9341f; box-shadow: inset 0 0 0 0.5rem rgba(0, 0, 0, 0.28); transition: background-color 0.5s ease; } .lampe::after { content: ''; position: absolute; inset: -0.6rem; border-radius: 50%; border: 3px solid #e4573f; animation: pgOnde 2.2s ease-out calc(var(--n) * -0.4s) infinite var(--jeu); } .lampe svg { position: absolute; inset: 27%; width: 46%; height: 46%; stroke-dasharray: 30; stroke-dashoffset: 30; transition: stroke-dashoffset 0.5s ease 0.2s; }
+    .voyant strong { margin-top: 1.6rem; font: 800 1.3rem/1.2 Sora, sans-serif; letter-spacing: -0.03em; color: #fff; transition: color 0.5s ease; } .voyant span.txt { position: relative; display: grid; margin-top: 0.6rem; } .voyant .txt > span { grid-area: 1 / 1; transition: opacity 0.4s ease, transform 0.6s var(--courbe); } .voyant .ok { opacity: 0; transform: translateY(14px); } .voyant em { margin-top: auto; padding-top: 1rem; font-style: normal; font-weight: 700; color: var(--color-orange); transition: color 0.5s ease; }
+    .voyant[aria-pressed="true"] { background: var(--color-orange); color: #2b1b02; } .voyant[aria-pressed="true"] :is(strong, em) { color: #050505; } .voyant[aria-pressed="true"] .lampe { background: #050505; } .voyant[aria-pressed="true"] .lampe::after { display: none; } .voyant[aria-pressed="true"] .lampe svg { stroke-dashoffset: 0; } .voyant[aria-pressed="true"] .alerte { opacity: 0; transform: translateY(-14px); } .voyant[aria-pressed="true"] .ok { opacity: 1; transform: none; }
+    .etat { margin-top: 1.4rem !important; font: 700 1.2rem/1.4 Sora, sans-serif; letter-spacing: -0.02em; color: #fff; }
+
+    /* L'entretien : une ligne de battement */
+    .soins { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(2rem, 6vw, 6rem); margin-top: clamp(1.5rem, 3vw, 2.5rem) !important; } .soins li { padding: 1.6rem 0; border-top: 2px solid #050505; } .soins h3 { font-size: clamp(1.4rem, 2.2vw, 1.95rem); color: #050505; } .soins p { margin-top: 0.4rem; font-size: 1.06rem; line-height: 1.65; } .soins li:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+    .pouls { width: 100%; height: clamp(7rem, 12vw, 10rem); margin-top: clamp(2rem, 4vw, 3.5rem); overflow: visible !important; } .pouls path { fill: none; stroke: #050505; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; } .pouls .vie { stroke: var(--color-orange); stroke-width: 9; stroke-dasharray: 14 86; animation: mtPouls 4s linear infinite var(--jeu); } @keyframes mtPouls { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+
+    /* Le carnet d'entretien */
+    .carnet { display: grid; grid-template-columns: 6fr 5fr; gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: center; } .rythmes { margin-top: 2rem !important; } .rythmes li { display: grid; grid-template-columns: 11rem 1fr; gap: 0.3rem 1.5rem; padding: 1.2rem 0; border-top: 1px solid rgba(5, 5, 5, 0.45); line-height: 1.6; } .rythmes h3 { font-size: 1.35rem; color: #050505; } .rythmes + p { margin-top: 1rem; } .carnet .photo { aspect-ratio: 1; --rayon: 50%; }
+    .anneau { position: relative; padding: 2.2rem; } .anneau > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    @media (max-width: 1099px) { .bord { grid-template-columns: repeat(6, 1fr); } .voyant { grid-column: span 2; min-height: 20rem; } .voyant:nth-child(n+4) { grid-column: span 3; min-height: 16rem; } }
+    @media (max-width: 991px) { .carnet { grid-template-columns: 1fr; } .anneau { max-width: 30rem; width: 100%; margin: 0 auto; } }
+    @media (max-width: 767px) { .mt .intro { align-items: flex-start; padding-bottom: 24rem; } .bord { grid-template-columns: 1fr; } .voyant:nth-child(n) { grid-column: auto; min-height: 0; display: grid; grid-template-columns: 4.2rem 1fr; gap: 0 1.1rem; padding: 1.2rem; } .lampe { width: 3.6rem; height: 3.6rem; grid-row: 1 / 4; } .voyant strong { margin: 0; } .voyant .txt, .voyant em { grid-column: 2; } .voyant em { padding-top: 0.6rem; } .soins { grid-template-columns: 1fr; } .soins li:last-child { display: block; } .rythmes li { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
+
   <header class="site-header">
-    <div class="container">
-      <nav class="navbar" aria-label="Navigation principale">
-        <a href="../../index.html" class="brand" aria-label="DH TECH AGENCY - Accueil"><span class="brand-logo">DH</span><span>DH TECH AGENCY<small>Le digital au service de votre croissance</small></span></a>
-        <ul class="nav-links">
-          <li><a href="../../index.html">Accueil</a></li>
-          <li><a href="../a-propos.html">À propos</a></li>
-          <li><a href="../services.html" class="active">Services</a></li>
-          <li><a href="../realisations.html">Réalisations</a></li>
-          <li><a href="../etudes-de-cas.html">Études de cas</a></li>
-          <li><a href="../blog.html">Blog</a></li>
-          <li><a href="../contact.html">Contact</a></li>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <div class="container barre">
+      <a href="../../index.html" class="marque">
+        <img src="../../assets/logos/Logo .png" width="1100" height="768" alt="">
+        <span>DH TECH AGENCY<small><svg aria-hidden="true"><text y="0.8em" textLength="100%" lengthAdjust="spacingAndGlyphs">Le digital au service de votre croissance</text></svg><span class="visuellement-cache">Le digital au service de votre croissance</span></small></span>
+      </a>
+      <nav class="menu" id="menu" aria-label="Navigation principale">
+        <ul class="menu-liste">
+          <li><a href="../../index.html" class="menu-titre">Accueil</a></li>
+          <li class="menu-groupe">
+            <button type="button" class="menu-titre" aria-expanded="false" aria-controls="menu-agence">Agence<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <div class="volet-menu" id="menu-agence"><div class="volet-corps">
+              <a href="../../pages/a-propos.html" class="fiche"><b>À propos</b><span>Notre origine, notre vision, nos valeurs</span></a>
+              <a href="../../pages/equipe.html" class="fiche"><b>L'équipe</b><span>Les personnes derrière vos projets</span></a>
+              <a href="../../pages/faq.html" class="fiche"><b>Questions fréquentes</b><span>Les réponses avant de nous écrire</span></a>
+            </div></div>
+          </li>
+          <li class="menu-groupe large ici">
+            <button type="button" class="menu-titre" aria-expanded="false" aria-controls="menu-expertises">Expertises<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <div class="volet-menu" id="menu-expertises"><div class="volet-corps">
+              <div class="menu-poles">
+              <div class="menu-pole">
+                <a href="../../pages/services.html#pole-1" class="menu-pole-titre"><i aria-hidden="true">1</i>Solutions logicielles et transformation numérique</a>
+                <ul><li><a href="../../pages/services/creation-site-web.html">Sites web et logiciels</a></li><li><a href="../../pages/services/applications-web.html">Applications métier</a></li><li><a href="../../pages/services/maintenance.html" aria-current="page">Maintenance</a></li></ul>
+              </div>
+              <div class="menu-pole">
+                <a href="../../pages/services.html#pole-2" class="menu-pole-titre"><i aria-hidden="true">2</i>Cybersécurité et confiance numérique</a>
+                <ul><li><a href="../../pages/services.html#pole-2">Audit et protection</a></li></ul>
+              </div>
+              <div class="menu-pole">
+                <a href="../../pages/services.html#pole-3" class="menu-pole-titre"><i aria-hidden="true">3</i>Communication et marketing numérique</a>
+                <ul><li><a href="../../pages/services/marketing-digital.html">Marketing digital</a></li><li><a href="../../pages/services/communication-digitale.html">Communication digitale</a></li><li><a href="../../pages/services/reseaux-sociaux.html">Réseaux sociaux</a></li><li><a href="../../pages/services/branding.html">Image de marque</a></li></ul>
+              </div>
+              <div class="menu-pole">
+                <a href="../../pages/services.html#pole-4" class="menu-pole-titre"><i aria-hidden="true">4</i>Production audiovisuelle et création de contenus</a>
+                <ul><li><a href="../../pages/services/graphisme-video.html">Graphisme et vidéo</a></li></ul>
+              </div>
+              <div class="menu-pole">
+                <a href="../../pages/services.html#pole-5" class="menu-pole-titre"><i aria-hidden="true">5</i>Digitalisation du commerce et des opérations</a>
+                <ul><li><a href="../../pages/solutions.html">Nos solutions</a></li></ul>
+              </div>
+              </div>
+              <div class="menu-suite">
+                <a href="../../pages/services.html" class="fiche"><b>Toutes nos expertises</b><span>Les cinq pôles en détail</span></a>
+                <a href="../../pages/services/automatisation-ia.html" class="fiche"><b>Intelligence artificielle</b><span>Au service des cinq pôles</span></a>
+                <a href="../../pages/services/documents.html" class="fiche"><b>Rédaction de documents</b><span>Dossiers professionnels et administratifs</span></a>
+              </div>
+            </div></div>
+          </li>
+          <li class="menu-groupe">
+            <button type="button" class="menu-titre" aria-expanded="false" aria-controls="menu-realisations">Réalisations<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <div class="volet-menu" id="menu-realisations"><div class="volet-corps">
+              <a href="../../pages/realisations.html" class="fiche"><b>Nos réalisations</b><span>Sites, identité et spots publiés</span></a>
+              <a href="../../pages/etudes-de-cas.html" class="fiche"><b>Études de cas</b><span>Des projets expliqués pas à pas</span></a>
+            </div></div>
+          </li>
+          <li><a href="../../pages/services/formations.html" class="menu-titre">Formations</a></li>
+          <li><a href="../../pages/blog.html" class="menu-titre">Blog</a></li>
+          <li class="menu-groupe fin">
+            <button type="button" class="menu-titre" aria-expanded="false" aria-controls="menu-contact">Contact<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <div class="volet-menu" id="menu-contact"><div class="volet-corps">
+              <a href="../../pages/contact.html" class="fiche"><b>Nous contacter</b><span>Téléphone, WhatsApp, adresse, message</span></a>
+              <a href="../../pages/rendez-vous.html" class="fiche"><b>Prendre rendez-vous</b><span>Choisir un jour et un moment</span></a>
+            </div></div>
+          </li>
         </ul>
-        <div class="nav-cta">
-          <a href="../devis.html" class="btn btn-primary btn-sm">Demander un devis</a>
-          <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <div class="menu-bas">
+          <a href="../../pages/devis.html" class="menu-devis">Demander un devis</a>
+          <a href="https://wa.me/22369023957" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a>
+          <a href="tel:+22369023957"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.8a12 12 0 0 0 5.7 5.7L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Appeler</a>
         </div>
       </nav>
+      <a href="../../pages/devis.html" class="barre-devis">Demander un devis</a>
+      <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu"><span class="visuellement-cache">Menu</span><i aria-hidden="true"></i></button>
     </div>
+    <div class="menu-voile"></div>
   </header>
 
-  <main>
-    <section class="page-hero">
+  <main id="contenu" class="pg mt">
+    <section class="intro" id="introduction">
+      <canvas class="fond" id="rouages" aria-hidden="true"></canvas>
       <div class="container">
-        <nav class="breadcrumb" aria-label="Fil d'ariane"><a href="../../index.html">Accueil</a> <span>/</span> <a href="../services.html">Services</a> <span>/</span> <span>Maintenance</span></nav>
-        <span class="eyebrow">Service</span>
-        <h1>Gardez vos outils numériques performants</h1>
-        <p>Maintenance et accompagnement technique continu pour vos sites, applications et systèmes.</p>
-        <div class="mt-4 d-flex gap-2 flex-wrap">
-          <a href="../devis.html" class="btn btn-primary">Demander un devis</a>
-          <a href="https://wa.me/22369023957" class="btn btn-outline-light" target="_blank" rel="noopener">Discuter sur WhatsApp</a>
-        </div>
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="../../index.html">Accueil</a> <span aria-hidden="true">/</span> <a href="../../pages/services.html">Nos expertises</a> <span aria-hidden="true">/</span> <span aria-current="page">Maintenance</span></nav>
+        <h1><span class="mot"><span style="--n:0">Que</span></span> <span class="mot"><span style="--n:1">tout</span></span> <span class="mot"><span style="--n:2">continue</span></span> <span class="mot"><span style="--n:3">de</span></span> <span class="mot"><span style="--n:4"><em>tourner&nbsp;rond.</em></span></span></h1>
+        <p class="intro-texte">Un site ou une application a besoin d'entretien, comme n'importe quel outil de travail. Nous surveillons, corrigeons et améliorons, pour que vous n'ayez pas à y penser.</p>
+        <div class="actions"><a class="b noir" href="../../pages/devis.html">Demander un devis<svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h19M14 1l6 6-6 6"/></svg></a><a class="b blanc" href="https://wa.me/22369023957" target="_blank" rel="noopener">Signaler un problème</a><span class="creme" style="display:contents"><button type="button" class="bouton-pause" aria-pressed="false" aria-label="Mettre les animations en pause"><svg class="pause" width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M1 1h4v14H1zM9 1h4v14H9z"/></svg><svg class="lecture" width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M1 1l12 7-12 7z"/></svg></button></span></div>
       </div>
     </section>
 
-    <section>
+    <section class="nuit" id="voyants">
       <div class="container">
-        <div class="row g-5 align-items-center">
-          <div class="col-lg-6">
-            <span class="eyebrow">Problèmes résolus</span>
-            <h2 class="section-title">Un suivi technique serein</h2>
-            <ul class="check-list">
-              <li>Vulnérabilités de sécurité</li>
-              <li>Mises à jour non effectuées</li>
-              <li>Pannes et bugs récurrents</li>
-              <li>Performance en baisse</li>
-              <li>Absence de sauvegardes régulières</li>
-            </ul>
-          </div>
-          <div class="col-lg-6">
-            <div class="p-4 rounded-4 bg-dark text-white">
-<h3 class="text-white mb-3">Nos prestations</h3>
-              <ul class="check-list check-list-orange">
-                <li>Suivi et maintenance préventive</li>
-                <li>Mises à jour de sécurité</li>
-                <li>Correction de bugs</li>
-                <li>Optimisation des performances</li>
-                <li>Accompagnement technique</li>
-              </ul>
-            </div>
-          </div>
+        <div class="tete"><h2>Cinq voyants à ne pas laisser au rouge</h2><p class="chapo">Appuyez sur un voyant pour voir ce que la maintenance change.</p></div>
+        <div class="bord">
+          <button type="button" class="voyant" aria-pressed="false" style="--n:0"><span class="lampe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f5a315" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l6 6L20 6"/></svg></span><strong>Sécurité</strong><span class="txt"><span class="alerte">Une faille connue reste ouverte.</span><span class="ok" aria-hidden="true">Les correctifs de sécurité sont appliqués.</span></span><em>Régler</em></button><button type="button" class="voyant" aria-pressed="false" style="--n:1"><span class="lampe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f5a315" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l6 6L20 6"/></svg></span><strong>Mises à jour</strong><span class="txt"><span class="alerte">Les composants vieillissent sans être changés.</span><span class="ok" aria-hidden="true">Les composants sont tenus à jour et testés.</span></span><em>Régler</em></button><button type="button" class="voyant" aria-pressed="false" style="--n:2"><span class="lampe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f5a315" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l6 6L20 6"/></svg></span><strong>Pannes</strong><span class="txt"><span class="alerte">Les mêmes erreurs reviennent.</span><span class="ok" aria-hidden="true">La cause est trouvée, puis corrigée.</span></span><em>Régler</em></button><button type="button" class="voyant" aria-pressed="false" style="--n:3"><span class="lampe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f5a315" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l6 6L20 6"/></svg></span><strong>Vitesse</strong><span class="txt"><span class="alerte">Les pages deviennent lentes.</span><span class="ok" aria-hidden="true">Les images, le code et les requêtes sont allégés.</span></span><em>Régler</em></button><button type="button" class="voyant" aria-pressed="false" style="--n:4"><span class="lampe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f5a315" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l6 6L20 6"/></svg></span><strong>Sauvegardes</strong><span class="txt"><span class="alerte">Aucune copie récente n'existe.</span><span class="ok" aria-hidden="true">Des copies régulières sont conservées et vérifiées.</span></span><em>Régler</em></button>
         </div>
+        <p class="etat" role="status">5 points à régler</p>
       </div>
     </section>
 
-    <section class="py-5">
+    <section class="clair" id="prestations">
       <div class="container">
-        <div class="cta-band reveal">
-          <div class="row align-items-center">
-            <div class="col-lg-8">
-              <h2>Un accompagnement serein</h2>
-              <p>Confiez-nous la maintenance de vos outils numériques.</p>
-            </div>
-            <div class="col-lg-4 text-lg-end"><a href="../devis.html" class="btn btn-dark btn-lg">Demander un devis</a></div>
-          </div>
+        <h2>Garder le rythme, sans interruption</h2>
+        <svg class="pouls" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60H90l14 -14 14 14h16l10 14 18 -88 20 112 14 -38h22l14 -18 16 18H400 490l14 -14 14 14h16l10 14 18 -88 20 112 14 -38h22l14 -18 16 18H800 890l14 -14 14 14h16l10 14 18 -88 20 112 14 -38h22l14 -18 16 18H1200"/><path class="vie" pathLength="100" d="M0 60H90l14 -14 14 14h16l10 14 18 -88 20 112 14 -38h22l14 -18 16 18H400 490l14 -14 14 14h16l10 14 18 -88 20 112 14 -38h22l14 -18 16 18H800 890l14 -14 14 14h16l10 14 18 -88 20 112 14 -38h22l14 -18 16 18H1200"/></svg>
+        <ul class="soins">
+          <li data-a="monte"><h3>Prévenir</h3><p>Une surveillance régulière pour repérer un souci avant vos visiteurs.</p></li>
+          <li data-a="monte"><h3>Mettre à jour</h3><p>Les logiciels, les extensions et les correctifs de sécurité.</p></li>
+          <li data-a="monte"><h3>Corriger</h3><p>Les bugs et les affichages cassés, avec une explication claire.</p></li>
+          <li data-a="monte"><h3>Accélérer</h3><p>Des pages plus légères, agréables même avec une connexion lente.</p></li>
+          <li data-a="monte"><h3>Accompagner</h3><p>Une question, une modification, une nouvelle personne à former : vous avez quelqu'un à qui parler.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="ambre" id="rythme">
+      <div class="container carnet">
+        <div>
+          <h2>Un carnet d'entretien pour votre site</h2>
+          <ul class="rythmes">
+            <li><h3>Chaque semaine</h3><span>Vérifier que tout répond, contrôler les sauvegardes.</span></li>
+            <li><h3>Chaque mois</h3><span>Appliquer les mises à jour, relire les messages d'erreur.</span></li>
+            <li><h3>Chaque trimestre</h3><span>Mesurer la vitesse, revoir les accès, proposer des améliorations.</span></li>
+          </ul>
+          <p>Exemple de rythme. Le vôtre est fixé selon votre outil et son importance pour votre activité.</p>
         </div>
+        <div class="anneau"><svg viewBox="0 0 400 400" fill="none" stroke="#050505" aria-hidden="true"><circle class="tourne" style="--t:60s" cx="200" cy="200" r="190" stroke-width="12" stroke-dasharray="26 13.8"/></svg><figure class="photo" data-a="tamis"><img src="../../assets/images/pages/maintenance/suivi-technique.webp" width="900" height="900" loading="lazy" alt="Une personne surveille plusieurs écrans de suivi technique dans un bureau"></figure></div>
+      </div>
+    </section>
+
+    <section class="brun" id="projet">
+      <div class="halo" style="left:30%;top:-18rem"></div>
+      <div class="container" style="position:relative">
+        <h2 style="max-width:12em">Votre site a besoin d'un regard neuf ?</h2>
+        <p class="chapo" style="margin-top:1.3rem">Même si nous ne l'avons pas créé, envoyez-nous son adresse et décrivez ce qui vous gêne.</p>
+        <div class="actions"><a class="b" href="../../pages/contact.html">Décrire le problème<svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h19M14 1l6 6-6 6"/></svg></a><a class="b voile" href="../../pages/devis.html">Demander un devis</a></div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <div class="row g-4">
-        <div class="col-lg-4">
-          <div class="footer-brand"><span class="brand-logo">DH</span><span class="text-white fw-bold" style="font-family:var(--font-heading)">DH TECH AGENCY</span></div>
-          <p class="mb-3" style="font-size:0.92rem">Agence de transformation digitale et centre de formation numérique. Le digital au service de votre croissance.</p>
-          <div class="footer-social">
-            <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13 22v-8h3l.5-4H13V7.5c0-1 .3-1.7 1.8-1.7H17V2.2c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5V10H7v4h3v8z"/></svg></a>
-            <a href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 0 0 2.5 6a2.5 2.5 0 0 0 2.48 2.5A2.5 2.5 0 0 0 7.5 6a2.5 2.5 0 0 0-2.52-2.5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4 0 4.75 2.6 4.75 6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
-            <a href="https://wa.me/22369023957" aria-label="WhatsApp" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg></a>
-            <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+      <div class="pied-tete">
+        <a href="../../index.html" class="pied-marque">
+          <img src="../../assets/logos/Logo .png" width="1100" height="768" loading="lazy" alt="">
+          <span>DH TECH AGENCY<small><svg aria-hidden="true"><text y="0.8em" textLength="100%" lengthAdjust="spacingAndGlyphs">Le digital au service de votre croissance</text></svg><span class="visuellement-cache">Le digital au service de votre croissance</span></small></span>
+        </a>
+        <p>Votre partenaire pour concevoir, sécuriser et développer vos activités numériques.</p>
+      </div>
+      <div class="pied-grille">
+        <nav aria-label="Expertises">
+          <p class="pied-titre">Expertises</p>
+          <ul>
+            <li><a href="../../pages/services.html#pole-1">Solutions logicielles et transformation numérique</a></li>
+            <li><a href="../../pages/services.html#pole-2">Cybersécurité et confiance numérique</a></li>
+            <li><a href="../../pages/services.html#pole-3">Communication et marketing numérique</a></li>
+            <li><a href="../../pages/services.html#pole-4">Production audiovisuelle et création de contenus</a></li>
+            <li><a href="../../pages/services.html#pole-5">Digitalisation du commerce et des opérations</a></li>
+            <li><a href="../../pages/services/automatisation-ia.html">Intelligence artificielle</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Services">
+          <p class="pied-titre">Services</p>
+          <ul>
+            <li><a href="../../pages/services/creation-site-web.html">Sites web et logiciels</a></li>
+            <li><a href="../../pages/services/applications-web.html">Applications métier</a></li>
+            <li><a href="../../pages/services/marketing-digital.html">Marketing digital</a></li>
+            <li><a href="../../pages/services/communication-digitale.html">Communication digitale</a></li>
+            <li><a href="../../pages/services/reseaux-sociaux.html">Réseaux sociaux</a></li>
+            <li><a href="../../pages/services/branding.html">Image de marque</a></li>
+            <li><a href="../../pages/services/graphisme-video.html">Graphisme et vidéo</a></li>
+            <li><a href="../../pages/services/maintenance.html" aria-current="page">Maintenance</a></li>
+            <li><a href="../../pages/services/documents.html">Rédaction de documents</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Agence">
+          <p class="pied-titre">Agence</p>
+          <ul>
+            <li><a href="../../pages/a-propos.html">À propos</a></li>
+            <li><a href="../../pages/equipe.html">L'équipe</a></li>
+            <li><a href="../../pages/solutions.html">Nos solutions</a></li>
+            <li><a href="../../pages/realisations.html">Réalisations</a></li>
+            <li><a href="../../pages/etudes-de-cas.html">Études de cas</a></li>
+            <li><a href="../../pages/services/formations.html">Formations</a></li>
+            <li><a href="../../pages/blog.html">Blog</a></li>
+            <li><a href="../../pages/faq.html">Questions fréquentes</a></li>
+          </ul>
+        </nav>
+        <div class="pied-contact">
+          <p class="pied-titre">Nous joindre</p>
+          <ul>
+            <li><a class="pied-tel" href="tel:+22369023957">+223 69-02-39-57</a></li>
+            <li><a href="tel:+22370191624">+223 70-19-16-24</a></li>
+            <li><a href="mailto:contact@dhtechagency.com">contact@dhtechagency.com</a></li>
+            <li>Bamako, Mali</li>
+          </ul>
+          <div class="pied-actions">
+            <a href="https://wa.me/22369023957" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a>
+            <a href="../../pages/rendez-vous.html">Rendez-vous</a>
+            <a href="../../pages/devis.html">Demander un devis</a>
+            <a href="../../pages/contact.html">Nous contacter</a>
           </div>
         </div>
-        <div class="col-6 col-md-3 col-lg-2">
-          <h4>Services</h4>
-          <ul>
-            <li><a href="marketing-digital.html">Marketing digital</a></li>
-            <li><a href="creation-site-web.html">Création de sites</a></li>
-            <li><a href="automatisation-ia.html">IA &amp; Automatisation</a></li>
-            <li><a href="formations.html">Formations</a></li>
-            <li><a href="branding.html">Branding</a></li>
-            <li><a href="../services.html">Tous les services</a></li>
-          </ul>
-        </div>
-        <div class="col-6 col-md-3 col-lg-2">
-          <h4>Entreprise</h4>
-          <ul>
-            <li><a href="../a-propos.html">À propos</a></li>
-            <li><a href="../equipe.html">Équipe</a></li>
-            <li><a href="../realisations.html">Réalisations</a></li>
-            <li><a href="../etudes-de-cas.html">Études de cas</a></li>
-            <li><a href="../blog.html">Blog</a></li>
-            <li><a href="../faq.html">FAQ</a></li>
-          </ul>
-        </div>
-        <div class="col-12 col-md-3 col-lg-4">
-          <h4>Contact</h4>
-          <ul>
-            <li>Tombouctou, Mali</li>
-            <li><a href="tel:+22369023957">+223 69-02-39-57</a></li>
-            <li><a href="https://wa.me/22369023957" target="_blank" rel="noopener">WhatsApp</a></li>
-            <li><a href="mailto:contact@dhtechagency.com">contact@dhtechagency.com</a></li>
-            <li><a href="../contact.html">Nous contacter</a></li>
-            <li><a href="../devis.html">Demander un devis</a></li>
-            <li><a href="../rendez-vous.html">Prendre rendez-vous</a></li>
-          </ul>
-        </div>
       </div>
-      <div class="footer-bottom">
-        <span>© <span data-year>2025</span> DH TECH AGENCY. Tous droits réservés.</span>
-        <span>Le digital au service de votre croissance</span>
-        <span><a href="../mentions-legales.html">Mentions légales</a> · <a href="../politique-confidentialite.html">Confidentialité</a> · <a href="../cgu.html">CGU</a></span>
+      <div class="pied-reseaux">
+        <p class="pied-titre" id="pied-reseaux">Suivez-nous</p>
+        <ul aria-labelledby="pied-reseaux">
+          <li><a href="https://www.facebook.com/profile.php?id=100095090791357" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.500V6.700c0-.8.5-1 1-1h2V2.200L14.300 2C11 2 9.500 4 9.500 6.400v2.100H6.500V12h3v10H14V12h3l.6-3.500z"/></svg><b>Facebook</b></a></li>
+          <li><a href="https://www.linkedin.com/company/dh-tech-agency/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.200 9h4v12.500h-4zM5.200 2.700a2.300 2.300 0 1 1 0 4.600 2.300 2.300 0 0 1 0-4.600zM9.700 9h3.800v1.700h.1c.5-1 1.800-2 3.800-2 4 0 4.800 2.600 4.800 6v6.800h-4v-6c0-1.500 0-3.300-2-3.300s-2.400 1.600-2.400 3.200v6.100h-4z"/></svg><b>LinkedIn</b></a></li>
+          <li><span class="sans-lien"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.700 2h-3.500v13.300a2.900 2.900 0 1 1-2.900-2.900c.3 0 .6 0 .8.1V8.900a6.500 6.500 0 1 0 5.600 6.400V8.700a7.900 7.900 0 0 0 4.500 1.400V6.600a4.600 4.600 0 0 1-4.500-4.600z"/></svg><b>TikTok</b></span></li>
+          <li><span class="sans-lien"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.500 7.200a2.800 2.800 0 0 0-2-2C18.800 4.700 12 4.700 12 4.700s-6.800 0-8.500.5a2.800 2.800 0 0 0-2 2C1 8.900 1 12 1 12s0 3.100.5 4.800a2.800 2.800 0 0 0 2 2c1.700.5 8.500.5 8.500.5s6.800 0 8.500-.5a2.800 2.800 0 0 0 2-2c.5-1.700.5-4.800.5-4.800s0-3.100-.5-4.800zM9.800 15.300V8.700l5.700 3.300z"/></svg><b>YouTube</b></span></li>
+        </ul>
+      </div>
+      <div class="pied-bas">
+        <span>© <span data-annee>2027</span> DH TECH AGENCY. Tous droits réservés.</span>
+        <span class="pied-legal"><a href="../../pages/mentions-legales.html">Mentions légales</a><a href="../../pages/politique-confidentialite.html">Confidentialité</a><a href="../../pages/cgu.html">Conditions d'utilisation</a></span>
       </div>
     </div>
   </footer>
 
-  <a href="https://wa.me/22369023957?text=Bonjour%20DH%20TECH%20AGENCY%2C%20je%20souhaite%20discuter%20de%20mon%20projet." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>
-  </a>
+  <!-- Bouton WhatsApp flottant -->
+  <aside aria-label="WhatsApp"><a href="https://wa.me/22369023957?text=Bonjour%20DH%20TECH%20AGENCY%2C%20je%20souhaite%20discuter%20de%20mon%20projet." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>
+  </a></aside>
 
-  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script defer src="../../js/main.js"></script>
-  <script defer src="../../js/analytics.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../js/main.js"></script>
+  <script src="../../js/commun.js"></script>
+  <script src="../../js/analytics.js"></script>
+  <script src="../../js/pages.js"></script>
+  <script>
+    /* Un train d'engrenages : chaque roue entraîne la suivante, dents contre dents */
+    DH.scene('#rouages', (ctx, l, h) => {
+      const bas = l < 768;
+      const m = bas ? Math.min(l / 47, 9) : Math.min(l / 118, h / 68);
+      // [roue qui entraîne, direction de l'accroche, nombre de dents, corps, bras]
+      const PLAN = [[-1, 0, 26, '#050505', '#f5a315', 5], [0, -2.25, 14, '#f5a315', '#050505', 0], [0, -0.75, 18, '#c47d06', '#ffdf9f', 4], [0, 1.02, 12, '#f5a315', '#050505', 0], [0, 2.35, 20, '#fff', '#c47d06', 5], [2, 0.55, 11, '#050505', '#f5a315', 0], [3, 0.1, 22, '#6d5a33', '#ffdf9f', 6]];
+      const roues = [];
+      PLAN.forEach(([mere, phi, n, corps, moyeu, bras]) => {
+        const r = n * m / 2;
+        if (mere < 0) { roues.push({ x: bas ? l * 0.52 : l * 0.755, y: bas ? h - 165 : h * 0.55, r, n, corps, moyeu, bras, s: 1, d: 0 }); return; }
+        const p = roues[mere];
+        const d = p.r + r;
+        roues.push({ x: p.x + Math.cos(phi) * d, y: p.y + Math.sin(phi) * d, r, n, corps, moyeu, bras, mere: p, phi });
+      });
+      // Contour denté préparé une seule fois par roue
+      roues.forEach((g) => {
+        const q = new Path2D();
+        const pas = Math.PI * 2 / g.n;
+        for (let i = 0; i < g.n; i++) {
+          [[-0.29, -1.2], [-0.15, 0.92], [0.15, 0.92], [0.29, -1.2]].forEach(([a, e], k) => {
+            const t = (i + a) * pas;
+            const r = g.r + e * m;
+            if (i || k) q.lineTo(Math.cos(t) * r, Math.sin(t) * r); else q.moveTo(Math.cos(t) * r, Math.sin(t) * r);
+          });
+        }
+        q.closePath();
+        g.forme = q;
+      });
+      return (t) => {
+        ctx.clearRect(0, 0, l, h);
+        ctx.save();
+        ctx.translate(-DH.vise.x * 10, -DH.vise.y * 8);
+        roues.forEach((g) => {
+          // La roue suivante tourne en sens inverse, dans le rapport des dents
+          g.a = g.mere ? g.phi + Math.PI + Math.PI / g.n - (g.mere.a - g.phi) * g.mere.n / g.n : t * 0.22;
+          ctx.save();
+          ctx.translate(g.x, g.y);
+          ctx.rotate(g.a);
+          ctx.fillStyle = g.corps;
+          ctx.fill(g.forme);
+          ctx.fillStyle = g.moyeu;
+          if (g.bras) {
+            // Évidements entre les bras
+            for (let i = 0; i < g.bras; i++) {
+              const a = i * Math.PI * 2 / g.bras;
+              const o = Math.PI / g.bras - 0.17;
+              ctx.beginPath();
+              ctx.arc(0, 0, g.r * 0.74, a - o, a + o);
+              ctx.arc(0, 0, g.r * 0.34, a + o * 0.72, a - o * 0.72, true);
+              ctx.closePath();
+              ctx.fill();
+            }
+          } else { ctx.beginPath(); ctx.arc(0, 0, g.r * 0.5, 0, 7); ctx.fill(); }
+          ctx.fillStyle = '#ffdf9f';
+          ctx.beginPath(); ctx.arc(0, 0, g.r * 0.13, 0, 7); ctx.fill();
+          ctx.restore();
+        });
+        ctx.restore();
+      };
+    });
+
+    /* Les voyants : régler un point le fait passer du rouge à l'orange */
+    (function () {
+      const voyants = [...document.querySelectorAll('.voyant')];
+      const etat = document.querySelector('.etat');
+      voyants.forEach((v) => v.addEventListener('click', () => {
+        const ok = v.getAttribute('aria-pressed') !== 'true';
+        v.setAttribute('aria-pressed', String(ok));
+        v.querySelector('.alerte').toggleAttribute('aria-hidden', ok);
+        if (ok) { v.querySelector('.alerte').setAttribute('aria-hidden', 'true'); v.querySelector('.ok').removeAttribute('aria-hidden'); } else v.querySelector('.ok').setAttribute('aria-hidden', 'true');
+        v.querySelector('em').textContent = ok ? 'Réglé' : 'Régler';
+        const reste = voyants.filter((x) => x.getAttribute('aria-pressed') !== 'true').length;
+        etat.textContent = reste ? reste + (reste > 1 ? ' points à régler' : ' point à régler') : 'Tout est en ordre : il reste à le garder ainsi.';
+      }));
+    })();
+  </script>
 </body>
 </html>
