@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="theme-color" content="#f5a315" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Demander un devis gratuit | DH TECH AGENCY</title>
-  <meta name="description" content="Demandez un devis gratuit à DH TECH AGENCY pour votre projet digital : marketing, communication, réseaux sociaux, branding, IA, formation, rédaction de documents. Réponse sous 48h." />
+  <title>Demander un devis | DH TECH AGENCY</title>
+  <meta name="description" content="Présentez votre projet numérique à DH TECH AGENCY : logiciels, cybersécurité, communication, audiovisuel ou digitalisation. Une demande simple, en quatre étapes." />
   <meta name="author" content="DH TECH AGENCY" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.dhtechagency.com/pages/devis.html" />
@@ -14,15 +14,15 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:site_name" content="DH TECH AGENCY" />
-  <meta property="og:title" content="Demander un devis gratuit | DH TECH AGENCY" />
-  <meta property="og:description" content="Demandez un devis gratuit à DH TECH AGENCY pour votre projet digital. Réponse sous 48h. Marketing, communication, réseaux sociaux, branding, IA, formation." />
+  <meta property="og:title" content="Demander un devis | DH TECH AGENCY" />
+  <meta property="og:description" content="Présentez votre projet numérique à DH TECH AGENCY : logiciels, cybersécurité, communication, audiovisuel ou digitalisation. Une demande simple, en quatre étapes." />
   <meta property="og:url" content="https://www.dhtechagency.com/pages/devis.html" />
   <meta property="og:image" content="https://www.dhtechagency.com/assets/og-image.jpg" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Demander un devis gratuit | DH TECH AGENCY" />
-  <meta name="twitter:description" content="Demandez un devis gratuit à DH TECH AGENCY pour votre projet digital. Réponse sous 48h." />
+  <meta name="twitter:title" content="Demander un devis | DH TECH AGENCY" />
+  <meta name="twitter:description" content="Présentez votre projet numérique à DH TECH AGENCY : logiciels, cybersécurité, communication, audiovisuel ou digitalisation. Une demande simple, en quatre étapes." />
 
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="../assets/logos/Logo .png" />
@@ -67,7 +67,7 @@
   {
     "@context": "https://schema.org",
     "@type": "Service",
-    "serviceType": "Devis gratuit",
+    "serviceType": "Demande de devis",
     "provider": {
       "@type": "Organization",
       "name": "DH TECH AGENCY",
@@ -80,6 +80,343 @@
     }
   }
   </script>
+  <style>
+    /* ===== PAGE DEMANDER UN DEVIS ===== */
+    /* --jeu : les animations continues ne tournent que dans les zones visibles (classe .actif posée par le script) */
+    .dv section { --jeu: paused; position: relative; padding: clamp(5rem, 9vw, 8.5rem) 0; }
+    .dv .actif { --jeu: running; }
+    .dv.en-pause .actif { --jeu: paused; }
+    .dv h1, .dv h2, .dv h3 { margin: 0; text-wrap: balance; }
+    .dv p, .dv dl, .dv dd { margin: 0; }
+    :where(.dv) ul, :where(.dv) ol { list-style: none; margin: 0 !important; padding: 0 !important; }
+    .dv svg, .dv canvas { display: block; }
+    .dv h2 { font-size: clamp(2.1rem, 6vw, 5.2rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.045em; }
+    .dv a:focus-visible, .dv button:focus-visible { outline: 3px solid var(--color-orange); outline-offset: 4px; }
+    .fond { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .halo { position: absolute; width: 44rem; height: 44rem; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgba(245, 163, 21, 0.26), transparent); animation: dvHalo 16s ease-in-out infinite alternate var(--jeu); }
+    .dv .btn { position: relative; overflow: hidden; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+    .dv .btn-primary::after, .envoyer::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.55) 50%, transparent 60%); transform: translateX(-100%); animation: dvReflet 6s ease-in-out infinite var(--jeu); }
+    .dv svg :is(.flotte, .tourne, .respire, .onde) { transform-box: fill-box; transform-origin: center; }
+    .flotte { animation: dvFlotte var(--t, 9s) ease-in-out var(--r, 0s) infinite alternate var(--jeu); }
+    .tourne { animation: dvTourne var(--t, 40s) linear infinite var(--jeu); }
+    .respire { animation: dvRespire var(--t, 6s) ease-in-out var(--r, 0s) infinite alternate var(--jeu); }
+    .onde { animation: dvOnde var(--t, 4s) ease-out var(--r, 0s) infinite var(--jeu); }
+    .trame { stroke-dasharray: 6 14; animation: dvTrame 3s linear infinite var(--jeu); }
+
+    /* Sans cette règle, le bouton actif du menu prend le bleu de Bootstrap */
+    .nav-cta .btn-primary:is(.active, [aria-current]) { background: var(--color-orange); border-color: var(--color-orange); color: var(--color-black); }
+    .dv [hidden] { display: none !important; }
+    .dv [id] { scroll-margin-top: var(--header-height); }
+    /* Chaque partie s'emboîte dans la précédente : des blocs de hauteurs inégales marquent le passage */
+    .creneaux { position: absolute; z-index: 2; left: 0; right: 0; top: -1px; display: flex; height: clamp(2rem, 4.5vw, 4.25rem); overflow: hidden; pointer-events: none; }
+    .creneaux i { flex: var(--w) 1 0; height: 100%; margin-right: -1px; background: var(--c); transform: translateY(calc(var(--y) * -1%)); animation: dvCreneau var(--t) ease-in-out var(--r) infinite alternate var(--jeu); }
+
+    /* ----- 1. Introduction : la matière prend forme ----- */
+    .dv .intro { display: flex; align-items: center; min-height: min(100svh, 62rem); padding: calc(var(--header-height) + 1.5rem) 0 clamp(3rem, 5vw, 4.5rem); overflow: hidden; background: var(--color-black); color: rgba(255, 255, 255, 0.82); }
+    .intro .halo { right: -4rem; top: 4rem; }
+    .intro .halo + .halo { right: auto; left: -20rem; top: auto; bottom: -26rem; animation-duration: 22s; animation-direction: alternate-reverse; }
+    .intro .container { position: relative; }
+    .intro .breadcrumb { margin-bottom: clamp(1rem, 5vh, 3.5rem); }
+    .dv .intro h1 { max-width: 13em; color: var(--color-white); font-size: clamp(2rem, 4.7vw, 4.6rem) !important; font-weight: 800; line-height: 1.06; letter-spacing: -0.045em; }
+    .bloc-mot { display: block; margin: 0 0 0.09em -0.04em; font-size: clamp(4.6rem, 14vw, 13.5rem); line-height: 0.92; letter-spacing: -0.055em; white-space: nowrap; color: var(--color-orange); text-shadow: 0.007em 0.007em #c47d06, 0.014em 0.014em #c47d06, 0.021em 0.021em #b57205, 0.028em 0.028em #a56705, 0.035em 0.035em #955d04, 0.042em 0.042em #865304, 0.049em 0.049em #764a03, 0.056em 0.056em #674003, 0.063em 0.063em #573603; }
+    .lettre { display: inline-block; animation: dvPose 1.1s cubic-bezier(0.3, 1.5, 0.5, 1) calc(0.35s + var(--n) * 0.11s) backwards; }
+    .lettre > span { display: inline-block; animation: dvSouleve 8s ease-in-out calc(var(--n) * 0.22s + 2s) infinite var(--jeu); }
+    .mot { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.05em 0.16em 0; margin: 0 -0.05em -0.16em 0; }
+    .mot > span { display: inline-block; animation: dvMot 1.2s cubic-bezier(0.16, 1, 0.3, 1) calc(0.15s + var(--n) * 0.1s) backwards; }
+    .intro-bas { position: relative; max-width: 37rem; margin-top: clamp(1.25rem, 3.5vh, 2.25rem); }
+    .intro-bas > p { font-size: 1.1rem; line-height: 1.7; animation: dvMonte 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.95s backwards; }
+    .intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; margin-top: 1.75rem; animation: dvMonte 1.1s cubic-bezier(0.16, 1, 0.3, 1) 1.1s backwards; }
+    .bouton-pause { display: grid; place-items: center; width: 50px; height: 50px; flex: none; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 50%; background: rgba(5, 5, 5, 0.5); color: var(--color-white); transition: border-color 0.3s ease, color 0.3s ease; }
+    .bouton-pause:hover { border-color: var(--color-orange); color: var(--color-orange); }
+    .bouton-pause .lecture, .bouton-pause[aria-pressed="true"] .pause { display: none; }
+    .bouton-pause[aria-pressed="true"] .lecture { display: block; }
+
+    /* ----- 2. Présentation : quatre marches ----- */
+    .dv .presentation { padding-bottom: 0; background: var(--color-orange); color: #2b1b02; overflow: clip; }
+    .presentation-tete { display: grid; grid-template-columns: 7fr 5fr; gap: 1.5rem 4rem; align-items: end; }
+    .presentation h2 { color: var(--color-black); }
+    .presentation-tete p { font-size: 1.15rem; line-height: 1.7; }
+    .escalier { --e: 2.2rem; position: relative; display: grid; grid-template-columns: repeat(4, 1fr); align-items: end; margin-top: 6.5rem !important; padding-right: 2.2rem !important; }
+    .marche { position: relative; }
+    .marche > div { position: relative; min-height: calc(14.5rem + var(--n) * 3.6rem); padding: 1.6rem 1.5rem 2.5rem; background: var(--f); color: var(--t); transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+    .marche > div::before { content: ''; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: var(--e); background: var(--h); transform: skewX(-45deg); transform-origin: 0 100%; }
+    .marche > div::after { content: ''; position: absolute; left: calc(100% - 1px); top: 0; bottom: -4rem; width: var(--e); background: var(--d); transform: skewY(-45deg); transform-origin: 0 0; }
+    .marche b { display: block; font: 800 clamp(2.6rem, 4.4vw, 4rem)/1 Sora, sans-serif; letter-spacing: -0.05em; color: var(--ti); }
+    .marche h3 { margin-top: 0.8rem; font-size: clamp(1.25rem, 1.7vw, 1.55rem); font-weight: 800; letter-spacing: -0.03em; color: var(--ti); }
+    .marche p { margin-top: 0.4rem; line-height: 1.55; }
+    .grimpeur { position: absolute; z-index: 3; left: 0; bottom: calc(14.5rem + 0.1rem); width: calc((100% - 2.2rem) / 4); animation: dvGrimpe 9s linear infinite var(--jeu); }
+    .grimpeur svg { width: 4.6rem; margin: 0 auto; translate: 40% 0; }
+
+    /* ----- 3. Le formulaire : l'édifice s'élève avec la saisie ----- */
+    .dv .demande { background: #f4eee3; color: #45413a; overflow: clip; padding-top: clamp(6rem, 10vw, 9rem); }
+    .demande .container { position: relative; }
+    .atelier { --avance: 0; position: relative; display: grid; grid-template-columns: 5fr 8fr; border-radius: 32px; background: var(--color-white); box-shadow: 0 60px 90px -60px rgba(70, 40, 0, 0.6); }
+    .chantier { position: relative; border-radius: 32px 0 0 32px; background: #0b0906; color: rgba(255, 255, 255, 0.8); }
+    .chantier-fixe { position: sticky; top: calc(var(--header-height) + 1rem); padding: clamp(1.5rem, 2.6vw, 2.4rem); }
+    #edifice { width: 100%; height: clamp(17rem, 44vh, 25rem); }
+    .rang { font: 700 1.05rem/1.3 Sora, sans-serif; color: var(--color-orange); }
+    .reperes { position: relative; display: grid; margin-top: 1rem !important; }
+    .reperes::before, .reperes::after { content: ''; position: absolute; left: 1.2rem; top: 1.6rem; bottom: 1.6rem; width: 3px; margin-left: -1.5px; border-radius: 3px; background: #2f281c; }
+    .reperes::after { background: var(--color-orange); transform: scaleY(var(--avance)); transform-origin: 50% 0; transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+    .repere { z-index: 1; }
+    .repere button { display: flex; align-items: center; gap: 1rem; width: 100%; min-height: 3.2rem; padding: 0; border: 0; background: none; color: rgba(255, 255, 255, 0.72); font-weight: 600; text-align: left; }
+    .repere button:not(:disabled):hover { color: var(--color-white); }
+    .repere i { position: relative; display: grid; place-items: center; flex: none; width: 2.4rem; height: 2.4rem; border: 3px solid #0b0906; border-radius: 10px; background: #2f281c; color: #fff; font: 700 1rem/1 Sora, sans-serif; transition: background-color 0.5s ease, color 0.5s ease, transform 0.6s cubic-bezier(0.3, 1.6, 0.5, 1); }
+    .repere :is(.numero, svg) { grid-area: 1 / 1; transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+    .repere svg { opacity: 0; transform: scale(0.3); }
+    .repere.fait i, .repere.en-cours i { background: var(--color-orange); color: var(--color-black); }
+    .repere.fait svg { opacity: 1; transform: none; } .repere.fait .numero { opacity: 0; }
+    .repere.en-cours i { transform: rotate(45deg) scale(0.92); } .repere.en-cours .numero { transform: rotate(-45deg); }
+    .repere.en-cours button { color: var(--color-white); }
+    .formulaire { position: relative; min-width: 0; padding: clamp(1.4rem, 3.4vw, 3.4rem); }
+    .etapes { overflow: clip; overflow-clip-margin: 14px; perspective: 1400px; }
+    .etape { min-width: 0; margin: 0; padding: 0; border: 0; }
+    .etape + .etape { margin-top: 4rem; }
+    .par-etapes .etape + .etape { margin-top: 0; }
+    .etape h3, .merci h3 { font-size: clamp(1.7rem, 3vw, 2.6rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.04em; color: var(--color-black); outline: 0; }
+    .etape > .champs { margin-top: 1.6rem; }
+    .etape-note { margin-top: 0.7rem !important; line-height: 1.65; }
+    .dv .question { padding: 0; margin: 1.8rem 0 0.9rem; float: none; font: 700 1.1rem/1.35 Sora, sans-serif; letter-spacing: -0.015em; color: var(--color-black); }
+    #choix-domaine { min-width: 0; margin: 1.2rem 0 0; padding: 0; border: 0; }
+    .tuiles { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .tuile { position: relative; display: flex; align-items: center; gap: 0.9rem; min-height: 4.6rem; padding: 0.7rem 1rem; border: 2px solid transparent; border-radius: 16px; overflow: hidden; background: #f5f1e8; color: var(--color-black); font-weight: 600; line-height: 1.3; cursor: pointer; transition: border-color 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+    .tuile::before { content: ''; position: absolute; inset: 0; background: var(--color-orange); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+    .tuile > * { position: relative; }
+    .tuile input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+    .tuile i { display: grid; place-items: center; flex: none; width: 1.9rem; height: 1.9rem; border: 2px solid #8a8271; border-radius: 8px; background: var(--color-white); transition: border-color 0.35s ease, background-color 0.35s ease; }
+    .tuile i svg { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset 0.45s ease 0.1s; }
+    .tuile:has(:checked)::before { transform: none; }
+    .tuile:has(:checked) i { border-color: var(--color-black); background: var(--color-black); }
+    .tuile:has(:checked) i svg { stroke-dashoffset: 0; }
+    .tuile:has(:focus-visible) { border-color: var(--color-black); box-shadow: 0 0 0 5px rgba(245, 163, 21, 0.35); }
+    .tuile.seule { margin-top: 0.8rem; }
+    .faux .tuile { border-color: #b3261e; }
+    .erreur-groupe { margin-top: 0.5rem !important; font-size: 0.95rem; font-weight: 600; color: #b3261e; } .erreur-groupe:empty { display: none; }
+    .etape > #ia-detail { margin-top: 0.8rem; }
+    .insecable { white-space: nowrap; }
+    .tuile small { display: block; margin-top: 0.15rem; font-size: 0.93rem; font-weight: 500; color: #4a463e; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; margin-top: 1.9rem; }
+    .suivant, .envoyer, .precedent, .merci button, .apres-envoi button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.8rem; min-height: 3.7rem; padding: 0.9rem 1.7rem; border: 0; border-radius: 16px; overflow: hidden; background: var(--color-black); color: var(--color-white); font: 700 1.08rem/1.2 Sora, sans-serif; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, background-color 0.3s ease; }
+    .suivant, .envoyer { margin-left: auto; }
+    .suivant svg, .envoyer svg { color: var(--color-orange); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+    .envoyer::after { opacity: 0.35; }
+    .precedent { background: none; color: var(--color-black); box-shadow: inset 0 0 0 2px #cfc7b6; }
+    .envoi-note { margin-top: 0.9rem !important; font-size: 0.98rem; line-height: 1.6; text-align: right; }
+    .recap { display: grid; gap: 1rem; margin-top: 1.5rem; }
+    .recap > div { padding: 1.2rem 1.3rem; border-radius: 18px; background: #f5f1e8; }
+    .recap > div > div { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .recap h4 { margin: 0; font-size: 1.12rem; font-weight: 700; letter-spacing: -0.02em; color: var(--color-black); }
+    .recap button { min-height: 2.6rem; padding: 0.3rem 0.9rem; border: 0; border-radius: 12px; background: var(--color-white); color: var(--color-black); font-weight: 600; transition: background-color 0.3s ease; }
+    .recap button:hover { background: var(--color-orange); }
+    .recap dl { display: grid; gap: 0.55rem; margin-top: 0.7rem; }
+    .recap dl div { display: grid; grid-template-columns: 11rem 1fr; gap: 0.2rem 1rem; }
+    .recap dt { font-weight: 500; color: #625c51; } .recap dd { color: var(--color-black); overflow-wrap: anywhere; white-space: pre-line; }
+    .accord { margin-top: 1.4rem; }
+    .accord label { position: relative; display: flex; gap: 0.8rem; line-height: 1.55; cursor: pointer; }
+    .accord input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0.05rem 0 0; accent-color: var(--color-black); }
+    .accord input:focus-visible { outline: 3px solid var(--color-orange); outline-offset: 3px; }
+    .accord a, noscript a { color: #7a4b00; font-weight: 600; text-decoration: underline; }
+    .formulaire .btn-dark { padding: 1rem 1.5rem; border-radius: 16px; }
+    .apres-envoi { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem 1.5rem; margin-top: 0.9rem; padding: 1.2rem 1.4rem; border-radius: 16px; background: #ffdf9f; color: #2b1b02; font-weight: 600; animation: dvMonte 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.25s backwards; }
+    .merci { display: grid; align-content: center; justify-items: start; min-height: 28rem; }
+    .merci > * { animation: dvMonte 1s cubic-bezier(0.16, 1, 0.3, 1) backwards; } .merci > :nth-child(2) { animation-delay: 0.2s; } .merci > :nth-child(3) { animation-delay: 0.32s; } .merci > :nth-child(4) { animation-delay: 0.44s; }
+    .merci svg { width: 6.5rem; height: 6.5rem; margin-bottom: 1.6rem; } .merci svg path { stroke-dasharray: 90; animation: dvTrait 1s cubic-bezier(0.16, 1, 0.3, 1) 0.5s backwards; }
+    .merci p { max-width: 33rem; margin-top: 1rem; font-size: 1.1rem; line-height: 1.7; } .merci button { margin-top: 1.8rem; }
+    .termine .reperes, .termine .rang { display: none; }
+
+    .champs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1.4rem; }
+    .champ { position: relative; min-width: 0; }
+    .champ.large { grid-column: 1 / -1; }
+    .champ :is(input, select, textarea) { display: block; width: 100%; height: 4.1rem; padding: 1.7rem 1.1rem 0.5rem; border: 2px solid transparent; border-radius: 16px; background: #f5f1e8; color: var(--color-black); font: 500 1.05rem/1.4 Inter, sans-serif; transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease; }
+    .champ textarea { height: 11.5rem; padding-top: 2rem; resize: vertical; }
+    .champ select { appearance: none; padding-right: 3rem; text-overflow: ellipsis; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23050505' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1.1rem center; }
+    .champ label { position: absolute; left: calc(1.1rem + 2px); top: 1.28rem; max-width: calc(100% - 2.4rem); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #625c51; font-size: 1.05rem; line-height: 1.4; pointer-events: none; transform-origin: 0 0; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease; }
+    .champ:focus-within label, .champ :not(:placeholder-shown) ~ label, .champ select:valid ~ label { transform: translateY(-0.82rem) scale(0.82); }
+    .champ:focus-within label { color: #7a4b00; }
+    .champ :is(input, select, textarea):focus { outline: 0; border-color: var(--color-black); background-color: var(--color-white); box-shadow: 0 0 0 5px rgba(245, 163, 21, 0.35); }
+    .champ .coche { position: absolute; right: 1.1rem; top: 1.3rem; width: 1.5rem; height: 1.5rem; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset 0.5s ease; pointer-events: none; }
+    .champ.bon .coche { stroke-dashoffset: 0; }
+    .champ select ~ .coche { right: 2.9rem; }
+    .champ.bon input { padding-right: 3rem; }
+    .champ.bon select { padding-right: 4.9rem; }
+    .champ textarea ~ .coche { top: 0.5rem; }
+    .compteur { flex: none; }
+    .champ .aide { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.4rem; font-size: 0.92rem; color: #625c51; }
+    .champ .erreur, .accord .erreur { margin-top: 0.4rem; font-size: 0.95rem; font-weight: 600; color: #b3261e; }
+    .champ .erreur:empty, .accord .erreur:empty { display: none; }
+    .champ.faux :is(input, select, textarea) { border-color: #b3261e; background-color: #fdf3f1; }
+    .secoue { animation: dvSecoue 0.5s ease; }
+    .formulaire .alert { padding: 1.2rem 1.4rem; border: 0; border-radius: 16px; background: #0f3d22; color: #fff; line-height: 1.6; animation: dvMonte 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+    .formulaire .alert-link { color: #ffd27a; }
+
+    /* ----- 4. Nos expertises : cinq maquettes à choisir ----- */
+    .dv .expertises { background: var(--color-black); color: rgba(255, 255, 255, 0.8); overflow: clip; }
+    .expertises .halo { left: -12rem; top: 24%; }
+    .expertises .container { position: relative; }
+    .expertises-tete { display: grid; grid-template-columns: 8fr 4fr; gap: 1.5rem 3rem; align-items: end; }
+    .expertises h2 { color: var(--color-white); }
+    .expertises-tete p { font-size: 1.1rem; line-height: 1.7; }
+    .poles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.25rem; margin-top: clamp(2.5rem, 5vw, 4rem) !important; perspective: 1600px; }
+    .pole { --f: #17130c; --t: rgba(255, 255, 255, 0.8); --ti: #fff; grid-column: span 4; }
+    .pole:nth-child(1) { grid-column: span 7; } .pole:nth-child(2) { grid-column: span 5; }
+    .pole > div { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; min-height: 32rem; padding: clamp(1.4rem, 2.2vw, 2rem); border-radius: 28px; overflow: hidden; background: var(--f); color: var(--t); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+    .pole > div::before { content: ''; position: absolute; left: 50%; top: 38%; width: 170%; aspect-ratio: 1; border-radius: 50%; background: var(--color-orange); transform: translate(-50%, -50%) scale(0); transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+    .pole > div::after { content: ''; position: absolute; inset: 0; background: radial-gradient(24rem circle at var(--x, 50%) var(--y, 50%), rgba(245, 163, 21, 0.24), transparent 70%); opacity: 0; transition: opacity 0.6s ease; pointer-events: none; }
+    .pole > div > * { position: relative; }
+    .pole .maquette { position: absolute; left: 50%; top: 0.8rem; width: min(100%, 19rem); height: 16.8rem; translate: -50% 0; transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+    .pole:nth-child(1) .maquette { left: 72%; top: 50%; width: 60%; height: 27rem; translate: -50% -50%; }
+    .pole:nth-child(1) :is(h3, p, .choisir) { max-width: 19rem; }
+    .pole h3 { font-size: clamp(1.35rem, 1.95vw, 1.75rem); font-weight: 800; line-height: 1.16; letter-spacing: -0.035em; color: var(--ti); transition: color 0.4s ease; }
+    .pole:nth-child(1) h3 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); max-width: 23rem; }
+    .pole p { margin-top: 0.6rem; line-height: 1.6; transition: color 0.4s ease; }
+    .choisir { display: inline-flex; align-items: center; align-self: flex-start; gap: 0.7rem; min-height: 3rem; margin-top: 1.2rem; padding: 0.5rem 1.1rem 0.5rem 0.6rem; border: 2px solid currentColor; border-radius: 14px; background: none; color: var(--ti); font-weight: 700; transition: color 0.4s ease, background-color 0.4s ease; }
+    .choisir::after { content: ''; position: absolute; inset: -60rem; }
+    .choisir svg { transition: transform 0.6s cubic-bezier(0.3, 1.6, 0.5, 1); }
+    .pole.pris { --t: #2b1b02; --ti: #050505; } .pole.pris > div::before { transform: translate(-50%, -50%) scale(1.6); }
+    .pole.pris .choisir { background: var(--color-black); border-color: var(--color-black); color: var(--color-white); }
+    .pole.pris .choisir svg { transform: rotate(-90deg); } .pole.pris .choisir .barre { opacity: 0; } .choisir .coche-pole { opacity: 0; } .pole.pris .choisir .coche-pole { opacity: 1; } .pole.pris .choisir .plus { opacity: 0; }
+    .pole.pris .choisir svg { transform: none; }
+    .convoi { animation: dvConvoi 5s ease-in-out infinite alternate var(--jeu); }
+    .bilan { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem 2rem; margin-top: 2rem; }
+    .bilan p { max-width: 34rem; font: 600 1.15rem/1.5 Sora, sans-serif; color: var(--color-white); }
+    .ia-bloc { display: grid; grid-template-columns: 15rem 1fr; gap: 2.5rem; align-items: center; margin-top: clamp(3rem, 6vw, 5rem); }
+    .ia-bloc p { max-width: 44rem; font-size: 1.15rem; line-height: 1.7; } .ia-bloc a { color: var(--color-white); font-weight: 700; text-decoration: underline; text-decoration-color: var(--color-orange); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+
+    /* ----- 5. Après la demande : quatre stations ----- */
+    .dv .apres { background: var(--color-white); color: #45413a; overflow: clip; }
+    .apres h2 { max-width: 13em; color: var(--color-black); }
+    .trajet { --pas: 4.5rem; position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(2rem, 4vw, 3rem) !important; }
+    .passage { position: relative; padding: calc((3 - var(--n)) * var(--pas)) 1.1rem 0 0; }
+    .station { width: min(100%, 15rem); height: auto; margin: 0 auto; }
+    .passage .lumiere { position: absolute; left: 0; right: 0; top: calc((3 - var(--n)) * var(--pas) + 3rem); height: 11rem; background: radial-gradient(closest-side, rgba(245, 163, 21, 0.55), transparent); opacity: 0; animation: dvEtincelle 14s linear calc(var(--n) * 3.2s) infinite var(--jeu); }
+    .passage h3 { position: relative; margin-top: 0.9rem; font-size: clamp(1.25rem, 1.9vw, 1.7rem); font-weight: 800; line-height: 1.2; letter-spacing: -0.035em; color: var(--color-black); }
+    .passage p { position: relative; margin-top: 0.6rem; line-height: 1.6; }
+    .rail { position: absolute; left: 12.5%; width: 75%; top: 8.7rem; height: calc(3 * var(--pas)); overflow: visible; }
+    .rail path { stroke: #cfc5b0; stroke-width: 4; vector-effect: non-scaling-stroke; stroke-dasharray: 3 11; stroke-linecap: round; animation: dvRail 1.6s linear infinite var(--jeu); }
+    .colis { position: absolute; z-index: 2; left: 0; top: 0; width: 25%; pointer-events: none; animation: dvColis 14s linear infinite var(--jeu); }
+    .colis svg { width: 3.4rem; margin: calc(3 * var(--pas) - 0.6rem) auto 0; }
+
+    /* ----- 6. Appel final ----- */
+    .dv .final { display: flex; align-items: center; min-height: 44rem; overflow: hidden; background: var(--color-orange); color: #2b1b02; }
+    .final .container { position: relative; }
+    .final h2 { max-width: 8.5em; color: var(--color-black); }
+    .final p { max-width: 32rem; margin-top: 1.75rem; font-size: 1.15rem; line-height: 1.7; }
+    .final .btn { margin-top: 2.25rem; background: var(--color-black); border-color: var(--color-black); color: var(--color-white); }
+
+    @media (hover: hover) {
+      .dv .btn:hover, .suivant:hover, .envoyer:hover, .merci button:hover, .apres-envoi button:hover { transform: translateY(-3px); box-shadow: 0 16px 34px -14px rgba(5, 5, 5, 0.6); }
+      .final .btn:hover { background: #241e14; color: var(--color-white); }
+      .suivant:hover svg { transform: translateX(5px); }
+      .envoyer:hover svg { transform: translate(4px, -4px) rotate(8deg); }
+      .precedent:hover { background: #f4eee3; }
+      .champ :is(input, select, textarea):hover:not(:focus) { background-color: #efe8d9; }
+      .tuile:hover { transform: translateY(-3px); border-color: var(--color-orange); }
+      .marche:hover > div { transform: translateY(-0.8rem); }
+      .pole:hover > div::after { opacity: 1; }
+      .pole:hover .maquette { transform: translateY(-8px) scale(1.05); }
+      .pole:not(.pris):hover .choisir { background: var(--color-orange); border-color: var(--color-orange); color: var(--color-black); }
+    }
+    @media (max-width: 1199px) {
+      .pole:nth-child(n) { grid-column: span 6; } .pole:nth-child(1) { grid-column: 1 / -1; }
+      .atelier { grid-template-columns: 4fr 8fr; }
+    }
+    @media (max-width: 991px) {
+      .dv .intro { min-height: 0; padding-top: calc(var(--header-height) + 1.25rem); }
+      .intro .breadcrumb { margin-bottom: 25rem; }
+      .presentation-tete, .expertises-tete { grid-template-columns: minmax(0, 1fr); }
+      .escalier { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 0; margin-top: 4rem !important; padding: 0 0 0 !important; }
+      .marche { width: calc(64% + var(--n) * 10%); }
+      .marche > div { display: grid; grid-template-columns: 4rem 1fr; gap: 0 1rem; min-height: 0; padding: 1.4rem 1.3rem 2.2rem; }
+      .marche b { grid-row: span 2; } .marche h3 { margin: 0; }
+      .marche + .marche > div::before { display: none; }
+      .marche > div::after { bottom: 0; }
+      .marche + .marche > div::after { background: var(--d); }
+      .grimpeur { display: none; }
+      .atelier { grid-template-columns: minmax(0, 1fr); }
+      .chantier { border-radius: 28px 28px 0 0; }
+      .chantier-fixe { position: static; display: grid; grid-template-columns: 11rem 1fr; gap: 0 1.5rem; align-items: center; padding: 1.2rem 1.4rem; }
+      #edifice { height: 11rem; grid-row: span 2; }
+      .rang { align-self: end; } .reperes { align-self: start; grid-template-columns: repeat(4, 1fr); margin-top: 0.7rem !important; }
+      .reperes::before, .reperes::after { left: 1.2rem; right: calc(25% - 1.2rem); top: 50%; bottom: auto; width: auto; height: 3px; margin: -1.5px 0 0; }
+      .reperes::after { transform: scaleX(var(--avance)); transform-origin: 0 50%; }
+      .repere button { gap: 0; } .repere .nom { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .trajet { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .passage { display: grid; grid-template-columns: 9rem 1fr; gap: 0 1.5rem; align-items: center; min-height: 11rem; padding: 0; }
+      .station { grid-row: span 2; width: 9rem; } .passage h3 { margin: 0; align-self: end; } .passage p { align-self: start; }
+      .passage .lumiere { left: -1.5rem; right: auto; top: 0; width: 12rem; }
+      .rail { left: 4.5rem; top: 5.5rem; width: 2px; height: calc(100% - 11rem); }
+      .colis { width: 9rem; animation-name: dvColisBas; height: 25%; } .colis svg { width: 2.6rem; margin-top: 1rem; }
+      .dv .final { min-height: 0; padding-top: 27rem; }
+      .ia-bloc { grid-template-columns: 10rem 1fr; }
+    }
+    @media (max-width: 767px) {
+      .halo { width: 30rem; height: 30rem; }
+      .dv .intro h1 { font-size: clamp(1.95rem, 8.6vw, 3rem) !important; }
+      .bloc-mot { font-size: clamp(4.6rem, 26vw, 9rem); }
+      .intro .breadcrumb { margin-bottom: 17rem; }
+      .intro-actions .btn { flex: 1; }
+      .marche { width: calc(76% + var(--n) * 6%); } .escalier { --e: 1.3rem; }
+      .marche > div { grid-template-columns: 2.6rem 1fr; }
+      .atelier { margin: 0 -0.35rem; border-radius: 24px; } .chantier { border-radius: 24px 24px 0 0; }
+      .chantier-fixe { grid-template-columns: 6.5rem 1fr; gap: 0 1rem; padding: 0.9rem 1rem; } #edifice { height: 7.6rem; }
+      .repere i { width: 2.2rem; height: 2.2rem; } .reperes::before, .reperes::after { left: 1.1rem; right: calc(25% - 1.1rem); }
+      .champs, .tuiles { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; } .tuiles { gap: 0.7rem; }
+      .actions { flex-wrap: nowrap; gap: 0.7rem; } .suivant, .envoyer { flex: 1; padding-inline: 1rem; } .precedent { padding-inline: 1.1rem; }
+      .envoi-note { text-align: left; }
+      .formulaire .btn-dark { width: 100%; } .apres-envoi button { width: 100%; }
+      .recap dl div { grid-template-columns: minmax(0, 1fr); }
+      .pole:nth-child(n) { grid-column: 1 / -1; } .pole:nth-child(n) > div { min-height: 0; padding-top: 17.5rem; border-radius: 24px; }
+      .pole:nth-child(n) .maquette { left: 50%; top: 0.5rem; width: 100%; height: 16.5rem; translate: -50% 0; } .pole:nth-child(1) :is(h3, p, .choisir) { max-width: none; }
+      .bilan .btn, .final .btn { width: 100%; }
+      .ia-bloc { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; } .ia-bloc svg { width: 11rem; }
+      .passage { grid-template-columns: 6.6rem 1fr; gap: 0 1rem; min-height: 10rem; } .station { width: 6.6rem; } .rail { left: 3.3rem; } .colis { width: 6.6rem; } .passage .lumiere { left: -2.7rem; }
+      .dv .final { padding-top: 23rem; }
+    }
+
+    /* ===== APPARITIONS (même principe que les autres pages) ===== */
+    .a { opacity: 0; }
+    .a.vu { animation: var(--effet) var(--duree, 1.05s) cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) both; }
+    .a-monte { --effet: dvMonte; }
+    .a-titre { --effet: dvTitre; --duree: 1.25s; }
+    .a-fondu { --effet: dvFondu; --duree: 1.5s; }
+    .a-marche { --effet: dvMarche; --duree: 1.2s; }
+    .a-pose { --effet: dvPose; --duree: 1s; }
+    .a-carte { --effet: dvCarte; --duree: 1.3s; }
+    @keyframes dvMonte { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+    @keyframes dvTitre { from { opacity: 0; clip-path: inset(-5% -2% 100% -2%); transform: translateY(40%); } to { opacity: 1; clip-path: inset(-5% -2% -20% -2%); transform: none; } }
+    @keyframes dvFondu { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes dvCarte { from { opacity: 0; transform: translateY(90px) rotateX(-12deg) scale(0.94); } to { opacity: 1; transform: none; } }
+    @keyframes dvMot { from { transform: translateY(115%); } }
+
+    @keyframes dvMarche { from { opacity: 0; transform: translateY(60%); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+    @keyframes dvPose { from { opacity: 0; transform: translateY(-0.9em) scale(1.08); } 45% { opacity: 1; } to { opacity: 1; transform: none; } }
+    @keyframes dvTrait { from { stroke-dashoffset: 90; } }
+
+    /* ===== MOUVEMENTS CONTINUS ===== */
+    @keyframes dvHalo { from { transform: translate(0, 0) scale(1); opacity: 0.7; } to { transform: translate(-7rem, 5rem) scale(1.22); opacity: 1; } }
+    @keyframes dvReflet { 0%, 55% { transform: translateX(-100%); } 85%, 100% { transform: translateX(100%); } }
+    @keyframes dvFlotte { from { transform: translateY(-7px); } to { transform: translateY(8px); } }
+    @keyframes dvTourne { to { transform: rotate(1turn); } }
+    @keyframes dvRespire { from { opacity: 0.3; } to { opacity: 1; } }
+    @keyframes dvOnde { from { transform: scale(0.35); opacity: 1; } to { transform: scale(1.25); opacity: 0; } }
+    @keyframes dvSouleve { 0%, 24%, 100% { transform: none; } 7% { transform: translateY(-0.07em); } 15% { transform: translateY(0.012em); } }
+    @keyframes dvCreneau { to { transform: translateY(calc(var(--y) * -1% + var(--b) * 1%)); } }
+    @keyframes dvGrimpe { 0% { transform: translate(0, -9rem); opacity: 0; animation-timing-function: ease-in; } 5%, 20% { transform: translate(0, 0); opacity: 1; animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1); } 25% { transform: translate(50%, -7.6rem); animation-timing-function: ease-in; } 29%, 42% { transform: translate(100%, -3.6rem); } 47% { transform: translate(150%, -11.2rem); animation-timing-function: ease-in; } 51%, 64% { transform: translate(200%, -7.2rem); } 69% { transform: translate(250%, -14.8rem); animation-timing-function: ease-in; } 73%, 90% { transform: translate(300%, -10.8rem); opacity: 1; } 100% { transform: translate(300%, -18rem); opacity: 0; } }
+    @keyframes dvConvoi { from { transform: translate(-14px, -8px); } to { transform: translate(24px, 14px); } }
+    @keyframes dvRail { to { stroke-dashoffset: -28; } }
+    @keyframes dvColis { 0% { transform: translate(0, -3rem); opacity: 0; } 3%, 14% { transform: none; opacity: 1; } 24%, 37% { transform: translate(100%, calc(var(--pas) * -1)); } 47%, 60% { transform: translate(200%, calc(var(--pas) * -2)); } 70%, 88% { transform: translate(300%, calc(var(--pas) * -3)); opacity: 1; } 94%, 100% { transform: translate(300%, calc(var(--pas) * -3 - 3rem)); opacity: 0; } }
+    @keyframes dvColisBas { 0% { transform: translateY(-1.5rem); opacity: 0; } 3%, 14% { transform: none; opacity: 1; } 24%, 37% { transform: translateY(100%); } 47%, 60% { transform: translateY(200%); } 70%, 88% { transform: translateY(300%); opacity: 1; } 94%, 100% { transform: translateY(290%); opacity: 0; } }
+    @keyframes dvEtincelle { 0%, 1% { opacity: 0; } 4%, 13% { opacity: 1; } 22%, 100% { opacity: 0; } }
+    @keyframes dvTrame { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
+    @keyframes dvSecoue { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dv *, .dv *::before, .dv *::after { animation: none !important; transition: none !important; }
+      .bouton-pause { display: none; }
+      .grimpeur, .colis { opacity: 0; }
+    }
+    @media print { .a { opacity: 1; } }
+  </style>
 </head>
 <body>
 
@@ -124,353 +461,263 @@
     </div>
   </header>
 
-  <!-- ===== PAGE HERO ===== -->
-  <section class="page-hero">
-    <div class="container">
-      <nav class="breadcrumb" aria-label="Fil d'ariane">
-        <a href="../index.html">Accueil</a> <span>/</span> <span>Demander un devis</span>
-      </nav>
-      <span class="eyebrow">Devis gratuit &amp; sans engagement</span>
-      <h1>Demandez votre devis personnalisé</h1>
-      <p>Décrivez votre projet, notre équipe l'étudie et vous répond sous 48h avec une proposition adaptée à vos besoins et à votre budget.</p>
-    </div>
-  </section>
-
-  <!-- ===== CONTENU PRINCIPAL ===== -->
-  <main>
-    <section class="py-5">
+  <main class="dv">
+    <!-- ===== 1. INTRODUCTION ===== -->
+    <section class="intro" id="introduction">
+      <span class="halo" aria-hidden="true"></span><span class="halo" aria-hidden="true"></span>
+      <canvas class="fond" id="matiere" aria-hidden="true"></canvas>
       <div class="container">
-        <div class="row g-5">
-          <!-- Info / Avantages -->
-          <div class="col-lg-5">
-            <h2 class="h4 mb-4">Pourquoi demander un devis ?</h2>
-            
-            <div class="d-flex mb-4">
-              <div class="me-3" style="min-width: 50px;">
-                <div class="rounded-circle bg-warning d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> <span aria-hidden="true">/</span> <span aria-current="page">Demander un devis</span></nav>
+        <h1><span class="visually-hidden">Donnons forme à votre prochain projet numérique.</span><span aria-hidden="true"><span class="mot"><span style="--n:0">Donnons</span></span> <span class="bloc-mot"><span class="lettre" style="--n:0"><span>f</span></span><span class="lettre" style="--n:1"><span>o</span></span><span class="lettre" style="--n:2"><span>r</span></span><span class="lettre" style="--n:3"><span>m</span></span><span class="lettre" style="--n:4"><span>e</span></span></span> <span class="mot"><span style="--n:5">à</span></span> <span class="mot"><span style="--n:6">votre</span></span> <span class="mot"><span style="--n:7">prochain</span></span> <span class="mot"><span style="--n:8">projet</span></span> <span class="mot"><span style="--n:9">numérique.</span></span></span></h1>
+        <div class="intro-bas">
+          <p>Chaque projet commence par une idée et un besoin. Présentez-nous vos ambitions et construisons ensemble une réponse adaptée à vos objectifs.</p>
+          <div class="intro-actions">
+            <a href="#formulaire" class="btn btn-primary btn-lg">Commencer ma demande</a>
+            <button class="bouton-pause" type="button" aria-pressed="false" aria-label="Mettre les animations en pause"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /><path class="lecture" d="M8 5l11 7-11 7z" /></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. PRÉSENTATION DU FORMULAIRE ===== -->
+    <section class="presentation" id="presentation">
+      <div class="creneaux" style="--c:#050505" aria-hidden="true"><i style="--w:1.3;--y:24;--b:10;--t:6s;--r:-6s"></i><i style="--w:0.7;--y:64;--b:-14;--t:5s;--r:-8s"></i><i style="--w:1;--y:38;--b:-14;--t:7s;--r:-9s"></i><i style="--w:1.6;--y:80;--b:-14;--t:9s;--r:-3s"></i><i style="--w:0.6;--y:50;--b:-14;--t:5s;--r:-6s"></i><i style="--w:1.1;--y:22;--b:16;--t:5s;--r:-3s"></i><i style="--w:0.8;--y:70;--b:-14;--t:9s;--r:-6s"></i><i style="--w:1.5;--y:34;--b:-14;--t:9s;--r:-1s"></i><i style="--w:0.9;--y:82;--b:-9;--t:10s;--r:-9s"></i><i style="--w:0.7;--y:56;--b:-14;--t:9s;--r:-9s"></i><i style="--w:1.2;--y:28;--b:16;--t:5s;--r:-3s"></i><i style="--w:1;--y:72;--b:-14;--t:9s;--r:-2s"></i></div>
+      <div class="container">
+        <div class="presentation-tete">
+          <h2>Parlez-nous de votre projet.</h2>
+          <p>Quelques informations nous permettront de mieux comprendre votre demande et d'étudier les solutions susceptibles de répondre à vos besoins.</p>
+        </div>
+        <ol class="escalier">
+          <li class="marche" style="--n:0;--f:#fff;--h:#fff8e8;--d:#d9cdb4;--t:#45413a;--ti:#050505"><div><b aria-hidden="true">1</b><h3>Vous</h3><p>Vos coordonnées, pour que nous puissions vous répondre.</p></div></li>
+          <li class="marche" style="--n:1;--f:#ffdf9f;--h:#ffedc8;--d:#d9b266;--t:#45330f;--ti:#050505"><div><b aria-hidden="true">2</b><h3>Votre projet</h3><p>Le domaine recherché, votre besoin et vos objectifs.</p></div></li>
+          <li class="marche" style="--n:2;--f:#2a2317;--h:#453a27;--d:#15110a;--t:rgba(255,255,255,0.85);--ti:#fff"><div><b aria-hidden="true">3</b><h3>Les précisions</h3><p>Budget, documents, remarques : cette étape est facultative.</p></div></li>
+          <li class="marche" style="--n:3;--f:#050505;--h:#332a1b;--d:#000;--t:rgba(255,255,255,0.85);--ti:#f5a315"><div><b aria-hidden="true">4</b><h3>La vérification</h3><p>Vous relisez votre demande avant de l'envoyer.</p></div></li>
+          <li class="grimpeur" role="presentation" aria-hidden="true"><svg class="" viewBox="-30 -34 60 64" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 -34L27.7 -18L0 -2L-27.7 -18z" fill="#ffc04d" /><path d="M-27.7 -18L0 -2L0 30L-27.7 14z" fill="#f5a315" /><path d="M27.7 -18L0 -2L0 30L27.7 14z" fill="#c47d06" /></svg></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== 3. FORMULAIRE =====
+         Envoi : js/forms.js rédige la demande et l'ouvre dans WhatsApp ; le visiteur l'envoie. -->
+    <section class="demande" id="formulaire" aria-label="Formulaire de demande de devis">
+      <div class="container">
+        <div class="atelier">
+          <div class="chantier">
+            <div class="chantier-fixe">
+              <canvas id="edifice" aria-hidden="true"></canvas>
+              <p class="rang" id="rang" role="status"></p>
+              <ol class="reperes" aria-label="Étapes de la demande">
+                <li class="repere"><button type="button"><i aria-hidden="true"><span class="numero">1</span><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg></i><span class="nom">Vous</span></button></li>
+                <li class="repere"><button type="button"><i aria-hidden="true"><span class="numero">2</span><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg></i><span class="nom">Votre projet</span></button></li>
+                <li class="repere"><button type="button"><i aria-hidden="true"><span class="numero">3</span><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg></i><span class="nom">Les précisions</span></button></li>
+                <li class="repere"><button type="button"><i aria-hidden="true"><span class="numero">4</span><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg></i><span class="nom">La vérification</span></button></li>
+              </ol>
+            </div>
+          </div>
+          <div class="formulaire">
+            <form id="devis-form" data-track-form="devis" novalidate>
+              <div class="etapes">
+                <div class="etape">
+                  <h3 tabindex="-1">Faisons connaissance.</h3>
+                  <p class="etape-note">Trois informations suffisent pour vous répondre. Le reste est facultatif.</p>
+                  <div class="champs">
+                  <div class="champ large">
+                    <input type="text" id="d-nom" name="nom" placeholder=" " autocomplete="name" required maxlength="120" aria-describedby="erreur-nom">
+                    <label for="d-nom">Nom et prénom</label><svg class="coche" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c7a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg>
+                    <p class="erreur" id="erreur-nom"></p>
+                  </div>
+                  <div class="champ">
+                    <input type="text" id="d-entreprise" name="entreprise" placeholder=" " autocomplete="organization" maxlength="120" aria-describedby="aide-entreprise">
+                    <label for="d-entreprise">Entreprise ou organisation</label><svg class="coche" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c7a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg>
+                    <p class="aide" id="aide-entreprise">Facultatif</p>
+                  </div>
+                  <div class="champ">
+                    <input type="text" id="d-fonction" name="fonction" placeholder=" " autocomplete="organization-title" maxlength="120" aria-describedby="aide-fonction">
+                    <label for="d-fonction">Votre fonction</label><svg class="coche" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c7a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg>
+                    <p class="aide" id="aide-fonction">Facultatif</p>
+                  </div>
+                  <div class="champ">
+                    <input type="email" id="d-email" name="email" placeholder=" " autocomplete="email" required maxlength="120" aria-describedby="erreur-email">
+                    <label for="d-email">Adresse e-mail</label><svg class="coche" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c7a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg>
+                    <p class="erreur" id="erreur-email"></p>
+                  </div>
+                  <div class="champ">
+                    <input type="tel" id="d-tel" name="tel" placeholder=" " autocomplete="tel" required maxlength="120" aria-describedby="erreur-tel">
+                    <label for="d-tel">Numéro de téléphone</label><svg class="coche" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c7a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg>
+                    <p class="erreur" id="erreur-tel"></p>
+                  </div>
+                  </div>
+                </div>
+
+                <div class="etape">
+                  <h3 tabindex="-1">Votre projet.</h3>
+                  <fieldset id="choix-domaine" aria-describedby="erreur-domaine">
+                    <legend class="question">Quel domaine d'expertise recherchez-vous ? Plusieurs choix sont possibles.</legend>
+                    <div class="tuiles">
+                    <label class="tuile"><input type="checkbox" id="dom-1" name="domaine" value="Solutions logicielles &amp; transformation numérique"><i aria-hidden="true"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f5a315" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg></i><span>Solutions logicielles &amp; transformation numérique</span></label>
+                    <label class="tuile"><input type="checkbox" id="dom-2" name="domaine" value="Cybersécurité &amp; confiance numérique"><i aria-hidden="true"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f5a315" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg></i><span>Cybersécurité &amp; confiance numérique</span></label>
+                    <label class="tuile"><input type="checkbox" id="dom-3" name="domaine" value="Communication &amp; marketing numérique"><i aria-hidden="true"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f5a315" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg></i><span>Communication &amp; marketing numérique</span></label>
+                    <label class="tuile"><input type="checkbox" id="dom-4" name="domaine" value="Production audiovisuelle &amp; création de contenus"><i aria-hidden="true"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f5a315" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg></i><span>Production audiovisuelle &amp; création de contenus</span></label>
+                    <label class="tuile"><input type="checkbox" id="dom-5" name="domaine" value="Digitalisation du commerce &amp; des opérations"><i aria-hidden="true"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f5a315" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg></i><span>Digitalisation du commerce &amp; des opérations</span></label>
+                    <label class="tuile"><input type="checkbox" id="dom-0" name="domaine" value="Je ne sais pas encore, conseillez-moi"><i aria-hidden="true"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f5a315" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg></i><span>Je ne sais pas encore, conseillez-moi</span></label>
+                    </div>
+                    <p class="erreur-groupe" id="erreur-domaine"></p>
+                  </fieldset>
+                  <input type="hidden" id="m-domaine" name="Domaine d'expertise recherché">
+                  <p class="question" id="q-ia">L'intelligence artificielle peut-elle vous aider ?</p>
+                  <label class="tuile"><input type="checkbox" id="d-ia" name="ia" value="Oui"><i aria-hidden="true"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f5a315" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg></i><span>Mon projet comporte un besoin lié à l'IA<small>Elle s'ajoute au domaine choisi, quel qu'il soit.</small></span></label>
+                  <input type="hidden" id="m-ia" name="Besoin lié à l'intelligence artificielle">
+                  <div class="champs" id="ia-detail">
+                  <div class="champ large">
+                    <input type="text" id="d-ia-texte" name="ia-texte" placeholder=" " maxlength="120" aria-describedby="aide-ia-texte">
+                    <label for="d-ia-texte">Votre besoin en IA</label><svg class="coche" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c7a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg>
+                    <p class="aide" id="aide-ia-texte">Facultatif</p>
+                  </div>
+                  </div>
+                  <div class="champs">
+                  <div class="champ large">
+                    <textarea id="d-besoin" name="besoin" placeholder=" " required aria-describedby="aide-besoin erreur-besoin"></textarea>
+                    <label for="d-besoin">Présentation du besoin</label><svg class="coche" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c7a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg>
+                    <p class="aide"><span id="aide-besoin">Que souhaitez-vous créer, améliorer ou protéger ?</span><span class="compteur" data-max="900" aria-hidden="true">0 / 900</span></p>
+                    <p class="erreur" id="erreur-besoin"></p>
+                  </div>
+                  <div class="champ large">
+                    <textarea id="d-objectifs" name="objectifs" placeholder=" " aria-describedby="aide-objectifs"></textarea>
+                    <label for="d-objectifs">Objectifs du projet</label><svg class="coche" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c7a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg>
+                    <p class="aide"><span id="aide-objectifs">Facultatif. Ce que ce projet doit changer pour vous.</span><span class="compteur" data-max="500" aria-hidden="true">0 / 500</span></p>
+                  </div>
+                  <div class="champ">
+                    <select id="d-type" name="type" aria-describedby="aide-type"><option value="">À préciser plus tard</option><option>PME</option><option>Grande entreprise</option><option>Startup</option><option>ONG ou association</option><option>Institution ou administration</option><option>Commerce</option><option>Établissement de formation</option><option>Entrepreneur ou indépendant</option><option>Autre</option></select>
+                    <label for="d-type">Type d'organisation</label><svg class="coche" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c7a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg>
+                    <p class="aide" id="aide-type">Facultatif</p>
+                  </div>
+                  <div class="champ">
+                    <select id="d-echeance" name="echeance" aria-describedby="aide-echeance"><option value="">À préciser plus tard</option><option>Dès que possible</option><option>Dans 1 à 3 mois</option><option>Dans 3 à 6 mois</option><option>Dans plus de 6 mois</option></select>
+                    <label for="d-echeance">Échéance envisagée</label><svg class="coche" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c7a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg>
+                    <p class="aide" id="aide-echeance">Facultatif</p>
+                  </div>
+                  </div>
+                </div>
+
+                <div class="etape">
+                  <h3 tabindex="-1">Quelques précisions.</h3>
+                  <p class="etape-note">Tout est facultatif ici. Vous pouvez passer directement à la vérification.</p>
+                  <div class="champs">
+                  <div class="champ large">
+                    <input type="text" id="d-budget" name="budget" placeholder=" " maxlength="120" aria-describedby="aide-budget">
+                    <label for="d-budget">Budget indicatif</label><svg class="coche" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c7a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg>
+                    <p class="aide" id="aide-budget">Facultatif. Si vous avez une enveloppe en tête, indiquez-la librement.</p>
+                  </div>
+                  <div class="champ large">
+                    <textarea id="d-infos" name="infos" placeholder=" " aria-describedby="aide-infos"></textarea>
+                    <label for="d-infos">Informations complémentaires</label><svg class="coche" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c7a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg>
+                    <p class="aide"><span id="aide-infos">Facultatif. Contraintes, outils déjà en place, liens utiles.</span><span class="compteur" data-max="500" aria-hidden="true">0 / 500</span></p>
+                  </div>
+                  </div>
+                  <p class="question">Avez-vous des documents utiles ?</p>
+                  <label class="tuile"><input type="checkbox" id="d-docs" name="docs" value="Oui"><i aria-hidden="true"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f5a315" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg></i><span>J'ai des documents à vous transmettre<small>Ce formulaire ne reçoit pas de fichiers : vous les joindrez dans la conversation WhatsApp.</small></span></label>
+                  <input type="hidden" id="m-docs" name="Documents">
+                </div>
+
+                <div class="etape">
+                  <h3 tabindex="-1">Relisez votre demande.</h3>
+                  <div class="recap" id="recap"></div>
+                  <div class="accord">
+                    <label for="d-consent"><input type="checkbox" id="d-consent" name="consent" required aria-describedby="erreur-consent"><span>J'accepte que mes données soient traitées pour l'étude de ma demande. <a href="politique-confidentialite.html" target="_blank">Politique de confidentialité<span class="visually-hidden"> (nouvel onglet)</span></a></span></label>
+                    <p class="erreur" id="erreur-consent"></p>
+                  </div>
                 </div>
               </div>
-              <div>
-                <h3 class="h6 mb-1">Réponse rapide</h3>
-                <p class="text-muted mb-0">Notre équipe vous répond sous 48h ouvrées avec une proposition claire et détaillée.</p>
+              <noscript><p class="etape-note">Ce formulaire a besoin de JavaScript pour fonctionner. Écrivez-nous directement sur <a href="https://wa.me/22369023957?text=Bonjour%20DH%20TECH%20AGENCY%2C%20je%20souhaite%20un%20devis.">WhatsApp</a>.</p></noscript>
+              <div class="actions">
+                <button type="button" class="precedent" hidden>Retour</button>
+                <button type="button" class="suivant" hidden><span>Continuer</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></button>
+                <button type="submit" class="envoyer">Envoyer sur WhatsApp<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11.5L21 3l-6.5 18-3.4-7.4z" /></svg></button>
               </div>
-            </div>
-
-            <div class="d-flex mb-4">
-              <div class="me-3" style="min-width: 50px;">
-                <div class="rounded-circle bg-warning d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-                </div>
-              </div>
-              <div>
-                <h3 class="h6 mb-1">100% personnalisé</h3>
-                <p class="text-muted mb-0">Chaque devis est adapté à votre projet, votre secteur et votre budget.</p>
-              </div>
-            </div>
-
-            <div class="d-flex mb-4">
-              <div class="me-3" style="min-width: 50px;">
-                <div class="rounded-circle bg-warning d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                </div>
-              </div>
-              <div>
-                <h3 class="h6 mb-1">Sans engagement</h3>
-                <p class="text-muted mb-0">Recevez votre devis gratuitement, sans aucune obligation de votre part.</p>
-              </div>
-            </div>
-
-            <div class="d-flex mb-4">
-              <div class="me-3" style="min-width: 50px;">
-                <div class="rounded-circle bg-warning d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                </div>
-              </div>
-              <div>
-                <h3 class="h6 mb-1">Accompagnement dédié</h3>
-                <p class="text-muted mb-0">Un expert vous conseille et vous guide tout au long de votre projet.</p>
-              </div>
-            </div>
-
-            <div class="contact-card p-4 rounded-4 mt-4" style="background: #fff3cd; border: 2px solid #f5a315;">
-              <h3 class="h5 mb-3">Vous préférez discuter directement ?</h3>
-              <p class="mb-3">Appelez-nous ou écrivez-nous sur WhatsApp pour un échange rapide.</p>
-              <div class="d-flex flex-wrap gap-2">
-                <a href="tel:+22369023957" class="btn btn-primary btn-sm">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                  +223 69-02-39-57
-                </a>
-                <a href="https://wa.me/22369023957?text=Bonjour%20DH%20TECH%20AGENCY%2C%20je%20souhaite%20un%20devis." class="btn btn-success btn-sm" target="_blank" rel="noopener">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="me-1"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.1.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4.1 15.7 15.7 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg>
-                  WhatsApp
-                </a>
-              </div>
-            </div>
-          </div>+-
-
-          <!-- Formulaire -->
-          <div class="col-lg-7">
-            <div class="p-4 p-md-5 border rounded-4 shadow-sm" style="background: var(--color-gray-100); border-color: #f5a315 !important;">
-              <h2 class="h4 mb-3">Décrivez votre projet</h2>
-              <p class="text-muted mb-4">Les champs marqués d'un <span class="text-danger">*</span> sont obligatoires.</p>
-              
-              <form id="devis-form" data-track-form="devis" novalidate>
-                <div class="row g-3">
-                  <!-- Nom & Prénom -->
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="d-nom" class="form-label fw-semibold">Nom <span class="text-danger">*</span></label>
-                      <input type="text" class="form-control" id="d-nom" name="nom" placeholder="Votre nom" required autocomplete="family-name" />
-                      <div class="invalid-feedback">Veuillez saisir votre nom.</div>
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="d-prenom" class="form-label fw-semibold">Prénom <span class="text-danger">*</span></label>
-                      <input type="text" class="form-control" id="d-prenom" name="prenom" placeholder="Votre prénom" required autocomplete="given-name" />
-                      <div class="invalid-feedback">Veuillez saisir votre prénom.</div>
-                    </div>
-                  </div>
-
-                  <!-- Entreprise & Secteur -->
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="d-entreprise" class="form-label fw-semibold">Entreprise / Organisation</label>
-                      <input type="text" class="form-control" id="d-entreprise" name="entreprise" placeholder="Nom de votre entreprise (optionnel)" autocomplete="organization" />
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="d-secteur" class="form-label fw-semibold">Secteur d'activité</label>
-                      <select class="form-select" id="d-secteur" name="secteur">
-                        <option value="">Sélectionnez votre secteur</option>
-                        <option value="pme">PME / Grande entreprise</option>
-                        <option value="startup">Startup / Jeune entreprise</option>
-                        <option value="commercant">Commerçant / E-commerce</option>
-                        <option value="ong">ONG / Association</option>
-                        <option value="institution">Institution / Administration</option>
-                        <option value="education">École / Université / Formation</option>
-                        <option value="entrepreneur">Entrepreneur / Indépendant</option>
-                        <option value="sante">Santé / Médical</option>
-                        <option value="immobilier">Immobilier / Construction</option>
-                        <option value="agriculture">Agriculture / Agroalimentaire</option>
-                        <option value="autre">Autre</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <!-- Email & Téléphone -->
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="d-email" class="form-label fw-semibold">Email <span class="text-danger">*</span></label>
-                      <input type="email" class="form-control" id="d-email" name="email" placeholder="votre@email.com" required autocomplete="email" />
-                      <div class="invalid-feedback">Veuillez saisir un email valide.</div>
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="d-tel" class="form-label fw-semibold">Téléphone <span class="text-danger">*</span></label>
-                      <input type="tel" class="form-control" id="d-tel" name="telephone" placeholder="+223 XX XX XX XX" required autocomplete="tel" />
-                      <div class="invalid-feedback">Veuillez saisir votre numéro de téléphone.</div>
-                    </div>
-                  </div>
-
-                  <!-- Service recherché -->
-                  <div class="col-12">
-                    <div class="form-group">
-                      <label for="d-service" class="form-label fw-semibold">Service recherché <span class="text-danger">*</span></label>
-                      <select class="form-select" id="d-service" name="service" required>
-                        <option value="">Sélectionnez un service</option>
-                        <optgroup label="Marketing & Communication">
-                          <option value="marketing-digital">Marketing Digital</option>
-                          <option value="communication-digitale">Communication Digitale</option>
-                          <option value="reseaux-sociaux">Gestion des Réseaux Sociaux</option>
-                        </optgroup>
-                        <optgroup label="Design & Création">
-                          <option value="branding">Branding & Identité Visuelle</option>
-                          <option value="graphisme">Graphisme & Design</option>
-                        </optgroup>
-                        <optgroup label="Technologie & Innovation">
-                          <option value="site-web">Création de Site Web</option>
-                          <option value="application">Application Web & Mobile</option>
-                          <option value="ia-automatisation">IA & Automatisation</option>
-                        </optgroup>
-                        <optgroup label="Accompagnement & Services">
-                          <option value="formation">Formation & Accompagnement</option>
-                          <option value="redaction-documents">Rédaction de Documents</option>
-                          <option value="conseil">Conseil & Stratégie</option>
-                        </optgroup>
-                        <option value="autre">Autre / Plusieurs services</option>
-                      </select>
-                      <div class="invalid-feedback">Veuillez sélectionner un service.</div>
-                    </div>
-                  </div>
-
-                  <!-- Budget & Délai -->
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="d-budget" class="form-label fw-semibold">Budget indicatif</label>
-                      <select class="form-select" id="d-budget" name="budget">
-                        <option value="">Sélectionnez un budget</option>
-                        <option value="moins-250k">Moins de 250 000 FCFA</option>
-                        <option value="250k-500k">250 000 – 500 000 FCFA</option>
-                        <option value="500k-1m">500 000 – 1 000 000 FCFA</option>
-                        <option value="1m-5m">1 000 000 – 5 000 000 FCFA</option>
-                        <option value="plus-5m">Plus de 5 000 000 FCFA</option>
-                        <option value="a-definir">À définir ensemble</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="d-delai" class="form-label fw-semibold">Délai souhaité</label>
-                      <select class="form-select" id="d-delai" name="delai">
-                        <option value="">Sélectionnez un délai</option>
-                        <option value="urgent">Urgent (moins de 2 semaines)</option>
-                        <option value="1-mois">Environ 1 mois</option>
-                        <option value="2-3-mois">2 – 3 mois</option>
-                        <option value="flexible">Flexible / À définir</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <!-- Description -->
-                  <div class="col-12">
-                    <div class="form-group">
-                      <label for="d-description" class="form-label fw-semibold">Description du projet <span class="text-danger">*</span></label>
-                      <textarea class="form-control" id="d-description" name="description" rows="5" placeholder="Décrivez votre projet, vos objectifs, vos attentes, le contexte..." required minlength="20"></textarea>
-                      <div class="invalid-feedback">Veuillez décrire votre projet (minimum 20 caractères).</div>
-                      <div class="form-text">Plus votre description est détaillée, plus notre proposition sera précise.</div>
-                    </div>
-                  </div>
-
-                  <!-- Consentement -->
-                  <div class="col-12">
-                    <div class="form-check">
-                      <input type="checkbox" class="form-check-input" id="d-consent" name="consent" required />
-                      <label class="form-check-label" for="d-consent">
-                        J'accepte que mes données soient traitées pour l'étude de ma demande. 
-                        <a href="politique-confidentialite.html" class="text-decoration-underline" style="color: #f5a315;">Politique de confidentialité</a> <span class="text-danger">*</span>
-                      </label>
-                      <div class="invalid-feedback">Vous devez accepter la politique de confidentialité.</div>
-                    </div>
-                  </div>
-
-                  <!-- Bouton submit -->
-                  <div class="col-12 mt-3">
-                    <button type="submit" class="btn btn-primary btn-lg w-100 w-md-auto" id="submit-btn">
-                      <span class="spinner-border spinner-border-sm me-2 d-none" role="status" aria-hidden="true"></span>
-                      Envoyer ma demande sur WhatsApp
-                    </button>
-                    <p class="form-text mt-2 mb-0">WhatsApp s'ouvre avec votre demande déjà rédigée ; il vous reste à l'envoyer.</p>
-                  </div>
-
-                </div>
-              </form>
+              <p class="envoi-note">WhatsApp s'ouvre avec votre demande déjà rédigée. Il vous reste à l'envoyer.</p>
+            </form>
+            <div class="apres-envoi" id="apres-envoi" hidden><span>Avez-vous appuyé sur « Envoyer » dans WhatsApp ?</span><button type="button" id="parti">Oui, c'est envoyé</button></div>
+            <div class="merci" id="merci" hidden>
+              <svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><rect x="6" y="6" width="88" height="88" rx="24" fill="#f5a315" /><path d="M28 52l16 16 29-34" stroke="#050505" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <h3 tabindex="-1">Merci, votre projet commence à prendre forme.</h3>
+              <p>Vous nous avez indiqué avoir envoyé votre demande. La suite se passe dans notre conversation WhatsApp : vous pouvez y joindre vos documents ou compléter votre message.</p>
+              <button type="button" id="autre">Préparer une autre demande</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== SECTION CONFIANCE / RÉASSURANCE ===== -->
-    <section class="py-5 bg-light">
+    <!-- ===== 4. NOS EXPERTISES ===== -->
+    <section class="expertises" id="expertises">
+      <div class="creneaux" style="--c:#f4eee3" aria-hidden="true"><i style="--w:1.3;--y:24;--b:10;--t:8s;--r:-2s"></i><i style="--w:0.7;--y:64;--b:-14;--t:9s;--r:-4s"></i><i style="--w:1;--y:38;--b:-9;--t:5s;--r:-9s"></i><i style="--w:1.6;--y:80;--b:-9;--t:7s;--r:-1s"></i><i style="--w:0.6;--y:50;--b:-14;--t:9s;--r:-0s"></i><i style="--w:1.1;--y:22;--b:-9;--t:8s;--r:-8s"></i><i style="--w:0.8;--y:70;--b:16;--t:7s;--r:-7s"></i><i style="--w:1.5;--y:34;--b:16;--t:7s;--r:-4s"></i><i style="--w:0.9;--y:82;--b:-9;--t:6s;--r:-3s"></i><i style="--w:0.7;--y:56;--b:-14;--t:9s;--r:-4s"></i><i style="--w:1.2;--y:28;--b:16;--t:7s;--r:-7s"></i><i style="--w:1;--y:72;--b:10;--t:9s;--r:-1s"></i></div>
+      <span class="halo" aria-hidden="true"></span>
       <div class="container">
-        <div class="text-center mb-5">
-          <h2 class="section-title">Ils nous ont fait confiance</h2>
-          <p class="text-muted">Rejoignez plus de 50 clients satisfaits à travers le Mali et l'Afrique de l'Ouest.</p>
+        <div class="expertises-tete">
+          <h2>Quel que soit votre besoin, commençons par le comprendre.</h2>
+          <p>Sélectionnez un ou plusieurs domaines : ils seront reportés dans votre demande.</p>
         </div>
-        <div class="row g-4 text-center">
-          <div class="col-6 col-md-3">
-            <div class="p-4 bg-white rounded-4 shadow-sm h-100">
-              <div class="display-4 fw-bold" style="color: #f5a315;">50+</div>
-              <p class="mb-0 text-muted">Clients satisfaits</p>
-            </div>
-          </div>
-          <div class="col-6 col-md-3">
-            <div class="p-4 bg-white rounded-4 shadow-sm h-100">
-              <div class="display-4 fw-bold" style="color: #f5a315;">120+</div>
-              <p class="mb-0 text-muted">Projets réalisés</p>
-            </div>
-          </div>
-          <div class="col-6 col-md-3">
-            <div class="p-4 bg-white rounded-4 shadow-sm h-100">
-              <div class="display-4 fw-bold" style="color: #f5a315;">98%</div>
-              <p class="mb-0 text-muted">Clients satisfaits</p>
-            </div>
-          </div>
-          <div class="col-6 col-md-3">
-            <div class="p-4 bg-white rounded-4 shadow-sm h-100">
-              <div class="display-4 fw-bold" style="color: #f5a315;">48h</div>
-              <p class="mb-0 text-muted">Délai de réponse</p>
-            </div>
-          </div>
-        </div>
+        <ul class="poles">
+          <li class="pole" data-pole="1"><div>
+            <svg class="maquette" viewBox="-130 -150 260 250" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 -75L129.9 0L0 75L-129.9 0z" fill="#3b3224" /><path d="M-129.9 0L0 75L0 87L-129.9 12z" fill="#241e14" /><path d="M129.9 0L0 75L0 87L129.9 12z" fill="#15110a" /><g class="flotte" style="--t:5s;--r:-0s"><path d="M0 -73L95.3 -18L0 37L-95.3 -18z" fill="#6d5a33" /><path d="M-95.3 -18L0 37L0 47L-95.3 -8z" fill="#4f4125" /><path d="M95.3 -18L0 37L0 47L95.3 -8z" fill="#3a301b" /><g transform="matrix(.866 .5 -.866 .5 0 -73)"><path d="M14 24h82M14 44h50M14 64h66M14 84h34" stroke="#f5a315" stroke-width="5" class="trame" /></g></g><g class="flotte" style="--t:5s;--r:-1.2s"><path d="M0 -115L95.3 -60L0 -5L-95.3 -60z" fill="#ffffff" /><path d="M-95.3 -60L0 -5L0 5L-95.3 -50z" fill="#e9e2d3" /><path d="M95.3 -60L0 -5L0 5L95.3 -50z" fill="#cfc5b0" /><g transform="matrix(.866 .5 -.866 .5 0 -115)"><rect x="12" y="12" width="38" height="86" rx="4" fill="#cfc5b0" /><rect x="60" y="12" width="38" height="38" rx="4" fill="#f5a315" /><path d="M62 66h34M62 82h24" stroke="#8a7a58" stroke-width="6" /></g></g><g class="flotte" style="--t:5s;--r:-2.4s"><path d="M0 -157L95.3 -102L0 -47L-95.3 -102z" fill="#ffc04d" /><path d="M-95.3 -102L0 -47L0 -37L-95.3 -92z" fill="#f5a315" /><path d="M95.3 -102L0 -47L0 -37L95.3 -92z" fill="#c47d06" /><g transform="matrix(.866 .5 -.866 .5 0 -157)"><path d="M38 32L16 55l22 23M72 32l22 23-22 23M62 26L48 84" stroke="#050505" stroke-width="8" /></g></g></svg>
+            <h3 id="pole-1">Solutions logicielles &amp; transformation numérique</h3>
+            <p>Conception de sites web, applications, logiciels métier et plateformes numériques.</p>
+            <button class="choisir" type="button" aria-pressed="false" aria-describedby="pole-1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14" /><path class="coche-pole" d="M5 13l5 5 9-11" /></svg><span class="choisir-texte">Choisir ce domaine</span></button>
+          </div></li>
+          <li class="pole" data-pole="2"><div>
+            <svg class="maquette" viewBox="-130 -150 260 250" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 -75L129.9 0L0 75L-129.9 0z" fill="#3b3224" /><path d="M-129.9 0L0 75L0 87L-129.9 12z" fill="#241e14" /><path d="M129.9 0L0 75L0 87L129.9 12z" fill="#15110a" /><path d="M0 -96L114.3 -30L103.9 -24L-10.4 -90z" fill="#6d5a33" /><path d="M-10.4 -90L103.9 -24L103.9 6L-10.4 -60z" fill="#4f4125" /><path d="M114.3 -30L103.9 -24L103.9 6L114.3 0z" fill="#3a301b" /><path d="M-10.4 -90L0 -84L-103.9 -24L-114.3 -30z" fill="#6d5a33" /><path d="M-114.3 -30L-103.9 -24L-103.9 6L-114.3 0z" fill="#4f4125" /><path d="M0 -84L-103.9 -24L-103.9 6L0 -54z" fill="#3a301b" /><ellipse class="onde" style="--t:4.5s;--r:-0.0s" cx="0" cy="-10" rx="112" ry="65" stroke="#f5a315" stroke-width="3" /><ellipse class="onde" style="--t:4.5s;--r:-1.5s" cx="0" cy="-10" rx="112" ry="65" stroke="#f5a315" stroke-width="3" /><ellipse class="onde" style="--t:4.5s;--r:-3.0s" cx="0" cy="-10" rx="112" ry="65" stroke="#f5a315" stroke-width="3" /><g class="flotte" style="--t:5s;--r:-0s"><path d="M0 -106L55.4 -74L0 -42L-55.4 -74z" fill="#ffc04d" /><path d="M-55.4 -74L0 -42L0 28L-55.4 -4z" fill="#f5a315" /><path d="M55.4 -74L0 -42L0 28L55.4 -4z" fill="#c47d06" /><g transform="matrix(.866 .5 0 1 -55.4 -74)"><path d="M32 10l20 7v15c0 13-8 21-20 27-12-6-20-14-20-27V17z" fill="#050505" /><path d="M23 33l7 7 12-14" stroke="#fff" stroke-width="5" /></g><g transform="matrix(.866 -.5 0 1 0 -42)"><path d="M12 18h40M12 34h40M12 50h24" stroke="#7a4b00" stroke-width="5" /></g></g><path d="M-103.9 -36L10.4 30L0 36L-114.3 -30z" fill="#3b3224" /><path d="M-114.3 -30L0 36L0 66L-114.3 0z" fill="#241e14" /><path d="M10.4 30L0 36L0 66L10.4 60z" fill="#15110a" /><path d="M93.5 -30L103.9 -24L10.4 30L0 24z" fill="#3b3224" /><path d="M0 24L10.4 30L10.4 60L0 54z" fill="#241e14" /><path d="M103.9 -24L10.4 30L10.4 60L103.9 6z" fill="#15110a" /></svg>
+            <h3 id="pole-2">Cybersécurité &amp; confiance numérique</h3>
+            <p>Évaluation de la sécurité, tests d'intrusion autorisés, sécurisation et sensibilisation.</p>
+            <button class="choisir" type="button" aria-pressed="false" aria-describedby="pole-2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14" /><path class="coche-pole" d="M5 13l5 5 9-11" /></svg><span class="choisir-texte">Choisir ce domaine</span></button>
+          </div></li>
+          <li class="pole" data-pole="3"><div>
+            <svg class="maquette" viewBox="-130 -150 260 250" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 -75L129.9 0L0 75L-129.9 0z" fill="#3b3224" /><path d="M-129.9 0L0 75L0 87L-129.9 12z" fill="#241e14" /><path d="M129.9 0L0 75L0 87L129.9 12z" fill="#15110a" /><g class="flotte" style="--t:3.0s;--r:-0s"><path d="M-8.7 -85L12.1 -73L-8.7 -61L-29.4 -73z" fill="#6d5a33" /><path d="M-29.4 -73L-8.7 -61L-8.7 -17L-29.4 -29z" fill="#4f4125" /><path d="M12.1 -73L-8.7 -61L-8.7 -17L12.1 -29z" fill="#3a301b" /></g><g class="flotte" style="--t:3.6s;--r:-1s"><path d="M19.1 -87L39.8 -75L19.1 -63L-1.7 -75z" fill="#ffe9bd" /><path d="M-1.7 -75L19.1 -63L19.1 -1L-1.7 -13z" fill="#ffdf9f" /><path d="M39.8 -75L19.1 -63L19.1 -1L39.8 -13z" fill="#e0b85f" /></g><g class="flotte" style="--t:4.2s;--r:-2s"><path d="M46.8 -93L67.5 -81L46.8 -69L26 -81z" fill="#ffffff" /><path d="M26 -81L46.8 -69L46.8 15L26 3z" fill="#e9e2d3" /><path d="M67.5 -81L46.8 -69L46.8 15L67.5 3z" fill="#cfc5b0" /></g><g class="flotte" style="--t:4.8s;--r:-3s"><path d="M74.5 -105L95.3 -93L74.5 -81L53.7 -93z" fill="#ffc04d" /><path d="M53.7 -93L74.5 -81L74.5 31L53.7 19z" fill="#f5a315" /><path d="M95.3 -93L74.5 -81L74.5 31L95.3 19z" fill="#c47d06" /></g><g class="flotte" style="--t:4s;--r:-1s"><path d="M-69.3 -80L-3.5 -42L-13.9 -36L-79.7 -74z" fill="#ffffff" /><path d="M-79.7 -74L-13.9 -36L-13.9 10L-79.7 -28z" fill="#e9e2d3" /><path d="M-3.5 -42L-13.9 -36L-13.9 10L-3.5 4z" fill="#cfc5b0" /><g transform="matrix(.866 .5 0 1 -79.7 -74)"><path d="M12 14h50M12 27h34" stroke="#050505" stroke-width="6" /><path d="M14 45l0 18 16-18z" fill="#e9e2d3" /></g></g><g class="flotte" style="--t:3.4s;--r:-2s"><path d="M-8.7 -9L29.4 13L19.1 19L-19.1 -3z" fill="#ffc04d" /><path d="M-19.1 -3L19.1 19L19.1 51L-19.1 29z" fill="#f5a315" /><path d="M29.4 13L19.1 19L19.1 51L29.4 45z" fill="#c47d06" /><g transform="matrix(.866 .5 0 1 -19.1 -3)"><path d="M10 16h.1M22 16h.1M34 16h.1" stroke="#050505" stroke-width="8" /></g></g><path class="respire" style="--t:1.6s;--r:-0.0s" d="M70 -76q12 16 0 36" stroke="#f5a315" stroke-width="5" /><path class="respire" style="--t:1.6s;--r:-0.5s" d="M82 -84q16 20 0 48" stroke="#f5a315" stroke-width="5" /><path class="respire" style="--t:1.6s;--r:-1.0s" d="M94 -92q20 24 0 60" stroke="#f5a315" stroke-width="5" /></svg>
+            <h3 id="pole-3">Communication &amp; marketing numérique</h3>
+            <p>Stratégie de communication, présence numérique, community management et campagnes publicitaires.</p>
+            <button class="choisir" type="button" aria-pressed="false" aria-describedby="pole-3"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14" /><path class="coche-pole" d="M5 13l5 5 9-11" /></svg><span class="choisir-texte">Choisir ce domaine</span></button>
+          </div></li>
+          <li class="pole" data-pole="4"><div>
+            <svg class="maquette" viewBox="-130 -150 260 250" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 -75L129.9 0L0 75L-129.9 0z" fill="#3b3224" /><path d="M-129.9 0L0 75L0 87L-129.9 12z" fill="#241e14" /><path d="M129.9 0L0 75L0 87L129.9 12z" fill="#15110a" /><path d="M17.3 -40L41.6 -26L24.2 -16L0 -30z" fill="#6d5a33" /><path d="M0 -30L24.2 -16L24.2 0L0 -14z" fill="#4f4125" /><path d="M41.6 -26L24.2 -16L24.2 0L41.6 -10z" fill="#3a301b" /><g class="flotte" style="--t:6s;--r:-0s"><path d="M-36.4 -159L88.3 -87L77.9 -81L-46.8 -153z" fill="#ffffff" /><path d="M-46.8 -153L77.9 -81L77.9 11L-46.8 -61z" fill="#e9e2d3" /><path d="M88.3 -87L77.9 -81L77.9 11L88.3 5z" fill="#cfc5b0" /><g transform="matrix(.866 .5 0 1 -46.8 -153)"><rect x="8" y="8" width="128" height="76" rx="4" fill="#050505" /><circle class="respire" style="--t:3s" cx="72" cy="42" r="25" fill="#f5a315" /><path d="M64 28v28l24-14z" fill="#050505" /><path d="M16 76h112" stroke="#6d5a33" stroke-width="4" /><path class="trame" d="M16 76h70" stroke="#f5a315" stroke-width="4" /></g></g><path d="M-74.5 -27L-6.9 12L-32.9 27L-100.5 -12z" fill="#3b3224" /><path d="M-100.5 -12L-32.9 27L-32.9 43L-100.5 4z" fill="#241e14" /><path d="M-6.9 12L-32.9 27L-32.9 43L-6.9 28z" fill="#15110a" /><g transform="matrix(.866 .5 0 1 -100.5 -12)"><path d="M0 16l10-16h10l-10 16z" fill="#fff" /><path d="M20 16l10-16h10l-10 16z" fill="#fff" /><path d="M40 16l10-16h10l-10 16z" fill="#fff" /><path d="M60 16l10-16h10l-10 16z" fill="#fff" /></g><g class="flotte" style="--t:2.2s;--r:-0s"><path d="M-74.5 -36L-6.9 3L-32.9 18L-100.5 -21z" fill="#ffc04d" /><path d="M-100.5 -21L-32.9 18L-32.9 25L-100.5 -14z" fill="#f5a315" /><path d="M-6.9 3L-32.9 18L-32.9 25L-6.9 10z" fill="#c47d06" /></g><g class="flotte" style="--t:4s;--r:-1s"><path d="M10.4 12L31.2 24L10.4 36L-10.4 24z" fill="#ffe9bd" /><path d="M-10.4 24L10.4 36L10.4 60L-10.4 48z" fill="#ffdf9f" /><path d="M31.2 24L10.4 36L10.4 60L31.2 48z" fill="#e0b85f" /><g transform="matrix(.866 .5 -.866 .5 10.4 12)"><circle cx="12" cy="12" r="8" fill="#050505" /></g></g></svg>
+            <h3 id="pole-4">Production audiovisuelle &amp; création de contenus</h3>
+            <p>Spots publicitaires, vidéos promotionnelles, montage, motion design et créations graphiques.</p>
+            <button class="choisir" type="button" aria-pressed="false" aria-describedby="pole-4"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14" /><path class="coche-pole" d="M5 13l5 5 9-11" /></svg><span class="choisir-texte">Choisir ce domaine</span></button>
+          </div></li>
+          <li class="pole" data-pole="5"><div>
+            <svg class="maquette" viewBox="-130 -150 260 250" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 -75L129.9 0L0 75L-129.9 0z" fill="#3b3224" /><path d="M-129.9 0L0 75L0 87L-129.9 12z" fill="#241e14" /><path d="M129.9 0L0 75L0 87L129.9 12z" fill="#15110a" /><path d="M0 -120L86.6 -70L20.8 -32L-65.8 -82z" fill="#ffffff" /><path d="M-65.8 -82L20.8 -32L20.8 30L-65.8 -20z" fill="#e9e2d3" /><path d="M86.6 -70L20.8 -32L20.8 30L86.6 -8z" fill="#cfc5b0" /><g transform="matrix(.866 .5 0 1 -65.8 -82)"><rect x="10" y="26" width="34" height="28" rx="2" fill="#3b3224" /><rect x="58" y="24" width="28" height="38" rx="2" fill="#050505" /><path class="trame" d="M16 46h22" stroke="#f5a315" stroke-width="4" /></g><g transform="matrix(.866 .5 0 1 -77.9 -75)"><path d="M0-12h18v18a9 9 0 0 1-18 0z" fill="#f5a315" /></g><g transform="matrix(.866 .5 0 1 -62.4 -66)"><path d="M0-12h18v18a9 9 0 0 1-18 0z" fill="#fff" /></g><g transform="matrix(.866 .5 0 1 -46.8 -57)"><path d="M0-12h18v18a9 9 0 0 1-18 0z" fill="#f5a315" /></g><g transform="matrix(.866 .5 0 1 -31.2 -48)"><path d="M0-12h18v18a9 9 0 0 1-18 0z" fill="#fff" /></g><g transform="matrix(.866 .5 0 1 -15.6 -39)"><path d="M0-12h18v18a9 9 0 0 1-18 0z" fill="#f5a315" /></g><g transform="matrix(.866 .5 0 1 0 -30)"><path d="M0-12h18v18a9 9 0 0 1-18 0z" fill="#fff" /></g><g class="flotte" style="--t:4s;--r:-0s"><path d="M0 -140L48.5 -112L41.6 -108L-6.9 -136z" fill="#3b3224" /><path d="M-6.9 -136L41.6 -108L41.6 -84L-6.9 -112z" fill="#241e14" /><path d="M48.5 -112L41.6 -108L41.6 -84L48.5 -88z" fill="#15110a" /><g transform="matrix(.866 .5 0 1 -6.9 -136)"><path d="M10 12h26" stroke="#f5a315" stroke-width="6" /></g></g><g transform="matrix(.866 .5 -.866 .5 -98.7 -13)"><path d="M4 12h132" stroke="#6d5a33" stroke-width="20" stroke-linecap="butt" /></g><g class="convoi"><path d="M-95.3 -31L-77.9 -21L-95.3 -11L-112.6 -21z" fill="#ffc04d" /><path d="M-112.6 -21L-95.3 -11L-95.3 9L-112.6 -1z" fill="#f5a315" /><path d="M-77.9 -21L-95.3 -11L-95.3 9L-77.9 -1z" fill="#c47d06" /><path d="M-58.9 -4L-41.6 6L-58.9 16L-76.2 6z" fill="#ffe9bd" /><path d="M-76.2 6L-58.9 16L-58.9 30L-76.2 20z" fill="#ffdf9f" /><path d="M-41.6 6L-58.9 16L-58.9 30L-41.6 20z" fill="#e0b85f" /><path d="M-22.5 11L-5.2 21L-22.5 31L-39.8 21z" fill="#ffc04d" /><path d="M-39.8 21L-22.5 31L-22.5 51L-39.8 41z" fill="#f5a315" /><path d="M-5.2 21L-22.5 31L-22.5 51L-5.2 41z" fill="#c47d06" /></g></svg>
+            <h3 id="pole-5">Digitalisation du commerce &amp; des opérations</h3>
+            <p>Solutions de gestion commerciale, ventes, stocks, commandes et relation client.</p>
+            <button class="choisir" type="button" aria-pressed="false" aria-describedby="pole-5"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14" /><path class="coche-pole" d="M5 13l5 5 9-11" /></svg><span class="choisir-texte">Choisir ce domaine</span></button>
+          </div></li>
+        </ul>
+        <div class="bilan"><p id="bilan">Aucun domaine choisi pour l'instant.</p><a href="#formulaire" class="btn btn-primary btn-lg">Compléter ma demande</a></div>
+        <p class="visually-hidden" id="annonce" role="status"></p>
+        <div class="ia-bloc"><svg class="" viewBox="-130 -110 260 200" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 -10L-100 -40" stroke="#6d5a33" stroke-width="3" /><path class="trame" d="M0 -10L-100 -40" stroke="#f5a315" stroke-width="4" /><path d="M0 -10L-64 48" stroke="#6d5a33" stroke-width="3" /><path class="trame" d="M0 -10L-64 48" stroke="#f5a315" stroke-width="4" /><path d="M0 -10L40 62" stroke="#6d5a33" stroke-width="3" /><path class="trame" d="M0 -10L40 62" stroke="#f5a315" stroke-width="4" /><path d="M0 -10L104 8" stroke="#6d5a33" stroke-width="3" /><path class="trame" d="M0 -10L104 8" stroke="#f5a315" stroke-width="4" /><path d="M0 -10L56 -74" stroke="#6d5a33" stroke-width="3" /><path class="trame" d="M0 -10L56 -74" stroke="#f5a315" stroke-width="4" /><g class="flotte" style="--t:3.0s;--r:-0s"><g transform="translate(-100 -40)"><path d="M0 -18L15.6 -9L0 0L-15.6 -9z" fill="#ffffff" /><path d="M-15.6 -9L0 0L0 18L-15.6 9z" fill="#e9e2d3" /><path d="M15.6 -9L0 0L0 18L15.6 9z" fill="#cfc5b0" /></g></g><g class="flotte" style="--t:3.5s;--r:-1s"><g transform="translate(-64 48)"><path d="M0 -18L15.6 -9L0 0L-15.6 -9z" fill="#ffe9bd" /><path d="M-15.6 -9L0 0L0 18L-15.6 9z" fill="#ffdf9f" /><path d="M15.6 -9L0 0L0 18L15.6 9z" fill="#e0b85f" /></g></g><g class="flotte" style="--t:4.0s;--r:-2s"><g transform="translate(40 62)"><path d="M0 -18L15.6 -9L0 0L-15.6 -9z" fill="#ffffff" /><path d="M-15.6 -9L0 0L0 18L-15.6 9z" fill="#e9e2d3" /><path d="M15.6 -9L0 0L0 18L15.6 9z" fill="#cfc5b0" /></g></g><g class="flotte" style="--t:4.5s;--r:-3s"><g transform="translate(104 8)"><path d="M0 -18L15.6 -9L0 0L-15.6 -9z" fill="#ffe9bd" /><path d="M-15.6 -9L0 0L0 18L-15.6 9z" fill="#ffdf9f" /><path d="M15.6 -9L0 0L0 18L15.6 9z" fill="#e0b85f" /></g></g><g class="flotte" style="--t:5.0s;--r:-4s"><g transform="translate(56 -74)"><path d="M0 -18L15.6 -9L0 0L-15.6 -9z" fill="#ffffff" /><path d="M-15.6 -9L0 0L0 18L-15.6 9z" fill="#e9e2d3" /><path d="M15.6 -9L0 0L0 18L15.6 9z" fill="#cfc5b0" /></g></g><g class="flotte" style="--t:5s;--r:-0s"><path d="M0 -62L45 -36L0 -10L-45 -36z" fill="#ffc04d" /><path d="M-45 -36L0 -10L0 42L-45 16z" fill="#f5a315" /><path d="M45 -36L0 -10L0 42L45 16z" fill="#c47d06" /><g transform="matrix(.866 .5 0 1 -45 -36)"><path d="M14 26a12 12 0 0 1 24 0 12 12 0 0 1-24 0M26 6v8M26 38v8M6 26h8M38 26h8" stroke="#050505" stroke-width="5" /></g></g></svg><p>L'intelligence artificielle n'est pas un domaine à part : elle peut enrichir chacun de ces cinq pôles. Vous pouvez l'ajouter à votre demande. <a href="services.html#intelligence-artificielle">Notre approche de l'IA</a></p></div>
       </div>
     </section>
 
-    <!-- ===== SECTION FAQ ===== -->
-    <section class="py-5">
+    <!-- ===== 5. APRÈS LA DEMANDE ===== -->
+    <section class="apres" id="apres">
+      <div class="creneaux" style="--c:#050505" aria-hidden="true"><i style="--w:1.3;--y:24;--b:-14;--t:9s;--r:-6s"></i><i style="--w:0.7;--y:64;--b:-9;--t:7s;--r:-2s"></i><i style="--w:1;--y:38;--b:16;--t:8s;--r:-0s"></i><i style="--w:1.6;--y:80;--b:-14;--t:9s;--r:-9s"></i><i style="--w:0.6;--y:50;--b:10;--t:7s;--r:-5s"></i><i style="--w:1.1;--y:22;--b:16;--t:9s;--r:-7s"></i><i style="--w:0.8;--y:70;--b:-14;--t:5s;--r:-4s"></i><i style="--w:1.5;--y:34;--b:16;--t:10s;--r:-1s"></i><i style="--w:0.9;--y:82;--b:-14;--t:10s;--r:-4s"></i><i style="--w:0.7;--y:56;--b:16;--t:7s;--r:-6s"></i><i style="--w:1.2;--y:28;--b:10;--t:5s;--r:-7s"></i><i style="--w:1;--y:72;--b:10;--t:6s;--r:-9s"></i></div>
       <div class="container">
-        <div class="text-center mb-5">
-          <h2 class="section-title">Questions fréquentes</h2>
-          <p class="text-muted">Tout ce que vous devez savoir avant de demander un devis.</p>
-        </div>
-        <div class="row justify-content-center">
-          <div class="col-lg-8">
-            <div class="accordion" id="faqAccordion">
-              <div class="accordion-item">
-                <h3 class="accordion-header">
-                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
-                    Le devis est-il vraiment gratuit ?
-                  </button>
-                </h3>
-                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
-                  <div class="accordion-body">
-                    Oui, le devis est 100% gratuit et sans engagement. Vous n'êtes pas obligé d'accepter notre proposition.
-                  </div>
-                </div>
-              </div>
-              <div class="accordion-item">
-                <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
-                    Sous quel délai vais-je recevoir mon devis ?
-                  </button>
-                </h3>
-                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                  <div class="accordion-body">
-                    Nous nous engageons à vous répondre sous 48h ouvrées maximum après réception de votre demande.
-                  </div>
-                </div>
-              </div>
-              <div class="accordion-item">
-                <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
-                    Puis-je demander plusieurs services en même temps ?
-                  </button>
-                </h3>
-                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                  <div class="accordion-body">
-                    Absolument ! Sélectionnez "Autre / Plusieurs services" dans le menu déroulant et décrivez l'ensemble de vos besoins dans la description du projet.
-                  </div>
-                </div>
-              </div>
-              <div class="accordion-item">
-                <h3 class="accordion-header">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
-                    Que se passe-t-il après l'envoi de ma demande ?
-                  </button>
-                </h3>
-                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                  <div class="accordion-body">
-                    Notre équipe analyse votre demande, vous contacte si nécessaire pour des précisions, puis vous envoie un devis détaillé par email.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <h2>Que se <span class="insecable">passe-t-il</span> après l'envoi de votre demande ?</h2>
+        <ol class="trajet">
+          <li class="colis" role="presentation" aria-hidden="true"><svg class="" viewBox="-30 -34 60 64" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 -34L27.7 -18L0 -2L-27.7 -18z" fill="#ffc04d" /><path d="M-27.7 -18L0 -2L0 30L-27.7 14z" fill="#f5a315" /><path d="M27.7 -18L0 -2L0 30L27.7 14z" fill="#c47d06" /></svg></li>
+          <li class="passage" style="--n:0"><span class="lumiere" aria-hidden="true"></span><svg class="station" viewBox="-90 -100 180 160" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 -50L86.6 0L0 50L-86.6 0z" fill="#3b3224" /><path d="M-86.6 0L0 50L0 62L-86.6 12z" fill="#241e14" /><path d="M86.6 0L0 50L0 62L86.6 12z" fill="#15110a" /><path d="M0 -64L58.9 -30L50.2 -25L-8.7 -59z" fill="#ffffff" /><path d="M-8.7 -59L50.2 -25L50.2 5L-8.7 -29z" fill="#e9e2d3" /><path d="M58.9 -30L50.2 -25L50.2 5L58.9 0z" fill="#cfc5b0" /><path d="M-8.7 -59L0 -54L-50.2 -25L-58.9 -30z" fill="#ffffff" /><path d="M-58.9 -30L-50.2 -25L-50.2 5L-58.9 0z" fill="#e9e2d3" /><path d="M0 -54L-50.2 -25L-50.2 5L0 -24z" fill="#cfc5b0" /><g class="flotte" style="--t:2.4s;--r:-0s"><path d="M0 -44L34.6 -24L0 -4L-34.6 -24z" fill="#ffc04d" /><path d="M-34.6 -24L0 -4L0 4L-34.6 -16z" fill="#f5a315" /><path d="M34.6 -24L0 -4L0 4L34.6 -16z" fill="#c47d06" /><g transform="matrix(.866 .5 -.866 .5 0 -44)"><path d="M6 8l14 14L34 8" stroke="#050505" stroke-width="4" /></g></g><path d="M-50.2 -21L8.7 13L0 18L-58.9 -16z" fill="#ffe9bd" /><path d="M-58.9 -16L0 18L0 34L-58.9 0z" fill="#ffdf9f" /><path d="M8.7 13L0 18L0 34L8.7 29z" fill="#e0b85f" /><path d="M41.6 -16L50.2 -11L8.7 13L0 8z" fill="#ffe9bd" /><path d="M0 8L8.7 13L8.7 29L0 24z" fill="#ffdf9f" /><path d="M50.2 -11L8.7 13L8.7 29L50.2 5z" fill="#e0b85f" /></svg><h3>Réception de votre demande.</h3><p>Elle nous parvient dans la conversation WhatsApp que vous avez ouverte.</p></li>
+          <li class="passage" style="--n:1"><span class="lumiere" aria-hidden="true"></span><svg class="station" viewBox="-90 -100 180 160" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 -50L86.6 0L0 50L-86.6 0z" fill="#3b3224" /><path d="M-86.6 0L0 50L0 62L-86.6 12z" fill="#241e14" /><path d="M86.6 0L0 50L0 62L86.6 12z" fill="#15110a" /><path d="M-3.5 -60L10.4 -52L-3.5 -44L-17.3 -52z" fill="#ffffff" /><path d="M-17.3 -52L-3.5 -44L-3.5 -16L-17.3 -24z" fill="#e9e2d3" /><path d="M10.4 -52L-3.5 -44L-3.5 -16L10.4 -24z" fill="#cfc5b0" /><path d="M19.1 -63L32.9 -55L19.1 -47L5.2 -55z" fill="#ffe9bd" /><path d="M5.2 -55L19.1 -47L19.1 -3L5.2 -11z" fill="#ffdf9f" /><path d="M32.9 -55L19.1 -47L19.1 -3L32.9 -11z" fill="#e0b85f" /><path d="M41.6 -26L55.4 -18L41.6 -10L27.7 -18z" fill="#ffffff" /><path d="M27.7 -18L41.6 -10L41.6 10L27.7 2z" fill="#e9e2d3" /><path d="M55.4 -18L41.6 -10L41.6 10L55.4 2z" fill="#cfc5b0" /><g class="flotte" style="--t:3s;--r:-0s"><g transform="matrix(.866 .5 -.866 .5 -20.8 -48)"><circle cx="30" cy="24" r="19" fill="rgba(245,163,21,0.35)" stroke="#f5a315" stroke-width="7" /><path d="M44 38l20 20" stroke="#f5a315" stroke-width="9" /></g></g></svg><h3>Analyse de votre besoin.</h3><p>Nous étudions vos objectifs, votre contexte et vos contraintes.</p></li>
+          <li class="passage" style="--n:2"><span class="lumiere" aria-hidden="true"></span><svg class="station" viewBox="-90 -100 180 160" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 -50L86.6 0L0 50L-86.6 0z" fill="#3b3224" /><path d="M-86.6 0L0 50L0 62L-86.6 12z" fill="#241e14" /><path d="M86.6 0L0 50L0 62L86.6 12z" fill="#15110a" /><g class="flotte" style="--t:3s;--r:-0s"><path d="M-10.4 -78L36.4 -51L27.7 -46L-19.1 -73z" fill="#ffffff" /><path d="M-19.1 -73L27.7 -46L27.7 -10L-19.1 -37z" fill="#e9e2d3" /><path d="M36.4 -51L27.7 -46L27.7 -10L36.4 -15z" fill="#cfc5b0" /><g transform="matrix(.866 .5 0 1 -19.1 -73)"><path d="M9 12h34M9 23h22" stroke="#050505" stroke-width="5" /></g></g><g class="flotte" style="--t:3s;--r:-1.5s"><path d="M-32.9 -33L10.4 -8L1.7 -3L-41.6 -28z" fill="#ffc04d" /><path d="M-41.6 -28L1.7 -3L1.7 29L-41.6 4z" fill="#f5a315" /><path d="M10.4 -8L1.7 -3L1.7 29L10.4 24z" fill="#c47d06" /><g transform="matrix(.866 .5 0 1 -41.6 -28)"><path d="M12 16h.1M25 16h.1M38 16h.1" stroke="#050505" stroke-width="8" /></g></g></svg><h3>Échange pour préciser les attentes.</h3><p>Nous revenons vers vous pour éclaircir les points importants.</p></li>
+          <li class="passage" style="--n:3"><span class="lumiere" aria-hidden="true"></span><svg class="station" viewBox="-90 -100 180 160" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 -50L86.6 0L0 50L-86.6 0z" fill="#3b3224" /><path d="M-86.6 0L0 50L0 62L-86.6 12z" fill="#241e14" /><path d="M86.6 0L0 50L0 62L86.6 12z" fill="#15110a" /><path d="M0 -52L58.9 -18L0 16L-58.9 -18z" fill="#ffe9bd" /><path d="M-58.9 -18L0 16L0 34L-58.9 0z" fill="#ffdf9f" /><path d="M58.9 -18L0 16L0 34L58.9 0z" fill="#e0b85f" /><path d="M0 -62L45 -36L0 -10L-45 -36z" fill="#ffffff" /><path d="M-45 -36L0 -10L0 8L-45 -18z" fill="#e9e2d3" /><path d="M45 -36L0 -10L0 8L45 -18z" fill="#cfc5b0" /><path d="M0 -71L29.4 -54L0 -37L-29.4 -54z" fill="#ffc04d" /><path d="M-29.4 -54L0 -37L0 -19L-29.4 -36z" fill="#f5a315" /><path d="M29.4 -54L0 -37L0 -19L29.4 -36z" fill="#c47d06" /><g class="flotte" style="--t:2s;--r:-0s"><path d="M0 -78L10.4 -72L0 -66L-10.4 -72z" fill="#ffffff" /><path d="M-10.4 -72L0 -66L0 -54L-10.4 -60z" fill="#e9e2d3" /><path d="M10.4 -72L0 -66L0 -54L10.4 -60z" fill="#cfc5b0" /></g></svg><h3>Proposition d'une approche adaptée.</h3><p>Nous vous présentons une réponse construite autour de vos objectifs.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== 6. APPEL FINAL ===== -->
+    <section class="final" id="echange">
+      <div class="creneaux" style="--c:#fff" aria-hidden="true"><i style="--w:1.3;--y:24;--b:-14;--t:8s;--r:-0s"></i><i style="--w:0.7;--y:64;--b:-9;--t:7s;--r:-2s"></i><i style="--w:1;--y:38;--b:-9;--t:8s;--r:-6s"></i><i style="--w:1.6;--y:80;--b:16;--t:5s;--r:-2s"></i><i style="--w:0.6;--y:50;--b:16;--t:8s;--r:-8s"></i><i style="--w:1.1;--y:22;--b:10;--t:6s;--r:-6s"></i><i style="--w:0.8;--y:70;--b:10;--t:10s;--r:-6s"></i><i style="--w:1.5;--y:34;--b:10;--t:10s;--r:-6s"></i><i style="--w:0.9;--y:82;--b:-9;--t:6s;--r:-1s"></i><i style="--w:0.7;--y:56;--b:-9;--t:6s;--r:-3s"></i><i style="--w:1.2;--y:28;--b:-9;--t:5s;--r:-7s"></i><i style="--w:1;--y:72;--b:-9;--t:7s;--r:-4s"></i></div>
+      <canvas class="fond" id="dialogue" aria-hidden="true"></canvas>
+      <div class="container">
+        <h2>Vous préférez en discuter directement ?</h2>
+        <p>Notre équipe est disponible pour échanger avec vous sur vos ambitions et vos besoins numériques.</p>
+        <a href="contact.html" class="btn btn-lg">Nous contacter</a>
       </div>
     </section>
   </main>
@@ -550,5 +797,598 @@
   <script defer src="../js/main.js"></script>
   <script defer src="../js/forms.js"></script>
   <script defer src="../js/analytics.js"></script>
+  <script>
+    /* Page Demander un devis : animations sans bibliothèque */
+    (function () {
+      const page = document.querySelector('.dv');
+      const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const petit = matchMedia('(max-width: 767px)').matches;
+      const souris = matchMedia('(hover: hover) and (pointer: fine)').matches && !calme;
+      let enPause = false;
+
+      /* ---------- Scènes dessinées (canvas) ----------
+         Une seule boucle pour toutes ; elle s'arrête quand aucune scène n'est visible,
+         quand l'onglet est caché ou quand le visiteur met les animations en pause. */
+      const scenes = [];
+      let boucle = 0;
+      let dernier = 0;
+      let horloge = 0;
+
+      function ajouter(toile, creer) {
+        const ctx = toile.getContext('2d');
+        const scene = { visible: false, ctx, dessiner: null };
+        new ResizeObserver(() => {
+          const l = toile.clientWidth;
+          const h = toile.clientHeight;
+          if (!l || !h) return;
+          const dpr = Math.min(devicePixelRatio || 1, petit ? 1.25 : 1.5);
+          toile.width = Math.round(l * dpr);
+          toile.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          scene.dessiner = creer(ctx, l, h);
+          scene.dessiner(horloge);
+        }).observe(toile);
+        new IntersectionObserver((e) => { scene.visible = e[e.length - 1].isIntersecting; relancer(); }).observe(toile);
+        scenes.push(scene);
+      }
+
+      function relancer() {
+        if (boucle || calme || enPause || document.hidden || !scenes.some((s) => s.visible)) return;
+        dernier = performance.now();
+        boucle = requestAnimationFrame(tourner);
+      }
+      function tourner(t) {
+        boucle = 0;
+        if (enPause || document.hidden || !scenes.some((s) => s.visible)) return;
+        // Environ 40 images par seconde suffisent à des mouvements lents
+        if (t - dernier >= 23) {
+          horloge += Math.min(t - dernier, 60) / 1000;
+          dernier = t;
+          scenes.forEach((s) => { if (s.visible && s.dessiner) s.dessiner(horloge); });
+        }
+        boucle = requestAnimationFrame(tourner);
+      }
+      document.addEventListener('visibilitychange', relancer);
+
+      const vise = { x: 0, y: 0 };
+      /* ---------- Volumes : projection isométrique ---------- */
+      const melange = (a, b, k) => 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * k)) + ')';
+      const degrade = (a, b) => Array.from({ length: 17 }, (_, i) => melange(a, b, i / 16));
+      const quad = (ctx, c, p) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(p[2], p[3]); ctx.lineTo(p[4], p[5]); ctx.lineTo(p[6], p[7]); ctx.fill(); };
+      // Cube posé en (x, y), de demi-largeur a et de hauteur b
+      function cube(ctx, x, y, a, b, [haut, gauche, droite]) {
+        const d = a * 0.577;
+        quad(ctx, haut, [x, y - b - d, x + a, y - b, x, y - b + d, x - a, y - b]);
+        quad(ctx, gauche, [x - a, y - b, x, y - b + d, x, y + d, x - a, y]);
+        quad(ctx, droite, [x + a, y - b, x, y - b + d, x, y + d, x + a, y]);
+      }
+
+      /* Champ de blocs : une matière qui ondule, puis d'où surgissent les formes des projets.
+         Chaque forme est une fonction (x, y) → vrai si le bloc en fait partie. */
+      const boite = (x, y, a, b, c, d) => x > a && x < c && y > b && y < d;
+      const FORMES = {
+        ecran: (x, y) => boite(x, y, -0.46, -0.4, 0.46, 0.4) && !boite(x, y, -0.37, -0.2, 0.37, 0.31),
+        bouclier: (x, y) => y > -0.52 && y < 0.56 && Math.abs(x) < (y < 0.05 ? 0.4 : 0.4 * Math.sqrt(Math.max(0, 1 - ((y - 0.05) / 0.51) ** 2))) && !(Math.abs(x) < 0.1 && y > -0.22 && y < 0.2),
+        parole: (x, y) => (boite(x, y, -0.46, -0.42, 0.46, 0.2) && !boite(x, y, -0.3, -0.2, 0.3, -0.02)) || (x > -0.34 && x < -0.06 && y >= 0.2 && y < 0.2 + (-0.06 - x) * 1.35),
+        lecture: (x, y) => x > -0.32 && x < 0.44 && Math.abs(y) < (0.44 - x) * 0.72,
+        boutique: (x, y) => boite(x, y, -0.46, -0.46, 0.46, -0.14) || (boite(x, y, -0.38, -0.14, 0.38, 0.46) && !boite(x, y, -0.06, 0.08, 0.24, 0.46))
+      };
+      const champ = (suite, teintes, place) => function (ctx, l, h) {
+        const { cx, cy, a, n, bord } = place(l, h);
+        const r = 0.6;
+        const [HAUT, GAUCHE, DROITE] = teintes.map(([p, q]) => degrade(p, q));
+        const cases = [];
+        for (let s = 0; s <= 2 * n - 2; s++) for (let i = Math.max(0, s - n + 1); i <= Math.min(n - 1, s); i++) {
+          const j = s - i;
+          const x = (i - j) / n;
+          const y = (i + j - n + 1) / n;
+          const px = cx + (i - j) * a;
+          const py = cy + (i + j - n + 1) * a * r;
+          const voile = Math.min(1, (1.04 - Math.max(Math.abs(x + y), Math.abs(x - y))) * 4) * bord(px);
+          cases.push({ i, j, px, py, voile, dist: Math.hypot(x, y), dans: suite.map((f) => FORMES[f](x, y)), e: 0, z: 0 });
+        }
+        const grille = new Map(cases.map((c) => [c.i * 100 + c.j, c]));
+        cases.forEach((c) => { c.g = grille.get(c.i * 100 + c.j + 1); c.d = grille.get((c.i + 1) * 100 + c.j); });
+        const visibles = cases.filter((c) => c.voile > 0.02 && c.px > -a && c.px < l + a);
+        const libres = Array.from({ length: petit ? 4 : 8 }, (_, i) => ({ x: ((i * 0.618 + 0.1) % 1) * 1.7 - 0.85, y: ((i * 0.7549) % 1) * 1.1 - 0.75, a: a * (0.45 + ((i * 0.381) % 1) * 0.75), v: 0.35 + (i % 4) * 0.12 }));
+        const H = a * 1.55;
+        const d = a * r;
+        let mx = 0;
+        let my = 0;
+        let avant = -1;
+        let force = 0;
+        return (t) => {
+          // Au premier dessin, ou sans animation, la forme est déjà en place
+          const lisse = avant < 0 && calme ? 1 : 1 - Math.exp(-Math.min(Math.abs(t - avant), 0.1) * 6.5);
+          avant = t;
+          mx += (vise.x - mx) * 0.06;
+          my += (vise.y - my) * 0.06;
+          ctx.clearRect(0, 0, l, h);
+          // Case survolée
+          let [si, sj] = [-99, -99];
+          if (souris && vise.px !== undefined) {
+            const q = ctx.canvas.getBoundingClientRect();
+            const u = (vise.px - q.left - cx) / a;
+            const v = (vise.py - q.top - cy + H * 0.5) / d + n - 1;
+            [si, sj] = [(u + v) / 2, (v - u) / 2];
+          }
+          force += ((si > -4 && si < n + 4 && sj > -4 && sj < n + 4 ? 1 : 0) - force) * 0.1;
+          cases.forEach((c) => {
+            const m = (t - c.dist * 1.1) / 5.4;
+            const k = Math.floor(m);
+            const dedans = m > 0 && (m - k < 0.8 || calme) && c.dans[k % suite.length] ? 1 : 0;
+            c.e += (dedans - c.e) * lisse;
+            const pres = Math.exp(-((c.i - si) ** 2 + (c.j - sj) ** 2) / 5) * force;
+            c.p = pres;
+            c.z = (0.55 + Math.sin(c.i * 0.42 + t * 0.9) * 0.24 + Math.cos(c.j * 0.36 - t * 0.7) * 0.24 + c.e * 1.75 + pres * 1.3) * H;
+          });
+          ctx.save();
+          ctx.translate(-mx * 12, -my * 8);
+          visibles.forEach((c) => {
+            const q = Math.min(16, Math.max(0, Math.round((c.e * 0.92 + c.p * 0.55 + (c.z / H) * 0.05) * 16)));
+            const y = c.py - c.z;
+            const w = a - 0.8;
+            const e = d - 0.5;
+            ctx.globalAlpha = c.voile;
+            // Les côtés ne sont dessinés que là où le bloc voisin est plus bas
+            const bg = c.z - (c.g ? c.g.z : -H * 0.6);
+            const bd = c.z - (c.d ? c.d.z : -H * 0.6);
+            if (bg > 0.5) quad(ctx, GAUCHE[q], [c.px - w, y, c.px, y + e, c.px, y + e + bg, c.px - w, y + bg]);
+            if (bd > 0.5) quad(ctx, DROITE[q], [c.px + w, y, c.px, y + e, c.px, y + e + bd, c.px + w, y + bd]);
+            quad(ctx, HAUT[q], [c.px, y - e, c.px + w, y, c.px, y + e, c.px - w, y]);
+          });
+          ctx.globalAlpha = 1;
+          ctx.restore();
+          // Des blocs flottent au-dessus, en attente de trouver leur place
+          libres.forEach((b, i) => {
+            const x = cx + b.x * n * a * 0.62 - mx * (14 + b.a);
+            if (bord(x) < 0.5) return;
+            cube(ctx, x, cy + b.y * n * d * 0.9 - H * 3.4 + Math.sin(t * b.v + i * 1.7) * 16 - my * b.a, b.a, b.a * 1.1, [HAUT[i % 3 ? 16 : 4], GAUCHE[i % 3 ? 16 : 4], DROITE[i % 3 ? 16 : 4]]);
+          });
+        };
+      };
+
+      /* L'édifice de la demande : chaque information saisie pose une pièce.
+         [étage, x, y, largeur, profondeur, teinte, champ] */
+      const PIECES = [
+        [0, 0, 0, 2, 2, 0, 'nom'], [0, 2, 0, 2, 2, 1, 'entreprise'], [0, 0, 2, 1, 2, 2, 'email'], [0, 1, 2, 1, 2, 0, 'tel'], [0, 2, 2, 2, 2, 3, 'fonction'],
+        [1, 0, 0, 2, 1, 1, 'domaine'], [1, 2, 0, 2, 2, 0, 'type'], [1, 0, 1, 2, 1, 2, 'ia'], [1, 0, 2, 2, 2, 0, 'besoin'], [1, 2, 2, 2, 2, 2, 'objectifs'],
+        [2, 0, 0, 2, 2, 2, 'echeance'], [2, 2, 0, 2, 2, 0, 'budget'], [2, 0, 2, 2, 2, 1, 'infos'], [2, 2, 2, 2, 2, 3, 'documents'],
+        [3, 1, 1, 2, 2, 0, 'consent']
+      ].map(([f, x, y, w, d, c, nom]) => ({ f, x, y, w, d, c, nom, but: 0, p: 0, creux: false, v: 0 }));
+      const TEINTES = [['#ffc04d', '#f5a315', '#c47d06'], ['#ffffff', '#e9e2d3', '#cfc5b0'], ['#ffe9bd', '#ffdf9f', '#e0b85f'], ['#8a7448', '#6d5a33', '#4f4125']];
+      const chantier = { etage: 0, fete: 0, dessin: null };
+      function edifice(ctx, l, h) {
+        const U = Math.min(l / 8.2, h / 9.4);
+        const [bx, by] = [l / 2, h - U * 3];
+        const E = [1, 0.84, 0.68, 0.5];
+        const P = (x, y, z) => [bx + (x - y) * 0.866 * U, by + (x + y) * 0.5 * U - z * U];
+        const bloc = (x, y, z, w, d, e, [haut, gauche, droite]) => {
+          const A = P(x, y, z + e); const B = P(x + w, y, z + e); const C = P(x + w, y + d, z + e); const D = P(x, y + d, z + e);
+          const b = e * U;
+          quad(ctx, haut, [...A, ...B, ...C, ...D]);
+          quad(ctx, gauche, [...D, ...C, C[0], C[1] + b, D[0], D[1] + b]);
+          quad(ctx, droite, [...B, ...C, C[0], C[1] + b, B[0], B[1] + b]);
+        };
+        let avant = 0;
+        chantier.dessin = (t) => {
+          const dt = Math.min(Math.abs(t - avant), 0.1);
+          avant = t;
+          ctx.clearRect(0, 0, l, h);
+          const k = 0.7 + Math.sin(t * 1.4) * 0.3;
+          ctx.globalAlpha = 0.16 + k * 0.1;
+          const lum = ctx.createRadialGradient(bx, by - U * 2, 0, bx, by - U * 2, U * 5);
+          lum.addColorStop(0, '#f5a315');
+          lum.addColorStop(1, 'rgba(245,163,21,0)');
+          ctx.fillStyle = lum;
+          ctx.fillRect(0, 0, l, h);
+          ctx.globalAlpha = 1;
+          // Socle et ondes au sol
+          bloc(-2.5, -2.5, -0.35, 5, 5, 0.3, ['#2b241a', '#1a150e', '#110d08']);
+          for (let i = 0; i < 3; i++) {
+            const u = (t * 0.16 + i / 3) % 1;
+            const r = 2.1 + u * 1.5;
+            ctx.globalAlpha = (1 - u) * 0.55;
+            ctx.strokeStyle = '#f5a315';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            [[-r, -r], [r, -r], [r, r], [-r, r]].forEach((q, j) => { const [x, y] = P(q[0], q[1], -0.05); if (j) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
+            ctx.closePath(); ctx.stroke();
+          }
+          ctx.globalAlpha = 1;
+          if (chantier.fete && chantier.fete < 1) chantier.fete = Math.min(1, chantier.fete + dt * 0.6);
+          const souffle = 0.05 + (Math.sin(t * 0.9) + 1) * 0.035 + Math.sin(chantier.fete * Math.PI) * 0.45;
+          PIECES.forEach((q, i) => {
+            const s = E[q.f];
+            const z = q.f * (1.08 + souffle) + (q.f === 3 ? 0.05 : 0);
+            const [x, y] = [(q.x - 2) * s + 0.04, (q.y - 2) * s + 0.04];
+            const [w, d] = [q.w * s - 0.08, q.d * s - 0.08];
+            // L'emplacement attendu clignote doucement à l'étage en cours
+            if (q.p < 0.98 && q.f === chantier.etage && !q.but) {
+              ctx.globalAlpha = 0.25 + 0.3 * (Math.sin(t * 2.2 + i) + 1) / 2;
+              ctx.strokeStyle = '#ffd27a';
+              ctx.lineWidth = 1.5;
+              ctx.setLineDash([4, 5]);
+              ctx.beginPath();
+              [[x, y], [x + w, y], [x + w, y + d], [x, y + d]].forEach((v, j) => { const c = P(v[0], v[1], z); if (j) ctx.lineTo(c[0], c[1]); else ctx.moveTo(c[0], c[1]); });
+              ctx.closePath(); ctx.stroke(); ctx.setLineDash([]);
+            }
+            // Ressort : la pièce tombe, s'enfonce à peine puis se stabilise
+            if (calme || enPause) { q.p = q.but; q.v = 0; } else { q.v += ((q.but - q.p) * 70 - q.v * 11) * dt; q.p += q.v * dt; }
+            if (q.p < 0.02) return;
+            ctx.globalAlpha = Math.min(1, q.p * 1.6);
+            const vague = chantier.fete ? Math.max(0, Math.sin(t * 3 - q.f * 1.1)) : 0;
+            const c = q.creux && !vague ? ['#3b3224', '#2a2317', '#1c170f'] : TEINTES[vague > 0.75 ? 1 : q.c];
+            bloc(x, y, z + (1 - q.p) * 3.2, w, d, 1, c);
+          });
+          ctx.globalAlpha = 1;
+          // Le phare s'allume une fois la demande relue
+          const sommet = PIECES[14].p;
+          if (sommet > 0.5) {
+            const [x, y] = P(0, 0, 4 * (1.08 + souffle) + 0.35);
+            const rayon = U * (1.4 + Math.sin(t * 2) * 0.2 + chantier.fete * 2);
+            const g = ctx.createRadialGradient(x, y, 0, x, y, rayon);
+            g.addColorStop(0, 'rgba(255,235,190,0.95)'); g.addColorStop(0.25, 'rgba(245,163,21,0.5)'); g.addColorStop(1, 'rgba(245,163,21,0)');
+            ctx.fillStyle = g;
+            ctx.fillRect(x - rayon, y - rayon, rayon * 2, rayon * 2);
+          }
+        };
+        return chantier.dessin;
+      }
+
+      // Sans animation, les dessins montrent directement leur état final
+      if (calme) horloge = 6;
+      const NUIT = [[[46, 38, 26], [255, 192, 77]], [[27, 22, 14], [245, 163, 21]], [[15, 12, 8], [176, 110, 4]]];
+      const JOUR = [[[250, 178, 48], [40, 33, 22]], [[222, 143, 12], [18, 14, 9]], [[196, 123, 5], [5, 5, 5]]];
+      const passage = (x) => { const u = Math.min(Math.max(x, 0), 1); return u * u * (3 - 2 * u); };
+      if ('ResizeObserver' in window) {
+        ajouter(document.getElementById('matiere'), champ(['ecran', 'bouclier', 'parole', 'lecture', 'boutique'], NUIT, (l, h) => (l < 992
+          ? { cx: l / 2, cy: petit ? 228 : 318, a: petit ? l / 30 : l / 44, n: petit ? 17 : 24, bord: () => 1 }
+          : { cx: l * 0.755, cy: h * 0.55, a: Math.min(l * 0.0145, h * 0.0235), n: 26, bord: (x) => passage((x - l * 0.4) / (l * 0.16)) })));
+        ajouter(document.getElementById('edifice'), edifice);
+        ajouter(document.getElementById('dialogue'), champ(['parole'], JOUR, (l, h) => (l < 992
+          ? { cx: l / 2, cy: petit ? 190 : 230, a: petit ? l / 27 : l / 44, n: petit ? 17 : 22, bord: () => 1 }
+          : { cx: l * 0.77, cy: h * 0.55, a: Math.min(l * 0.0145, h * 0.03), n: 22, bord: (x) => passage((x - l * 0.46) / (l * 0.12)) })));
+      }
+
+      /* ---------- Formulaire : étapes, contrôle des champs et récapitulatif ----------
+         La rédaction et l'ouverture dans WhatsApp sont assurées par js/forms.js, commun aux trois formulaires.
+         js/forms.js ignore les cases à cocher : les champs cachés portent leur valeur dans le message. */
+      const form = document.getElementById('devis-form');
+      const atelier = document.querySelector('.atelier');
+      const etapes = [...form.querySelectorAll('.etape')];
+      const reperes = [...document.querySelectorAll('.repere')];
+      const [precedent, suivant, envoi] = ['.precedent', '.suivant', '.envoyer'].map((s) => form.querySelector(s));
+      const domaines = [...form.querySelectorAll('[name="domaine"]')];
+      const inconnu = document.getElementById('dom-0');
+      const ia = document.getElementById('d-ia');
+      const iaTexte = document.getElementById('d-ia-texte');
+      const docs = document.getElementById('d-docs');
+      const apres = document.getElementById('apres-envoi');
+      const recap = document.getElementById('recap');
+      const annonce = document.getElementById('annonce');
+      const el = (id) => document.getElementById(id);
+      const saisies = [...form.querySelectorAll('.champ :is(input, select, textarea), #d-consent')];
+      const vides = { nom: 'Indiquez votre nom et votre prénom.', email: 'Indiquez votre adresse e-mail.', tel: 'Indiquez un numéro pour vous joindre.', besoin: 'Présentez votre besoin en quelques mots.', consent: 'Cochez cette case pour nous autoriser à étudier votre demande.' };
+      let ici = 0;
+      let atteinte = 0;
+
+      function defaut(c) {
+        const v = c.value.trim();
+        if (c.type === 'checkbox') return c.checked ? '' : vides[c.name];
+        if (c.required && !v) return vides[c.name];
+        if (c.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Cette adresse semble incomplète. Exemple : nom@domaine.com';
+        if (c.type === 'tel' && v.replace(/\D/g, '').length < 8) return 'Ce numéro semble trop court. Vérifiez-le.';
+        return '';
+      }
+      function controler(c) {
+        const texte = defaut(c);
+        const bloc = c.closest('.champ, .accord');
+        bloc.classList.toggle('faux', Boolean(texte));
+        bloc.classList.toggle('bon', !texte && Boolean(c.value.trim()));
+        if (texte) c.setAttribute('aria-invalid', 'true'); else c.removeAttribute('aria-invalid');
+        const zone = el('erreur-' + c.name);
+        if (zone) zone.textContent = texte;
+        return !texte;
+      }
+      function controlerDomaine() {
+        const ok = domaines.some((d) => d.checked);
+        el('erreur-domaine').textContent = ok ? '' : 'Choisissez au moins un domaine, ou « Je ne sais pas encore ».';
+        el('choix-domaine').classList.toggle('faux', !ok);
+        return ok;
+      }
+      // Renvoie le premier élément à corriger d'une étape, ou rien si tout va bien
+      function aCorriger(n) {
+        const liste = [...etapes[n].querySelectorAll('.champ :is(input, select, textarea), #d-consent, #dom-1')];
+        return liste.filter((c) => (c.id === 'dom-1' ? !controlerDomaine() : !controler(c)))[0];
+      }
+
+      /* L'édifice suit la saisie ; une information facultative laissée vide devient une pièce sombre */
+      function batir() {
+        const rempli = { domaine: domaines.some((d) => d.checked), ia: ia.checked, documents: docs.checked, consent: el('d-consent').checked && ici === 3 };
+        PIECES.forEach((p) => {
+          const c = form.elements[p.nom];
+          const plein = p.nom in rempli ? rempli[p.nom] : Boolean(c && c.value.trim());
+          const passe = p.f < 3 && p.f < ici;
+          p.creux = !plein;
+          p.but = plein || passe ? 1 : 0;
+        });
+        chantier.etage = ici;
+        if ((calme || enPause) && chantier.dessin) chantier.dessin(horloge);
+      }
+
+      function transcrire() {
+        const choisis = domaines.filter((d) => d.checked).map((d) => d.value);
+        el('m-domaine').value = choisis.join(' ; ');
+        el('m-ia').value = ia.checked ? 'Oui' : '';
+        el('m-docs').value = docs.checked ? 'À joindre dans la conversation WhatsApp' : '';
+        document.querySelectorAll('.pole').forEach((carte) => {
+          const pris = el('dom-' + carte.dataset.pole).checked;
+          carte.classList.toggle('pris', pris);
+          const b = carte.querySelector('.choisir');
+          b.setAttribute('aria-pressed', String(pris));
+          b.querySelector('.choisir-texte').textContent = pris ? 'Ajouté à votre demande' : 'Choisir ce domaine';
+        });
+        const nb = domaines.filter((d) => d.checked && d !== inconnu).length;
+        el('bilan').textContent = nb ? (nb > 1 ? nb + ' domaines ajoutés à votre demande.' : '1 domaine ajouté à votre demande.') : "Aucun domaine choisi pour l'instant.";
+        batir();
+      }
+
+      function ouvrirIa(texte) {
+        el('ia-detail').hidden = !ia.checked;
+        // Une précision masquée ne doit pas partir dans le message, mais elle n'est pas perdue
+        if (!ia.checked) { iaTexte.dataset.garde = iaTexte.value; iaTexte.value = ''; } else if (texte && iaTexte.dataset.garde) iaTexte.value = iaTexte.dataset.garde;
+        transcrire();
+      }
+
+      const valeur = (c) => (c.tagName === 'SELECT' ? (c.value ? c.selectedOptions[0].textContent : '') : c.value.trim());
+      function resumer() {
+        const blocs = [
+          ['Vous', [['Nom et prénom', 'nom'], ['Entreprise ou organisation', 'entreprise'], ['Fonction', 'fonction'], ['Adresse e-mail', 'email'], ['Téléphone', 'tel']]],
+          ['Votre projet', [['Domaine recherché', 'm-domaine'], ['Intelligence artificielle', 'm-ia'], ['Précision sur l\'IA', 'd-ia-texte'], ['Votre besoin', 'besoin'], ['Vos objectifs', 'objectifs'], ['Type d\'organisation', 'type'], ['Échéance envisagée', 'echeance']]],
+          ['Les précisions', [['Budget indicatif', 'budget'], ['Documents', 'm-docs'], ['Informations complémentaires', 'infos']]]
+        ];
+        recap.replaceChildren(...blocs.map(([titre, lignes], n) => {
+          const bloc = document.createElement('div');
+          const tete = document.createElement('div');
+          const h = document.createElement('h4');
+          h.textContent = titre;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = 'Modifier';
+          b.setAttribute('aria-label', 'Modifier : ' + titre);
+          b.addEventListener('click', () => aller(n));
+          tete.append(h, b);
+          const dl = document.createElement('dl');
+          lignes.forEach(([nom, id]) => {
+            const c = el(id) || form.elements[id];
+            const v = valeur(c);
+            if (!v) return;
+            const d = document.createElement('div');
+            const dt = document.createElement('dt');
+            const dd = document.createElement('dd');
+            dt.textContent = nom;
+            dd.textContent = v;
+            d.append(dt, dd);
+            dl.append(d);
+          });
+          if (!dl.children.length) { const p = document.createElement('p'); p.textContent = 'Rien à signaler : ces informations sont facultatives.'; bloc.append(tete, p); } else bloc.append(tete, dl);
+          return bloc;
+        }));
+      }
+
+      function afficher(n) {
+        etapes.forEach((e, i) => { e.hidden = i !== n; });
+        precedent.hidden = n === 0;
+        suivant.hidden = n === 3;
+        envoi.hidden = n !== 3;
+        form.querySelector('.envoi-note').hidden = n !== 3;
+        suivant.querySelector('span').textContent = n === 2 ? 'Vérifier ma demande' : 'Continuer';
+        reperes.forEach((r, i) => {
+          r.classList.toggle('fait', i < n);
+          r.classList.toggle('en-cours', i === n);
+          const b = r.querySelector('button');
+          b.disabled = i > atteinte;
+          if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+        });
+        atelier.style.setProperty('--avance', n / 3);
+        el('rang').textContent = 'Étape ' + (n + 1) + ' sur 4';
+      }
+
+      function aller(n) {
+        if (n === ici) return;
+        // Pour avancer, chaque étape traversée doit être correcte
+        for (let i = ici; i < n; i++) {
+          const faux = aCorriger(i);
+          if (faux) {
+            if (i !== ici) aller(i);
+            refuser(faux);
+            return;
+          }
+        }
+        const sens = n > ici ? 1 : -1;
+        const cadre = form.querySelector('.etapes');
+        const avant = cadre.offsetHeight;
+        ici = n;
+        atteinte = Math.max(atteinte, n);
+        if (n === 3) resumer();
+        apres.hidden = true;
+        const suite = form.querySelector(':scope > [role="status"]');
+        if (suite) suite.textContent = '';
+        afficher(n);
+        batir();
+        const e = etapes[n];
+        if (!calme) {
+          const courbe = 'cubic-bezier(0.16, 1, 0.3, 1)';
+          cadre.animate([{ height: avant + 'px' }, { height: cadre.offsetHeight + 'px' }], { duration: 600, easing: courbe });
+          [...e.children].forEach((x, i) => x.animate([{ opacity: 0, transform: 'translateX(' + sens * 70 + 'px) rotateY(' + sens * -14 + 'deg)' }, { opacity: 1, transform: 'none' }], { duration: 750, delay: Math.min(i, 6) * 55, easing: courbe, fill: 'backwards' }));
+        }
+        const haut = atelier.getBoundingClientRect().top;
+        if (haut < 60 || haut > innerHeight * 0.5) scrollTo({ top: haut + scrollY - 92, behavior: calme ? 'auto' : 'smooth' });
+        e.querySelector('h3').focus({ preventScroll: true });
+      }
+      function refuser(c) {
+        c.focus();
+        if (calme) return;
+        const b = c.closest('.champ, .accord, #choix-domaine');
+        b.classList.add('secoue');
+        setTimeout(() => b.classList.remove('secoue'), 520);
+      }
+
+      saisies.forEach((c) => {
+        const suivre = () => {
+          const zone = c.closest('.champ, .accord');
+          const compte = zone.querySelector('.compteur');
+          if (compte) compte.textContent = c.value.length + ' / ' + compte.dataset.max;
+          if (zone.matches('.faux, .bon')) controler(c);
+          batir();
+        };
+        c.addEventListener('input', suivre);
+        c.addEventListener('change', suivre);
+        c.addEventListener('blur', () => { if (c.value.trim() && c.type !== 'checkbox') controler(c); });
+      });
+      domaines.forEach((d) => d.addEventListener('change', () => {
+        // « Je ne sais pas encore » remplace les autres choix, et inversement
+        if (d.checked) domaines.forEach((x) => { if (x !== d && (d === inconnu || x === inconnu)) x.checked = false; });
+        if (el('erreur-domaine').textContent) controlerDomaine();
+        transcrire();
+      }));
+      ia.addEventListener('change', () => ouvrirIa(true));
+      docs.addEventListener('change', transcrire);
+      suivant.addEventListener('click', () => aller(ici + 1));
+      precedent.addEventListener('click', () => aller(ici - 1));
+      reperes.forEach((r, i) => r.querySelector('button').addEventListener('click', () => aller(i)));
+      // js/forms.js fixe 1 500 caractères par zone ; avec trois zones, le lien WhatsApp deviendrait trop long
+      document.addEventListener('DOMContentLoaded', () => form.querySelectorAll('.compteur').forEach((c) => { c.closest('.champ').querySelector('textarea').maxLength = Number(c.dataset.max); }));
+
+      form.addEventListener('submit', (e) => {
+        // La touche Entrée fait avancer d'une étape ; la demande ne part qu'après relecture
+        const faux = ici === 3 ? aCorriger(3) : null;
+        if (ici < 3 || faux) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          if (faux) refuser(faux); else aller(ici + 1);
+          return;
+        }
+        // Ici, js/forms.js ouvre WhatsApp : on demande ensuite au visiteur s'il a bien appuyé sur « Envoyer »
+        setTimeout(() => { if (form.querySelector('[role="status"] .alert')) apres.hidden = false; });
+      }, true);
+      el('parti').addEventListener('click', () => {
+        form.hidden = true;
+        apres.hidden = true;
+        el('merci').hidden = false;
+        atelier.classList.add('termine');
+        chantier.fete = 0.01;
+        if ((calme || enPause) && chantier.dessin) { chantier.fete = 1; chantier.dessin(horloge); }
+        el('merci').querySelector('h3').focus({ preventScroll: true });
+        const haut = atelier.getBoundingClientRect().top;
+        scrollTo({ top: haut + scrollY - 92, behavior: calme ? 'auto' : 'smooth' });
+      });
+      el('autre').addEventListener('click', () => {
+        form.reset();
+        delete iaTexte.dataset.garde;
+        form.querySelectorAll('.bon, .faux').forEach((x) => x.classList.remove('bon', 'faux'));
+        form.querySelectorAll('.compteur').forEach((c) => { c.textContent = '0 / ' + c.dataset.max; });
+        form.hidden = false;
+        el('merci').hidden = true;
+        atelier.classList.remove('termine');
+        chantier.fete = 0;
+        atteinte = 0;
+        ouvrirIa(false);
+        aller(0);
+      });
+
+      // Les cartes des expertises remplissent le champ « Domaine » de la demande
+      document.querySelectorAll('.pole').forEach((carte) => carte.querySelector('.choisir').addEventListener('click', () => {
+        const d = el('dom-' + carte.dataset.pole);
+        d.checked = !d.checked;
+        d.dispatchEvent(new Event('change'));
+        annonce.textContent = carte.querySelector('h3').textContent + (d.checked ? ' : ajouté à votre demande.' : ' : retiré de votre demande.');
+      }));
+
+      atelier.classList.add('par-etapes');
+      afficher(0);
+      // Le navigateur peut avoir restauré une saisie
+      saisies.forEach((c) => { if (c.type !== 'checkbox' && c.value) c.dispatchEvent(new Event('input')); });
+      ouvrirIa(false);
+
+      // Pose l'effet d'apparition ; le guetteur le déclenche quand l'élément arrive à l'écran
+      function reveler(e, effet) {
+        e.classList.add('a', 'a-' + effet);
+        guetteur.observe(e);
+      }
+      if (calme) return;
+
+      /* ---------- Mouvements continus : seulement dans les sections visibles ---------- */
+      const veille = new IntersectionObserver((e) => e.forEach((x) => x.target.classList.toggle('actif', x.isIntersecting)), { rootMargin: '80px 0px' });
+      page.querySelectorAll('section').forEach((s) => veille.observe(s));
+      const pause = document.querySelector('.bouton-pause');
+      pause.addEventListener('click', () => {
+        enPause = !enPause;
+        pause.setAttribute('aria-pressed', String(enPause));
+        page.classList.toggle('en-pause', enPause);
+        relancer();
+      });
+
+      /* ---------- Apparitions au défilement ---------- */
+      const effets = [
+        ['.dv h2', 'titre'],
+        ['.presentation-tete p, .expertises-tete p, .final p, .final .btn, .bilan, .ia-bloc', 'monte'],
+        ['.marche', 'marche'],
+        ['.atelier, .pole', 'carte'],
+        ['.passage', 'monte'],
+        ['.station', 'pose']
+      ];
+      const guetteur = new IntersectionObserver((entrees) => {
+        let rang = 0;
+        entrees.forEach((e) => {
+          if (e.isIntersecting) {
+            guetteur.unobserve(e.target);
+            e.target.style.setProperty('--d', Math.min(rang++, 7) * 0.09 + 's');
+            e.target.classList.add('vu');
+          } else if (e.boundingClientRect.bottom < 0) terminer(e.target);
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+      function terminer(el) {
+        guetteur.unobserve(el);
+        el.classList.remove('a', 'vu');
+      }
+      effets.forEach(([selecteur, effet]) => document.querySelectorAll(selecteur).forEach((el) => reveler(el, effet)));
+      document.addEventListener('animationend', (e) => {
+        if (!e.pseudoElement && e.target.classList.contains('vu') && e.animationName === getComputedStyle(e.target).getPropertyValue('--effet').trim()) terminer(e.target);
+      });
+      document.addEventListener('focusin', (e) => {
+        for (let el = e.target; el && el !== document.body; el = el.parentElement) if (el.classList.contains('a')) terminer(el);
+      });
+
+      /* ---------- Souris : profondeur et lumière ---------- */
+      if (souris) {
+        let evt = null;
+        page.addEventListener('pointermove', (e) => {
+          if (!evt) requestAnimationFrame(() => {
+            const { target, clientX, clientY } = evt;
+            evt = null;
+            if (enPause) return;
+            vise.x = clientX / innerWidth * 2 - 1;
+            vise.y = clientY / innerHeight * 2 - 1;
+            vise.px = clientX;
+            vise.py = clientY;
+            const carte = target.closest('.pole');
+            if (carte) {
+              const c = carte.getBoundingClientRect();
+              const x = (clientX - c.left) / c.width;
+              const y = (clientY - c.top) / c.height;
+              carte.style.setProperty('--ry', ((x - 0.5) * 7).toFixed(2) + 'deg');
+              carte.style.setProperty('--rx', ((0.5 - y) * 6).toFixed(2) + 'deg');
+              carte.style.setProperty('--x', (x * 100).toFixed(1) + '%');
+              carte.style.setProperty('--y', (y * 100).toFixed(1) + '%');
+            }
+          });
+          evt = e;
+        }, { passive: true });
+        document.querySelectorAll('.pole').forEach((t) => t.addEventListener('pointerleave', () => { t.style.removeProperty('--rx'); t.style.removeProperty('--ry'); }));
+      }
+    })();
+  </script>
 </body>
 </html>
