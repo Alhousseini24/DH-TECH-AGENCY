@@ -4,7 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Études de cas | DH TECH AGENCY</title>
-  <meta name="description" content="Découvrez nos études de cas détaillées sur des projets de transformation digitale, marketing, développement web et IA." />
+  <meta name="description" content="Du contexte à la solution : quatre projets web analysés par DH TECH AGENCY à Bamako, notre méthode de travail et nos cinq domaines d'intervention." />
+  <meta name="theme-color" content="#f5a315" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.dhtechagency.com/pages/etudes-de-cas.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="DH TECH AGENCY" />
+  <meta property="og:title" content="Études de cas | DH TECH AGENCY" />
+  <meta property="og:description" content="Du contexte à la solution : quatre projets web analysés par DH TECH AGENCY à Bamako, notre méthode de travail et nos cinq domaines d'intervention." />
+  <meta property="og:url" content="https://www.dhtechagency.com/pages/etudes-de-cas.html" />
   
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="../assets/logos/Logo .png" />
@@ -21,101 +32,283 @@
   <!-- Styles -->
   <link rel="stylesheet" href="../css/main.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
   
   <style>
-    /* Styles spécifiques aux études de cas */
-    .case-study-card {
-      border: 1px solid var(--color-gray-200);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      background: var(--color-white);
-      transition: var(--transition);
-      height: 100%;
-      display: flex;
-      flex-direction: column;
+    /* ===== PAGE ÉTUDES DE CAS ===== */
+    /* --jeu : les animations continues ne tournent que dans les zones visibles (classe .actif posée par le script) */
+    .ec section { --jeu: paused; position: relative; padding: clamp(4.5rem, 9vw, 8.5rem) 0; }
+    .ec .dossier { --jeu: paused; }
+    .ec .actif { --jeu: running; }
+    .ec.en-pause .actif { --jeu: paused; }
+    .ec h1, .ec h2, .ec h3 { margin: 0; text-wrap: balance; }
+    .ec p, .ec dl, .ec dd { margin: 0; }
+    :where(.ec) ul, :where(.ec) ol { list-style: none; margin: 0 !important; padding: 0 !important; }
+    .ec svg, .ec canvas { display: block; }
+    .ec h2 { font-size: clamp(2rem, 5.4vw, 4.6rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.04em; }
+    .ec a:focus-visible, .ec button:focus-visible { outline: 3px solid var(--color-orange); outline-offset: 4px; }
+    .fond { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .halo { position: absolute; width: 44rem; height: 44rem; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgba(245, 163, 21, 0.26), transparent); animation: ecHalo 16s ease-in-out infinite alternate var(--jeu); }
+    .ec .btn { position: relative; overflow: hidden; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+    .ec .btn-primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.55) 50%, transparent 60%); transform: translateX(-100%); animation: ecReflet 6s ease-in-out infinite var(--jeu); }
+    .ec svg :is(.flotte, .tourne, .respire, .assemble, .croit) { transform-box: fill-box; transform-origin: center; }
+    .flotte { animation: ecFlotte var(--t, 9s) ease-in-out var(--r, 0s) infinite alternate var(--jeu); }
+    .tourne { animation: ecTourne var(--t, 40s) linear infinite var(--jeu); }
+    .respire { animation: ecRespire var(--t, 6s) ease-in-out var(--r, 0s) infinite alternate var(--jeu); }
+    .assemble { animation: ecAssemble var(--t, 7s) cubic-bezier(0.6, 0, 0.3, 1) var(--r, 0s) infinite alternate var(--jeu); }
+    .ec svg .croit { transform-origin: bottom; animation: ecCroit var(--t, 5s) ease-in-out var(--r, 0s) infinite alternate var(--jeu); }
+    .trame { stroke-dasharray: 6 14; animation: ecTrame 3s linear infinite var(--jeu); }
+
+    /* ----- 1. Introduction : les couches cachées derrière une interface ----- */
+    .ec .intro { display: flex; align-items: flex-end; min-height: min(100svh, 60rem); padding: calc(var(--header-height) + 2rem) 0 clamp(2.5rem, 5vw, 4rem); overflow: hidden; background: var(--color-black); color: rgba(255, 255, 255, 0.8); }
+    .intro .halo { right: -4rem; top: 2rem; }
+    .intro .halo + .halo { right: auto; left: 5%; top: auto; bottom: -30rem; animation-duration: 22s; animation-direction: alternate-reverse; }
+    .intro .container { position: relative; }
+    .intro .breadcrumb { margin-bottom: clamp(1.25rem, 5vh, 3.5rem); }
+    .ec .intro h1 { font-size: clamp(1.85rem, 3.9vw, 3.7rem) !important; font-weight: 800; line-height: 1.08; letter-spacing: -0.045em; color: var(--color-white); }
+    .phrase { display: block; }
+    .phrase + .phrase { margin-top: 0.42em; }
+    .cle { display: block; animation: ecPhrase 10s ease-in-out calc(var(--k) * 5s + 1.5s) infinite var(--jeu); }
+    .mot { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.05em 0.16em 0; margin: 0 -0.05em -0.16em 0; }
+    .mot > span { display: inline-block; animation: ecMot 1.2s cubic-bezier(0.16, 1, 0.3, 1) calc(0.1s + var(--n) * 0.08s) backwards; }
+    .intro-bas { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.75rem 3rem; margin-top: clamp(1.25rem, 4vh, 2.75rem); }
+    .intro-bas > p { max-width: 36rem; font-size: 1.1rem; line-height: 1.7; animation: ecMonte 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.85s backwards; }
+    .intro-actions { display: flex; align-items: center; gap: 1rem; animation: ecMonte 1.1s cubic-bezier(0.16, 1, 0.3, 1) 1.05s backwards; }
+    .bouton-pause { display: grid; place-items: center; width: 50px; height: 50px; flex: none; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 50%; background: rgba(5, 5, 5, 0.5); color: var(--color-white); transition: border-color 0.3s ease, color 0.3s ease; }
+    .bouton-pause:hover { border-color: var(--color-orange); color: var(--color-orange); }
+    .bouton-pause .lecture, .bouton-pause[aria-pressed="true"] .pause { display: none; }
+    .bouton-pause[aria-pressed="true"] .lecture { display: block; }
+
+    /* ----- 2. Comprendre avant de concevoir : un nuage de points qui s'ordonne ----- */
+    .ec .enjeux { background: var(--color-white); color: #45413a; overflow: hidden; }
+    .enjeux h2 { max-width: 12em; color: var(--color-black); }
+    .enjeux-corps { display: grid; grid-template-columns: 6fr 6fr; gap: 2rem 4rem; align-items: center; margin-top: clamp(1rem, 3vw, 2.5rem); }
+    .enjeux-toile { width: 100%; height: 33rem; }
+    .enjeux-texte > p { max-width: 34rem; font-size: 1.15rem; line-height: 1.75; }
+    .enjeux-texte ol { margin-top: 2.25rem !important; }
+    .enjeux-texte li { position: relative; padding: 1.1rem 0 1.1rem 0; font: 700 clamp(1.25rem, 2.1vw, 1.8rem)/1.25 Sora, sans-serif; letter-spacing: -0.03em; color: #827b6f; transition: color 0.6s ease, translate 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+    .enjeux-texte li::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--color-orange) var(--part, 0%), #e6e0d4 0); }
+    .enjeux-texte li.en-cours { color: var(--color-black); translate: 0.6rem 0; }
+
+    /* ----- 3. Études de cas ----- */
+    .ec .etudes { background: #f1ebdf; color: #45413a; overflow: clip; }
+    .etudes h2 { color: var(--color-black); }
+    .etudes .container { position: relative; }
+    .etudes-chapeau { max-width: 38rem; margin-top: 1.25rem !important; font-size: 1.15rem; line-height: 1.7; }
+    .plan { position: absolute; width: 30rem; height: 20rem; border: 2px solid rgba(180, 112, 0, 0.22); border-radius: 26px; pointer-events: none; animation: ecPlan 24s ease-in-out infinite alternate var(--jeu); will-change: transform; }
+    .plan-1 { right: -8rem; top: 3rem; } .plan-2 { left: -14rem; top: 42%; animation-duration: 31s; animation-direction: alternate-reverse; } .plan-3 { right: -12rem; bottom: 12%; animation-duration: 28s; }
+    .dossiers { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem; margin-top: clamp(2.5rem, 5vw, 4rem) !important; perspective: 1800px; }
+    .dossier { --c: #fff; --te: #4a463e; --ti: var(--color-black); --tr: rgba(5, 5, 5, 0.16); --pl: rgba(5, 5, 5, 0.4); grid-column: span 12; }
+    .dossier > article { position: relative; display: grid; grid-template-columns: 7fr 5fr; gap: 0 clamp(2rem, 4vw, 4rem); height: 100%; padding: clamp(1.4rem, 3.4vw, 3.25rem); border-radius: 30px; overflow: hidden; background: var(--c); color: var(--te); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+    .dossier > article::before { content: ''; position: absolute; inset: 0; background: radial-gradient(38rem circle at var(--x, 50%) var(--y, 50%), var(--lu, rgba(245, 163, 21, 0.2)), transparent 70%); opacity: 0; transition: opacity 0.6s ease; pointer-events: none; }
+    .dossier article > * { position: relative; }
+    .d-maria { --c: #0d0b08; --te: rgba(255, 255, 255, 0.8); --ti: #fff; --tr: rgba(255, 255, 255, 0.18); --pl: rgba(245, 163, 21, 0.75); }
+    .d-royal { --c: var(--color-orange); --te: #2b1b02; --tr: rgba(5, 5, 5, 0.28); --pl: rgba(5, 5, 5, 0.55); --lu: rgba(255, 255, 255, 0.35); }
+    .d-ajftpe { --pl: rgba(180, 112, 0, 0.6); }
+    .d-auto { --c: #1d1a15; --te: rgba(255, 255, 255, 0.8); --ti: #fff; --tr: rgba(255, 255, 255, 0.18); --pl: rgba(245, 163, 21, 0.75); }
+    .d-royal, .d-ajftpe { grid-column: span 6; }
+    .d-royal > article, .d-ajftpe > article { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; }
+    .d-ajftpe { margin-top: 5rem; margin-bottom: -5rem; }
+    .d-auto { margin-top: 5rem; }
+    .d-auto .coupe { order: 2; }
+    .d-auto > article { grid-template-columns: 5fr 7fr; }
+
+    /* L'image terminée et, derrière elle, sa structure et son plan */
+    .coupe { align-self: center; padding: 2.6rem 0 0 2.8rem; }
+    .coupe-pile { position: relative; }
+    .coupe-pile > * { border-radius: 16px; }
+    .coupe img { position: relative; display: block; width: 100%; height: auto; box-shadow: 0 30px 50px -28px rgba(0, 0, 0, 0.75); }
+    .coupe svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: var(--pl); will-change: translate; }
+    .coupe .derriere { animation: ecEcarte2 9s ease-in-out infinite alternate var(--jeu); }
+    .coupe .milieu { animation: ecEcarte1 9s ease-in-out infinite alternate var(--jeu); }
+    .coupe .milieu > rect:first-child, .coupe .derriere > rect:first-child { fill: var(--c); }
+    .coupe img, .coupe svg { transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    .dossier-genre { font-weight: 600; font-size: 1rem; }
+    .dossier h3 { margin-top: 0.35rem; font-size: clamp(1.8rem, 3.6vw, 3.1rem); font-weight: 800; line-height: 1.06; letter-spacing: -0.04em; color: var(--ti); }
+    .d-royal h3, .d-ajftpe h3 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+    .dossier-texte { align-self: center; }
+    :is(.d-royal, .d-ajftpe) .dossier-texte { margin-top: 1.75rem; align-self: start; }
+    .dossier dl { margin-top: 1.4rem; }
+    .dossier dt { font-family: Sora, sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--ti); }
+    .dossier dd { margin-top: 0.3rem; line-height: 1.68; }
+    .dossier dd + dt { margin-top: 1.1rem; }
+
+    /* Le parcours proposé au visiteur, étape par étape */
+    .chemin { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; grid-column: 1 / -1; margin-top: clamp(1.75rem, 3vw, 2.75rem) !important; padding-top: clamp(1.5rem, 2.5vw, 2.25rem) !important; border-top: 1px solid var(--tr); align-self: end; }
+    .dossier-pied { grid-column: 1 / -1; order: 3; display: grid; }
+    .chemin li { position: relative; display: flex; align-items: center; gap: 1rem; font-weight: 600; line-height: 1.35; color: var(--ti); }
+    .chemin svg { width: 4.6rem; height: 4.6rem; flex: none; }
+    .chemin .rond { fill: none; stroke: var(--tr); stroke-width: 2; }
+    .chemin .tour { fill: none; stroke: var(--pl); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 220; stroke-dashoffset: 220; transform: rotate(-90deg); transform-box: fill-box; transform-origin: center; animation: ecTour 9s ease-in-out calc(var(--k) * 3s) infinite var(--jeu); }
+    :is(.d-royal, .d-ajftpe) .chemin li { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+    .visiter { position: static !important; display: inline-flex; align-items: center; gap: 0.6rem; justify-self: start; margin-top: 1.6rem; padding-bottom: 0.25rem; border-bottom: 2px solid currentColor; font-weight: 700; color: var(--ti); text-decoration: none; }
+    .visiter svg { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    .ec .d-royal a:focus-visible { outline-color: var(--color-black); }
+
+    /* ----- 4. Méthodologie : un tracé à suivre ----- */
+    .ec .methode { padding: 0; background: var(--color-black); color: rgba(255, 255, 255, 0.78); }
+    .methode h2 { color: var(--color-white); max-width: 12em; }
+    .methode-vue { position: relative; padding: clamp(4.5rem, 9vw, 8.5rem) 0; overflow: hidden; }
+    .piste { position: relative; margin-top: 3rem; }
+    .piste ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; }
+    .piste h3 { margin-top: 1.25rem; font-size: clamp(1.35rem, 2.2vw, 2rem); font-weight: 700; line-height: 1.22; letter-spacing: -0.03em; color: var(--color-white); }
+    .piste p { margin-top: 0.7rem; max-width: 27rem; line-height: 1.65; }
+    .etape .scene { width: 15rem; height: 15rem; overflow: visible; }
+    .ec .trace { display: none; }
+    .pellicule .etape :is(.scene, h3, p) { opacity: 0.32; transition: opacity 0.9s ease, transform 1.1s cubic-bezier(0.16, 1, 0.3, 1); }
+    .pellicule .etape .scene { transform: scale(0.82); }
+    .pellicule .etape.atteinte :is(.scene, h3, p) { opacity: 1; transform: none; }
+    .pellicule .trace { display: block; position: absolute; overflow: visible; fill: none; }
+    .trace .voie { stroke: rgba(255, 255, 255, 0.16); stroke-width: 3; stroke-dasharray: 2 12; stroke-linecap: round; }
+    .trace .fil { stroke: var(--color-orange); stroke-width: 5; stroke-linecap: round; }
+    .trace .tete { fill: #fff; stroke: var(--color-orange); stroke-width: 7; }
+    @media (min-width: 992px) and (min-height: 620px) {
+      .pellicule { height: 380vh; }
+      .pellicule .methode-vue { position: sticky; top: 0; height: 100vh; padding: calc(var(--header-height) + clamp(1.5rem, 5vh, 4rem)) 0 0; }
+      .pellicule .container { position: static; }
+      .pellicule h2 { position: relative; font-size: clamp(2rem, 4.2vw, 3.8rem); max-width: 16em; }
+      .pellicule .piste { position: absolute; left: 0; bottom: 0; width: 290vw; height: 70vh; margin: 0; will-change: transform; }
+      .pellicule .piste ol { display: block; }
+      .pellicule .etape { position: absolute; left: calc(8vw + var(--k) * 70vw); top: 0; display: grid; grid-template-columns: min(24rem, 44vh, 26vw) min(26rem, 29vw); gap: 2.5rem; align-items: center; height: 70vh; }
+      .pellicule .etape:nth-child(odd) { padding-bottom: 13vh; } .pellicule .etape:nth-child(even) { padding-bottom: 17vh; }
+      .pellicule .etape .scene { width: 100%; height: auto; }
+      .pellicule .etape h3 { margin-top: 0; font-size: clamp(1.5rem, 2.5vw, 2.4rem); }
+      .pellicule .trace { left: 0; top: 0; width: 290vw; height: 100%; }
+      .trace.vertical { display: none !important; }
     }
-    .case-study-card:hover {
-      transform: translateY(-8px);
-      box-shadow: var(--shadow-lg);
+    @media (max-width: 991px), (max-height: 619px) {
+      .pellicule .trace.horizontal { display: none; }
+      .pellicule .trace.vertical { left: 0; top: 0; width: 24px; height: 100%; }
+      .pellicule .piste ol { display: block; padding-left: 3.25rem !important; }
+      .pellicule .etape + .etape { margin-top: 4rem; }
     }
-    .case-study-header {
-      padding: 1.5rem 1.75rem;
-      background: var(--color-black);
-      color: var(--color-white);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+
+    /* ----- 5. Domaines d'intervention : cinq panneaux et un fil commun ----- */
+    .ec .domaines { background: var(--color-white); color: #45413a; overflow: hidden; }
+    .domaines h2 { color: var(--color-black); }
+    .panneaux { display: flex; gap: 0.75rem; height: 33rem; margin-top: clamp(2.25rem, 4vw, 3.5rem) !important; }
+    .panneau { position: relative; flex: 1 1 0; min-width: 0; transition: flex-grow 0.95s cubic-bezier(0.22, 1, 0.36, 1); }
+    .panneau.ouvert { flex-grow: 5.2; }
+    .panneau a { position: absolute; inset: 0; border-radius: 26px; overflow: hidden; background: var(--f); color: var(--t); text-decoration: none; }
+    .panneau .etiquette { position: absolute; left: 50%; bottom: 2rem; writing-mode: vertical-rl; rotate: 180deg; translate: -50% 0; max-height: 22rem; font: 700 1.12rem/1.25 Sora, sans-serif; letter-spacing: -0.02em; color: var(--ti); transition: opacity 0.35s ease 0.35s; }
+    .panneau.ouvert .etiquette { opacity: 0; transition-delay: 0s; }
+    .panneau .detail { position: absolute; left: 2.25rem; bottom: 2.1rem; width: 25rem; opacity: 0; transform: translateY(24px); transition: opacity 0.25s ease, transform 0.25s ease; }
+    .panneau.ouvert .detail { opacity: 1; transform: none; transition: opacity 0.6s ease 0.35s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.35s; }
+    .panneau .detail strong { display: block; font: 800 1.85rem/1.14 Sora, sans-serif; letter-spacing: -0.035em; color: var(--ti); }
+    .panneau .detail span { display: block; margin-top: 0.75rem; line-height: 1.6; }
+    .panneau .dessin { position: absolute; top: 1.75rem; left: 50%; width: 5rem; height: 5rem; translate: -50% 0; transition: left 0.95s cubic-bezier(0.22, 1, 0.36, 1), width 0.95s cubic-bezier(0.22, 1, 0.36, 1), height 0.95s cubic-bezier(0.22, 1, 0.36, 1), translate 0.95s cubic-bezier(0.22, 1, 0.36, 1); overflow: visible; }
+    .panneau.ouvert .dessin { left: 2.25rem; translate: 0 0; width: 13rem; height: 13rem; }
+    .fil-ia { position: relative; margin-top: 1rem; }
+    .fil-ia canvas { width: 100%; height: 5rem; overflow: visible; }
+    .fil-ia p { margin-top: 0.5rem; max-width: 46rem; font-size: 1.15rem; line-height: 1.65; }
+    .fil-ia a { font-weight: 700; color: var(--color-black); text-decoration: underline; text-decoration-color: var(--color-orange); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+
+    /* ----- 6. Appel final : un chemin dans le labyrinthe ----- */
+    .ec .final { padding: clamp(7rem, 12vw, 11rem) 0; overflow: hidden; background: var(--color-black); color: rgba(255, 255, 255, 0.8); text-align: center; }
+    .methode-vue > .halo { right: -10rem; top: -12rem; }
+    .final .halo { left: 50%; bottom: -24rem; margin-left: -22rem; }
+    .final .container { position: relative; }
+    .final-bloc { max-width: 60rem; margin: 0 auto; }
+    .final h2 { color: var(--color-white); }
+    .final p { max-width: 38rem; margin: 1.75rem auto 0; font-size: 1.1rem; line-height: 1.7; }
+    .final .btn-outline-light:not(:hover) { background: rgba(5, 5, 5, 0.85); }
+    .final-boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2.25rem; }
+
+    @media (hover: hover) {
+      .ec .btn:hover { transform: translateY(-3px); box-shadow: 0 16px 34px -14px rgba(5, 5, 5, 0.6); }
+      .dossier:hover > article::before { opacity: 1; }
+      .dossier:hover .coupe img { transform: translate(8px, 8px); }
+      .dossier:hover .coupe .derriere { transform: translate(-14px, -12px); }
+      .dossier:hover .coupe .milieu { transform: translate(-5px, -4px); }
+      .visiter:hover svg { transform: translate(4px, -4px); }
     }
-    .case-study-header .badge-case {
-      background: var(--color-orange);
-      color: var(--color-black);
-      padding: 0.25rem 0.75rem;
-      border-radius: var(--radius-full);
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+    @media (min-width: 992px) { .intro-bas { padding-right: 4.5rem; } }
+    @media (max-width: 1199px) {
+      .panneau .detail { width: 21rem; } .panneau.ouvert .detail strong { font-size: 1.55rem; }
     }
-    .case-study-body {
-      padding: 1.75rem;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
+    @media (max-width: 991px) {
+      .ec .intro { min-height: 0; padding-top: calc(var(--header-height) + 1.25rem); }
+      .intro .breadcrumb { margin-bottom: 25rem; }
+      .enjeux-corps { grid-template-columns: minmax(0, 1fr); }
+      .enjeux-toile { height: 24rem; }
+      .dossier:nth-child(n) { grid-column: 1 / -1; margin: 0; }
+      .dossier:nth-child(n) > article { grid-template-columns: minmax(0, 1fr); }
+      .dossier .coupe { order: 0; } .dossier .dossier-texte { margin-top: 1.75rem; }
+      .panneaux { flex-direction: column; height: auto; }
+      .panneau { flex: none; }
+      .panneau a { position: relative; inset: auto; display: grid; grid-template-columns: 5.5rem 1fr; gap: 1.25rem; align-items: center; padding: 1.4rem; }
+      .panneau .etiquette { display: none; }
+      .panneau .detail, .panneau.ouvert .detail { position: static; width: auto; opacity: 1; transform: none; }
+      .panneau .dessin, .panneau.ouvert .dessin { position: static; width: 5.5rem; height: 5.5rem; translate: 0 0; }
+      .panneau .detail strong, .panneau.ouvert .detail strong { font-size: 1.3rem; }
+      .panneau .detail span { margin-top: 0.4rem; }
     }
-    .case-study-body h3 {
-      font-size: 1.15rem;
-      margin-bottom: 0.5rem;
+    @media (max-width: 767px) {
+      .halo { width: 30rem; height: 30rem; }
+      .intro .breadcrumb { margin-bottom: 18.5rem; }
+      .intro-actions { width: 100%; padding-right: 4rem; } .intro-actions .btn { flex: 1; padding-left: 0.5rem; padding-right: 0.5rem; }
+      .bouton-pause { order: -1; }
+      .enjeux-toile { height: 19rem; }
+      .enjeux-texte li.en-cours { translate: none; }
+      .dossier > article { border-radius: 22px; }
+      .coupe { padding: 1.5rem 0 0 1.4rem; }
+      .chemin { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+      .dossier:nth-child(n) .chemin li { flex-direction: row; align-items: center; gap: 1rem; }
+      .chemin svg { width: 3.6rem; height: 3.6rem; }
+      .plan { display: none; }
+      .piste ol { grid-template-columns: minmax(0, 1fr); }
+      .etape .scene { width: 12rem; height: 12rem; }
+      .ec .final { padding-bottom: 24rem; }
+      .final-boutons .btn { width: 100%; }
     }
-    .case-study-body .client {
-      color: var(--color-orange);
-      font-weight: 600;
-      font-size: 0.85rem;
-      margin-bottom: 0.75rem;
+
+    @media (max-width: 400px) {
+      .panneau a { grid-template-columns: 3.5rem 1fr; gap: 1rem; padding: 1.2rem 1rem; }
+      .panneau .dessin, .panneau.ouvert .dessin { width: 3.5rem; height: 3.5rem; }
+      .panneau .detail strong, .panneau.ouvert .detail strong { font-size: 1.2rem; }
     }
-    .case-study-body p {
-      color: var(--color-gray-500);
-      font-size: 0.92rem;
-      flex: 1;
+
+    /* ===== APPARITIONS (même principe que les autres pages) ===== */
+    .a { opacity: 0; }
+    .a.vu { animation: var(--effet) var(--duree, 1.05s) cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) both; }
+    .a-monte { --effet: ecMonte; }
+    .a-titre { --effet: ecTitre; --duree: 1.25s; }
+    .a-fondu { --effet: ecFondu; --duree: 1.5s; }
+    .a-dossier { --effet: ecDossier; --duree: 1.4s; }
+    .a-panneau { --effet: ecPanneau; --duree: 1.2s; }
+    @keyframes ecMonte { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+    @keyframes ecTitre { from { opacity: 0; clip-path: inset(-5% -2% 100% -2%); transform: translateY(40%); } to { opacity: 1; clip-path: inset(-5% -2% -20% -2%); transform: none; } }
+    @keyframes ecFondu { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes ecDossier { from { opacity: 0; transform: translateY(110px) rotateX(-9deg) scale(0.95); } to { opacity: 1; transform: none; } }
+    @keyframes ecPanneau { from { opacity: 0; clip-path: inset(100% 0 0 0 round 26px); } to { opacity: 1; clip-path: inset(0 0 0 0 round 26px); } }
+    @keyframes ecMot { from { transform: translateY(115%); } }
+
+    /* ===== MOUVEMENTS CONTINUS ===== */
+    .loupe { animation: ecLoupe 12s ease-in-out infinite var(--jeu); }
+    @keyframes ecLoupe { 0%, 100% { transform: translate(-22px, -30px); } 28% { transform: translate(58px, -22px); } 52% { transform: translate(50px, 42px); } 76% { transform: translate(-26px, 50px); } }
+    @keyframes ecHalo { from { transform: translate(0, 0) scale(1); opacity: 0.7; } to { transform: translate(-7rem, 5rem) scale(1.22); opacity: 1; } }
+    @keyframes ecReflet { 0%, 55% { transform: translateX(-100%); } 85%, 100% { transform: translateX(100%); } }
+    @keyframes ecFlotte { from { transform: translateY(-7px); } to { transform: translateY(8px); } }
+    @keyframes ecTourne { to { transform: rotate(1turn); } }
+    @keyframes ecRespire { from { opacity: 0.3; } to { opacity: 1; } }
+    @keyframes ecAssemble { 0%, 14% { transform: translate(var(--ex), var(--ey)) rotate(var(--er, 0deg)); } 60%, 100% { transform: none; } }
+    @keyframes ecCroit { from { transform: scaleY(0.5); } to { transform: none; } }
+    @keyframes ecTrame { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
+    @keyframes ecPhrase { 0%, 48%, 100% { color: #fff; } 10%, 36% { color: var(--color-orange); } }
+    @keyframes ecPlan { from { transform: perspective(900px) rotateX(38deg) rotateZ(-14deg) translate(0, 0); } to { transform: perspective(900px) rotateX(24deg) rotateZ(6deg) translate(-3rem, 5rem); } }
+    @keyframes ecEcarte1 { from { translate: -0.5rem -0.45rem; } to { translate: -1.3rem -1.15rem; } }
+    @keyframes ecEcarte2 { from { translate: -1rem -0.9rem; } to { translate: -2.6rem -2.3rem; } }
+    @keyframes ecTour { 0% { stroke-dashoffset: 220; opacity: 1; } 32%, 60% { stroke-dashoffset: 0; opacity: 1; } 75%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ec *, .ec *::before, .ec *::after { animation: none !important; transition: none !important; }
+      .bouton-pause { display: none; }
+      .chemin .tour { stroke-dashoffset: 0; }
+      .coupe .milieu { translate: -0.9rem -0.8rem; } .coupe .derriere { translate: -1.8rem -1.6rem; }
     }
-    .case-study-body .results {
-      display: flex;
-      gap: 1.5rem;
-      margin-top: 1.25rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--color-gray-200);
-    }
-    .case-study-body .results .stat {
-      text-align: center;
-    }
-    .case-study-body .results .stat .number {
-      font-family: var(--font-heading);
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: var(--color-orange);
-      display: block;
-    }
-    .case-study-body .results .stat .label {
-      font-size: 0.7rem;
-      color: var(--color-gray-500);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .case-study-body .btn-outline-case {
-      margin-top: 1.25rem;
-      align-self: flex-start;
-      padding: 0.5rem 1.25rem;
-      border: 2px solid var(--color-orange);
-      color: var(--color-orange);
-      border-radius: var(--radius-sm);
-      font-weight: 600;
-      font-size: 0.85rem;
-      transition: var(--transition);
-      background: transparent;
-    }
-    .case-study-body .btn-outline-case:hover {
-      background: var(--color-orange);
-      color: var(--color-black);
-    }
+    @media (max-width: 767px) { @keyframes ecEcarte2 { from { translate: -0.6rem -0.55rem; } to { translate: -1.3rem -1.3rem; } } @keyframes ecEcarte1 { from { translate: -0.3rem -0.3rem; } to { translate: -0.65rem -0.65rem; } } }
+    @media print { .a { opacity: 1; } }
   </style>
 </head>
 <body>
@@ -166,220 +359,158 @@
     </div>
   </header>
 
-  <!-- ===== PAGE HERO ===== -->
-  <section class="page-hero">
-    <div class="container">
-      <div class="breadcrumb">
-        <a href="../index.html">Accueil</a>
-        <span>/</span>
-        <span>Études de cas</span>
-      </div>
-      <span class="eyebrow">Nos réussites</span>
-      <h1>Études de cas</h1>
-      <p>Découvrez comment nous avons accompagné nos clients dans leur transformation digitale avec des résultats concrets et mesurables.</p>
-    </div>
-  </section>
-
-  <!-- ===== ÉTUDES DE CAS ===== -->
-  <main>
-    <section>
+  <main class="ec">
+    <!-- ===== 1. INTRODUCTION ===== -->
+    <section class="intro" id="introduction">
+      <span class="halo" aria-hidden="true"></span><span class="halo" aria-hidden="true"></span>
+      <canvas class="fond" id="couches" aria-hidden="true"></canvas>
       <div class="container">
-        <div class="row g-4">
-          <!-- Étude de cas 1 -->
-          <div class="col-md-6">
-            <article class="case-study-card reveal">
-              <div class="case-study-header">
-                <span class="badge-case">Marketing Digital</span>
-                <span style="font-size: 1.5rem;">📈</span>
-              </div>
-              <div class="case-study-body">
-                <span class="client">🏢 PME du secteur de la construction</span>
-                <h3>Augmentation de 300% des leads qualifiés</h3>
-                <p>Une entreprise de construction peinait à générer des prospects qualifiés en ligne. Nous avons mis en place une stratégie marketing digitale complète avec des résultats exceptionnels.</p>
-                <div class="results">
-                  <div class="stat">
-                    <span class="number">+300%</span>
-                    <span class="label">Leads qualifiés</span>
-                  </div>
-                  <div class="stat">
-                    <span class="number">-45%</span>
-                    <span class="label">Coût par lead</span>
-                  </div>
-                  <div class="stat">
-                    <span class="number">3x</span>
-                    <span class="label">ROI publicitaire</span>
-                  </div>
-                </div>
-                <a href="etudes-de-cas/cas-marketing-construction.html" class="btn-outline-case">Lire l'étude complète →</a>
-              </div>
-            </article>
-          </div>
-
-          <!-- Étude de cas 2 -->
-          <div class="col-md-6">
-            <article class="case-study-card reveal">
-              <div class="case-study-header">
-                <span class="badge-case">Développement Web</span>
-                <span style="font-size: 1.5rem;">🖥️</span>
-              </div>
-              <div class="case-study-body">
-                <span class="client">🏢 Startup e-commerce</span>
-                <h3>Site e-commerce avec paiement mobile</h3>
-                <p>Une startup de vente de produits artisanaux avait besoin d'une plateforme e-commerce avec intégration du paiement mobile pour toucher les clients locaux.</p>
-                <div class="results">
-                  <div class="stat">
-                    <span class="number">+200%</span>
-                    <span class="label">Ventes en ligne</span>
-                  </div>
-                  <div class="stat">
-                    <span class="number">98%</span>
-                    <span class="label">Taux de satisfaction</span>
-                  </div>
-                  <div class="stat">
-                    <span class="number">3s</span>
-                    <span class="label">Temps de chargement</span>
-                  </div>
-                </div>
-                <a href="etudes-de-cas/cas-ecommerce-mobile.html" class="btn-outline-case">Lire l'étude complète →</a>
-              </div>
-            </article>
-          </div>
-
-          <!-- Étude de cas 3 -->
-          <div class="col-md-6">
-            <article class="case-study-card reveal">
-              <div class="case-study-header">
-                <span class="badge-case">IA & Automatisation</span>
-                <span style="font-size: 1.5rem;">🤖</span>
-              </div>
-              <div class="case-study-body">
-                <span class="client">🏢 Entreprise de services</span>
-                <h3>Chatbot WhatsApp intelligent</h3>
-                <p>Une entreprise de services recevait des centaines de demandes clients par jour. Nous avons automatisé la gestion des requêtes avec un chatbot IA sur WhatsApp.</p>
-                <div class="results">
-                  <div class="stat">
-                    <span class="number">-70%</span>
-                    <span class="label">Temps de réponse</span>
-                  </div>
-                  <div class="stat">
-                    <span class="number">85%</span>
-                    <span class="label">Résolution automatique</span>
-                  </div>
-                  <div class="stat">
-                    <span class="number">24/7</span>
-                    <span class="label">Disponibilité</span>
-                  </div>
-                </div>
-                <a href="etudes-de-cas/cas-chatbot-whatsapp.html" class="btn-outline-case">Lire l'étude complète →</a>
-              </div>
-            </article>
-          </div>
-
-          <!-- Étude de cas 4 -->
-          <div class="col-md-6">
-            <article class="case-study-card reveal">
-              <div class="case-study-header">
-                <span class="badge-case">Social Media</span>
-                <span style="font-size: 1.5rem;">📱</span>
-              </div>
-              <div class="case-study-body">
-                <span class="client">🏢 ONG internationale</span>
-                <h3>Campagne de sensibilisation virale</h3>
-                <p>Une ONG souhaitait sensibiliser le public à une cause sociale. Nous avons créé une campagne sur les réseaux sociaux qui a touché des millions de personnes.</p>
-                <div class="results">
-                  <div class="stat">
-                    <span class="number">2M+</span>
-                    <span class="label">Personnes touchées</span>
-                  </div>
-                  <div class="stat">
-                    <span class="number">+500%</span>
-                    <span class="label">Engagement</span>
-                  </div>
-                  <div class="stat">
-                    <span class="number">150+</span>
-                    <span class="label">Articles presse</span>
-                  </div>
-                </div>
-                <a href="etudes-de-cas/cas-ong-social.html" class="btn-outline-case">Lire l'étude complète →</a>
-              </div>
-            </article>
-          </div>
-
-          <!-- Étude de cas 5 -->
-          <div class="col-md-6">
-            <article class="case-study-card reveal">
-              <div class="case-study-header">
-                <span class="badge-case">Formation</span>
-                <span style="font-size: 1.5rem;">🎓</span>
-              </div>
-              <div class="case-study-body">
-                <span class="client">🏢 Centre de formation professionnelle</span>
-                <h3>Programme de formation en IA</h3>
-                <p>Un centre de formation souhaitait intégrer l'intelligence artificielle dans son cursus. Nous avons conçu et animé un programme de formation complet.</p>
-                <div class="results">
-                  <div class="stat">
-                    <span class="number">120+</span>
-                    <span class="label">Étudiants formés</span>
-                  </div>
-                  <div class="stat">
-                    <span class="number">92%</span>
-                    <span class="label">Taux de satisfaction</span>
-                  </div>
-                  <div class="stat">
-                    <span class="number">85%</span>
-                    <span class="label">Employabilité</span>
-                  </div>
-                </div>
-                <a href="etudes-de-cas/cas-formation-ia.html" class="btn-outline-case">Lire l'étude complète →</a>
-              </div>
-            </article>
-          </div>
-
-          <!-- Étude de cas 6 -->
-          <div class="col-md-6">
-            <article class="case-study-card reveal">
-              <div class="case-study-header">
-                <span class="badge-case">Branding</span>
-                <span style="font-size: 1.5rem;">🎨</span>
-              </div>
-              <div class="case-study-body">
-                <span class="client">🏢 Nouvelle marque de mode</span>
-                <h3>Identité visuelle complète</h3>
-                <p>Une nouvelle marque de mode africaine avait besoin d'une identité visuelle forte pour se démarquer sur un marché concurrentiel.</p>
-                <div class="results">
-                  <div class="stat">
-                    <span class="number">+150%</span>
-                    <span class="label">Notoriété de marque</span>
-                  </div>
-                  <div class="stat">
-                    <span class="number">10k+</span>
-                    <span class="label">Abonnés Instagram</span>
-                  </div>
-                  <div class="stat">
-                    <span class="number">95%</span>
-                    <span class="label">Reconnaissance</span>
-                  </div>
-                </div>
-                <a href="etudes-de-cas/cas-branding-mode.html" class="btn-outline-case">Lire l'étude complète →</a>
-              </div>
-            </article>
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> <span aria-hidden="true">/</span> <span aria-current="page">Études de cas</span></nav>
+        <h1><span class="phrase"><span class="mot"><span style="--n:0">Derrière</span></span> <span class="mot"><span style="--n:1">chaque</span></span> <span class="mot"><span style="--n:2">projet,</span></span> <span class="cle" style="--k:0"><span class="mot"><span style="--n:3">une</span></span> <span class="mot"><span style="--n:4">réflexion.</span></span></span></span> <span class="phrase"><span class="mot"><span style="--n:5">Derrière</span></span> <span class="mot"><span style="--n:6">chaque</span></span> <span class="mot"><span style="--n:7">solution,</span></span> <span class="cle" style="--k:1"><span class="mot"><span style="--n:8">une</span></span> <span class="mot"><span style="--n:9">stratégie.</span></span></span></span></h1>
+        <div class="intro-bas">
+          <p>Découvrez comment une analyse approfondie des besoins permet de concevoir des solutions numériques adaptées aux réalités et aux ambitions des organisations.</p>
+          <div class="intro-actions">
+            <a href="#etudes" class="btn btn-primary btn-lg">Voir les études de cas</a>
+            <button class="bouton-pause" type="button" aria-pressed="false" aria-label="Mettre les animations en pause"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /><path class="lecture" d="M8 5l11 7-11 7z" /></svg></button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== CTA ===== -->
-    <section class="py-5 bg-light">
+    <!-- ===== 2. COMPRENDRE LES ENJEUX ===== -->
+    <section class="enjeux" id="enjeux">
       <div class="container">
-        <div class="cta-band">
-          <div class="row align-items-center">
-            <div class="col-lg-8">
-              <h2>Vous voulez être notre prochain cas de réussite ?</h2>
-              <p>Contactez-nous pour discuter de votre projet et découvrir comment nous pouvons vous accompagner.</p>
+        <h2>Comprendre les enjeux avant de concevoir les solutions.</h2>
+        <div class="enjeux-corps">
+          <canvas class="enjeux-toile" id="tri" aria-hidden="true"></canvas>
+          <div class="enjeux-texte">
+            <p>Une réalisation montre le résultat. Une étude de cas montre le chemin : la situation de départ, les choix effectués et la solution qui en découle. Notre approche suit toujours le même ordre.</p>
+            <ol>
+              <li>Comprendre la situation</li>
+              <li>Identifier les besoins</li>
+              <li>Construire une réponse adaptée</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. ÉTUDES DE CAS =====
+         Seules les informations vérifiées sont publiées. Pour compléter une étude, ajouter dans son <dl>,
+         dans cet ordre, les rubriques documentées avec le client :
+         <dt>Contexte</dt><dd>…</dd>
+         <dt>Problématique</dt><dd>…</dd>
+         <dt>Besoins identifiés</dt><dd>…</dd>
+         <dt>Approche adoptée</dt><dd>…</dd>
+         <dt>Solution mise en œuvre</dt><dd>…</dd>
+         <dt>Résultats</dt><dd>…</dd>
+         <dt>Enseignements</dt><dd>…</dd>
+         Pour une nouvelle étude, copier un <li class="dossier"> entier. Couleurs et formats : d-maria et d-auto
+         (pleine largeur), d-royal et d-ajftpe (demi-largeur, à placer par deux). -->
+    <section class="etudes" id="etudes">
+      <span class="plan plan-1" aria-hidden="true"></span><span class="plan plan-2" aria-hidden="true"></span><span class="plan plan-3" aria-hidden="true"></span>
+      <div class="container">
+        <h2>Études de cas</h2>
+        <p class="etudes-chapeau">Quatre projets en ligne, vus de l'intérieur : la solution mise en place et le parcours qu'elle propose à ses visiteurs.</p>
+        <ul class="dossiers">
+          <li class="dossier d-maria"><article>
+            <div class="coupe"><div class="coupe-pile"><svg class="derriere" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><rect width="600" height="400" rx="16" stroke="currentColor" stroke-width="2" /><path d="M70 60L180 120M180 120L120 230M180 120L300 70M300 70L400 140M260 210L400 140M400 140L500 60M400 140L470 250M260 210L350 310M350 310L200 330M200 330L80 340M120 230L260 210M470 250L540 340" stroke="currentColor" stroke-width="1.5" /><circle cx="70" cy="60" r="7" fill="currentColor" /><circle cx="180" cy="120" r="7" fill="currentColor" /><circle cx="120" cy="230" r="7" fill="currentColor" /><circle cx="300" cy="70" r="7" fill="currentColor" /><circle cx="260" cy="210" r="7" fill="currentColor" /><circle cx="400" cy="140" r="7" fill="currentColor" /><circle cx="500" cy="60" r="7" fill="currentColor" /><circle cx="470" cy="250" r="7" fill="currentColor" /><circle cx="350" cy="310" r="7" fill="currentColor" /><circle cx="200" cy="330" r="7" fill="currentColor" /><circle cx="80" cy="340" r="7" fill="currentColor" /><circle cx="540" cy="340" r="7" fill="currentColor" /></svg><svg class="milieu" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><rect width="600" height="400" rx="16" stroke="currentColor" stroke-width="2" /><path d="M24 24h552v34H24zM24 78h330v170H24zM374 78h202v75H374zM374 173h202v75H374zM24 268h170v108H24zM214 268h170v108H214zM404 268h172v108H404z" fill="none" stroke="currentColor" stroke-width="2" /></svg><img src="../assets/realisations/maria-shop.webp" srcset="../assets/realisations/maria-shop-m.webp 720w, ../assets/realisations/maria-shop.webp 1400w" sizes="(max-width: 991px) 90vw, 700px" width="1400" height="933" loading="lazy" decoding="async" alt="Site de Maria Shop affiché sur un ordinateur portable et un smartphone"></div></div>
+            <div class="dossier-texte">
+              <p class="dossier-genre">Site e-commerce · Solutions logicielles</p>
+              <h3>Maria Shop</h3>
+              <dl><dt>Contexte</dt><dd>Créée en 2018, Maria Shop valorise les tissus artisanaux du Mali, comme le bogolan et l'indigo, à travers des vêtements, des sacs et des accessoires.</dd><dt>Solution mise en œuvre</dt><dd>Une boutique en ligne organisée par univers, où chaque pièce a sa propre page. Les visiteurs peuvent rechercher un article, le garder en favori, l'ajouter au panier ou écrire à la boutique sur WhatsApp.</dd></dl>
             </div>
-            <div class="col-lg-4 text-lg-end">
-              <a href="devis.html" class="btn btn-dark btn-lg">Demander un devis</a>
+            <div class="dossier-pied">
+              <ol class="chemin"><li><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rond" cx="50" cy="50" r="46" /><circle class="tour" style="--k:0" pathLength="220" cx="50" cy="50" r="46" /><g class="flotte" style="--t:5s;--r:-0s;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round" transform="translate(0 0)"><rect x="32" y="32" width="15" height="15" rx="3" fill=currentColor /><rect x="52" y="32" width="15" height="15" rx="3"  /><rect x="32" y="52" width="15" height="15" rx="3"  /><rect x="52" y="52" width="15" height="15" rx="3"  /></g></svg>Choisir un univers</li><li><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rond" cx="50" cy="50" r="46" /><circle class="tour" style="--k:1" pathLength="220" cx="50" cy="50" r="46" /><g class="flotte" style="--t:6s;--r:-2s;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round" transform="translate(0 0)"><path d="M40 30l-14 9 6 11 6-4v25h24V46l6 4 6-11-14-9c-3 6-17 6-20 0z" /></g></svg>Découvrir une pièce</li><li><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rond" cx="50" cy="50" r="46" /><circle class="tour" style="--k:2" pathLength="220" cx="50" cy="50" r="46" /><g class="flotte" style="--t:7s;--r:-4s;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round" transform="translate(0 0)"><path d="M26 32h8l7 28h25l6-20H37" /><circle cx="45" cy="70" r="3" fill="currentColor" /><circle cx="62" cy="70" r="3" fill="currentColor" /></g></svg>L'ajouter au panier</li></ol>
+              <a class="visiter" href="https://www.mariashop.ml" target="_blank" rel="noopener">Visiter le site<span class="visually-hidden"> : Maria Shop (nouvel onglet)</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a>
             </div>
+          </article></li>
+          <li class="dossier d-royal"><article>
+            <div class="coupe"><div class="coupe-pile"><svg class="derriere" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><rect width="600" height="400" rx="16" stroke="currentColor" stroke-width="2" /><path d="M70 60L180 120M180 120L120 230M180 120L300 70M300 70L400 140M260 210L400 140M400 140L500 60M400 140L470 250M260 210L350 310M350 310L200 330M200 330L80 340M120 230L260 210M470 250L540 340" stroke="currentColor" stroke-width="1.5" /><circle cx="70" cy="60" r="7" fill="currentColor" /><circle cx="180" cy="120" r="7" fill="currentColor" /><circle cx="120" cy="230" r="7" fill="currentColor" /><circle cx="300" cy="70" r="7" fill="currentColor" /><circle cx="260" cy="210" r="7" fill="currentColor" /><circle cx="400" cy="140" r="7" fill="currentColor" /><circle cx="500" cy="60" r="7" fill="currentColor" /><circle cx="470" cy="250" r="7" fill="currentColor" /><circle cx="350" cy="310" r="7" fill="currentColor" /><circle cx="200" cy="330" r="7" fill="currentColor" /><circle cx="80" cy="340" r="7" fill="currentColor" /><circle cx="540" cy="340" r="7" fill="currentColor" /></svg><svg class="milieu" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><rect width="600" height="400" rx="16" stroke="currentColor" stroke-width="2" /><path d="M24 24h552v34H24zM24 78h330v170H24zM374 78h202v75H374zM374 173h202v75H374zM24 268h170v108H24zM214 268h170v108H214zM404 268h172v108H404z" fill="none" stroke="currentColor" stroke-width="2" /></svg><img src="../assets/realisations/royal-boubou.webp" srcset="../assets/realisations/royal-boubou-m.webp 720w, ../assets/realisations/royal-boubou.webp 1400w" sizes="(max-width: 991px) 90vw, 540px" width="1400" height="933" loading="lazy" decoding="async" alt="Site de Royal Boubou affiché sur un ordinateur portable et un smartphone"></div></div>
+            <div class="dossier-texte">
+              <p class="dossier-genre">Site e-commerce · Solutions logicielles</p>
+              <h3>Royal Boubou</h3>
+              <dl><dt>Contexte</dt><dd>Royal Boubou crée depuis 2021, à Bamako, des boubous en bazin et en tissu, en prêt-à-porter ou sur mesure.</dd><dt>Solution mise en œuvre</dt><dd>Un site qui présente le catalogue par collection, avec les tailles proposées pour chaque modèle. L'échange se poursuit directement avec la maison, sur WhatsApp ou par téléphone.</dd></dl>
+            </div>
+            <div class="dossier-pied">
+              <ol class="chemin"><li><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rond" cx="50" cy="50" r="46" /><circle class="tour" style="--k:0" pathLength="220" cx="50" cy="50" r="46" /><g class="flotte" style="--t:5s;--r:-0s;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round" transform="translate(0 0)"><rect x="32" y="32" width="15" height="15" rx="3" fill=currentColor /><rect x="52" y="32" width="15" height="15" rx="3"  /><rect x="32" y="52" width="15" height="15" rx="3"  /><rect x="52" y="52" width="15" height="15" rx="3"  /></g></svg>Parcourir les collections</li><li><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rond" cx="50" cy="50" r="46" /><circle class="tour" style="--k:1" pathLength="220" cx="50" cy="50" r="46" /><g class="flotte" style="--t:6s;--r:-2s;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round" transform="translate(0 0)"><rect x="24" y="40" width="52" height="20" rx="3" /><path d="M34 40v8M43 40v11M52 40v8M61 40v11" /></g></svg>Choisir un modèle</li><li><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rond" cx="50" cy="50" r="46" /><circle class="tour" style="--k:2" pathLength="220" cx="50" cy="50" r="46" /><g class="flotte" style="--t:7s;--r:-4s;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round" transform="translate(0 0)"><path d="M28 32h44v28H48L36 71V60h-8z" /><path d="M38 43h24M38 51h15" /></g></svg>Écrire à la maison</li></ol>
+              <a class="visiter" href="https://www.royalboubou.com" target="_blank" rel="noopener">Visiter le site<span class="visually-hidden"> : Royal Boubou (nouvel onglet)</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a>
+            </div>
+          </article></li>
+          <li class="dossier d-ajftpe"><article>
+            <div class="coupe"><div class="coupe-pile"><svg class="derriere" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><rect width="600" height="400" rx="16" stroke="currentColor" stroke-width="2" /><path d="M70 60L180 120M180 120L120 230M180 120L300 70M300 70L400 140M260 210L400 140M400 140L500 60M400 140L470 250M260 210L350 310M350 310L200 330M200 330L80 340M120 230L260 210M470 250L540 340" stroke="currentColor" stroke-width="1.5" /><circle cx="70" cy="60" r="7" fill="currentColor" /><circle cx="180" cy="120" r="7" fill="currentColor" /><circle cx="120" cy="230" r="7" fill="currentColor" /><circle cx="300" cy="70" r="7" fill="currentColor" /><circle cx="260" cy="210" r="7" fill="currentColor" /><circle cx="400" cy="140" r="7" fill="currentColor" /><circle cx="500" cy="60" r="7" fill="currentColor" /><circle cx="470" cy="250" r="7" fill="currentColor" /><circle cx="350" cy="310" r="7" fill="currentColor" /><circle cx="200" cy="330" r="7" fill="currentColor" /><circle cx="80" cy="340" r="7" fill="currentColor" /><circle cx="540" cy="340" r="7" fill="currentColor" /></svg><svg class="milieu" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><rect width="600" height="400" rx="16" stroke="currentColor" stroke-width="2" /><path d="M24 24h552v34H24zM24 78h330v170H24zM374 78h202v75H374zM374 173h202v75H374zM24 268h170v108H24zM214 268h170v108H214zM404 268h172v108H404z" fill="none" stroke="currentColor" stroke-width="2" /></svg><img src="../assets/realisations/ajftpe.webp" srcset="../assets/realisations/ajftpe-m.webp 720w, ../assets/realisations/ajftpe.webp 1280w" sizes="(max-width: 991px) 90vw, 540px" width="1280" height="647" loading="lazy" decoding="async" alt="Site de l'AJFTPE affiché sur ordinateur, tablette et smartphone"></div></div>
+            <div class="dossier-texte">
+              <p class="dossier-genre">Site vitrine · Solutions logicielles</p>
+              <h3>AJFTPE</h3>
+              <dl><dt>Contexte</dt><dd>À Tombouctou, de jeunes femmes ont créé cette association pour faire face aux défis environnementaux et promouvoir le leadership féminin.</dd><dt>Solution mise en œuvre</dt><dd>Un site qui réunit les activités, le programme, les projets, l'équipe et les actualités de l'association. La galerie se filtre par type d'action, du reboisement à la sensibilisation.</dd></dl>
+            </div>
+            <div class="dossier-pied">
+              <ol class="chemin"><li><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rond" cx="50" cy="50" r="46" /><circle class="tour" style="--k:0" pathLength="220" cx="50" cy="50" r="46" /><g class="flotte" style="--t:5s;--r:-0s;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round" transform="translate(0 0)"><circle cx="42" cy="40" r="8" /><path d="M26 68c1-20 31-20 32 0" /><path d="M58 33a8 8 0 0 1 2 15M66 66c0-7-2-11-6-13" /></g></svg>Découvrir l'association</li><li><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rond" cx="50" cy="50" r="46" /><circle class="tour" style="--k:1" pathLength="220" cx="50" cy="50" r="46" /><g class="flotte" style="--t:6s;--r:-2s;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round" transform="translate(0 0)"><path d="M34 66C26 42 44 30 70 30c1 27-12 42-34 34zM30 72c6-14 14-22 26-28" /></g></svg>Suivre ses actions</li><li><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rond" cx="50" cy="50" r="46" /><circle class="tour" style="--k:2" pathLength="220" cx="50" cy="50" r="46" /><g class="flotte" style="--t:7s;--r:-4s;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round" transform="translate(0 0)"><path d="M50 70C20 52 28 30 42 32c4 1 7 4 8 8 1-4 4-7 8-8 14-2 22 20-8 38z" /></g></svg>La soutenir</li></ol>
+              <a class="visiter" href="https://www.ajftpe.org" target="_blank" rel="noopener">Visiter le site<span class="visually-hidden"> : AJFTPE (nouvel onglet)</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a>
+            </div>
+          </article></li>
+          <li class="dossier d-auto"><article>
+            <div class="coupe"><div class="coupe-pile"><svg class="derriere" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><rect width="600" height="400" rx="16" stroke="currentColor" stroke-width="2" /><path d="M70 60L180 120M180 120L120 230M180 120L300 70M300 70L400 140M260 210L400 140M400 140L500 60M400 140L470 250M260 210L350 310M350 310L200 330M200 330L80 340M120 230L260 210M470 250L540 340" stroke="currentColor" stroke-width="1.5" /><circle cx="70" cy="60" r="7" fill="currentColor" /><circle cx="180" cy="120" r="7" fill="currentColor" /><circle cx="120" cy="230" r="7" fill="currentColor" /><circle cx="300" cy="70" r="7" fill="currentColor" /><circle cx="260" cy="210" r="7" fill="currentColor" /><circle cx="400" cy="140" r="7" fill="currentColor" /><circle cx="500" cy="60" r="7" fill="currentColor" /><circle cx="470" cy="250" r="7" fill="currentColor" /><circle cx="350" cy="310" r="7" fill="currentColor" /><circle cx="200" cy="330" r="7" fill="currentColor" /><circle cx="80" cy="340" r="7" fill="currentColor" /><circle cx="540" cy="340" r="7" fill="currentColor" /></svg><svg class="milieu" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><rect width="600" height="400" rx="16" stroke="currentColor" stroke-width="2" /><path d="M24 24h552v34H24zM24 78h330v170H24zM374 78h202v75H374zM374 173h202v75H374zM24 268h170v108H24zM214 268h170v108H214zM404 268h172v108H404z" fill="none" stroke="currentColor" stroke-width="2" /></svg><img src="../assets/realisations/vehicules.webp" srcset="../assets/realisations/vehicules-m.webp 720w, ../assets/realisations/vehicules.webp 1400w" sizes="(max-width: 991px) 90vw, 700px" width="1400" height="788" loading="lazy" decoding="async" alt="Plateforme de véhicules affichée sur ordinateur, tablette et smartphone"></div></div>
+            <div class="dossier-texte">
+              <p class="dossier-genre">Plateforme web · Solutions logicielles</p>
+              <h3>Location et achat de véhicules</h3>
+              <dl><dt>Solution mise en œuvre</dt><dd>Une plateforme qui réunit la location et l'achat. Les véhicules se filtrent par catégorie, de la berline à l'utilitaire, et un formulaire permet de demander à être rappelé.</dd></dl>
+            </div>
+            <div class="dossier-pied">
+              <ol class="chemin"><li><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rond" cx="50" cy="50" r="46" /><circle class="tour" style="--k:0" pathLength="220" cx="50" cy="50" r="46" /><g class="flotte" style="--t:5s;--r:-0s;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round" transform="translate(0 0)"><circle cx="38" cy="50" r="11" /><path d="M49 50h26M67 50v9M75 50v7" /></g></svg>Louer ou acheter</li><li><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rond" cx="50" cy="50" r="46" /><circle class="tour" style="--k:1" pathLength="220" cx="50" cy="50" r="46" /><g class="flotte" style="--t:6s;--r:-2s;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round" transform="translate(0 0)"><path d="M28 34h44L55 53v17l-10-5V53z" /></g></svg>Filtrer par catégorie</li><li><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rond" cx="50" cy="50" r="46" /><circle class="tour" style="--k:2" pathLength="220" cx="50" cy="50" r="46" /><g class="flotte" style="--t:7s;--r:-4s;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round" transform="translate(0 0)"><path d="M36 28l9 2 3 12-6 5c3 7 7 11 14 14l5-6 12 3 1 10c-22 6-46-18-38-40z" /></g></svg>Demander un rappel</li></ol>
+              <a class="visiter" href="https://parc-auto-webdesign.vercel.app/" target="_blank" rel="noopener">Visiter le site<span class="visually-hidden"> : Location et achat de véhicules (nouvel onglet)</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a>
+            </div>
+          </article></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 4. MÉTHODOLOGIE ===== -->
+    <section class="methode" id="methodologie">
+      <div class="methode-vue">
+        <span class="halo" aria-hidden="true"></span>
+        <div class="container"><h2>Une démarche structurée, du besoin à la solution.</h2></div>
+        <div class="container"><div class="piste">
+          <svg class="trace horizontal" aria-hidden="true"><path class="voie" /><path class="fil" /><circle class="tete" r="11" /></svg><svg class="trace vertical" aria-hidden="true"><path class="voie" /><path class="fil" /><circle class="tete" r="8" /></svg>
+          <ol>
+            <li class="etape" style="--k:0"><svg class="scene" viewBox="0 0 240 240" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 60L90 34 112 96 58 116zM150 52l26 56 28 64M92 160l58 10M36 178l30 36M118 214l32-44" stroke="#6d5a33" stroke-width="2.5" /><circle class="respire" style="--t:4s;--r:-0s" cx="40" cy="60" r="6" fill="#fff" /><circle class="respire" style="--t:5s;--r:-1s" cx="90" cy="34" r="8" fill="#f5a315" /><circle class="respire" style="--t:6s;--r:-2s" cx="150" cy="52" r="10" fill="#f5a315" /><circle class="respire" style="--t:7s;--r:-3s" cx="200" cy="40" r="6" fill="#fff" /><circle class="respire" style="--t:4s;--r:-4s" cx="58" cy="116" r="8" fill="#f5a315" /><circle class="respire" style="--t:5s;--r:-5s" cx="112" cy="96" r="10" fill="#f5a315" /><circle class="respire" style="--t:6s;--r:-6s" cx="176" cy="108" r="6" fill="#fff" /><circle class="respire" style="--t:7s;--r:-7s" cx="36" cy="178" r="8" fill="#f5a315" /><circle class="respire" style="--t:4s;--r:-8s" cx="92" cy="160" r="10" fill="#f5a315" /><circle class="respire" style="--t:5s;--r:-9s" cx="150" cy="170" r="6" fill="#fff" /><circle class="respire" style="--t:6s;--r:-10s" cx="204" cy="172" r="8" fill="#f5a315" /><circle class="respire" style="--t:7s;--r:-11s" cx="118" cy="214" r="10" fill="#f5a315" /><circle class="respire" style="--t:4s;--r:-12s" cx="66" cy="214" r="6" fill="#fff" /><circle class="respire" style="--t:5s;--r:-13s" cx="186" cy="216" r="8" fill="#f5a315" /><g class="loupe"><circle cx="92" cy="96" r="44" fill="rgba(245,163,21,0.16)" stroke="#f5a315" stroke-width="9" /><path d="M124 128l38 38" stroke="#f5a315" stroke-width="15" /></g></svg><div><h3>Comprendre le contexte et les objectifs.</h3><p>Nous partons de votre activité, de vos utilisateurs et de ce que vous voulez atteindre.</p></div></li>
+            <li class="etape" style="--k:1"><svg class="scene" viewBox="0 0 240 240" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 216h192" stroke="#6d5a33" stroke-width="4" /><path class="trame" d="M120 30v172" stroke="#fff" stroke-width="3" /><g class="assemble" style="--ex:90px;--ey:-60px;--er:24deg;--t:6s;--r:-0s"><rect x="30" y="178" width="78" height="28" rx="7" fill="#f5a315" /></g><g class="assemble" style="--ex:70px;--ey:-78px;--er:-30deg;--t:7s;--r:-1s"><rect x="30" y="142" width="78" height="28" rx="7" fill="#ffdf9f" /></g><g class="assemble" style="--ex:104px;--ey:-96px;--er:40deg;--t:8s;--r:-2s"><rect x="30" y="106" width="78" height="28" rx="7" fill="#f5a315" /></g><g class="assemble" style="--ex:60px;--ey:-114px;--er:-16deg;--t:6s;--r:-3s"><rect x="30" y="70" width="78" height="28" rx="7" fill="#fff" /></g><g class="assemble" style="--ex:-90px;--ey:-60px;--er:-20deg;--t:6s;--r:-2s"><rect x="132" y="178" width="78" height="28" rx="7" fill="#3a2f1c" /></g><g class="assemble" style="--ex:-80px;--ey:-78px;--er:26deg;--t:7s;--r:-3s"><rect x="132" y="142" width="78" height="28" rx="7" fill="#fff" /></g><g class="assemble" style="--ex:-60px;--ey:-96px;--er:-34deg;--t:8s;--r:-4s"><rect x="132" y="106" width="78" height="28" rx="7" fill="#3a2f1c" /></g></svg><div><h3>Analyser les besoins et les contraintes.</h3><p>Nous distinguons l'essentiel du secondaire et tenons compte de vos moyens.</p></div></li>
+            <li class="etape" style="--k:2"><svg class="scene" viewBox="0 0 240 240" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="22" y="40" width="196" height="160" rx="14" stroke="#f5a315" stroke-width="4" /><path d="M22 70h196" stroke="#f5a315" stroke-width="4" /><circle cx="42" cy="55" r="4" fill="#fff" /><circle cx="57" cy="55" r="4" fill="#f5a315" /><g class="assemble" style="--ex:-60px;--ey:-70px;--er:-22deg;--t:7s;--r:-0s"><rect x="38" y="86" width="96" height="52" rx="7" fill="#f5a315" /></g><g class="assemble" style="--ex:70px;--ey:-60px;--er:30deg;--t:8s;--r:-1s"><rect x="146" y="86" width="56" height="52" rx="7" fill="#fff" /></g><g class="assemble" style="--ex:-60px;--ey:60px;--er:18deg;--t:7s;--r:-2s"><rect x="38" y="150" width="48" height="34" rx="7" fill="#ffdf9f" /></g><g class="assemble" style="--ex:60px;--ey:64px;--er:-14deg;--t:8s;--r:-3s"><rect x="98" y="150" width="104" height="34" rx="7" fill="#3a2f1c" /></g></svg><div><h3>Concevoir et mettre en œuvre une solution adaptée.</h3><p>Nous construisons la solution avec vous, élément par élément.</p></div></li>
+            <li class="etape" style="--k:3"><svg class="scene" viewBox="0 0 240 240" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="tourne" style="--t:14s"><path d="M120 20a100 100 0 0 1 96 72M220 128a100 100 0 0 1-190 34M22 134A100 100 0 0 1 84 27" stroke="#f5a315" stroke-width="7" /><path d="M224 70l-7 24-23-9M22 184l8-23 23 9M62 24l24 2-4 24" stroke="#f5a315" stroke-width="7" /></g><rect class="croit" style="--t:4s;--r:-0.0s" x="74" y="146" width="17" height="20" rx="4" fill="#ffdf9f" /><rect class="croit" style="--t:5s;--r:-1.3s" x="100" y="126" width="17" height="40" rx="4" fill="#fff" /><rect class="croit" style="--t:6s;--r:-2.6s" x="126" y="106" width="17" height="60" rx="4" fill="#f5a315" /><rect class="croit" style="--t:7s;--r:-3.9000000000000004s" x="152" y="86" width="17" height="80" rx="4" fill="#f5a315" /></svg><div><h3>Évaluer, accompagner et faire évoluer la solution.</h3><p>Nous observons l'usage, formons les équipes et ajustons ce qui doit l'être.</p></div></li>
+          </ol>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ===== 5. DOMAINES D'INTERVENTION ===== -->
+    <section class="domaines" id="domaines">
+      <div class="container">
+        <h2>Nos domaines d'intervention</h2>
+        <ol class="panneaux">
+          <li class="panneau ouvert" style="--f:#050505;--t:rgba(255,255,255,0.8);--ti:#fff"><a href="services.html#pole-1"><span style="color:#f5a315"><svg class="dessin" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="16" width="84" height="68" rx="9" /><path d="M8 34h84" /><path class="flotte" d="M36 48L25 59l11 11M64 48l11 11-11 11" /><path class="respire" d="M54 45L46 73" /></svg></span><span class="etiquette" aria-hidden="true">Solutions logicielles &amp; transformation numérique</span><span class="detail"><strong>Solutions logicielles &amp; transformation numérique</strong> <span>Conception de sites web, applications, logiciels métier et plateformes numériques.</span></span></a></li>
+          <li class="panneau" style="--f:#f1ebdf;--t:#45413a;--ti:#050505"><a href="services.html#pole-2"><span style="color:#050505"><svg class="dessin" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M50 8l34 12v26c0 22-14 37-34 46-20-9-34-24-34-46V20z" /><circle class="tourne" style="--t:18s" cx="50" cy="48" r="21" stroke="#f5a315" stroke-dasharray="20 12" /><path d="M41 49l7 7 12-14" /></svg></span><span class="etiquette" aria-hidden="true">Cybersécurité &amp; confiance numérique</span><span class="detail"><strong>Cybersécurité &amp; confiance numérique</strong> <span>Évaluation de la sécurité, tests d'intrusion autorisés, sécurisation et sensibilisation.</span></span></a></li>
+          <li class="panneau" style="--f:#f5a315;--t:#2b1b02;--ti:#050505"><a href="services.html#pole-3"><span style="color:#050505"><svg class="dessin" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 40v20h14l32 20V20L28 40z" /><path class="respire" style="--t:2.6s" d="M71 39c5 6 5 16 0 22" /><path class="respire" style="--t:2.6s;--r:-1.3s" d="M81 29c11 12 11 30 0 42" /></svg></span><span class="etiquette" aria-hidden="true">Communication &amp; marketing numérique</span><span class="detail"><strong>Communication &amp; marketing numérique</strong> <span>Stratégie de communication, présence numérique, community management et campagnes publicitaires.</span></span></a></li>
+          <li class="panneau" style="--f:#1d1a15;--t:rgba(255,255,255,0.8);--ti:#fff"><a href="services.html#pole-4"><span style="color:#f5a315"><svg class="dessin" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="40" width="84" height="48" rx="8" /><path class="flotte" style="--t:4s" d="M10 32l78-16M28 28l-6-12M50 24l-6-12M72 19l-6-12" /><path d="M43 53v22l19-11z" fill="currentColor" /></svg></span><span class="etiquette" aria-hidden="true">Production audiovisuelle &amp; création de contenus</span><span class="detail"><strong>Production audiovisuelle &amp; création de contenus</strong> <span>Spots publicitaires, vidéos promotionnelles, montage, motion design et créations graphiques.</span></span></a></li>
+          <li class="panneau" style="--f:#ffdf9f;--t:#45330f;--ti:#050505"><a href="services.html#pole-5"><span style="color:#050505"><svg class="dessin" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 40l8-24h60l8 24M12 40c0 13 19 13 19 0 0 13 19 13 19 0 0 13 19 13 19 0 0 13 19 13 19 0M18 52v36h64V52" /><path class="croit" style="--t:3s;--r:-0s" d="M36 78V70" stroke-width="7" /><path class="croit" style="--t:4s;--r:-1s" d="M50 78V65" stroke-width="7" /><path class="croit" style="--t:5s;--r:-2s" d="M64 78V60" stroke-width="7" /></svg></span><span class="etiquette" aria-hidden="true">Digitalisation du commerce &amp; des opérations</span><span class="detail"><strong>Digitalisation du commerce &amp; des opérations</strong> <span>Solutions de gestion commerciale, ventes, stocks, commandes et relation client.</span></span></a></li>
+        </ol>
+        <div class="fil-ia">
+          <canvas id="fil-ia" aria-hidden="true"></canvas>
+          <p>L'intelligence artificielle est une expertise transversale : elle peut enrichir chacun de ces cinq pôles. <a href="services.html#intelligence-artificielle">Notre approche de l'IA</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6. APPEL FINAL ===== -->
+    <section class="final" id="projet">
+      <span class="halo" aria-hidden="true"></span>
+      <canvas class="fond" id="labyrinthe" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="final-bloc">
+          <h2>Votre problématique mérite une solution adaptée.</h2>
+          <p>Présentez-nous vos besoins et étudions ensemble les possibilités pour faire avancer votre projet numérique.</p>
+          <div class="final-boutons">
+            <a href="contact.html" class="btn btn-primary btn-lg">Étudier mon projet</a>
+            <a href="services.html" class="btn btn-outline-light btn-lg">Découvrir nos expertises</a>
           </div>
         </div>
       </div>
@@ -459,5 +590,562 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/main.js"></script>
+  <script>
+    /* Page Études de cas : animations sans bibliothèque */
+    (function () {
+      const page = document.querySelector('.ec');
+      const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const petit = matchMedia('(max-width: 767px)').matches;
+      const souris = matchMedia('(hover: hover) and (pointer: fine)').matches && !calme;
+      let enPause = false;
+
+      /* ---------- Scènes dessinées (canvas) ----------
+         Une seule boucle pour toutes ; elle s'arrête quand aucune scène n'est visible,
+         quand l'onglet est caché ou quand le visiteur met les animations en pause. */
+      const scenes = [];
+      let boucle = 0;
+      let dernier = 0;
+      let horloge = 0;
+
+      function ajouter(toile, creer) {
+        const ctx = toile.getContext('2d');
+        const scene = { visible: false, ctx, dessiner: null };
+        new ResizeObserver(() => {
+          const l = toile.clientWidth;
+          const h = toile.clientHeight;
+          if (!l || !h) return;
+          const dpr = Math.min(devicePixelRatio || 1, petit ? 1.25 : 1.5);
+          toile.width = Math.round(l * dpr);
+          toile.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          scene.dessiner = creer(ctx, l, h);
+          scene.dessiner(horloge);
+        }).observe(toile);
+        new IntersectionObserver((e) => { scene.visible = e[e.length - 1].isIntersecting; relancer(); }).observe(toile);
+        scenes.push(scene);
+      }
+
+      function relancer() {
+        if (boucle || calme || enPause || document.hidden || !scenes.some((s) => s.visible)) return;
+        dernier = performance.now();
+        boucle = requestAnimationFrame(tourner);
+      }
+      function tourner(t) {
+        boucle = 0;
+        if (enPause || document.hidden || !scenes.some((s) => s.visible)) return;
+        // Environ 40 images par seconde suffisent à des mouvements lents
+        if (t - dernier >= 23) {
+          horloge += Math.min(t - dernier, 60) / 1000;
+          dernier = t;
+          scenes.forEach((s) => { if (s.visible && s.dessiner) s.dessiner(horloge); });
+        }
+        boucle = requestAnimationFrame(tourner);
+      }
+      document.addEventListener('visibilitychange', relancer);
+
+      const vise = { x: 0, y: 0 };
+      function particules(ctx, grains, l, h, t, mx, my) {
+        ctx.fillStyle = '#f5a315';
+        grains.forEach((g, i) => {
+          const gy = 1 - ((g.y + t * g.v) % 1);
+          ctx.globalAlpha = Math.sin(gy * Math.PI) * (0.25 + 0.4 * Math.abs(Math.sin(t * 0.5 + i)));
+          ctx.beginPath();
+          ctx.arc((g.x + Math.sin(t * 0.2 + i) * 0.012) * l + mx * g.r * 9, gy * h + my * g.r * 9, g.r, 0, 7);
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+      }
+      const adoucir = (x) => { const u = Math.min(Math.max(x, 0), 1); return u * u * (3 - 2 * u); };
+
+      // Introduction : derrière l'interface terminée, la maquette, la structure et la réflexion.
+      // Les quatre couches s'écartent puis se rassemblent ; des fils les traversent.
+      function couches(ctx, l, h) {
+        const etroit = l < 992;
+        const cx = etroit ? l / 2 : l * 0.735;
+        const cy = etroit ? (petit ? 218 : 292) : h * 0.45;
+        const R = etroit ? (petit ? Math.min(l * 0.19, 88) : 124) : Math.min(l * 0.106, h * 0.212);
+        const grains = Array.from({ length: petit ? 14 : 34 }, (_, i) => ({ x: (i * 0.618) % 1, y: (i * 0.7549) % 1, r: 0.7 + (i % 4) * 0.45, v: 0.006 + (i % 5) * 0.003 }));
+        const blocs = [[-1.45, -0.55, 1.75, 0.85], [0.42, -0.55, 1.03, 0.38], [0.42, -0.08, 1.03, 0.38], [-1.45, 0.42, 0.88, 0.42], [-0.44, 0.42, 0.88, 0.42], [0.57, 0.42, 0.88, 0.42]];
+        const boites = [[-0.35, -0.72, 0.7, 0.3], [-1.3, -0.1, 0.66, 0.3], [-0.33, -0.1, 0.66, 0.3], [0.64, -0.1, 0.66, 0.3], [-0.82, 0.5, 0.66, 0.3], [0.16, 0.5, 0.66, 0.3]];
+        const traits = [[0, 1], [0, 2], [0, 3], [1, 4], [2, 4], [2, 5], [3, 5]];
+        const notes = Array.from({ length: 20 }, (_, i) => [((i * 0.618 + 0.1) % 1) * 2.8 - 1.4, ((i * 0.7549 + 0.2) % 1) * 1.7 - 0.85]);
+        const liens = [];
+        notes.forEach((a, i) => notes.forEach((b, j) => { if (j > i && Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.72) liens.push([i, j]); }));
+        const lueur = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 2.9);
+        lueur.addColorStop(0, 'rgba(245,163,21,0.3)');
+        lueur.addColorStop(1, 'rgba(245,163,21,0)');
+        let mx = 0;
+        let my = 0;
+        return (t) => {
+          mx += (vise.x - mx) * 0.05;
+          my += (vise.y - my) * 0.05;
+          ctx.clearRect(0, 0, l, h);
+          ctx.globalAlpha = 0.8 + Math.sin(t * 0.8) * 0.2;
+          ctx.fillStyle = lueur;
+          ctx.fillRect(cx - R * 3, cy - R * 3, R * 6, R * 6);
+          const a = 0.6 + Math.sin(t * 0.21) * 0.1 + mx * 0.14;
+          const b = -0.34 + Math.sin(t * 0.17) * 0.05 - my * 0.1;
+          const [ca, sa, cb, sb] = [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b)];
+          const ecart = 0.22 + 0.78 * adoucir(0.5 + Math.sin(t * 0.42) * 0.72);
+          const p = (u, v, z) => {
+            const z1 = z * ca - u * sa;
+            const f = R / (1 - (z1 * cb + v * sb) * 0.11);
+            return [cx + (u * ca + z * sa) * f, cy + (v * cb - z1 * sb) * f];
+          };
+          const rect = ([u, v, w, g], z) => {
+            ctx.beginPath();
+            ctx.moveTo(...p(u, v, z)); ctx.lineTo(...p(u + w, v, z)); ctx.lineTo(...p(u + w, v + g, z)); ctx.lineTo(...p(u, v + g, z));
+            ctx.closePath();
+          };
+          const seg = (q, r) => { ctx.beginPath(); ctx.moveTo(...q); ctx.lineTo(...r); ctx.stroke(); };
+          const milieu = ([u, v, w, g]) => [u + w / 2, v + g / 2];
+          const ancres = blocs.map((bl, i) => [notes[i * 3], milieu(boites[i]), milieu(bl), milieu(bl)]);
+          for (let k = 0; k < 4; k++) {
+            const z = (k - 1.5) * ecart;
+            if (k) {
+              // Les fils relient chaque couche à la suivante
+              ancres.forEach((c, i) => {
+                const q = p(...c[k - 1], z - ecart);
+                const r = p(...c[k], z);
+                ctx.globalAlpha = 0.5;
+                ctx.strokeStyle = '#f5a315';
+                ctx.lineWidth = 1.2;
+                seg(q, r);
+                const u = ((t * 0.15 + i * 0.17) % 1) * 3 - (k - 1);
+                if (u >= 0 && u < 1) {
+                  ctx.globalAlpha = 1;
+                  ctx.fillStyle = '#ffe1a3';
+                  ctx.beginPath(); ctx.arc(q[0] + (r[0] - q[0]) * u, q[1] + (r[1] - q[1]) * u, petit ? 2.6 : 3.8, 0, 7); ctx.fill();
+                }
+              });
+            }
+            rect([-1.6, -1, 3.2, 2], z);
+            ctx.globalAlpha = k === 3 ? 0.97 : 0.7;
+            ctx.fillStyle = k === 3 ? '#fffaf0' : '#14100a';
+            ctx.fill();
+            ctx.globalAlpha = 0.7 + k * 0.1;
+            ctx.strokeStyle = '#f5a315';
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+            if (k === 0) {
+              ctx.lineWidth = 1;
+              ctx.globalAlpha = 0.7;
+              liens.forEach(([i, j]) => seg(p(...notes[i], z), p(...notes[j], z)));
+              notes.forEach((n, i) => {
+                ctx.globalAlpha = 0.75 + 0.25 * Math.sin(t * 1.1 + i * 1.7);
+                ctx.fillStyle = i % 3 ? '#f5a315' : '#fff';
+                ctx.beginPath(); ctx.arc(...p(...n, z), (petit ? 1.8 : 3) + (i % 3) * 0.7, 0, 7); ctx.fill();
+              });
+            } else if (k === 1) {
+              ctx.lineWidth = 1.4;
+              ctx.globalAlpha = 0.7;
+              traits.forEach(([i, j]) => seg(p(...milieu(boites[i]), z), p(...milieu(boites[j]), z)));
+              boites.forEach((q, i) => {
+                rect(q, z);
+                ctx.globalAlpha = 1;
+                ctx.fillStyle = i ? '#2b2212' : '#f5a315';
+                ctx.fill(); ctx.stroke();
+              });
+            } else {
+              const fini = k === 3;
+              rect([-1.45, -0.86, 2.9, 0.19], z);
+              ctx.globalAlpha = fini ? 1 : 0.8;
+              ctx.fillStyle = '#0b0906';
+              if (fini) ctx.fill(); else ctx.stroke();
+              blocs.forEach((q, i) => {
+                rect(q, z);
+                if (fini) {
+                  const arrive = 1 - ((t * 0.15 + i * 0.17) % 1) * 3.2;
+                  ctx.fillStyle = ['#f5a315', '#1d1a15', '#ffdf9f', '#e9dfca', '#e9dfca', '#e9dfca'][i];
+                  ctx.globalAlpha = 1;
+                  ctx.fill();
+                  if (arrive > 0) { ctx.globalAlpha = arrive * 0.75; ctx.fillStyle = i ? '#f5a315' : '#fff'; ctx.fill(); }
+                } else {
+                  ctx.globalAlpha = 0.9;
+                  ctx.stroke();
+                  ctx.globalAlpha = 0.35;
+                  seg(p(q[0], q[1], z), p(q[0] + q[2], q[1] + q[3], z));
+                  seg(p(q[0] + q[2], q[1], z), p(q[0], q[1] + q[3], z));
+                }
+              });
+              if (fini) {
+                ctx.globalAlpha = 1;
+                ctx.lineCap = 'round';
+                [[-1.3, -0.34, 0.95, '#050505', 7], [-1.3, -0.14, 0.7, '#050505', 7], [-1.3, 0.1, 0.36, '#fff', 11], [0.56, -0.36, 0.6, '#f5a315', 4], [0.56, 0.11, 0.6, '#050505', 4], [-1.32, 0.63, 0.5, '#8a7f69', 4], [-0.31, 0.63, 0.5, '#8a7f69', 4], [0.7, 0.63, 0.5, '#8a7f69', 4]].forEach(([u, v, w, c, e]) => {
+                  ctx.strokeStyle = c;
+                  ctx.lineWidth = e * R / 150;
+                  seg(p(u, v, z), p(u + w, v, z));
+                });
+                ctx.lineCap = 'butt';
+              }
+            }
+          }
+          particules(ctx, grains, l, h, t, mx, my);
+        };
+      }
+
+      // Enjeux : un nuage de points confus, puis trois groupes, puis une forme construite avec eux
+      const reperes = [...document.querySelectorAll('.enjeux-texte li')];
+      let avance = 0;
+      let rang = -1;
+      let heure = 0;
+      function tri(ctx, l, h) {
+        const c = petit ? 4 : 5;
+        const n = c * c * 6;
+        const u = Math.min(l, h * 1.15);
+        const cx = l / 2;
+        const cy = h / 2;
+        const pts = Array.from({ length: n }, (_, i) => {
+          const g = Math.floor(i / (n / 3));
+          const k = i % (n / 3);
+          const r = Math.sqrt((k + 0.5) / (n / 3)) * u * 0.145;
+          const e = i % (c * c);
+          return {
+            g,
+            r: 2.6 + (i % 4) * 0.9,
+            a: [((i * 0.618) % 1 - 0.5) * l * 0.9, ((i * 0.7549) % 1 - 0.5) * h * 0.88],
+            b: [Math.cos(k * 2.4) * r + [-0.27, 0.27, 0][g] * u, Math.sin(k * 2.4) * r + [-0.17, -0.17, 0.24][g] * u],
+            c: [(e % c) / (c - 1) - 0.5, Math.floor(i / (c * c)) / 5 - 0.5, Math.floor(e / c) / (c - 1) - 0.5],
+            d: ((i * 0.381) % 1) * 0.5
+          };
+        });
+        const teintes = ['#050505', '#f5a315', '#c9b88f'];
+        return (t) => {
+          heure = t;
+          const m = (t + avance) % 15;
+          const k = Math.floor(m / 5);
+          if (k !== rang) {
+            rang = k;
+            reperes.forEach((e, i) => { e.classList.toggle('en-cours', i === k); e.style.setProperty('--part', '0%'); });
+          }
+          reperes[k].style.setProperty('--part', ((m % 5) * 20).toFixed(1) + '%');
+          ctx.clearRect(0, 0, l, h);
+          const a = t * 0.35 + vise.x * 0.3;
+          const [ca, sa] = [Math.cos(a), Math.sin(a)];
+          const T = u * 0.58;
+          const pos = pts.map((p, i) => {
+            const x1 = p.c[0] * ca + p.c[2] * sa;
+            const z1 = p.c[2] * ca - p.c[0] * sa;
+            const f = 1 / (1.35 - z1 * 0.35);
+            const lieux = [
+              [p.a[0] + Math.sin(t * 0.5 + i) * 16, p.a[1] + Math.cos(t * 0.43 + i * 1.3) * 16],
+              [p.b[0] + Math.sin(t * 0.8 + i) * 3, p.b[1] + Math.cos(t * 0.7 + i) * 3],
+              [x1 * T * f * 1.3, (p.c[1] * 0.94 + z1 * 0.3) * T * f * 1.3]
+            ];
+            const e = adoucir((m % 5 - p.d) / 1.5);
+            const q = lieux[(k + 2) % 3];
+            const r = lieux[k];
+            return [cx + q[0] + (r[0] - q[0]) * e, cy + q[1] + (r[1] - q[1]) * e, k === 2 ? 1 + (z1 * 0.5) * e : 1];
+          });
+          // Dans la forme construite, chaque point est relié à ses voisins
+          const force = k === 2 ? adoucir((m - 11.2) / 1) : k === 0 ? 1 - adoucir(m / 0.5) : 0;
+          if (force) {
+            ctx.strokeStyle = '#050505';
+            ctx.lineWidth = 1;
+            ctx.globalAlpha = force * 0.22;
+            ctx.beginPath();
+            pos.forEach((q, i) => {
+              [i % c < c - 1 && i + 1, i % (c * c) < c * (c - 1) && i + c, i + c * c].forEach((j) => { if (j && j < n) { ctx.moveTo(q[0], q[1]); ctx.lineTo(pos[j][0], pos[j][1]); } });
+            });
+            ctx.stroke();
+          }
+          ctx.globalAlpha = 1;
+          pos.forEach((q, i) => {
+            ctx.fillStyle = teintes[pts[i].g];
+            ctx.beginPath(); ctx.arc(q[0], q[1], pts[i].r * q[2] * (petit ? 0.85 : 1.15), 0, 7); ctx.fill();
+          });
+        };
+      }
+
+      // Domaines : le fil de l'intelligence artificielle rejoint chacun des cinq panneaux
+      const panneaux = [...document.querySelectorAll('.panneau')];
+      function filIa(ctx, l, h) {
+        const empile = innerWidth < 992;
+        return (t) => {
+          ctx.clearRect(0, 0, l, h);
+          const y = (x) => h * 0.72 + Math.sin(x * 0.009 - t * 0.7) * h * 0.13;
+          ctx.strokeStyle = '#f5a315';
+          ctx.lineWidth = 3;
+          ctx.globalAlpha = 1;
+          ctx.beginPath();
+          for (let x = 0; x <= l; x += 14) ctx.lineTo(x, y(x));
+          ctx.stroke();
+          ctx.fillStyle = '#050505';
+          for (let i = 0; i < 4; i++) { const x = ((t * 0.07 + i / 4) % 1) * l; ctx.beginPath(); ctx.arc(x, y(x), 5, 0, 7); ctx.fill(); }
+          if (empile) return;
+          panneaux.forEach((e, i) => {
+            const x = e.offsetLeft + e.offsetWidth / 2;
+            const v = (t * 0.4 + i * 0.23) % 1;
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(x, y(x)); ctx.lineTo(x, 0); ctx.stroke();
+            ctx.fillStyle = '#f5a315';
+            ctx.beginPath(); ctx.arc(x, y(x), 8, 0, 7); ctx.fill();
+            ctx.fillStyle = '#050505';
+            ctx.beginPath(); ctx.arc(x, y(x) * (1 - v), 3.5, 0, 7); ctx.fill();
+          });
+        };
+      }
+
+      // Final : une lumière trouve son chemin dans le labyrinthe
+      function labyrinthe(ctx, l, h) {
+        const pas = petit ? 32 : 48;
+        const nx = Math.ceil(l / pas);
+        const ny = Math.ceil(h / pas);
+        const ox = (l - nx * pas) / 2;
+        const oy = (h - ny * pas) / 2;
+        const bloc = document.querySelector('.final-bloc').getBoundingClientRect();
+        const cadre = ctx.canvas.getBoundingClientRect();
+        const z = { g: bloc.left - cadre.left - 24, d: bloc.right - cadre.left + 24, h: bloc.top - cadre.top - 20, b: bloc.bottom - cadre.top + 22 };
+        const libre = (x, y) => {
+          if (x < 0 || y < 0 || x >= nx || y >= ny) return false;
+          const px = ox + (x + 0.5) * pas;
+          const py = oy + (y + 0.5) * pas;
+          if (petit) return py - pas / 2 > z.b;
+          return px + pas / 2 < z.g || px - pas / 2 > z.d || py + pas / 2 < z.h || py - pas / 2 > z.b;
+        };
+        let graine = 7;
+        const hasard = () => { graine = (graine * 16807) % 2147483647; return graine / 2147483647; };
+        const depart = [0, ny - 2];
+        const cle = (x, y) => y * nx + x;
+        const voisins = new Map([[cle(...depart), []]]);
+        const pile = [depart];
+        while (pile.length) {
+          const [x, y] = pile[pile.length - 1];
+          const choix = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => [x + a, y + b]).filter(([a, b]) => libre(a, b) && !voisins.has(cle(a, b)));
+          if (!choix.length) { pile.pop(); continue; }
+          const s = choix[Math.floor(hasard() * choix.length)];
+          voisins.get(cle(x, y)).push(cle(...s));
+          voisins.set(cle(...s), [cle(x, y)]);
+          pile.push(s);
+        }
+        const murs = new Path2D();
+        voisins.forEach((v, k) => {
+          const x = k % nx;
+          const y = Math.floor(k / nx);
+          const [a, b] = [ox + x * pas, oy + y * pas];
+          if (!v.includes(k + 1)) { murs.moveTo(a + pas, b); murs.lineTo(a + pas, b + pas); }
+          if (!v.includes(k + nx)) { murs.moveTo(a, b + pas); murs.lineTo(a + pas, b + pas); }
+          if (!v.includes(k - 1) && !voisins.has(k - 1)) { murs.moveTo(a, b); murs.lineTo(a, b + pas); }
+          if (!v.includes(k - nx) && !voisins.has(k - nx)) { murs.moveTo(a, b); murs.lineTo(a + pas, b); }
+        });
+        // Le trajet entre deux cases du labyrinthe est unique
+        const trajet = (de, vers) => {
+          const venu = new Map([[de, -1]]);
+          const file = [de];
+          for (let i = 0; i < file.length; i++) voisins.get(file[i]).forEach((v) => { if (!venu.has(v)) { venu.set(v, file[i]); file.push(v); } });
+          const points = [];
+          for (let k = vers; k >= 0 && venu.has(k); k = venu.get(k)) points.unshift([ox + (k % nx + 0.5) * pas, oy + (Math.floor(k / nx) + 0.5) * pas]);
+          if (points.length) { points.unshift([-pas, points[0][1]]); points.push([l + pas, points[points.length - 1][1]]); }
+          return points;
+        };
+        const cote = (x, bas) => { const r = [...voisins.keys()].filter((k) => k % nx === x).sort((a, b) => a - b); return r[Math.floor(r.length * bas)]; };
+        const chemins = [trajet(cote(0, 0.8), cote(nx - 1, 0.25)), trajet(cote(0, 0.2), cote(nx - 1, 0.75))];
+        return (t) => {
+          ctx.clearRect(0, 0, l, h);
+          ctx.globalAlpha = 0.2;
+          ctx.strokeStyle = '#f5a315';
+          ctx.lineWidth = 1.5;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.stroke(murs);
+          const duree = 15;
+          const pts = chemins[Math.floor(t / duree) % 2];
+          if (pts.length < 2) return;
+          const u = (t % duree) / duree;
+          const tete = Math.min(u / 0.82, 1) * (pts.length - 1);
+          const n = Math.floor(tete);
+          const suite = pts[Math.min(n + 1, pts.length - 1)];
+          const x = pts[n][0] + (suite[0] - pts[n][0]) * (tete - n);
+          const y = pts[n][1] + (suite[1] - pts[n][1]) * (tete - n);
+          const reste = 1 - adoucir((u - 0.88) / 0.12);
+          ctx.beginPath();
+          for (let i = 0; i <= n; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+          ctx.lineTo(x, y);
+          ctx.globalAlpha = 0.18 * reste;
+          ctx.lineWidth = 13;
+          ctx.stroke();
+          ctx.globalAlpha = reste;
+          ctx.lineWidth = 4;
+          ctx.stroke();
+          ctx.fillStyle = '#ffe1a3';
+          ctx.globalAlpha = 0.25 * reste;
+          ctx.beginPath(); ctx.arc(x, y, 17 + Math.sin(t * 4) * 3, 0, 7); ctx.fill();
+          ctx.globalAlpha = reste;
+          ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.fill();
+          ctx.globalAlpha = 1;
+        };
+      }
+      // Sans animation, les dessins montrent directement leur état final
+      if (calme) horloge = 13.2;
+      if ('ResizeObserver' in window) {
+        ajouter(document.getElementById('couches'), couches);
+        ajouter(document.getElementById('tri'), tri);
+        ajouter(document.getElementById('fil-ia'), filIa);
+        ajouter(document.getElementById('labyrinthe'), labyrinthe);
+      }
+      reperes.forEach((e, i) => e.addEventListener('pointerenter', () => { if (souris && !enPause && rang !== i) avance = ((i * 5 - heure) % 15 + 15) % 15; }));
+
+      /* ---------- Domaines : un seul panneau ouvert à la fois ---------- */
+      const ouvrir = (p) => panneaux.forEach((e) => e.classList.toggle('ouvert', e === p));
+      let occupe = false;
+      panneaux.forEach((p) => {
+        p.addEventListener('pointerenter', () => { occupe = true; ouvrir(p); });
+        p.addEventListener('focusin', () => { occupe = true; ouvrir(p); });
+      });
+      const liste = document.querySelector('.panneaux');
+      liste.addEventListener('pointerleave', () => { occupe = false; });
+      liste.addEventListener('focusout', () => { occupe = false; });
+
+      // Pose l'effet d'apparition ; le guetteur le déclenche quand l'élément arrive à l'écran
+      function reveler(e, effet) {
+        e.classList.add('a', 'a-' + effet);
+        guetteur.observe(e);
+      }
+      if (calme) return;
+
+      /* ---------- Mouvements continus : seulement dans les sections visibles ---------- */
+      const veille = new IntersectionObserver((e) => e.forEach((x) => x.target.classList.toggle('actif', x.isIntersecting)), { rootMargin: '80px 0px' });
+      page.querySelectorAll('section, .dossier').forEach((s) => veille.observe(s));
+      const pause = document.querySelector('.bouton-pause');
+      pause.addEventListener('click', () => {
+        enPause = !enPause;
+        pause.setAttribute('aria-pressed', String(enPause));
+        page.classList.toggle('en-pause', enPause);
+        relancer();
+      });
+
+      /* ---------- Domaines : les panneaux s'ouvrent à tour de rôle ---------- */
+      setInterval(() => {
+        if (occupe || enPause || document.hidden || !liste.closest('section').classList.contains('actif')) return;
+        ouvrir(panneaux[(panneaux.findIndex((e) => e.classList.contains('ouvert')) + 1) % panneaux.length]);
+      }, 4500);
+
+      /* ---------- Méthodologie : le tracé avance avec le défilement ----------
+         Grand écran : la piste défile à l'horizontale. Petit écran : le tracé descend le long des étapes. */
+      const methode = document.querySelector('.methode');
+      const piste = methode.querySelector('.piste');
+      const etapes = [...methode.querySelectorAll('.etape')];
+      const large = matchMedia('(min-width: 992px) and (min-height: 620px)');
+      methode.classList.add('pellicule');
+      let voie = null;
+      let but = 0;
+      let ici = -1;
+      let image = 0;
+      function preparer() {
+        const svg = methode.querySelector(large.matches ? '.trace.horizontal' : '.trace.vertical');
+        const [fil, tete] = [svg.querySelector('.fil'), svg.querySelector('.tete')];
+        const L = piste.offsetWidth;
+        const H = piste.offsetHeight;
+        let d;
+        if (large.matches) {
+          const y = H * 0.9;
+          const r = Math.min(innerWidth * 0.045, H * 0.17);
+          d = 'M0 ' + y;
+          etapes.forEach((e, k) => {
+            const a = e.offsetLeft;
+            const b = a + e.offsetWidth;
+            d += ' C' + (a + (b - a) * 0.3) + ' ' + (y + H * 0.06) + ' ' + (a + (b - a) * 0.6) + ' ' + (y - H * 0.07) + ' ' + b + ' ' + y;
+            if (k === 3) { d += ' S' + (L - 60) + ' ' + y + ' ' + L + ' ' + H * 0.45; return; }
+            const m = (b + etapes[k + 1].offsetLeft) / 2;
+            d += ' L' + m + ' ' + y + ' A' + r + ' ' + r + ' 0 1 0 ' + (m - 0.2) + ' ' + y;
+          });
+        } else {
+          d = 'M12 0';
+          for (let y = 0; y < H - 60; y += 120) d += ' Q' + (y % 240 ? 2 : 22) + ' ' + (y + 60) + ' 12 ' + Math.min(y + 120, H);
+        }
+        svg.querySelectorAll('path').forEach((p) => p.setAttribute('d', d));
+        const total = fil.getTotalLength();
+        const seuils = etapes.map(() => total);
+        for (let i = 300; i >= 0; i--) {
+          const p = fil.getPointAtLength(total * i / 300);
+          etapes.forEach((e, k) => { if (large.matches ? p.x >= e.offsetLeft : p.y >= e.offsetTop) seuils[k] = total * i / 300; });
+        }
+        fil.style.strokeDasharray = total;
+        voie = { fil, tete, total, seuils, L };
+        ici = -1;
+        viser();
+      }
+      function viser() {
+        if (!voie) return;
+        const r = methode.getBoundingClientRect();
+        if (r.bottom < -innerHeight || r.top > innerHeight * 2) return;
+        but = large.matches ? -r.top / (r.height - innerHeight) : (innerHeight * 0.62 - piste.getBoundingClientRect().top) / piste.offsetHeight;
+        but = Math.min(Math.max(but, 0), 1);
+        if (ici < 0) ici = but;
+        if (!image) image = requestAnimationFrame(avancer);
+      }
+      function avancer() {
+        image = 0;
+        ici = Math.abs(but - ici) < 0.0006 ? but : ici + (but - ici) * 0.16;
+        const s = voie.total * (large.matches ? 0.07 + ici * 0.89 : ici);
+        voie.fil.style.strokeDashoffset = voie.total - s;
+        const p = voie.fil.getPointAtLength(s);
+        voie.tete.setAttribute('cx', p.x);
+        voie.tete.setAttribute('cy', p.y);
+        piste.style.transform = large.matches ? 'translate3d(' + (-ici * (voie.L - innerWidth)).toFixed(1) + 'px,0,0)' : '';
+        etapes.forEach((e, k) => e.classList.toggle('atteinte', s >= voie.seuils[k]));
+        if (ici !== but) image = requestAnimationFrame(avancer);
+      }
+      addEventListener('scroll', viser, { passive: true });
+      new ResizeObserver(preparer).observe(piste);
+      large.addEventListener('change', preparer);
+
+      /* ---------- Apparitions au défilement ---------- */
+      const effets = [
+        ['.ec h2', 'titre'],
+        ['.enjeux-toile, .fil-ia canvas, .final-boutons', 'fondu'],
+        ['.enjeux-texte > p, .enjeux-texte li, .etudes-chapeau, .fil-ia p, .final p', 'monte'],
+        ['.dossier', 'dossier'],
+        ['.panneau', 'panneau']
+      ];
+      const guetteur = new IntersectionObserver((entrees) => {
+        let rang = 0;
+        entrees.forEach((e) => {
+          if (e.isIntersecting) {
+            guetteur.unobserve(e.target);
+            e.target.style.setProperty('--d', Math.min(rang++, 7) * 0.09 + 's');
+            e.target.classList.add('vu');
+          } else if (e.boundingClientRect.bottom < 0) terminer(e.target);
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+      function terminer(el) {
+        guetteur.unobserve(el);
+        el.classList.remove('a', 'vu');
+      }
+      effets.forEach(([selecteur, effet]) => document.querySelectorAll(selecteur).forEach((el) => reveler(el, effet)));
+      document.addEventListener('animationend', (e) => {
+        if (!e.pseudoElement && e.target.classList.contains('vu') && e.animationName === getComputedStyle(e.target).getPropertyValue('--effet').trim()) terminer(e.target);
+      });
+      document.addEventListener('focusin', (e) => {
+        for (let el = e.target; el && el !== document.body; el = el.parentElement) if (el.classList.contains('a')) terminer(el);
+      });
+
+      /* ---------- Souris : profondeur et lumière ---------- */
+      if (souris) {
+        let evt = null;
+        page.addEventListener('pointermove', (e) => {
+          if (!evt) requestAnimationFrame(() => {
+            const { target, clientX, clientY } = evt;
+            evt = null;
+            if (enPause) return;
+            vise.x = clientX / innerWidth * 2 - 1;
+            vise.y = clientY / innerHeight * 2 - 1;
+            const dossier = target.closest('.dossier');
+            if (dossier) {
+              const c = dossier.getBoundingClientRect();
+              const x = (clientX - c.left) / c.width;
+              const y = (clientY - c.top) / c.height;
+              dossier.style.setProperty('--ry', ((x - 0.5) * 3.5).toFixed(2) + 'deg');
+              dossier.style.setProperty('--rx', ((0.5 - y) * 3).toFixed(2) + 'deg');
+              dossier.style.setProperty('--x', (x * 100).toFixed(1) + '%');
+              dossier.style.setProperty('--y', (y * 100).toFixed(1) + '%');
+            }
+          });
+          evt = e;
+        }, { passive: true });
+        document.querySelectorAll('.dossier').forEach((t) => t.addEventListener('pointerleave', () => { t.style.removeProperty('--rx'); t.style.removeProperty('--ry'); }));
+      }
+    })();
+  </script>
 </body>
 </html>
